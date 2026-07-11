@@ -11,7 +11,7 @@
 .fin-val{font-size:26px;font-weight:800;line-height:1;letter-spacing:-.03em}
 .fin-sub{font-size:11px;color:var(--text2);margin-top:5px;font-weight:500}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <style>
@@ -19,7 +19,7 @@
   /* Deep slate base — richer, warmer-neutral, more depth than flat charcoal */
   --bg:#0c0e12;--bg2:#13161c;--bg3:#1a1e26;--bg4:#222732;--bg5:#2c323f;
   --border:#262b34;--border2:#343b47;
-  --text:#f1f3f8;--text2:#b5bdcc;--text3:#7c8597;
+  --text:#f4f6fb;--text2:#c8d0df;--text3:#96a1b5;
   /* Accent (was harsh electric blue) → refined corporate teal-slate. Used sparingly. */
   --blue:#5b9bd5;--blue-bg:#152230;--blue-dim:#1b2c3e;
   /* Recovery / money won → premium emerald */
@@ -34,7 +34,7 @@
   --cyan:#2dd4bf;--cyan-bg:#0c2a28;--cyan-dim:#0f3330;
   --pink:#f472b6;--pink-bg:#2d1028;
   --radius:8px;--radius-lg:12px;
-  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --font:'DM Sans',sans-serif;--mono:'Roboto Mono',ui-monospace,'SF Mono',monospace;
   --sidebar-w:210px;--sidebar-collapsed:52px;
   --shadow-tile:0 1px 3px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.22);
   --shadow-lift:0 8px 28px rgba(0,0,0,.38);
@@ -70,10 +70,11 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13
 .sidebar-toggle:hover{color:var(--text);border-color:var(--blue-dim)}
 .sidebar.collapsed .sidebar-logo-text{display:none}
 .sidebar-nav{padding:10px 6px;flex:1;overflow:hidden}
-.nav-item{display:flex;align-items:center;gap:9px;padding:8px 8px;border-radius:var(--radius);cursor:pointer;color:var(--text2);font-size:12.5px;font-weight:400;transition:all .15s;margin-bottom:1px;border:none;background:none;width:100%;text-align:left;white-space:nowrap;overflow:hidden}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--text2);font-size:13px;font-weight:500;transition:background .13s,color .13s;margin-bottom:2px;border:none;background:none;width:100%;text-align:left;white-space:nowrap;overflow:hidden;position:relative}
 .nav-item:hover{background:var(--bg3);color:var(--text)}
-.nav-item.active{background:var(--blue-bg);color:var(--blue);font-weight:500}
-.nav-icon{width:15px;height:15px;opacity:.7;flex-shrink:0}
+.nav-item.active{background:var(--blue-bg);color:var(--blue);font-weight:600}
+.nav-item.active::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:17px;border-radius:0 3px 3px 0;background:var(--blue)}
+.nav-icon{width:16px;height:16px;opacity:.75;flex-shrink:0}
 .nav-item.active .nav-icon{opacity:1}
 .nav-label{overflow:hidden;text-overflow:ellipsis;flex:1}
 .sidebar.collapsed .nav-label,.sidebar.collapsed .nav-badge,.sidebar.collapsed .nav-alert-dot{display:none}
@@ -83,7 +84,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .sync-spinning{animation:spin .8s linear infinite}
 .sidebar.collapsed .nav-item{justify-content:center;padding:10px}
-.nav-badge{font-size:10px;background:var(--bg5);color:var(--text2);padding:1px 6px;border-radius:20px;font-weight:500;flex-shrink:0}
+.nav-badge{font-size:10.5px;background:var(--bg4);color:var(--text2);padding:1px 7px;border-radius:20px;font-weight:600;flex-shrink:0;font-variant-numeric:tabular-nums}
 .nav-item.active .nav-badge{background:var(--blue-dim);color:var(--blue)}
 .nav-alert-dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;animation:pulse 2s infinite}
 .main{flex:1;overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -151,6 +152,41 @@ tbody tr{transition:background .1s}
 tbody tr:hover{background:var(--bg3)}
 .empty-row td{text-align:center;padding:40px;color:var(--text3)}
 
+/* Active table — compact so all columns fit on one screen */
+#main-table{font-size:11.5px}
+#main-table th{padding:9px 7px;font-size:10.5px;letter-spacing:.04em}
+#main-table td{padding:7px 7px}
+#main-table td{padding:9px 7px}
+#main-table th:first-child,#main-table td:first-child{padding-left:14px}
+#main-table th:last-child,#main-table td:last-child{padding-right:14px}
+#main-table .status-sel{font-size:10.5px!important;padding:3px 9px;border-radius:20px;font-weight:600}
+#main-table .dl-cell{min-width:50px}
+#main-table .btn-sm{padding:4px 9px;font-size:10.5px}
+/* modern row treatment */
+#main-table tbody tr{transition:background .12s}
+#main-table tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+#main-table tbody tr:hover{background:var(--bg3)!important}
+#main-table tbody tr.ar-old{background:rgba(240,80,80,.06)}
+#main-table tbody tr.ar-old:hover{background:rgba(240,80,80,.11)!important}
+#main-table .st-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+body.light-mode #main-table tbody tr:nth-child(even){background:rgba(0,0,0,.022)}
+/* colour-coded reason tags */
+.rtag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;letter-spacing:.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.rt-red{background:var(--red-bg);color:var(--red)}
+.rt-orange{background:rgba(240,145,60,.15);color:#f0913c}
+.rt-amber{background:var(--amber-bg);color:var(--amber)}
+.rt-blue{background:var(--blue-bg);color:var(--blue)}
+.rt-purple{background:var(--purple-bg);color:var(--purple)}
+.rt-gray{background:var(--bg4);color:var(--text3)}
+/* History rows: outcome spine + subtle zebra for consistency with Active */
+.h-table tbody tr{transition:background .12s}
+.h-table tbody tr:nth-child(even){background:rgba(255,255,255,.014)}
+.h-table tbody tr:hover{background:var(--bg3)!important}
+body.light-mode .h-table tbody tr:nth-child(even){background:rgba(0,0,0,.018)}
+.ad-date{line-height:1.1}
+.ad-dm{display:block;font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--text)}
+.ad-mo{display:block;font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
 /* Status badges */
 .sbadge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
 .sb-transit{background:var(--blue-bg);color:var(--blue)}
@@ -176,6 +212,34 @@ tbody tr:hover{background:var(--bg3)}
 .dc-red{background:var(--red-bg);color:var(--red)}
 .dc-amber{background:var(--amber-bg);color:var(--amber)}
 .dc-green{background:var(--green-dim);color:var(--green)}
+
+/* Deadline cell — day count + urgency meter (replaces plain 60d chip) */
+.dl-cell{min-width:58px;display:inline-block}
+.dl-top{display:flex;align-items:baseline;gap:3px}
+.dl-num{font-family:var(--mono);font-size:15px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.dl-unit{font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--text3)}
+.dl-meter{height:3px;border-radius:3px;background:var(--bg5);margin-top:4px;overflow:hidden;width:100%}
+.dl-meter>span{display:block;height:100%;border-radius:3px;transition:width .4s ease}
+.dl-green .dl-num{color:var(--green)} .dl-green .dl-meter>span{background:var(--green)}
+.dl-amber .dl-num{color:var(--amber)} .dl-amber .dl-meter>span{background:var(--amber)}
+.dl-red .dl-num{color:var(--red)} .dl-red .dl-meter>span{background:var(--red)}
+.dl-pill{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:6px;background:var(--red-bg);color:var(--red);border:1px solid var(--red-dim);text-transform:uppercase;letter-spacing:.03em}
+
+/* Yes / No pill (reimbursed column) */
+.yn{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:2.5px 10px;border-radius:20px;letter-spacing:.01em}
+.yn::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+.yn-yes{background:var(--green-bg);color:var(--green)}
+.yn-no{background:var(--bg4);color:var(--text3)}
+
+/* Check-in outcome option cards */
+.ci-opt{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:9px;border:1px solid var(--cd);background:var(--cb);cursor:pointer;transition:transform .1s,border-color .12s;font-family:var(--font)}
+.ci-opt:hover{border-color:var(--c);transform:translateY(-1px)}
+.ci-opt>*{pointer-events:none}
+.ci-opt-t{font-weight:700;font-size:13px;margin-bottom:2px}
+.ci-opt-s{font-size:11px;color:var(--text2);line-height:1.4;font-weight:400}
+.ci-qty-context{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.ci-qc-line{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--text3)}
+.ci-qc-line b{color:var(--text);font-weight:700}
 
 /* Buttons */
 .btn{padding:5px 13px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all .12s;white-space:nowrap}
@@ -231,8 +295,36 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .case-out{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:14px;font-family:var(--mono);font-size:11.5px;line-height:1.9;white-space:pre-wrap;max-height:300px;overflow-y:auto;color:var(--text2);margin-top:10px}
 
 /* PDF builder */
-.pdf-drop{border:2px dashed var(--border2);border-radius:var(--radius-lg);padding:36px;text-align:center;cursor:pointer;transition:all .15s;background:var(--bg3)}
+.pdf-drop{border:2px dashed var(--border2);border-radius:var(--radius-lg);padding:34px 24px;text-align:center;cursor:pointer;transition:all .15s;background:var(--bg3)}
 .pdf-drop:hover,.pdf-drop.drag{border-color:var(--blue);background:var(--blue-bg)}
+/* PDF Builder — polished card + steps */
+.pdfb-card{max-width:640px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-tile)}
+.pdfb-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.pdfb-icon{width:40px;height:40px;border-radius:10px;background:var(--blue-bg);border:1px solid var(--blue-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--blue)}
+.pdfb-icon svg{width:20px;height:20px}
+.pdfb-title{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.pdfb-sub{font-size:12px;color:var(--text2);margin-top:3px;line-height:1.5;max-width:440px}
+.pdfb-steps{display:flex;flex-direction:column;gap:18px}
+.pdfb-step-lbl{font-size:12px;font-weight:600;color:var(--text);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.pdfb-step-n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bg4);border:1px solid var(--border2);font-size:10px;font-weight:800;color:var(--text2);flex-shrink:0}
+.pdfb-select{width:100%;padding:9px 11px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg3);color:var(--text);font-size:12.5px;font-family:var(--font);outline:none;cursor:pointer;transition:border .12s}
+.pdfb-select:focus{border-color:var(--blue)}
+.pdfb-drop-ico{width:44px;height:44px;border-radius:11px;background:var(--bg4);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:var(--blue)}
+.pdfb-drop-ico svg{width:22px;height:22px}
+.pdfb-drop-main{font-size:13px;font-weight:600;color:var(--text)}
+.pdfb-drop-sub{font-size:11px;color:var(--text3);margin-top:4px;font-weight:500}
+.pdfb-actions-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;padding-top:18px;border-top:1px solid var(--border)}
+.pdfb-wrap{max-width:1000px;margin:0 auto}
+.pdfb-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:start}
+.pdfb-main{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-tile);display:flex;flex-direction:column;gap:18px}
+.pdfb-side{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-tile)}
+.pdfb-side-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:13px}
+.pdfb-tips{list-style:none;display:flex;flex-direction:column;gap:12px}
+.pdfb-tips li{font-size:12px;color:var(--text2);line-height:1.45;padding-left:18px;position:relative}
+.pdfb-tips li::before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+.pdfb-tips b{color:var(--text);font-weight:700}
+.pdfb-side-note{margin-top:15px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);line-height:1.5}
+@media(max-width:820px){.pdfb-grid{grid-template-columns:1fr}}
 .pdf-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pdf-thumb{position:relative;width:80px;height:80px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border2)}
 .pdf-thumb img{width:100%;height:100%;object-fit:cover}
@@ -255,20 +347,185 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .b-gray{background:var(--bg5);color:var(--text3)}
 .b-purple{background:var(--purple-bg);color:var(--purple)}
 .cg-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px}
-/* Case log */
-.cl-entry{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;overflow:hidden}
-.cl-header{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;transition:background .1s}
-.cl-header:hover{background:var(--bg3)}
-.cl-chevron{font-size:12px;color:var(--text3);transition:transform .2s;flex-shrink:0}
+/* Case log — compact, grouped by day */
+.cl-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.cl-search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:0 12px;transition:border .12s}
+.cl-search:focus-within{border-color:var(--blue)}
+.cl-search svg{width:14px;height:14px;color:var(--text3);flex-shrink:0}
+.cl-search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:var(--font);font-size:13px;padding:9px 0}
+.cl-stats{font-size:11px;color:var(--text2);font-weight:600;white-space:nowrap;margin-right:auto}
+.cl-day{margin-bottom:14px}
+.cl-day-hdr{position:sticky;top:-20px;z-index:5;display:flex;align-items:center;gap:9px;padding:6px 4px;background:var(--bg);backdrop-filter:blur(2px)}
+.cl-day-date{font-size:11px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.05em}
+.cl-day-line{flex:1;height:1px;background:var(--border)}
+.cl-day-count{font-size:10px;font-weight:700;color:var(--text3);background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:2px 9px;white-space:nowrap}
+.cl-list{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg2)}
+.cl-row{display:flex;align-items:center;gap:11px;padding:9px 13px;cursor:pointer;transition:background .1s;border-bottom:1px solid var(--border)}
+.cl-row:last-child{border-bottom:none}
+.cl-row:hover{background:var(--bg3)}
+.cl-chevron{font-size:11px;color:var(--text3);transition:transform .2s;flex-shrink:0;width:10px}
 .cl-entry.open .cl-chevron{transform:rotate(90deg)}
-.cl-body{display:none;border-top:1px solid var(--border);padding:16px}
+.cl-time{font-family:var(--mono);font-size:11px;color:var(--text3);font-weight:600;width:44px;flex-shrink:0}
+.cl-rowmain{flex:1;min-width:0}
+.cl-rowname{font-size:12.5px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-rowsub{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:1px}
+.cl-rowtags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:280px;flex-shrink:0}
+.cl-issue-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-dim);white-space:nowrap}
+.cl-issue-more{font-size:10px;font-weight:700;color:var(--text3);padding:2px 6px}
+.cl-copy-btn{flex-shrink:0;font-size:11px;font-weight:600;padding:4px 11px;border-radius:6px;border:1px solid var(--blue-dim);background:var(--blue-bg);color:var(--blue);cursor:pointer;transition:all .12s;font-family:var(--font)}
+.cl-copy-btn:hover{filter:brightness(1.12)}
+.cl-entry{border-bottom:1px solid var(--border)}
+.cl-entry:last-child{border-bottom:none}
+.cl-entry.open .cl-row{background:var(--bg3);border-bottom-color:transparent}
+.cl-body{display:none;padding:0 16px 16px 34px;background:var(--bg3);border-bottom:1px solid var(--border)}
 .cl-entry.open .cl-body{display:block}
-.cl-issues{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.cl-issue-tag{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-dim)}
-.cl-note-block{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px}
-.cl-note-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.cl-note-block{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;margin-bottom:8px}
+.cl-note-label{font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
 .cl-note-txt{font-size:12px;color:var(--text2);white-space:pre-wrap;line-height:1.5}
-.cl-msg{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:12px;font-family:var(--mono);font-size:11.5px;line-height:1.9;white-space:pre-wrap;color:var(--text2);max-height:280px;overflow-y:auto}
+.cl-msg{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:12px;font-family:var(--mono);font-size:11.5px;line-height:1.8;white-space:pre-wrap;color:var(--text2);max-height:300px;overflow-y:auto}
+.cl-sectlbl{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 7px}
+
+/* Audit log — grouped-by-day timeline */
+.au-list{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg2)}
+.au-row{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--border);transition:background .1s}
+.au-row:last-child{border-bottom:none}
+.au-row:hover{background:var(--bg3)}
+.au-time{font-family:var(--mono);font-size:11px;color:var(--text3);font-weight:600;width:46px;flex-shrink:0;text-align:right}
+.au-main{flex:1;min-width:0}
+.au-name{font-size:12px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.au-ids{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.au-change{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
+.au-from{font-size:11px;color:var(--text3);white-space:nowrap}
+.au-arrow{color:var(--text3);font-size:12px}
+.au-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.au-chip .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.au-extra{font-size:10px;color:var(--text3);margin-left:2px}
+
+/* History — rebuilt: KPIs, segmented controls, outcome sections, clean table */
+.h-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-bottom:16px}
+.h-kpi.hero{grid-column:span 2}
+.h-kpi{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:13px 15px;box-shadow:var(--shadow-tile)}
+.h-kpi.hero{border-top:2px solid var(--net,var(--green))}
+.h-kpi-l{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:7px}
+.h-kpi-v{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.h-kpi.hero .h-kpi-v{font-size:27px}
+.h-kpi-sub{font-size:10.5px;color:var(--text3);margin-top:5px;line-height:1.35}
+@media(max-width:1100px){.h-kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.h-kpis{grid-template-columns:repeat(2,1fr)}}
+/* History insights band */
+.h-ins{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.h-ins-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-tile)}
+.h-ins-t{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:13px}
+.h-mix{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--bg4);margin-bottom:13px}
+.h-mix span{height:100%}
+.h-mix-legend{display:flex;flex-wrap:wrap;gap:9px 16px}
+.h-mix-li{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.h-mix-li .d{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.h-mix-li b{color:var(--text);font-weight:700}
+.h-qual{display:flex;flex-direction:column;gap:8px}
+.h-qual-row{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.h-qual-row .lbl{color:var(--text2);display:flex;align-items:center;gap:7px}
+.h-qual-row .val{font-weight:700;font-variant-numeric:tabular-nums}
+.h-qual-div{height:1px;background:var(--border);margin:2px 0}
+.h-reason-row{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.h-reason-row:last-child{margin-bottom:0}
+.h-reason-row .nm{font-size:11px;color:var(--text2);width:98px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-reason-bar{flex:1;height:7px;background:var(--bg4);border-radius:4px;overflow:hidden}
+.h-reason-bar span{display:block;height:100%;background:var(--blue);border-radius:4px}
+.h-reason-row .ct{font-size:11.5px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;width:26px;text-align:right}
+@media(max-width:1000px){.h-ins{grid-template-columns:1fr}}
+/* trend chart */
+.h-trend-card{margin-bottom:12px}
+.h-trend-chart{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:4px}
+.h-trend-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;cursor:default}
+.h-trend-barwrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.h-trend-bar{width:66%;max-width:28px;border-radius:4px 4px 0 0;min-height:2px;transition:height .4s cubic-bezier(.4,0,.2,1)}
+.h-trend-col:hover .h-trend-bar{filter:brightness(1.15)}
+.h-trend-x{font-size:9.5px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+/* clickable insight rows */
+.h-click{cursor:pointer;border-radius:6px;transition:background .12s}
+.h-click:hover{background:var(--bg3)}
+.h-qual-row.h-click{padding:4px 6px;margin:0 -6px}
+.h-qual-row.h-click.on,.h-reason-row.h-click.on,.h-mix-li.h-click.on{background:var(--blue-bg);outline:1px solid var(--blue-dim)}
+.h-reason-row.h-click{padding:5px 6px;margin:0 -6px 3px}
+.h-mix-li.h-click{padding:3px 6px;margin:0 -2px}
+.h-kpi.clickable{cursor:pointer;transition:border-color .12s,background .12s}
+.h-kpi.clickable:hover{border-color:var(--border2);background:var(--bg3)}
+/* active sub-filter chip in the summary */
+.h-subfilter{margin-left:10px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-dim);border-radius:20px;padding:2px 4px 2px 10px;vertical-align:middle}
+.h-subfilter button{background:none;border:none;color:var(--blue);cursor:pointer;font-size:11px;padding:1px 5px;font-weight:800;border-radius:50%}
+.h-subfilter button:hover{background:var(--blue-dim)}
+
+.h-controls{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.h-controls-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.h-search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:0 12px;transition:border .12s}
+.h-search:focus-within{border-color:var(--blue)}
+.h-search svg{width:14px;height:14px;color:var(--text3);flex-shrink:0}
+.h-search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:var(--font);font-size:13px;padding:9px 0}
+.seg{display:inline-flex;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:2px;gap:2px}
+.seg button{border:none;background:none;color:var(--text3);font-size:11px;font-weight:600;padding:5px 11px;border-radius:6px;cursor:pointer;font-family:var(--font);white-space:nowrap;transition:all .12s}
+.seg button:hover{color:var(--text2)}
+.seg button.on{background:var(--bg5);color:var(--text)}
+.seg-lbl{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-right:1px}
+
+.h-sect{margin-bottom:16px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg2);box-shadow:var(--shadow-tile)}
+.h-sect-hdr{display:flex;align-items:center;gap:11px;padding:11px 15px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--bg3),var(--bg2));flex-wrap:wrap}
+.h-sect-bar{width:4px;height:22px;border-radius:3px;background:var(--sec,var(--border2));flex-shrink:0}
+.h-sect-title{font-size:13px;font-weight:800;letter-spacing:.01em}
+.h-sect-count{font-size:10px;font-weight:700;color:var(--text2);background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:2px 9px}
+.h-sect-tot{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.h-tot{font-size:10.5px;color:var(--text3);white-space:nowrap}
+.h-tot b{font-size:12.5px;font-weight:800;margin-left:6px;font-family:var(--mono);letter-spacing:-.01em}
+.h-tscroll{overflow-x:auto}
+/* visible bottom scroller for wide tables */
+.h-tscroll::-webkit-scrollbar,.tbl-scroll::-webkit-scrollbar{height:11px}
+.h-tscroll::-webkit-scrollbar-thumb,.tbl-scroll::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:6px;border:2px solid var(--bg2)}
+.h-tscroll::-webkit-scrollbar-thumb:hover,.tbl-scroll::-webkit-scrollbar-thumb:hover{background:var(--border2)}
+.h-tscroll::-webkit-scrollbar-track,.tbl-scroll::-webkit-scrollbar-track{background:var(--bg2)}
+.h-table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:820px}
+.h-table th{text-align:left;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--text3);padding:8px 8px;border-bottom:1px solid var(--border);white-space:nowrap;background:var(--bg2)}
+.h-table td{padding:8px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+.h-table th:first-child,.h-table td:first-child{padding-left:14px}
+.h-table th:last-child,.h-table td:last-child{padding-right:14px}
+.h-table tbody tr:last-child td{border-bottom:none}
+.h-table tbody tr:hover{background:var(--bg3)}
+.h-name{font-size:12px;font-weight:600;color:var(--blue);cursor:pointer;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-reason{display:inline-block;font-size:9.5px;margin-top:3px;padding:1px 7px;border-radius:10px;background:var(--bg4);color:var(--text3);font-weight:600}
+.h-mono{font-family:var(--mono);font-size:11px;color:var(--text2);white-space:nowrap}
+.h-mono.copy{cursor:pointer;transition:color .12s}
+.h-mono.copy:hover{color:var(--text)}
+.h-dt{font-family:var(--font);font-variant-numeric:tabular-nums;font-size:12px;font-weight:500;color:var(--text2);white-space:nowrap}
+.h-dt.none{color:var(--text3)}
+.h-num{font-family:var(--font);font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;text-align:right;white-space:nowrap}
+.h-th-r{text-align:right}
+.h-out{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.h-out .dot{width:6px;height:6px;border-radius:50%}
+.h-restore{font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);cursor:pointer;font-family:var(--font);transition:all .12s;white-space:nowrap}
+.h-restore:hover{color:var(--text);border-color:var(--text3)}
+/* outcome row accents */
+.h-row-reimbursed td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+.h-row-sentnew td:first-child{box-shadow:inset 3px 0 0 var(--cyan)}
+.h-row-sentused td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+.h-row-other td:first-child{box-shadow:inset 3px 0 0 var(--text3)}
+.h-empty{text-align:center;padding:50px;font-size:12px;color:var(--text3)}
+
+/* Settings */
+.set-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow-tile)}
+.set-head{display:flex;align-items:center;gap:11px;padding:14px 18px;border-bottom:1px solid var(--border);position:relative;background:linear-gradient(180deg,var(--bg3),var(--bg2))}
+.set-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sc,var(--border2))}
+.set-title{font-size:13px;font-weight:800;letter-spacing:-.01em}
+.set-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px}
+@media(max-width:640px){.set-grid{grid-template-columns:1fr}}
+.set-field label{display:block;font-size:11px;font-weight:700;color:var(--text2);margin-bottom:6px}
+.set-field input,.set-field select{width:100%;padding:8px 11px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg3);color:var(--text);font-size:13px;font-family:var(--font);outline:none;transition:border .12s}
+.set-field input:focus,.set-field select:focus{border-color:var(--blue)}
+.set-help{font-size:10.5px;color:var(--text3);margin-top:5px;line-height:1.4}
+.set-actions{padding:0 18px 16px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.set-row:last-child{border-bottom:none}
+.set-rowt{font-size:12.5px;font-weight:600;color:var(--text)}
+.set-rows{font-size:11px;color:var(--text3);margin-top:2px;max-width:520px;line-height:1.4}
 
 /* Reimbursement cards — v3 (compact, chevron pipeline) */
 .rc{position:relative;border-radius:9px;margin-bottom:8px;border:1px solid var(--border2);background:var(--bg2);transition:border-color .15s,box-shadow .15s}
@@ -438,6 +695,10 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
       <button class="nav-item" id="nav-auditlog" onclick="navTo('auditlog')">
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="nav-label">Audit Log</span>
+      </button>
+      <button class="nav-item" id="nav-settings" onclick="navTo('settings')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.3" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M14.5 8h-2M3.5 8h-2M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4M12.6 12.6l-1.4-1.4M4.8 4.8L3.4 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <span class="nav-label">Settings</span>
       </button>
     </nav>
     <!-- THEME TOGGLE -->
@@ -629,9 +890,9 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
             <table id="main-table">
               <thead><tr>
                 <th onclick="toggleDateSort()">Date <span id="sort-indicator">↑</span></th>
-                <th style="min-width:200px">Product</th>
+                <th style="min-width:150px">Product</th>
                 <th>Reason</th>
-                <th>Unit Qty</th>
+                <th>Qty</th>
                 <th>ASIN</th>
                 <th>FNSKU</th>
                 <th>SKU</th>
@@ -639,7 +900,8 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
                 <th>COG</th>
                 <th>LPN</th>
                 <th>Status</th>
-                <th>60d</th>
+                <th title="Was this already reimbursed before the removal? Click a cell to toggle.">Reimb?</th>
+                <th>Deadline</th>
                 <th>Actions</th>
               </tr></thead>
               <tbody id="tbl-body"></tbody>
@@ -796,35 +1058,65 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 
       <!-- HISTORY PAGE -->
       <div id="page-hist" style="display:none">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <input type="text" id="search-hist" placeholder="Search by product name, ASIN, or Order ID..." style="width:100%;max-width:300px;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text1);font-size:14px" onkeyup="filterHistTable()">
-          <div class="filter-row" style="margin-bottom:0" id="hist-filter-row"></div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+
+        <!-- KPI SUMMARY -->
+        <div class="h-kpis" id="hist-kpis"></div>
+
+        <!-- CONTROLS -->
+        <div class="h-controls">
+          <div class="h-controls-row">
+            <div class="h-search">
+              <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <input type="text" id="search-hist" placeholder="Search product, ASIN, SKU, Removal ID or Reimb ID…" oninput="renderHist()">
+            </div>
+            <div style="font-size:11.5px;color:var(--text2);font-weight:600;white-space:nowrap" id="hist-summary"></div>
+          </div>
+          <div class="h-controls-row">
+            <div class="filter-row" style="margin-bottom:0;gap:6px" id="hist-filter-row"></div>
             <div id="hist-custom-range" style="display:none;align-items:center;gap:6px">
               <input type="date" id="hist-from" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:4px 8px;color:var(--text);font-size:11px;font-family:var(--font)" onchange="renderHist()">
               <span style="font-size:11px;color:var(--text3)">to</span>
               <input type="date" id="hist-to" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:4px 8px;color:var(--text);font-size:11px;font-family:var(--font)" onchange="renderHist()">
             </div>
-            <div style="font-size:12px;color:var(--text3)" id="hist-summary"></div>
+          </div>
+          <div class="h-controls-row">
+            <span class="seg-lbl">Dates by</span>
+            <div class="seg" id="hist-basis-seg">
+              <button class="on" onclick="setHistBasis('removal')">Removal date</button>
+              <button onclick="setHistBasis('reimb')">Reimbursed date</button>
+            </div>
+            <span class="seg-lbl" style="margin-left:6px">Group</span>
+            <div class="seg" id="hist-group-seg">
+              <button class="on" onclick="setHistGroup('outcome')">By outcome</button>
+              <button onclick="setHistGroup('month')">By month</button>
+            </div>
+            <span class="seg-lbl" style="margin-left:6px">Sort</span>
+            <div class="seg" id="hist-sort-seg">
+              <button class="on" onclick="setHistSort('newest')">Newest</button>
+              <button onclick="setHistSort('oldest')">Oldest</button>
+              <button onclick="setHistSort('plhigh')">Best P/L</button>
+              <button onclick="setHistSort('pllow')">Worst P/L</button>
+            </div>
+            <div class="filter-row" style="margin:0 0 0 auto;gap:6px" id="hist-outcome-row"></div>
           </div>
         </div>
-        <div class="tbl-wrap">
-          <div class="tbl-scroll">
-            <table>
-              <thead><tr>
-                <th style="cursor:pointer;user-select:none" onclick="toggleHistSort()" title="Click to sort">Removal Date <span id="hist-sort-indicator">↑</span></th><th>Reimbursed Date</th><th>Product</th><th>ASIN</th><th>FNSKU</th><th>SKU</th>
-                <th>Order ID</th><th>COG</th><th>Status</th><th>Reimb.</th><th style="text-align:right">Net P/L</th>
-              </tr></thead>
-              <tbody id="hist-body"></tbody>
-            </table>
-          </div>
-        </div>
+
+        <!-- INSIGHTS -->
+        <div id="hist-insights"></div>
+
+        <div id="hist-body"></div>
       </div>
 
       <!-- CASE LOG PAGE -->
       <div id="page-caselog" style="display:none">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-          <p style="font-size:12px;color:var(--text3)">Every generated case message is saved here automatically. Use this to review, improve templates, and track what's been sent.</p>
+        <div class="cl-toolbar">
+          <div class="cl-search">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <input type="text" id="caselog-search" placeholder="Search product, order ID, issue or message…" oninput="renderCaseLog()">
+          </div>
+          <div id="caselog-stats" class="cl-stats"></div>
+          <button class="btn btn-sm" onclick="expandAllCaseLog(true)">Expand all</button>
+          <button class="btn btn-sm" onclick="expandAllCaseLog(false)">Collapse</button>
           <button class="btn btn-sm btn-red" onclick="if(confirm('Clear all case log entries?')){CASE_LOG=[];saveCaseLog();renderCaseLog()}">Clear log</button>
         </div>
         <div id="caselog-body"></div>
@@ -832,26 +1124,59 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 
       <!-- PDF BUILDER PAGE -->
       <div id="page-pdf" style="display:none">
-        <div class="cg-card" style="max-width:700px">
-          <div style="font-size:14px;font-weight:500;margin-bottom:4px">PDF Builder</div>
-          <p style="font-size:12px;color:var(--text3);margin-bottom:16px">Drop in Discord photos and/or existing PDFs — everything gets merged into a single PDF ready to attach to your Seller Support case.</p>
-          <div class="field" style="margin-bottom:12px"><label>Link to removal (optional — adds reference to filename)</label>
-            <select id="pdf-removal"><option value="">No removal selected</option></select>
+        <div class="pdfb-wrap">
+          <div class="pdfb-head">
+            <div class="pdfb-icon">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="2" width="16" height="20" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="pdfb-title">PDF Builder</div>
+              <p class="pdfb-sub">Merge Discord photos and existing PDFs into one file, ready to attach to a Seller Support case.</p>
+            </div>
           </div>
-          <div class="pdf-drop" id="pdf-drop" onclick="document.getElementById('pdf-file-input').click()"
-            ondragover="event.preventDefault();this.classList.add('drag')"
-            ondragleave="this.classList.remove('drag')"
-            ondrop="handlePdfDrop(event)">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" style="margin:0 auto 8px;display:block;opacity:.4"><path d="M12 16V8M8 12l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M20 16.7A5 5 0 0018 7h-1.26A8 8 0 104 15.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            <div style="font-size:13px;font-weight:500;color:var(--text2)">Drop files here or click to select</div>
-            <div style="font-size:11px;color:var(--text3);margin-top:4px">JPG, PNG, PDF — files are merged in the order you add them</div>
-          </div>
-          <input type="file" id="pdf-file-input" accept="image/*,application/pdf,.pdf" multiple style="display:none" onchange="handlePdfFiles(this.files)">
-          <div class="pdf-thumbs" id="pdf-thumbs"></div>
-          <div id="pdf-actions" style="display:none;margin-top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <button class="btn btn-primary" onclick="buildPdf()">Build PDF</button>
-            <button class="btn" onclick="clearPdfImages()">Clear all</button>
-            <span id="pdf-status" style="font-size:12px;color:var(--text3)"></span>
+
+          <div class="pdfb-grid">
+            <div class="pdfb-main">
+              <div class="pdfb-step">
+                <div class="pdfb-step-lbl"><span class="pdfb-step-n">1</span> Link to a removal <span style="color:var(--text3);font-weight:400">(optional — adds a reference to the filename)</span></div>
+                <select id="pdf-removal" class="pdfb-select"><option value="">No removal selected</option></select>
+              </div>
+
+              <div class="pdfb-step">
+                <div class="pdfb-step-lbl"><span class="pdfb-step-n">2</span> Add your files</div>
+                <div class="pdf-drop" id="pdf-drop" onclick="document.getElementById('pdf-file-input').click()"
+                  ondragover="event.preventDefault();this.classList.add('drag')"
+                  ondragleave="this.classList.remove('drag')"
+                  ondrop="handlePdfDrop(event)">
+                  <div class="pdfb-drop-ico">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4M8 8l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="pdfb-drop-main">Drop files here or click to select</div>
+                  <div class="pdfb-drop-sub">JPG · PNG · PDF — merged in the order you add them</div>
+                </div>
+                <input type="file" id="pdf-file-input" accept="image/*,application/pdf,.pdf" multiple style="display:none" onchange="handlePdfFiles(this.files)">
+                <div class="pdf-thumbs" id="pdf-thumbs"></div>
+              </div>
+
+              <div id="pdf-actions" style="display:none">
+                <div class="pdfb-actions-bar">
+                  <button class="btn btn-primary" onclick="buildPdf()">↓ Build PDF</button>
+                  <button class="btn" onclick="clearPdfImages()">Clear all</button>
+                  <span id="pdf-status" style="font-size:12px;color:var(--text2);margin-left:auto"></span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="pdfb-side">
+              <div class="pdfb-side-title">How it works</div>
+              <ul class="pdfb-tips">
+                <li><b>Drop Discord photos</b> — the damage, LPN labels, packaging shots.</li>
+                <li><b>Add existing PDFs</b> — invoices or earlier case docs merge in too.</li>
+                <li><b>Order matters</b> — files combine top-to-bottom in the order you add them.</li>
+                <li><b>One file out</b> — download a single PDF to attach to your case.</li>
+              </ul>
+              <div class="pdfb-side-note">Nothing is uploaded anywhere — the PDF is built right here in your browser.</div>
+            </aside>
           </div>
         </div>
       </div>
@@ -870,21 +1195,13 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
           </select>
           <button class="btn btn-sm" onclick="renderAuditLog()" title="Refresh">↻ Refresh</button>
         </div>
-        <div id="audit-summary" style="font-size:11px;color:var(--text3);margin-bottom:12px"></div>
-        <div class="tbl-wrap">
-          <div class="tbl-scroll">
-            <table>
-              <thead><tr>
-                <th style="cursor:default">Timestamp</th>
-                <th style="cursor:default">Product</th>
-                <th style="cursor:default">Change</th>
-                <th style="cursor:default">ASIN</th>
-                <th style="cursor:default">Order ID</th>
-              </tr></thead>
-              <tbody id="audit-body"></tbody>
-            </table>
-          </div>
-        </div>
+        <div id="audit-summary" style="font-size:11px;color:var(--text2);font-weight:600;margin-bottom:12px"></div>
+        <div id="audit-body"></div>
+      </div>
+
+      <!-- SETTINGS PAGE -->
+      <div id="page-settings" style="display:none">
+        <div id="settings-body" style="max-width:900px"></div>
       </div>
 
     </div>
@@ -931,36 +1248,49 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 <div class="overlay h" id="checkin-overlay" onclick="closeBg(event,'checkin-overlay')">
 <div class="modal" style="max-width:480px">
   <div class="modal-title" id="checkin-title">Item checked in — what's the verdict?</div>
+  <p style="font-size:11.5px;color:var(--text2);margin:-8px 0 14px">You'll choose how many units this applies to next — the rest stay Active.</p>
   <input type="hidden" id="checkin-rid">
   <div style="display:grid;gap:7px;margin-bottom:4px">
-    <button class="btn" style="padding:13px;text-align:left;border-color:var(--green-dim);background:var(--green-bg);cursor:pointer" onclick="checkinDecision('new');event.stopPropagation()">
-      <div style="font-weight:600;color:var(--green);margin-bottom:2px;pointer-events:none">✓ Send back as New</div>
-      <div style="font-size:11px;color:var(--text3);pointer-events:none">Item is in perfect condition — relist as new on Amazon</div>
+    <button class="ci-opt" style="--c:var(--green);--cb:var(--green-bg);--cd:var(--green-dim)" onclick="chooseCheckinOutcome('new');event.stopPropagation()">
+      <div class="ci-opt-t" style="color:var(--green)">✓ Send back as New</div>
+      <div class="ci-opt-s">Perfect condition — relist as new. Goes to History.</div>
     </button>
-    <button class="btn" style="padding:13px;text-align:left;border-color:var(--blue-dim);background:var(--blue-bg);cursor:pointer" onclick="checkinDecision('used');event.stopPropagation()">
-      <div style="font-weight:600;color:var(--blue);margin-bottom:2px;pointer-events:none">↩ Send back as Used</div>
-      <div style="font-size:11px;color:var(--text3);pointer-events:none">Item is sellable but not as new — relist as used</div>
+    <button class="ci-opt" style="--c:var(--blue);--cb:var(--blue-bg);--cd:var(--blue-dim)" onclick="chooseCheckinOutcome('used');event.stopPropagation()">
+      <div class="ci-opt-t" style="color:var(--blue)">↩ Send back as Used</div>
+      <div class="ci-opt-s">Sellable but not as new — relist as used. Goes to History.</div>
     </button>
-    <button class="btn" style="padding:13px;text-align:left;border-color:var(--red-dim);background:var(--red-bg);cursor:pointer" onclick="openPartialCheckin();event.stopPropagation()">
-      <div style="font-weight:600;color:var(--red);margin-bottom:2px;pointer-events:none">⚠ Claim reimbursement</div>
-      <div style="font-size:11px;color:var(--text3);pointer-events:none">Item is damaged, missing or unsellable — open a case</div>
+    <button class="ci-opt" style="--c:var(--red);--cb:var(--red-bg);--cd:var(--red-dim)" onclick="chooseCheckinOutcome('claim');event.stopPropagation()">
+      <div class="ci-opt-t" style="color:var(--red)">⚠ Claim reimbursement</div>
+      <div class="ci-opt-s">Damaged, missing or unsellable — send to Reimbursements to open a case.</div>
+    </button>
+    <button class="ci-opt" style="--c:var(--amber);--cb:var(--amber-bg);--cd:var(--amber-dim)" onclick="chooseCheckinOutcome('na');event.stopPropagation()">
+      <div class="ci-opt-t" style="color:var(--amber)">⊘ N/A — can't be claimed</div>
+      <div class="ci-opt-s">Arrived fine but not claimable (gated, policy). Records receipt, goes to History for you to deal with.</div>
+    </button>
+    <button class="ci-opt" id="ci-opt-already" style="--c:var(--purple);--cb:var(--purple-bg);--cd:var(--purple-dim)" onclick="chooseCheckinOutcome('alreadyreimb');event.stopPropagation()">
+      <div class="ci-opt-t" style="color:var(--purple)">↳ Already reimbursed / Send to History</div>
+      <div class="ci-opt-s">Already paid out before removal — just check in the stock and close, no new claim.</div>
     </button>
   </div>
 </div>
 </div>
 
-<!-- PARTIAL QUANTITY CHECK-IN MODAL -->
+<!-- QUANTITY STEP (used by every check-in outcome) -->
 <div class="overlay h" id="partial-checkin-overlay" onclick="closeBg(event,'partial-checkin-overlay')">
-<div class="modal" style="max-width:400px">
-  <div class="modal-title">How many units arrived?</div>
+<div class="modal" style="max-width:420px">
+  <div class="modal-title">How many units does this apply to?</div>
   <input type="hidden" id="partial-rid">
-  <div style="margin-bottom:16px">
-    <div style="font-size:12px;color:var(--text2);margin-bottom:10px" id="partial-qty-display"></div>
+  <div id="ci-qty-context" class="ci-qty-context"></div>
+  <div style="margin:14px 0 4px">
     <div class="fg g2">
-      <button class="btn btn-blue" style="font-weight:600;padding:10px" onclick="partialCheckinAll()">All</button>
-      <input type="number" id="partial-qty-input" min="1" placeholder="Or enter number..." style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:8px;color:var(--text);font-size:13px" onkeypress="if(event.key==='Enter') partialCheckinConfirm()">
+      <button class="btn btn-blue" style="font-weight:600;padding:10px" onclick="checkinQtyAll()">All units</button>
+      <input type="number" id="partial-qty-input" min="1" placeholder="Or enter a number…" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:9px 10px;color:var(--text);font-size:13px;font-family:var(--font)" onkeypress="if(event.key==='Enter') applyCheckinOutcome()">
     </div>
-    <button class="btn btn-green" style="width:100%;margin-top:10px;font-weight:600" onclick="partialCheckinConfirm()">Confirm</button>
+    <div style="font-size:11px;color:var(--text3);margin-top:8px">Remaining units stay Active until you deal with them separately.</div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" style="flex:1" onclick="applyCheckinOutcome()">Confirm</button>
+      <button class="btn" onclick="closeModal('partial-checkin-overlay')">Cancel</button>
+    </div>
   </div>
 </div>
 </div>
@@ -1086,6 +1416,9 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 <script>
 // DATA --
 let DB = [];
+// Fields that live only in-memory (or aren't columns in the Supabase table) —
+// never sent through the generic save/update paths so writes can't fail on them.
+const LOCAL_ONLY_FIELDS = new Set(['_localWriteAt','unit_note','orig_qty','already_reimbursed']);
 let CURRENT_PAGE = 'active';
 let ACTIVE_FILTER = 'all';
 let ACTIVE_SORT_DESC = false; // false = oldest first (default)
@@ -1265,7 +1598,7 @@ async function saveToSupabase(removal) {
   try {
     const cleanRemoval = {};
     for (const [key, val] of Object.entries(removal)) {
-      if (key === '_localWriteAt') continue; // in-memory only, never save to Supabase
+      if (LOCAL_ONLY_FIELDS.has(key)) continue; // in-memory / non-schema fields, never save to Supabase
       if (key === 'cases') {
         cleanRemoval[key] = Array.isArray(val) ? val : (typeof val === 'string' ? JSON.parse(val || '[]') : val);
       } else if (key === 'msc_attempts') {
@@ -1305,7 +1638,7 @@ async function updateInSupabase(id, updates) {
   try {
     const cleanUpdates = {};
     for (const [key, val] of Object.entries(updates)) {
-      if (key === '_localWriteAt') continue; // in-memory only, never save to Supabase
+      if (LOCAL_ONLY_FIELDS.has(key)) continue; // in-memory / non-schema fields, never save to Supabase
       if (key === 'cases') {
         cleanUpdates[key] = Array.isArray(val) ? val : (typeof val === 'string' ? JSON.parse(val) : val);
       } else if (key === 'msc_attempts') {
@@ -1364,6 +1697,15 @@ function showError(msg) {
   setTimeout(()=>el.remove(), 3000);
 }
 
+// Success/info toast (bottom-right). Also fixes callers elsewhere that referenced showToast.
+function showToast(msg) {
+  const el = document.createElement('div');
+  el.className = 'copy-flash';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 2200);
+}
+
 const STATUS_LIST = [
   // Pre-arrival
   {v:'transit',       l:'In transit',              cls:'ss-transit'},
@@ -1383,8 +1725,10 @@ const STATUS_LIST = [
   {v:'escalated',     l:'Escalated to Jack',       cls:'ss-escalated'},
   // Closed / historic
   {v:'reimbursed',    l:'Reimbursed',              cls:'ss-reimbursed'},
+  {v:'alreadyreimbursed', l:'Already reimbursed',  cls:'ss-reimbursed'},
   {v:'sentnew',       l:'Sent back as New',        cls:'ss-sentout'},
   {v:'sentused',      l:'Sent back as Used',       cls:'ss-sentout'},
+  {v:'na',            l:'N/A — not claimable',     cls:'ss-writeoff'},
   {v:'sentout',       l:'Sent back out',           cls:'ss-sentout'},
   {v:'writeoff',      l:'Written off',             cls:'ss-writeoff'},
 ];
@@ -1393,10 +1737,31 @@ const SC = Object.fromEntries(STATUS_LIST.map(s=>[s.v,s.cls]));
 
 const ACTIVE_STATUSES = ['transit','arrived'];
 const REIMB_STATUSES  = ['checkdiscord','mscsubmit','mscreview','mscapproved','mscreduced','mscdenied','mscneedsdoc','escalated','caseopen','reimbpending'];
-const HIST_STATUSES   = ['reimbursed','sentnew','sentused','sentout','writeoff'];
+const HIST_STATUSES   = ['reimbursed','alreadyreimbursed','na','sentnew','sentused','sentout','writeoff'];
 
 let PDF_IMAGES = []; // {dataUrl, name}
 let CASE_LOG = []; // {id, ts, removalName, removalOid, issues:[{label,note}], message}
+
+// SETTINGS — device-local (localStorage), not synced to Supabase. Wired into
+// deadline maths, MSC wait logic and reimbursement-verify timing.
+const SETTINGS_DEFAULTS = {
+  internalDeadlineDays: 55,   // internal buffer deadline (before Amazon's hard cutoff)
+  hardDeadlineDays: 60,       // Amazon's hard 60-day claim cutoff
+  mscWaitDays: 30,            // required wait between MSC resubmissions
+  reimbVerifyDays: 5,         // days to wait for a reimbursement to appear before chasing
+  marketplace: 'sellercentral.amazon.co.uk',
+};
+let SETTINGS = {...SETTINGS_DEFAULTS};
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem('bdl_settings');
+    if (raw) SETTINGS = {...SETTINGS_DEFAULTS, ...JSON.parse(raw)};
+  } catch(e) { SETTINGS = {...SETTINGS_DEFAULTS}; }
+}
+function saveSettings() {
+  try { localStorage.setItem('bdl_settings', JSON.stringify(SETTINGS)); } catch(e) {}
+}
+loadSettings();
 
 function seed() {
   DB = [];
@@ -1413,21 +1778,21 @@ function deadlineBase(r) {
 function deadline60(r) {
   if (HIST_STATUSES.includes(r.status)) return null;
   const base = deadlineBase(r); if (!base) return null;
-  const d = new Date(base); d.setDate(d.getDate()+55); // 55-day internal deadline
+  const d = new Date(base); d.setDate(d.getDate()+(SETTINGS.internalDeadlineDays||55));
   return Math.ceil((d - new Date()) / 86400000);
 }
 function claimExpired(r) {
   // True if past Amazon's hard 60-day deadline
   if (HIST_STATUSES.includes(r.status)) return false;
   const base = deadlineBase(r); if (!base) return false;
-  const d = new Date(base); d.setDate(d.getDate()+60);
+  const d = new Date(base); d.setDate(d.getDate()+(SETTINGS.hardDeadlineDays||60));
   return new Date() > d;
 }
 function claimDaysLeft(r) {
-  // Returns days left on 55-day internal deadline, null if no base date
+  // Returns days left on the internal deadline, null if no base date
   if (HIST_STATUSES.includes(r.status)) return null;
   const base = deadlineBase(r); if (!base) return null;
-  const d = new Date(base); d.setDate(d.getDate()+55);
+  const d = new Date(base); d.setDate(d.getDate()+(SETTINGS.internalDeadlineDays||55));
   return Math.ceil((d - new Date()) / 86400000);
 }
 function claimRiskBadge(r) {
@@ -1444,13 +1809,17 @@ function claimRiskBadge(r) {
 }
 
 function deadlineCell(r) {
-  if (claimExpired(r)) return `<span class="dc dc-red">Expired</span>`;
+  if (claimExpired(r)) return `<span class="dl-pill">⚠ Expired</span>`;
   const d = deadline60(r);
   if (d === null) return '<span style="color:var(--text3)">--</span>';
-  if (d < 0)  return `<span class="dc dc-red">Overdue</span>`;
-  if (d <= 10) return `<span class="dc dc-red">${d}d</span>`;
-  if (d <= 20) return `<span class="dc dc-amber">${d}d</span>`;
-  return `<span class="dc dc-green">${d}d</span>`;
+  if (d < 0) return `<span class="dl-pill">${Math.abs(d)}d over</span>`;
+  const total = SETTINGS.internalDeadlineDays || 55;
+  const pct = Math.max(4, Math.min(100, Math.round(((total - d) / total) * 100)));
+  const tone = d <= 10 ? 'red' : d <= 20 ? 'amber' : 'green';
+  return `<div class="dl-cell dl-${tone}" title="${d} days left on the ${total}-day claim window">
+    <div class="dl-top"><span class="dl-num">${d}</span><span class="dl-unit">days left</span></div>
+    <div class="dl-meter"><span style="width:${pct}%"></span></div>
+  </div>`;
 }
 
 function statusSel(r, onchange) {
@@ -1511,7 +1880,7 @@ function navToCard(id) {
 
 function navTo(page) {
   CURRENT_PAGE = page;
-  const pages = ['overview','active','reimb','case','hist','caselog','pdf','auditlog'];
+  const pages = ['overview','active','reimb','case','hist','caselog','pdf','auditlog','settings'];
   pages.forEach(p => {
     document.getElementById(`page-${p}`).style.display = p===page ? 'block' : 'none';
     document.getElementById(`nav-${p}`)?.classList.toggle('active', p===page);
@@ -1524,7 +1893,8 @@ function navTo(page) {
     hist:['History','Reimbursed, sent back out, written off'],
     caselog:['Case Log','Every generated case message -- review and improve'],
     pdf:['PDF Builder','Bundle Discord photos into one PDF for Seller Central'],
-    auditlog:['Audit Log','Every status change across all removals — full history']
+    auditlog:['Audit Log','Every status change across all removals — full history'],
+    settings:['Settings','Deadlines, timings, data and appearance']
   };
   const t = titles[page];
   document.getElementById('page-title').textContent = t[0];
@@ -1541,6 +1911,7 @@ function renderPage(page) {
   if (page==='caselog')  renderCaseLog();
   if (page==='pdf')      loadPdfDropdown();
   if (page==='auditlog') renderAuditLog();
+  if (page==='settings') renderSettings();
   updateBadges();
 }
 
@@ -1580,13 +1951,22 @@ function renderActive() {
     return ACTIVE_SORT_DESC ? dateB - dateA : dateA - dateB;
   });
   
-  const formatDate = (dateStr) => {
-    if (!dateStr) return '--';
+  // Table shows numeric day/month on top with the month name wrapped underneath
+  // (full date incl. year lives in the Details popup)
+  const formatDate = (dateStr, isOld) => {
+    if (!dateStr) return '<span style="color:var(--text3)">--</span>';
     const d = new Date(dateStr + 'T00:00:00');
-    const day = String(d.getDate()).padStart(2, '0');
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const year = d.getFullYear();
-    return `${day}/${month}/${year}`;
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const monthName = d.toLocaleString('en-GB', { month: 'long' });
+    const col = isOld ? ' style="color:#f05050"' : '';
+    return `<div class="ad-date"${col}><span class="ad-dm">${dd}/${mm}</span><span class="ad-mo"${col}>${monthName}</span></div>`;
+  };
+  // "Already reimbursed?" — a per-row flag for the rare case where Amazon paid
+  // out before the stock was returned. Click to toggle.
+  const reimbCell = (r) => {
+    const on = !!r.already_reimbursed;
+    return `<span class="yn ${on?'yn-yes':'yn-no'}" style="cursor:pointer" title="Was this already reimbursed before the removal? Click to toggle." onclick="event.stopPropagation();toggleAlreadyReimb('${r.id}',event)">${on?'Yes':'No'}</span>`;
   };
   
   const dateColor = (dateStr) => {
@@ -1601,13 +1981,16 @@ function renderActive() {
   document.getElementById('tbl-body').innerHTML = rows.length ? rows.map(r=>{
     const daysOld = Math.ceil((new Date() - new Date(r.dsub||'2099-01-01'))/86400000);
     const isOld = daysOld > 60;
-    return `<tr style="background:${isOld?'rgba(240,80,80,0.08)':''};border-left:${isOld?'3px solid #f05050':''} 0px solid"}'>
-    <td style="color:${isOld?'#f05050':dateColor(r.dsub)};white-space:nowrap;font-family:var(--mono);font-size:12px;font-weight:600">${formatDate(r.dsub)}</td>
+    const stc = r.status==='arrived' ? 'var(--amber)' : 'var(--blue)';
+    const stb = r.status==='arrived' ? 'var(--amber-bg)' : 'var(--blue-bg)';
+    const spine = isOld ? '#f05050' : stc;
+    return `<tr class="ar-row${isOld?' ar-old':''}">
+    <td style="box-shadow:inset 3px 0 0 ${spine}">${formatDate(r.dsub, isOld)}</td>
     <td>
-      <div style="font-weight:600;font-size:12px;color:${isOld?'#f05050':''}" title="${r.name}">${r.name.length>30?r.name.slice(0,30)+'…':r.name}</div>
+      <div style="font-weight:600;font-size:12px;color:${isOld?'#f05050':'var(--blue)'};cursor:pointer" title="Open details — ${r.name}" onclick="openDetail('${r.id}')">${r.name.length>30?r.name.slice(0,30)+'…':r.name}</div>
       <div style="font-size:10px;color:var(--text3);margin-top:1px">${r.src==='amazon'?'Amazon auto':'Seller-initiated'}</div>
     </td>
-    <td style="font-size:11px;color:var(--text2);max-width:120px;word-wrap:break-word">${r.reason||'--'}</td>
+    <td style="max-width:130px">${r.reason?reasonPill(r.reason):'<span style="color:var(--text3)">--</span>'}</td>
     <td style="font-weight:600;color:var(--cyan);text-align:center">${r.qord||'--'}</td>
     <td style="font-family:var(--mono);font-size:11px;color:var(--text2);cursor:pointer" onclick="copyText('${r.asin}')" title="Click to copy">${r.asin}</td>
     <td style="font-family:var(--mono);font-size:11px;color:var(--text2)">${r.fnsku||'--'}</td>
@@ -1616,22 +1999,26 @@ function renderActive() {
       ${r.sku ? `<div style="font-family:var(--mono);font-size:10px;color:#f05050;cursor:pointer;margin-top:2px;font-weight:600" onclick="copyText('${generateRetSku(r.sku)}')" title="Click to copy RET SKU">${generateRetSku(r.sku)}</div>` : ''}
     </td>
     <td style="font-family:var(--mono);font-size:11px">${r.oid?`<a href="https://sellercentral.amazon.co.uk/recoveryui/removal-order/detail?sourceRemovalOrderId=${r.oid}" target="_blank" style="color:var(--blue);text-decoration:none">${r.oid} ↗</a>`:'--'}</td>
-    <td style="font-weight:600;color:${r.cog>0?'var(--amber)':'var(--text3)'}">${r.cog>0?fmtMoney(r.cog):'--'}</td>
+    <td>${(()=>{const c=cogVal(r);const fromSku=!(r.cog>0)&&c>0;return c>0?`<span style="font-weight:600;color:var(--amber)"${fromSku?' title="Auto-derived from SKU"':''}>${fmtMoney(c)}</span>`:`<span style="color:var(--text3)">--</span>`;})()}</td>
     <td>${lpn4(r.lpn)}</td>
     <td>
-      <select class="status-sel sb-${r.status}" onchange="changeStatus('${r.id}',this.value,'active')" onclick="event.stopPropagation()" style="font-size:11px">
-        ${STATUS_LIST.filter(s=>ACTIVE_STATUSES.includes(s.v)||s.v===r.status).map(s=>`<option value="${s.v}"${r.status===s.v?' selected':''}>${s.l}</option>`).join('')}
-      </select>
+      <div style="display:inline-flex;align-items:center;gap:7px">
+        <span class="st-dot" style="background:${isOld?'#f05050':stc}"></span>
+        <select class="status-sel" onchange="changeStatus('${r.id}',this.value,'active')" onclick="event.stopPropagation()" style="color:${stc};background:${stb}">
+          ${STATUS_LIST.filter(s=>ACTIVE_STATUSES.includes(s.v)||s.v===r.status).map(s=>`<option value="${s.v}"${r.status===s.v?' selected':''}>${s.l}</option>`).join('')}
+        </select>
+      </div>
     </td>
+    <td>${reimbCell(r)}</td>
     <td>${deadlineCell(r)}</td>
     <td>
       <div style="display:flex;gap:4px">
-        <button class="btn btn-sm" onclick="openDetail('${r.id}')">Edit</button>
+        <button class="btn btn-sm" onclick="openDetail('${r.id}')">Details</button>
         <button class="btn btn-sm btn-green" onclick="openCheckin('${r.id}')">Check in</button>
       </div>
     </td>
   </tr>`;
-  }).join('') : `<tr class="empty-row"><td colspan="10">No removals in this status</td></tr>`;
+  }).join('') : `<tr class="empty-row"><td colspan="14">No removals in this status</td></tr>`;
 
   // Restore search value and re-apply filter if user was searching
   if (currentSearch) {
@@ -2256,105 +2643,334 @@ function moveHistToActive(id) {
   updateBadges();
 }
 
-let HIST_FILTER = 'month';
+// HISTORY PAGE — rebuilt
+let HIST_FILTER  = 'month';     // period: all | month | lastmonth | 30 | 60 | custom (default = this month)
+let HIST_SORT    = 'newest';    // newest | oldest | plhigh | pllow
+let HIST_BASIS   = 'removal';   // which date drives period + grouping: removal | reimb
+let HIST_GROUP   = 'outcome';   // outcome | month
+let HIST_OUTCOME = 'all';       // all | reimbursed | sentnew | sentused | other
+let HIST_QUALITY = 'all';       // all | below | above  (table sub-filter from insight cards)
+let HIST_REASON  = 'all';       // all | <reason label> (table sub-filter from insight cards)
 
-// HISTORY PAGE --
-let HIST_SORT_DESC = false; // false = oldest first (default)
+function setHistFilter(f){ HIST_FILTER=f; HIST_QUALITY='all'; HIST_REASON='all'; renderHist(); }
+function setHistBasis(b){ HIST_BASIS=b; renderHist(); }
+function setHistGroup(g){ HIST_GROUP=g; renderHist(); }
+function setHistSort(mode){ HIST_SORT=mode; renderHist(); }
+function histPL(r){ return r.status==='reimbursed' ? (Number(r.ramt||0) - cogVal(r)) : null; }
+function setHistOutcome(o){ HIST_OUTCOME=o; HIST_QUALITY='all'; HIST_REASON='all'; renderHist(); }
+function setHistQuality(qv){ HIST_QUALITY = (HIST_QUALITY===qv?'all':qv); HIST_REASON='all'; renderHist(); scrollToHistTable(); }
+function setHistReason(rv){ HIST_REASON = (HIST_REASON===rv?'all':rv); HIST_QUALITY='all'; renderHist(); scrollToHistTable(); }
+function scrollToHistTable(){ setTimeout(()=>{ const b=document.getElementById('hist-body'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); }, 40); }
+function syncSeg(id, activeIdx){ const el=document.getElementById(id); if(!el) return; [...el.children].forEach((b,i)=>b.classList.toggle('on', i===activeIdx)); }
 
-function toggleHistSort() {
-  HIST_SORT_DESC = !HIST_SORT_DESC;
-  document.getElementById('hist-sort-indicator').textContent = HIST_SORT_DESC ? '↓' : '↑';
-  renderHist();
+function histBasisDate(r){ return HIST_BASIS==='reimb' ? (r.dreim||'') : (r.dsub||''); }
+function histOutcome(status){
+  if(status==='reimbursed')       return {key:'reimbursed',       label:'Reimbursed',        color:'var(--green)'};
+  if(status==='alreadyreimbursed')return {key:'alreadyreimbursed',label:'Already reimbursed', color:'var(--purple)'};
+  if(status==='sentnew')          return {key:'sentnew',          label:'Sent back as New',  color:'var(--cyan)'};
+  if(status==='sentused')         return {key:'sentused',         label:'Sent back as Used', color:'var(--blue)'};
+  if(status==='na')               return {key:'na',               label:'N/A — not claimable',color:'var(--amber)'};
+  return {key:'other', label: SL[status]||status, color:'var(--text3)'};
+}
+function histSectionMeta(key){
+  if(key==='reimbursed')        return {title:'Reimbursed',          color:'var(--green)'};
+  if(key==='alreadyreimbursed') return {title:'Already reimbursed',  color:'var(--purple)'};
+  if(key==='sentnew')           return {title:'Sent back as New',    color:'var(--cyan)'};
+  if(key==='sentused')          return {title:'Sent back as Used',   color:'var(--blue)'};
+  if(key==='na')                return {title:'N/A — not claimable', color:'var(--amber)'};
+  return {title:'Other outcomes', color:'var(--text3)'};
+}
+function histUnitNote(r){
+  if(r.unit_note) return r.unit_note;
+  const logs = r.status_log||[];
+  for(let i=logs.length-1;i>=0;i--){ const m=String(logs[i]).match(/(\d+ of \d+ units)/); if(m) return m[1]; }
+  return '';
+}
+function histIdCell(val){
+  return val ? `<span class="h-mono copy" onclick="event.stopPropagation();copyText('${val}')" title="${val} — click to copy">${val}</span>`
+             : `<span class="h-mono" style="color:var(--text3)">—</span>`;
+}
+function histRow(r, showOutcome){
+  const o = histOutcome(r.status);
+  const cog = cogVal(r);
+  const isReimb = r.status==='reimbursed';
+  const net = isReimb ? Number(r.ramt||0) - cog : null;
+  const netHtml = net===null
+    ? `<span class="h-num" style="color:var(--text3)">—</span>`
+    : `<span class="h-num" style="color:${net>0?'var(--green)':net<0?'var(--red)':'var(--text3)'}">${net>=0?'+':'−'}${fmtMoney(Math.abs(net))}</span>`;
+  const cogHtml = cog>0 ? `<span class="h-num">${fmtMoney(cog)}</span>` : `<span class="h-num" style="color:var(--text3);font-weight:500">—</span>`;
+  const ramtHtml = Number(r.ramt)>0 ? `<span class="h-num" style="color:var(--green)">${fmtMoney(r.ramt)}</span>` : `<span class="h-num" style="color:var(--text3)">—</span>`;
+  return `<tr class="h-row-${o.key}" style="cursor:pointer" onclick="openDetail('${r.id}')" title="Open details">
+    <td style="box-shadow:inset 3px 0 0 ${o.color}"><span class="h-dt${r.dsub?'':' none'}">${r.dsub?fmtDate(r.dsub):'—'}</span></td>
+    <td><span class="h-dt${r.dreim?'':' none'}">${r.dreim?fmtDate(r.dreim):'—'}</span></td>
+    <td><div class="h-name" title="${r.name}">${r.name}</div>${(()=>{const rp=r.reason?reasonPill(r.reason):'';const u=histUnitNote(r);const un=u?`<span class="rtag" style="background:var(--amber-bg);color:var(--amber);margin-left:4px">${u}</span>`:'';return (rp||un)?`<div style="margin-top:4px">${rp}${un}</div>`:'';})()}</td>
+    <td>${histIdCell(r.asin)}</td>
+    <td>${histIdCell(r.sku)}</td>
+    <td>${histIdCell(r.oid)}</td>
+    <td>${histIdCell(r.reimbid)}</td>
+    <td class="h-th-r">${cogHtml}</td>
+    <td class="h-th-r">${ramtHtml}</td>
+    <td class="h-th-r">${netHtml}</td>
+    ${showOutcome?`<td><span class="h-out" style="background:${o.color}22;color:${o.color}"><span class="dot" style="background:${o.color}"></span>${o.label}</span></td>`:''}
+    <td class="h-th-r"><div style="display:inline-flex;gap:5px">${isReimb?`<button class="h-restore" onclick="event.stopPropagation();moveHistToReimb('${r.id}')" title="Reopen in Reimbursements">↩ Reimb</button>`:''}<button class="h-restore" onclick="event.stopPropagation();moveHistToActive('${r.id}')" title="Reopen in Active">↩ Active</button></div></td>
+  </tr>`;
+}
+function histSection(meta, rows, showOutcome){
+  const cog  = rows.reduce((s,r)=>s+cogVal(r),0);
+  const ramt = rows.reduce((s,r)=>s+Number(r.ramt||0),0);
+  const cogReimb = rows.filter(r=>r.status==='reimbursed').reduce((s,r)=>s+cogVal(r),0);
+  const net = ramt - cogReimb;
+  const hasReimb = rows.some(r=>r.status==='reimbursed');
+  const netCol = net>0?'var(--green)':net<0?'var(--red)':'var(--text3)';
+  const totals = hasReimb
+    ? `<span class="h-tot">COG<b style="color:var(--text)">${fmtMoney(cogReimb)}</b></span>
+       <span class="h-tot">Reimbursed<b style="color:var(--green)">${fmtMoney(ramt)}</b></span>
+       <span class="h-tot">Net<b style="color:${netCol}">${net>=0?'+':'−'}${fmtMoney(Math.abs(net))}</b></span>`
+    : `<span class="h-tot">Units<b style="color:var(--text)">${rows.length}</b></span>
+       <span class="h-tot">COG value<b style="color:var(--text)">${fmtMoney(cog)}</b></span>`;
+  const head = `<tr>
+    <th>Removal date</th><th>Reimbursed date</th><th>Product</th>
+    <th>ASIN</th><th>SKU</th><th>Removal ID</th><th>Reimb ID</th>
+    <th class="h-th-r">COG</th><th class="h-th-r">Reimbursed</th><th class="h-th-r">Net P/L</th>
+    ${showOutcome?'<th>Outcome</th>':''}<th class="h-th-r">Reopen</th>
+  </tr>`;
+  return `<div class="h-sect">
+    <div class="h-sect-hdr">
+      <span class="h-sect-bar" style="--sec:${meta.color}"></span>
+      <span class="h-sect-title">${meta.title}</span>
+      <span class="h-sect-count">${rows.length}</span>
+      <div class="h-sect-tot">${totals}</div>
+    </div>
+    <div class="h-tscroll"><table class="h-table"><thead>${head}</thead><tbody>${rows.map(r=>histRow(r,showOutcome)).join('')}</tbody></table></div>
+  </div>`;
 }
 
-function filterHistTable() {
-  const query = document.getElementById('search-hist').value.toLowerCase();
-  const rows = document.querySelectorAll('#hist-body tr');
-  
-  rows.forEach(row => {
-    const text = row.textContent.toLowerCase();
-    const match = text.includes(query);
-    row.style.display = match ? '' : 'none';
+// History insights band — monthly trend, outcome mix, reimbursement quality, top reasons
+function renderHistInsights(items){
+  const el = document.getElementById('hist-insights');
+  if(!el) return;
+  if(!items.length){ el.innerHTML=''; return; }
+  const total = items.length;
+  const esc = s => String(s).replace(/'/g,"\\'").replace(/"/g,'&quot;');
+
+  // ── Monthly trend — last 12 months, all-time (independent of the period filter) ──
+  const allReimb = DB.filter(r=>r.status==='reimbursed' && r.dreim);
+  const base = new Date(); base.setDate(1);
+  const buckets = [];
+  for(let i=11;i>=0;i--){
+    const d = new Date(base.getFullYear(), base.getMonth()-i, 1);
+    buckets.push({ key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'), label:d.toLocaleDateString('en-GB',{month:'short'}), yr:d.getFullYear(), reimb:0, cog:0, n:0 });
+  }
+  const bmap = Object.fromEntries(buckets.map(b=>[b.key,b]));
+  allReimb.forEach(r=>{ const d=new Date(r.dreim+'T00:00:00'); if(isNaN(d)) return; const b=bmap[d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')]; if(b){ b.reimb+=Number(r.ramt||0); b.cog+=cogVal(r); b.n++; } });
+  const maxReimb = Math.max(1, ...buckets.map(b=>b.reimb));
+  const trendChart = buckets.map(b=>{
+    const h = Math.round(b.reimb/maxReimb*100);
+    const netB = b.reimb - b.cog;
+    const col = b.n===0 ? 'var(--bg5)' : (netB>=0 ? 'var(--green)' : 'var(--amber)');
+    return `<div class="h-trend-col" title="${b.label} ${b.yr} · ${fmtMoney(b.reimb)} reimbursed · ${b.n} item${b.n!==1?'s':''} · net ${netB>=0?'+':'−'}${fmtMoney(Math.abs(netB))}">
+      <div class="h-trend-barwrap"><div class="h-trend-bar" style="height:${Math.max(2,h)}%;background:${col}"></div></div>
+      <div class="h-trend-x">${b.label}</div>
+    </div>`;
+  }).join('');
+
+  // Outcome mix (click a slice/legend → filter table by that outcome)
+  const OKEYS = [
+    {k:'reimbursed',       l:'Reimbursed',      c:'var(--green)'},
+    {k:'alreadyreimbursed',l:'Already reimb.',  c:'var(--purple)'},
+    {k:'sentnew',          l:'Sent New',        c:'var(--cyan)'},
+    {k:'sentused',         l:'Sent Used',       c:'var(--blue)'},
+    {k:'na',               l:'N/A',             c:'var(--amber)'},
+    {k:'other',            l:'Other',           c:'var(--text3)'},
+  ];
+  const counts = {};
+  items.forEach(r=>{ const k=histOutcome(r.status).key; counts[k]=(counts[k]||0)+1; });
+  const shown = OKEYS.filter(o=>counts[o.k]);
+  const segs = shown.map(o=>`<span style="width:${(counts[o.k]/total*100).toFixed(2)}%;background:${o.c};cursor:pointer" title="${o.l}: ${counts[o.k]} — click to filter" onclick="setHistOutcome('${o.k}')"></span>`).join('');
+  const legend = shown.map(o=>`<div class="h-mix-li h-click" onclick="setHistOutcome('${o.k}')" title="Filter to ${o.l}"><span class="d" style="background:${o.c}"></span>${o.l} <b>${counts[o.k]}</b> <span style="color:var(--text3)">${Math.round(counts[o.k]/total*100)}%</span></div>`).join('');
+
+  // Reimbursement quality (click a row → filter table to below / at-or-above COG)
+  const reimb = items.filter(r=>r.status==='reimbursed');
+  let atOrAbove=0, below=0, shortfall=0;
+  let best=null, worst=null;
+  reimb.forEach(r=>{
+    const cog=cogVal(r), ramt=Number(r.ramt||0), pl=ramt-cog;
+    if(ramt>=cog) atOrAbove++; else { below++; shortfall += (cog-ramt); }
+    if(best===null || pl>best.pl) best={pl, name:r.name};
+    if(worst===null || pl<worst.pl) worst={pl, name:r.name};
   });
+  const plTag = (v)=>`<span style="color:${v>=0?'var(--green)':'var(--red)'};font-variant-numeric:tabular-nums;font-weight:700">${v>=0?'+':'−'}${fmtMoney(Math.abs(v))}</span>`;
+  const qualityCard = reimb.length ? `
+    <div class="h-qual">
+      <div class="h-qual-row h-click${HIST_QUALITY==='above'?' on':''}" onclick="setHistQuality('above')" title="Filter to these"><span class="lbl"><span style="color:var(--green)">▲</span> Paid at / above COG</span><span class="val" style="color:var(--green)">${atOrAbove}</span></div>
+      <div class="h-qual-row h-click${HIST_QUALITY==='below'?' on':''}" onclick="setHistQuality('below')" title="Filter to these"><span class="lbl"><span style="color:var(--red)">▼</span> Paid below COG</span><span class="val" style="color:var(--red)">${below}</span></div>
+      <div class="h-qual-row"><span class="lbl">Shortfall on those</span><span class="val" style="color:var(--red)">${shortfall>0?'−'+fmtMoney(shortfall):fmtMoney(0)}</span></div>
+      <div class="h-qual-div"></div>
+      <div class="h-qual-row"><span class="lbl">Best result</span>${plTag(best.pl)}</div>
+      <div class="h-qual-row"><span class="lbl">Worst result</span>${plTag(worst.pl)}</div>
+    </div>` : `<div style="font-size:11px;color:var(--text3)">No reimbursed items in view.</div>`;
+
+  // Top removal reasons (click a reason → filter table to it)
+  const rc = {};
+  items.forEach(r=>{ const k=r.reason?(REASON_LABELS[r.reason]||r.reason):'—'; rc[k]=(rc[k]||0)+1; });
+  const reasons = Object.entries(rc).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const rmax = reasons.length ? reasons[0][1] : 1;
+  const reasonsHtml = reasons.length
+    ? reasons.map(([nm,ct])=>`<div class="h-reason-row h-click${HIST_REASON===nm?' on':''}" onclick="setHistReason('${esc(nm)}')" title="Filter to ${esc(nm)}"><span class="nm" title="${nm}">${nm}</span><span class="h-reason-bar"><span style="width:${Math.max(6,Math.round(ct/rmax*100))}%"></span></span><span class="ct">${ct}</span></div>`).join('')
+    : '<div style="font-size:11px;color:var(--text3)">No data</div>';
+
+  el.innerHTML = `
+   <div class="h-ins-card h-trend-card">
+     <div class="h-ins-t">Reimbursed by month · last 12 months <span style="color:var(--text3);font-weight:600;text-transform:none;letter-spacing:0">green = net gain · amber = net loss</span></div>
+     <div class="h-trend-chart">${trendChart}</div>
+   </div>
+   <div class="h-ins">
+     <div class="h-ins-card">
+       <div class="h-ins-t">Where these removals ended up · ${total} <span style="color:var(--text3);font-weight:600;text-transform:none;letter-spacing:0">click to filter</span></div>
+       <div class="h-mix">${segs}</div>
+       <div class="h-mix-legend">${legend}</div>
+     </div>
+     <div class="h-ins-card">
+       <div class="h-ins-t">Reimbursement quality</div>
+       ${qualityCard}
+     </div>
+     <div class="h-ins-card">
+       <div class="h-ins-t">Top removal reasons</div>
+       ${reasonsHtml}
+     </div>
+   </div>`;
 }
 
 function renderHist() {
-  const searchEl = document.getElementById('search-hist');
-  const currentSearch = searchEl ? searchEl.value : '';
-
+  const q = (document.getElementById('search-hist')?.value || '').toLowerCase().trim();
   const now = new Date();
-  const filterDefs = [
-    {v:'month',      l:'This month'},
-    {v:'lastmonth',  l:'Last month'},
-    {v:'30',         l:'Last 30 days'},
-    {v:'60',         l:'Last 60 days'},
-    {v:'all',        l:'All time'},
-    {v:'custom',     l:'Custom range'},
-  ];
-  document.getElementById('hist-filter-row').innerHTML = filterDefs.map(f=>`
-    <button class="chip${HIST_FILTER===f.v?' on':''}" onclick="setHistFilter('${f.v}')">${f.l}</button>`).join('');
 
+  // Period chips
+  const filterDefs = [
+    {v:'all',l:'All time'},{v:'month',l:'This month'},{v:'lastmonth',l:'Last month'},
+    {v:'30',l:'Last 30 days'},{v:'60',l:'Last 60 days'},{v:'custom',l:'Custom range'},
+  ];
+  document.getElementById('hist-filter-row').innerHTML = filterDefs.map(f=>`<button class="chip${HIST_FILTER===f.v?' on':''}" onclick="setHistFilter('${f.v}')">${f.l}</button>`).join('');
   const customRange = document.getElementById('hist-custom-range');
   if(customRange) customRange.style.display = HIST_FILTER==='custom' ? 'flex' : 'none';
 
-  const hist = DB.filter(r => HIST_STATUSES.includes(r.status));
-  const filtered = hist.filter(r => {
-    const d = new Date(r.dsub||'2000-01-01');
-    if(HIST_FILTER==='month') return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
+  // Sync segmented controls
+  syncSeg('hist-basis-seg', HIST_BASIS==='removal'?0:1);
+  syncSeg('hist-group-seg', HIST_GROUP==='outcome'?0:1);
+  syncSeg('hist-sort-seg',  {newest:0,oldest:1,plhigh:2,pllow:3}[HIST_SORT] ?? 0);
+
+  const inPeriod = (dateStr)=>{
+    if(HIST_FILTER==='all') return true;
+    if(!dateStr) return false;
+    const d = new Date(dateStr+'T00:00:00'); if(isNaN(d)) return false;
+    if(HIST_FILTER==='month')     return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
     if(HIST_FILTER==='lastmonth'){ const lm=new Date(now.getFullYear(),now.getMonth()-1,1); return d.getMonth()===lm.getMonth()&&d.getFullYear()===lm.getFullYear(); }
-    if(HIST_FILTER==='30') return (now-d)/86400000<=30;
-    if(HIST_FILTER==='60') return (now-d)/86400000<=60;
-    if(HIST_FILTER==='custom'){
-      const from = document.getElementById('hist-from')?.value;
-      const to   = document.getElementById('hist-to')?.value;
-      const ds   = d.toISOString().split('T')[0];
-      if(from && ds < from) return false;
-      if(to   && ds > to)   return false;
-      return true;
-    }
+    if(HIST_FILTER==='30')        return (now-d)/86400000<=30;
+    if(HIST_FILTER==='60')        return (now-d)/86400000<=60;
+    if(HIST_FILTER==='custom'){ const from=document.getElementById('hist-from')?.value, to=document.getElementById('hist-to')?.value; if(from&&dateStr<from)return false; if(to&&dateStr>to)return false; return true; }
     return true;
+  };
+
+  const inPeriodSet = DB.filter(r=>HIST_STATUSES.includes(r.status)).filter(r=>inPeriod(histBasisDate(r)));
+
+  let items = inPeriodSet.filter(r=>{
+    if(HIST_OUTCOME!=='all' && histOutcome(r.status).key!==HIST_OUTCOME) return false;
+    if(!q) return true;
+    return [r.name,r.asin,r.sku,r.fnsku,r.oid,r.reimbid].join(' ').toLowerCase().includes(q);
   });
 
-  const totCog = filtered.reduce((s,r)=>s+Number(r.cog||0),0);
-  const totRec = filtered.reduce((s,r)=>s+Number(r.ramt||0),0);
-  document.getElementById('hist-summary').textContent = `${filtered.length} removals -- COG: ${fmtMoney(totCog)} · Recovered: ${fmtMoney(totRec)}`;
-  
-  // Sort by date
-  const sorted = filtered.sort((a, b) => {
-    const dateA = new Date(a.dreim||a.darr||a.dsub||'2000-01-01');
-    const dateB = new Date(b.dreim||b.darr||b.dsub||'2000-01-01');
-    return HIST_SORT_DESC ? dateB - dateA : dateA - dateB;
-  });
-  
-  document.getElementById('hist-body').innerHTML = sorted.length ? sorted.map(r=>{
-    const netPL = (r.ramt||0) - (r.cog||0);
-    return `<tr style="background:${r.status==='reimbursed'?'rgba(61,214,140,0.08)':''}">
-    <td style="font-family:var(--mono);font-size:11px;color:var(--text3)">${r.dsub||'--'}</td>
-    <td style="font-family:var(--mono);font-size:11px;color:var(--text3)">${r.dreim||'--'}</td>
-    <td><div class="trunc" style="max-width:200px" title="${r.name}">${r.name}</div>${r.reason?`<div style="font-size:10px;margin-top:2px"><span style="padding:1px 6px;border-radius:10px;background:var(--bg4);color:var(--text3)">${REASON_LABELS[r.reason]||r.reason}</span></div>`:''}</td>
-    <td style="font-family:var(--mono);font-size:11px;color:var(--text2)">${r.asin}</td>
-    <td style="font-family:var(--mono);font-size:11px;color:var(--text2)">${r.fnsku||'--'}</td>
-    <td style="font-family:var(--mono);font-size:11px;color:var(--text2)">${r.sku||'--'}</td>
-    <td style="font-family:var(--mono);font-size:11px">${r.oid||'--'}</td>
-    <td style="font-weight:500">${fmtMoney(Number(r.cog||0))}</td>
-    <td><span class="badge ${r.status==='reimbursed'?'b-green':r.status==='sentnew'?'b-cyan':r.status==='sentused'?'b-blue':r.status==='sentout'?'b-purple':'b-gray'}">${SL[r.status]||r.status}</span></td>
-    <td style="color:${r.ramt>0?'var(--green)':'var(--text3)'};font-weight:500">${r.ramt>0?fmtMoney(r.ramt):'--'}</td>
-    <td style="font-weight:500;color:${netPL<0?'#f05050':netPL>0?'#3dd68c':'var(--text3)'}">${fmtMoney(Number(netPL))}</td>
-    <td style="font-size:11px;display:flex;flex-direction:column;gap:6px;align-items:center">
-      ${r.status==='reimbursed'?`<button class="btn btn-sm" style="background:#a78bfa22;border-color:#a78bfa55;color:#a78bfa;font-weight:600;padding:4px 8px" onclick="moveHistToReimb('${r.id}')">→ Reimb</button>`:``}
-      <button class="btn btn-sm" style="background:#3dd68c22;border-color:#3dd68c55;color:#3dd68c;font-weight:600;padding:4px 8px" onclick="moveHistToActive('${r.id}')">→ Active</button>
-    </td>
-  </tr>`}).join('') : `<tr class="empty-row"><td colspan="12">No closed removals in this period</td></tr>`;
+  // KPIs (over the period+outcome+search set)
+  const reimbItems = items.filter(r=>r.status==='reimbursed');
+  const totReimb = reimbItems.reduce((s,r)=>s+Number(r.ramt||0),0);
+  const totCogR  = reimbItems.reduce((s,r)=>s+cogVal(r),0);
+  const net = totReimb - totCogR;
+  const netCol = net>0?'var(--green)':net<0?'var(--red)':'var(--text3)';
+  const newC  = items.filter(r=>r.status==='sentnew').length;
+  const usedC = items.filter(r=>r.status==='sentused').length;
+  // Recovery rate = reimbursed ÷ COG of those units
+  const recPct = totCogR>0 ? (totReimb/totCogR*100) : null;
+  const recCol = recPct==null?'var(--text3)':recPct>=100?'var(--green)':recPct>=90?'var(--amber)':'var(--red)';
+  // Avg days from removal → reimbursed
+  const days = reimbItems.map(r=>{ if(r.dsub&&r.dreim){const d=(new Date(r.dreim)-new Date(r.dsub))/86400000; return d>=0?d:null;} return null; }).filter(x=>x!=null);
+  const avgDays = days.length ? Math.round(days.reduce((s,x)=>s+x,0)/days.length) : null;
+  document.getElementById('hist-kpis').innerHTML = `
+    <div class="h-kpi hero" style="--net:${netCol}">
+      <div class="h-kpi-l">Net position · reimbursements</div>
+      <div class="h-kpi-v" style="color:${netCol}">${net>=0?'+':'−'}${fmtMoney(Math.abs(net))}</div>
+      <div class="h-kpi-sub">${net>=0?'Recovered more than cost':'Recovered less than cost'} · Reimbursed − COG</div>
+    </div>
+    <div class="h-kpi"><div class="h-kpi-l">Recovery rate</div><div class="h-kpi-v" style="color:${recCol}">${recPct==null?'—':recPct.toFixed(1)+'%'}</div><div class="h-kpi-sub">reimbursed ÷ COG</div></div>
+    <div class="h-kpi"><div class="h-kpi-l">Total reimbursed</div><div class="h-kpi-v" style="color:var(--green)">${fmtMoney(totReimb)}</div><div class="h-kpi-sub">paid by Amazon</div></div>
+    <div class="h-kpi"><div class="h-kpi-l">COG reimbursed</div><div class="h-kpi-v">${fmtMoney(totCogR)}</div><div class="h-kpi-sub">cost of those units</div></div>
+    <div class="h-kpi clickable" onclick="setHistOutcome('reimbursed')" title="Filter to reimbursed"><div class="h-kpi-l"># Reimbursed</div><div class="h-kpi-v" style="color:var(--green)">${reimbItems.length}</div><div class="h-kpi-sub">${avgDays!=null?'~'+avgDays+'d avg to pay':'&nbsp;'}</div></div>
+    <div class="h-kpi clickable" onclick="setHistOutcome('sentnew')" title="Filter to sent-back New"><div class="h-kpi-l">Sent back · New</div><div class="h-kpi-v" style="color:var(--cyan)">${newC}</div></div>
+    <div class="h-kpi clickable" onclick="setHistOutcome('sentused')" title="Filter to sent-back Used"><div class="h-kpi-l">Sent back · Used</div><div class="h-kpi-v" style="color:var(--blue)">${usedC}</div></div>`;
+  renderHistInsights(items);
 
-  if (currentSearch) {
-    const el = document.getElementById('search-hist');
-    if (el) { el.value = currentSearch; filterHistTable(); }
+  document.getElementById('hist-summary').textContent = `${items.length} removal${items.length!==1?'s':''} in view`;
+
+  // Outcome filter chips (counts within the current period, ignoring outcome filter itself)
+  const oc = k=>inPeriodSet.filter(r=>histOutcome(r.status).key===k).length;
+  const outDefs = [
+    {v:'all',l:'All outcomes',n:inPeriodSet.length},
+    {v:'reimbursed',l:'Reimbursed',n:oc('reimbursed')},
+    {v:'alreadyreimbursed',l:'Already reimb.',n:oc('alreadyreimbursed')},
+    {v:'sentnew',l:'Sent New',n:oc('sentnew')},
+    {v:'sentused',l:'Sent Used',n:oc('sentused')},
+    {v:'na',l:'N/A',n:oc('na')},
+    {v:'other',l:'Other',n:oc('other')},
+  ];
+  document.getElementById('hist-outcome-row').innerHTML = outDefs.map(f=>`<button class="chip${HIST_OUTCOME===f.v?' on':''}" onclick="setHistOutcome('${f.v}')">${f.l}<span class="chip-n">${f.n}</span></button>`).join('');
+
+  // Sort — by basis date or by Net P/L (reimbursed items rank by P/L, others fall to the end)
+  if(HIST_SORT==='plhigh' || HIST_SORT==='pllow'){
+    const s = HIST_SORT==='plhigh' ? -1 : 1;
+    items.sort((a,b)=>{ const pa=histPL(a), pb=histPL(b); if(pa===null&&pb===null) return 0; if(pa===null) return 1; if(pb===null) return -1; return (pa-pb)*s; });
+  } else {
+    const dir = HIST_SORT==='oldest' ? 1 : -1;
+    items.sort((a,b)=>{ const da=new Date(histBasisDate(a)||a.dsub||'2000-01-01'), db=new Date(histBasisDate(b)||b.dsub||'2000-01-01'); return (da-db)*dir; });
   }
-}
 
-function setHistFilter(f) {
-  HIST_FILTER=f;
-  renderHist();
+  // Table sub-filters (driven by clicking the insight cards) — these narrow only the
+  // table, not the KPIs/insights above (so those stay as a stable reference view).
+  let tableItems = items;
+  if(HIST_QUALITY!=='all' || HIST_REASON!=='all'){
+    tableItems = items.filter(r=>{
+      if(HIST_QUALITY!=='all'){
+        if(r.status!=='reimbursed') return false;
+        const pl = Number(r.ramt||0) - cogVal(r);
+        if(HIST_QUALITY==='below' && pl>=0) return false;
+        if(HIST_QUALITY==='above' && pl<0)  return false;
+      }
+      if(HIST_REASON!=='all'){
+        const rk = r.reason ? (REASON_LABELS[r.reason]||r.reason) : '—';
+        if(rk!==HIST_REASON) return false;
+      }
+      return true;
+    });
+  }
+
+  // Summary line + active sub-filter chip
+  let subFilterHtml = '';
+  if(HIST_QUALITY!=='all') subFilterHtml = `<span class="h-subfilter">${HIST_QUALITY==='below'?'Paid below COG':'Paid at / above COG'}<button onclick="setHistQuality('all')" title="Clear">✕</button></span>`;
+  else if(HIST_REASON!=='all') subFilterHtml = `<span class="h-subfilter">Reason: ${HIST_REASON}<button onclick="setHistReason('all')" title="Clear">✕</button></span>`;
+  document.getElementById('hist-summary').innerHTML = `${tableItems.length} removal${tableItems.length!==1?'s':''} in view${subFilterHtml}`;
+
+  const body = document.getElementById('hist-body');
+  if(!tableItems.length){ body.innerHTML = `<div class="h-empty">No closed removals match the current filters.</div>`; return; }
+
+  if(HIST_GROUP==='outcome'){
+    const order = ['reimbursed','alreadyreimbursed','sentnew','sentused','na','other'];
+    body.innerHTML = order.map(key=>{
+      const rows = tableItems.filter(r=>histOutcome(r.status).key===key);
+      if(!rows.length) return '';
+      return histSection(histSectionMeta(key), rows, false);
+    }).join('');
+  } else {
+    const order=[], byMonth={};
+    tableItems.forEach(r=>{ const d=new Date(histBasisDate(r)||r.dsub||'2000-01-01'); const key=isNaN(d)?'Undated':d.toLocaleDateString('en-GB',{month:'long',year:'numeric'}); if(!byMonth[key]){byMonth[key]=[];order.push(key);} byMonth[key].push(r); });
+    body.innerHTML = order.map(key=>histSection({title:key,color:'var(--blue)'}, byMonth[key], true)).join('');
+  }
 }
 
 // STATUS CHANGE --
@@ -2862,7 +3478,7 @@ function onMscDenialDateChange() {
   const denialDate = document.getElementById('am-denial-date').value;
   if (denialDate) {
     const nextDate = new Date(denialDate);
-    nextDate.setDate(nextDate.getDate() + 30);
+    nextDate.setDate(nextDate.getDate() + (SETTINGS.mscWaitDays||30));
     document.getElementById('am-next-date').value = nextDate.toISOString().split('T')[0];
   }
 }
@@ -3100,6 +3716,42 @@ function fmtDate(d) {
 }
 function fmtMoney(n) {
   return '£' + Number(n||0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+// Derive COG (buy cost) from the SKU. SKU format:
+// [Channel]_[BuyCost]_[DATE-4digits]_[SellPrice]_[Source]_[Qty]
+// parts[1] = the buy cost = COG. Returns a number, or null if the SKU can't be parsed.
+function cogFromSku(sku) {
+  if (!sku) return null;
+  const parts = sku.split('_');
+  if (parts.length < 6) return null;
+  if (!/^\d{4}$/.test(parts[2])) return null; // confirm date segment → valid format
+  const buy = parseFloat(parts[1]);
+  return (isFinite(buy) && buy > 0) ? buy : null;
+}
+// Effective COG for display: use the stored value if set, otherwise fall back to the SKU.
+function cogVal(r) {
+  const stored = Number(r.cog || 0);
+  if (stored > 0) return stored;
+  const fromSku = cogFromSku(r.sku);
+  return fromSku != null ? fromSku : 0;
+}
+// Colour-coded reason tag. Reasons are free text, so categorise by keyword.
+function reasonClass(reason){
+  const r = (reason||'').toLowerCase();
+  if(!r) return 'rt-gray';
+  if(r.includes('defect')) return 'rt-red';
+  if(r.includes('customer')&&r.includes('damag')) return 'rt-orange';
+  if(r.includes('distributor')) return 'rt-amber';
+  if(r.includes('damag')) return 'rt-red';
+  if(r.includes('amazon')||r.includes('auto')) return 'rt-blue';
+  if(r.includes('gated')||r.includes('policy')||r.includes('restrict')) return 'rt-purple';
+  if(r.includes('assess')||r.includes('unknown')) return 'rt-gray';
+  return 'rt-gray';
+}
+function reasonPill(reason){
+  if(!reason) return '';
+  const label = (typeof REASON_LABELS!=='undefined' && REASON_LABELS[reason]) ? REASON_LABELS[reason] : reason;
+  return `<span class="rtag ${reasonClass(reason)}">${label}</span>`;
 }
 
 function renderOverview() {
@@ -3999,143 +4651,135 @@ function showTileDrill(key) {
 }
 
 
-// CHECK-IN DECISION --
-let CHECKIN_DECISION = null;
+// CHECK-IN DECISION — every outcome asks "how many units?" and splits so the
+// remaining units stay Active until they're dealt with separately.
+let CHECKIN_TYPE = null;
+const CHECKIN_MAP = {
+  new:          {status:'sentnew',          cond:'New',  label:'Sent back as New',    dest:'History'},
+  used:         {status:'sentused',         cond:'Used', label:'Sent back as Used',   dest:'History'},
+  claim:        {status:'checkdiscord',     cond:'',     label:'Claim reimbursement', dest:'Reimbursements'},
+  na:           {status:'na',               cond:'',     label:'N/A — not claimable', dest:'History'},
+  alreadyreimb: {status:'alreadyreimbursed',cond:'',     label:'Already reimbursed',  dest:'History'},
+};
+
 function openCheckin(id) {
   const r = DB.find(x=>x.id===id);
   if(!r) return;
   document.getElementById('checkin-rid').value = id;
-  document.getElementById('checkin-title').textContent = `${r.name} -- what's the verdict?`;
-  CHECKIN_DECISION=null;
+  document.getElementById('checkin-title').textContent = `${r.name} — what's the verdict?`;
+  CHECKIN_TYPE = null;
   document.getElementById('checkin-overlay').classList.remove('h');
 }
 
-function openPartialCheckin() {
+function chooseCheckinOutcome(type) {
   const rid = document.getElementById('checkin-rid').value;
   const r = DB.find(x=>x.id===rid);
-  if (!r) return;
-  
+  const m = CHECKIN_MAP[type];
+  if(!r || !m) return;
+  CHECKIN_TYPE = type;
+  const total = r.qord || 1;
   document.getElementById('partial-rid').value = rid;
-  document.getElementById('partial-qty-display').textContent = `Total units: ${r.qord || 1}`;
-  document.getElementById('partial-qty-input').value = '';
-  document.getElementById('partial-qty-input').max = r.qord || 1;
-  
-  closeModal('checkin-overlay');
-  document.getElementById('partial-checkin-overlay').classList.remove('h');
-}
-
-function partialCheckinAll() {
-  const rid = document.getElementById('partial-rid').value;
-  const r = DB.find(x=>x.id===rid);
-  if (!r) return;
-  
-  document.getElementById('partial-qty-input').value = r.qord || 1;
-  // Auto-confirm after setting value
-  setTimeout(() => partialCheckinConfirm(), 100);
-}
-
-function partialCheckinConfirm() {
-  const rid = document.getElementById('partial-rid').value;
-  const arrivedQty = +document.getElementById('partial-qty-input').value;
-  const r = DB.find(x=>x.id===rid);
-  
-  if (!r || !arrivedQty || arrivedQty < 1 || arrivedQty > (r.qord||1)) {
-    alert('Please enter a valid quantity');
+  const inp = document.getElementById('partial-qty-input');
+  inp.value = total;        // default: apply to all units
+  inp.max = total;
+  // Single-unit removal (the common case) — no need to ask "how many"; apply straight away
+  if(total <= 1){
+    closeModal('checkin-overlay');
+    applyCheckinOutcome();
     return;
   }
-  
-  const totalQty = r.qord || 1;
-  
-  // If partial shipment
-  if (arrivedQty < totalQty) {
-    // Create new entry for arrived units
-    const arrivedRemoval = {
-      ...r,
-      id: crypto.randomUUID(),
-      qord: arrivedQty,
-      status: 'checkdiscord',
-      darr: new Date().toISOString().split('T')[0],
-      status_log: [r.status_log ? r.status_log[r.status_log.length-1] : '']
-    };
-    
-    // Update original to remaining units
-    r.qord = totalQty - arrivedQty;
-    
-    // Save both
-    DB.push(arrivedRemoval);
-    updateInSupabase(rid, { qord: r.qord });
-    saveToSupabase(arrivedRemoval);
-  } else {
-    // All arrived - just update status
-    r.darr = new Date().toISOString().split('T')[0];
-    r.status = 'checkdiscord';
-    updateInSupabase(rid, { 
-      darr: r.darr, 
-      status: 'checkdiscord',
-      qord: r.qord
-    });
-  }
-  
-  closeModal('partial-checkin-overlay');
-  renderActive();
-  updateBadges();
+  document.getElementById('ci-qty-context').innerHTML =
+    `<div class="ci-qc-line"><span>Outcome</span><b>${m.label}</b></div>
+     <div class="ci-qc-line"><span>Removal holds</span><b>${total} unit${total!==1?'s':''}</b></div>
+     <div class="ci-qc-line"><span>These units go to</span><b>${m.dest}</b></div>`;
+  closeModal('checkin-overlay');
+  document.getElementById('partial-checkin-overlay').classList.remove('h');
+  setTimeout(()=>{ try{ inp.focus(); inp.select(); }catch(e){} }, 60);
 }
 
-function checkinDecision(type) {
-  const rid = document.getElementById('checkin-rid').value;
+function checkinQtyAll() {
+  const rid = document.getElementById('partial-rid').value;
   const r = DB.find(x=>x.id===rid);
-  if(!r) { console.error('Item not found:', rid); return; }
+  if(!r) return;
+  document.getElementById('partial-qty-input').value = r.qord || 1;
+  applyCheckinOutcome();
+}
 
-  const updates = {};
+function applyCheckinOutcome() {
+  const rid = document.getElementById('partial-rid').value;
+  const r = DB.find(x=>x.id===rid);
+  const m = CHECKIN_MAP[CHECKIN_TYPE];
+  if(!r || !m) return;
+  const total = r.qord || 1;
+  const qty = Math.floor(+document.getElementById('partial-qty-input').value);
+  if(!qty || qty < 1 || qty > total) { alert(`Enter a number of units between 1 and ${total}.`); return; }
+
   const timestamp = new Date().toISOString();
   const today = timestamp.split('T')[0];
-  if (!r.status_log) r.status_log = [];
+  const note = qty < total ? `${qty} of ${total} units` : '';
+  const logMsg = `${timestamp} | → ${m.status} (${m.label}${note?' — '+note:''})`;
 
-  // Always stamp checking_date and darr on check-in
-  r.checking_date = today;
-  r.darr = r.darr || today;
-  updates.checking_date = today;
-  updates.darr = r.darr;
+  const applyTo = (rec) => {
+    rec.status = m.status;
+    rec.status_changed_at = timestamp;
+    rec.checking_date = today;
+    rec.darr = rec.darr || today;
+    if(m.cond) rec.cond = m.cond;
+    if(!rec.status_log) rec.status_log = [];
+    rec.status_log.push(logMsg);
+  };
 
-  if(type === 'claim') {
-    r.status = 'checkdiscord';
-    r.status_changed_at = timestamp;
-    r.status_log.push(`${timestamp} | → checkdiscord (Checked in — sent to Reimbursements)`);
-    updates.status = 'checkdiscord';
-    updates.status_changed_at = timestamp;
-    updates.status_log = r.status_log;
-    closeModal('checkin-overlay');
-    renderActive();
-    updateBadges();
-  } else if(type === 'new') {
-    r.status = 'sentnew';
-    r.cond = 'New';
-    r.status_changed_at = timestamp;
-    r.status_log.push(`${timestamp} | → sentnew (Sent back as New)`);
-    updates.status = 'sentnew';
-    updates.cond = 'New';
-    updates.status_changed_at = timestamp;
-    updates.status_log = r.status_log;
-    closeModal('checkin-overlay');
-    renderActive();
-    updateBadges();
-  } else if(type === 'used') {
-    r.status = 'sentused';
-    r.cond = 'Used';
-    r.status_changed_at = timestamp;
-    r.status_log.push(`${timestamp} | → sentused (Sent back as Used)`);
-    updates.status = 'sentused';
-    updates.cond = 'Used';
-    updates.status_changed_at = timestamp;
-    updates.status_log = r.status_log;
-    closeModal('checkin-overlay');
-    renderActive();
-    updateBadges();
+  if(qty < total) {
+    // Split — actioned units become their own record; original keeps the rest (stays Active)
+    const child = {
+      ...r,
+      id: crypto.randomUUID(),
+      qord: qty,
+      unit_note: note,            // local-only display tag (also recoverable from status_log)
+      orig_qty: total,
+      msc_attempts: [],
+      cases: [],
+      status_log: (r.status_log||[]).slice(),
+    };
+    applyTo(child);
+    r.qord = total - qty;
+    DB.push(child);
+    if(SUPABASE_READY && window.sbClient){
+      updateInSupabase(rid, { qord: r.qord });
+      saveToSupabase(child);      // LOCAL_ONLY_FIELDS (unit_note/orig_qty) are stripped on save
+    }
+  } else {
+    applyTo(r);
+    if(SUPABASE_READY && window.sbClient){
+      updateInSupabase(rid, {
+        status: r.status, status_changed_at: r.status_changed_at,
+        checking_date: r.checking_date, darr: r.darr,
+        cond: r.cond || null, status_log: r.status_log,
+      });
+    }
   }
 
-  if (SUPABASE_READY && window.sbClient && Object.keys(updates).length > 0) {
-    updateInSupabase(rid, updates);
+  const doneMsg = `✓ ${r.name ? (r.name.length>28?r.name.slice(0,28)+'…':r.name)+' — ' : ''}${m.label}${note?' ('+note+')':''}`;
+  CHECKIN_TYPE = null;
+  closeModal('partial-checkin-overlay');
+  renderActive();
+  renderHist();
+  updateBadges();
+  if(typeof showToast==='function') showToast(doneMsg);
+}
+
+// Active "Already reimbursed?" per-row flag. Best-effort persistence: if the
+// Supabase table has no `already_reimbursed` column it stays local for the session.
+function toggleAlreadyReimb(id, ev) {
+  if(ev) ev.stopPropagation();
+  const r = DB.find(x=>x.id===id);
+  if(!r) return;
+  r.already_reimbursed = !r.already_reimbursed;
+  if(SUPABASE_READY && window.sbClient){
+    window.sbClient.from('removals').update({ already_reimbursed: r.already_reimbursed }).eq('id', id)
+      .then(({error})=>{ if(error) console.warn('already_reimbursed not synced (add an `already_reimbursed` boolean column to persist):', error.message); });
   }
+  renderActive();
 }
 
 function checkinConfirm() {
@@ -4233,42 +4877,72 @@ async function loadCaseLog() {
 
 function renderCaseLog() {
   const el = document.getElementById('caselog-body');
+  const stats = document.getElementById('caselog-stats');
+  const q = (document.getElementById('caselog-search')?.value || '').toLowerCase().trim();
+
   if(!CASE_LOG.length){
-    el.innerHTML=`<div style="text-align:center;padding:60px;font-size:12px;color:var(--text3)">No cases generated yet -- use the Case Generator to create your first message.</div>`;
+    if(stats) stats.textContent = '';
+    el.innerHTML=`<div style="text-align:center;padding:60px;font-size:12px;color:var(--text3)">No cases generated yet — use the Case Generator to create your first message.</div>`;
     return;
   }
-  el.innerHTML = [...CASE_LOG].reverse().map((entry,idx)=>{
-    const realIdx = CASE_LOG.length-1-idx;
-    const issueTagsHtml = entry.issues.map(i=>`<span class="cl-issue-tag">${i.label}</span>`).join('');
-    const notesHtml = entry.issues.filter(i=>i.note).map(i=>`
-      <div class="cl-note-block">
-        <div class="cl-note-label">${i.label}</div>
-        <div class="cl-note-txt">${i.note}</div>
-      </div>`).join('');
-    const ts = new Date(entry.ts);
-    const dateStr = ts.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-    const timeStr = ts.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-    return `
-    <div class="cl-entry" id="cl-${realIdx}">
-      <div class="cl-header" onclick="toggleCaseLog(${realIdx})">
-        <span class="cl-chevron">›</span>
-        <div style="flex:1;min-width:0">
-          <div style="font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${entry.removalName||'Unknown product'}</div>
-          <div style="font-size:11px;color:var(--text3);margin-top:2px">${entry.removalOid||'No order ID'} · ${dateStr} at ${timeStr}</div>
+
+  // Keep each entry's real CASE_LOG index; filter by search
+  const items = CASE_LOG.map((e,i)=>({e,i})).filter(({e})=>{
+    if(!q) return true;
+    const hay = [e.removalName, e.removalOid, e.message, ...(e.issues||[]).map(x=>x.label+' '+(x.note||''))].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+
+  if(stats) stats.textContent = q ? `${items.length} of ${CASE_LOG.length} shown` : `${CASE_LOG.length} case${CASE_LOG.length!==1?'s':''} logged`;
+
+  if(!items.length){
+    el.innerHTML=`<div style="text-align:center;padding:50px;font-size:12px;color:var(--text3)">No cases match “${q}”.</div>`;
+    return;
+  }
+
+  // Newest first, grouped by day
+  items.sort((a,b)=> new Date(b.e.ts) - new Date(a.e.ts));
+  const order = [], byDay = {};
+  items.forEach(it=>{
+    const d = new Date(it.e.ts);
+    const key = isNaN(d) ? 'Undated' : d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+    if(!byDay[key]){ byDay[key]=[]; order.push(key); }
+    byDay[key].push(it);
+  });
+
+  el.innerHTML = order.map(key=>{
+    const rows = byDay[key].map(({e,i})=>{
+      const ts = new Date(e.ts);
+      const timeStr = isNaN(ts) ? '' : ts.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+      const issues = e.issues||[];
+      const tags = issues.slice(0,3).map(x=>`<span class="cl-issue-tag">${x.label}</span>`).join('')
+                 + (issues.length>3?`<span class="cl-issue-more">+${issues.length-3}</span>`:'');
+      const notesHtml = issues.filter(x=>x.note).map(x=>`<div class="cl-note-block"><div class="cl-note-label">${x.label}</div><div class="cl-note-txt">${x.note}</div></div>`).join('');
+      return `<div class="cl-entry" id="cl-${i}">
+        <div class="cl-row" onclick="toggleCaseLog(${i})">
+          <span class="cl-chevron">›</span>
+          <span class="cl-time">${timeStr}</span>
+          <div class="cl-rowmain">
+            <div class="cl-rowname">${e.removalName||'Unknown product'}</div>
+            <div class="cl-rowsub">${e.removalOid||'No order ID'}</div>
+          </div>
+          <div class="cl-rowtags">${tags}</div>
+          <button class="cl-copy-btn" onclick="event.stopPropagation();copyCaseLogEntry(${i},this)">Copy</button>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${issueTagsHtml}</div>
-        <button class="btn btn-sm btn-blue" style="font-size:11px;flex-shrink:0" onclick="event.stopPropagation();copyCaseLogEntry(${realIdx})">Copy</button>
-      </div>
-      <div class="cl-body">
-        ${entry.issues.length ? `<div style="margin-bottom:12px"><div style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Issues ticked</div><div class="cl-issues">${issueTagsHtml}</div></div>` : ''}
-        ${notesHtml ? `<div style="margin-bottom:12px"><div style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Notes pasted</div>${notesHtml}</div>` : ''}
-        <div style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Generated message</div>
-        <div class="cl-msg">${entry.message}</div>
-        <div style="display:flex;gap:8px;margin-top:10px">
-          <button class="btn btn-sm btn-blue" onclick="copyCaseLogEntry(${realIdx})">📋 Copy message</button>
-          <button class="btn btn-sm btn-red" onclick="deleteCaseLogEntry(${realIdx})">Delete entry</button>
+        <div class="cl-body">
+          ${notesHtml?`<div class="cl-sectlbl">Notes pasted</div>${notesHtml}`:''}
+          <div class="cl-sectlbl">Generated message</div>
+          <div class="cl-msg">${e.message}</div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn btn-sm btn-blue" onclick="copyCaseLogEntry(${i},this)">📋 Copy message</button>
+            <button class="btn btn-sm btn-red" onclick="deleteCaseLogEntry(${i})">Delete entry</button>
+          </div>
         </div>
-      </div>
+      </div>`;
+    }).join('');
+    return `<div class="cl-day">
+      <div class="cl-day-hdr"><span class="cl-day-date">${key}</span><span class="cl-day-line"></span><span class="cl-day-count">${byDay[key].length} case${byDay[key].length!==1?'s':''}</span></div>
+      <div class="cl-list">${rows}</div>
     </div>`;
   }).join('');
 }
@@ -4278,11 +4952,15 @@ function toggleCaseLog(idx) {
   if(el) el.classList.toggle('open');
 }
 
-function copyCaseLogEntry(idx) {
+function expandAllCaseLog(open) {
+  document.querySelectorAll('#caselog-body .cl-entry').forEach(el=>el.classList.toggle('open', open));
+}
+
+function copyCaseLogEntry(idx, btn) {
   const entry = CASE_LOG[idx];
   if(!entry) return;
   navigator.clipboard.writeText(entry.message).then(()=>{
-    // brief visual feedback
+    if(btn){ const o=btn.textContent; btn.textContent='✓ Copied'; setTimeout(()=>btn.textContent=o,1200); }
   });
 }
 
@@ -4802,63 +5480,132 @@ function renderAuditLog() {
   });
 
   const summary = document.getElementById('audit-summary');
-  if (summary) summary.textContent = `${filtered.length} entries across ${new Set(filtered.map(e=>e.r.id)).size} removals`;
+  if (summary) summary.textContent = `${filtered.length} change${filtered.length!==1?'s':''} across ${new Set(filtered.map(e=>e.r.id)).size} removals`;
 
   const STATUS_COLOR = {
     reimbursed:'#3dd68c', caseopen:'#22d3ee', mscapproved:'#3dd68c',
     mscdenied:'#f05050', mscneedsdoc:'#9b7ff0', mscreduced:'#f5a623',
     checkdiscord:'#a78bfa', transit:'#4d8ef0', arrived:'#f5a623',
     mscsubmit:'#4d8ef0', mscreview:'#f5a623', reimbpending:'#06b6d4',
-    sentout:'#9b7ff0', writeoff:'#4e5870'
+    sentout:'#9b7ff0', sentnew:'#22d3ee', sentused:'#4d8ef0', writeoff:'#7c8597', escalated:'#f472b6'
   };
 
-  function changeHtml(change) {
-    // Try to colour the → target status
-    const arrowMatch = change.match(/^(.+?)\s*→\s*(.+)$/);
+  function changeChip(change) {
+    const arrowMatch = change.match(/^(.*?)\s*→\s*(.+)$/);
     if (arrowMatch) {
       const from = arrowMatch[1].trim();
       const to = arrowMatch[2].split('(')[0].trim();
-      const col = STATUS_COLOR[to] || 'var(--text2)';
-      const fromLabel = SL[from] || from;
+      const col = STATUS_COLOR[to] || '#96a1b5';
+      const fromLabel = from ? (SL[from] || from) : '';
       const toLabel = SL[to] || to;
-      const extra = arrowMatch[2].includes('(') ? ' <span style="color:var(--text3);font-size:10px">' + arrowMatch[2].split('(')[1].replace(')','') + '</span>' : '';
-      return `<span style="color:var(--text3)">${fromLabel}</span> <span style="color:var(--text2)">→</span> <span style="color:${col};font-weight:600">${toLabel}</span>${extra}`;
+      const extra = arrowMatch[2].includes('(') ? `<span class="au-extra">${arrowMatch[2].split('(')[1].replace(')','')}</span>` : '';
+      const fromHtml = fromLabel ? `<span class="au-from">${fromLabel}</span><span class="au-arrow">→</span>` : '';
+      return `${fromHtml}<span class="au-chip" style="background:${col}22;color:${col}"><span class="dot" style="background:${col}"></span>${toLabel}</span>${extra}`;
     }
-    return `<span style="color:var(--text2)">${change}</span>`;
+    return `<span class="au-from" style="color:var(--text2)">${change}</span>`;
   }
 
-  const tbody = document.getElementById('audit-body');
-  if (!tbody) return;
+  const body = document.getElementById('audit-body');
+  if (!body) return;
 
   if (!filtered.length) {
-    tbody.innerHTML = `<tr class="empty-row"><td colspan="5">No audit entries found</td></tr>`;
+    body.innerHTML = `<div style="text-align:center;padding:50px;font-size:12px;color:var(--text3)">No audit entries found</div>`;
     return;
   }
 
-  tbody.innerHTML = filtered.map(e => {
-    let dateStr = '--', timeStr = '';
-    if (e.ts) {
-      try {
-        const d = new Date(e.ts);
-        dateStr = d.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
-        timeStr = d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
-      } catch(_) {}
-    }
-    const rowBg = e.change.includes('reimbursed') ? 'rgba(61,214,140,0.05)' :
-                  e.change.includes('mscdenied')   ? 'rgba(240,80,80,0.05)' : '';
-    return `<tr style="background:${rowBg}">
-      <td style="font-family:var(--mono);font-size:11px;white-space:nowrap;color:var(--text2)">
-        <div>${dateStr}</div><div style="color:var(--text3)">${timeStr}</div>
-      </td>
-      <td>
-        <div style="font-size:12px;font-weight:500;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${e.r.name}">${e.r.name}</div>
-        <div style="font-size:10px;color:var(--text3);margin-top:1px">${SL[e.r.status]||e.r.status}</div>
-      </td>
-      <td style="font-size:12px">${changeHtml(e.change)}</td>
-      <td style="font-family:var(--mono);font-size:11px;color:var(--text3)">${e.r.asin||'--'}</td>
-      <td style="font-family:var(--mono);font-size:11px;color:var(--text3)">${e.r.oid||'--'}</td>
-    </tr>`;
+  // Group by day (already sorted newest-first)
+  const order = [], byDay = {};
+  filtered.forEach(e=>{
+    const d = e.ts ? new Date(e.ts) : null;
+    const key = (d && !isNaN(d)) ? d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : 'Undated';
+    if(!byDay[key]){ byDay[key]=[]; order.push(key); }
+    byDay[key].push(e);
+  });
+
+  body.innerHTML = order.map(key=>{
+    const rows = byDay[key].map(e=>{
+      let timeStr = '';
+      if (e.ts) { try { timeStr = new Date(e.ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); } catch(_){} }
+      return `<div class="au-row">
+        <span class="au-time">${timeStr||'--'}</span>
+        <div class="au-main">
+          <div class="au-name" title="${e.r.name}">${e.r.name}</div>
+          <div class="au-ids">${e.r.asin||'--'}${e.r.oid?' · '+e.r.oid:''}</div>
+        </div>
+        <div class="au-change">${changeChip(e.change)}</div>
+      </div>`;
+    }).join('');
+    return `<div class="cl-day">
+      <div class="cl-day-hdr"><span class="cl-day-date">${key}</span><span class="cl-day-line"></span><span class="cl-day-count">${byDay[key].length} change${byDay[key].length!==1?'s':''}</span></div>
+      <div class="au-list">${rows}</div>
+    </div>`;
   }).join('');
+}
+
+// SETTINGS PAGE --
+function flashSaved(msg){
+  const el=document.createElement('div'); el.className='copy-flash';
+  el.textContent='✓ '+(msg||'Saved'); document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1400);
+}
+function setSetting(key, raw, isNum){
+  SETTINGS[key] = isNum ? Math.max(1, parseInt(raw,10)||SETTINGS_DEFAULTS[key]) : String(raw).trim();
+  saveSettings(); flashSaved();
+  if(CURRENT_PAGE==='active') renderActive();   // refresh deadline meters
+}
+function resetSettings(){
+  if(!confirm('Reset all settings to their defaults?')) return;
+  SETTINGS = {...SETTINGS_DEFAULTS}; saveSettings(); renderSettings(); flashSaved('Settings reset');
+  if(CURRENT_PAGE==='active') renderActive();
+}
+function downloadJSON(filename, obj){
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob); const a=document.createElement('a');
+  a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function exportRemovals(){ downloadJSON('removals-backup-'+new Date().toISOString().split('T')[0]+'.json', DB); flashSaved('Removals exported'); }
+function exportCaseLog(){ downloadJSON('case-log-'+new Date().toISOString().split('T')[0]+'.json', CASE_LOG); flashSaved('Case log exported'); }
+
+function renderSettings(){
+  const el = document.getElementById('settings-body'); if(!el) return;
+  const isLight = document.body.classList.contains('light-mode');
+  const num = (k,label,help)=>`<div class="set-field"><label>${label}</label><input type="number" min="1" value="${SETTINGS[k]}" onchange="setSetting('${k}',this.value,true)"><div class="set-help">${help}</div></div>`;
+  el.innerHTML = `
+    <div class="set-card">
+      <div class="set-head" style="--sc:var(--amber)"><div><div class="set-title">Deadlines & timings</div><div class="set-sub">Drives the Active deadline meter, the Expired flag and MSC resubmission dates.</div></div></div>
+      <div class="set-grid">
+        ${num('internalDeadlineDays','Internal deadline (days)','Your safety buffer. The Active “days left” meter counts down to this — default 55.')}
+        ${num('hardDeadlineDays','Amazon hard cutoff (days)','Amazon’s real claim deadline. Past this a claim shows as Expired — default 60.')}
+        ${num('mscWaitDays','MSC resubmit wait (days)','Required gap between MSC submissions. Auto-fills the next submit date after a denial — default 30.')}
+        ${num('reimbVerifyDays','Reimbursement verify (days)','How long to wait for a reimbursement to land before chasing — default 5.')}
+      </div>
+      <div class="set-actions"><button class="btn btn-sm" onclick="resetSettings()">Reset to defaults</button></div>
+    </div>
+
+    <div class="set-card">
+      <div class="set-head" style="--sc:var(--purple)"><div><div class="set-title">Appearance</div><div class="set-sub">Saved on this device.</div></div></div>
+      <div class="set-row">
+        <div><div class="set-rowt">Theme</div><div class="set-rows">Currently ${isLight?'light mode':'dark mode'}.</div></div>
+        <button class="btn btn-sm" onclick="toggleTheme();renderSettings()">Switch to ${isLight?'dark':'light'} mode</button>
+      </div>
+    </div>
+
+    <div class="set-card">
+      <div class="set-head" style="--sc:var(--green)"><div><div class="set-title">Data & sync</div><div class="set-sub">Cloud sync status and local backups.</div></div></div>
+      <div class="set-row">
+        <div><div class="set-rowt">Cloud sync</div><div class="set-rows">${SUPABASE_READY?'Connected to Supabase — changes sync automatically across devices.':'Offline — changes are saved locally only.'}</div></div>
+        <button class="btn btn-sm" onclick="manualSync();flashSaved('Syncing…')">Sync now</button>
+      </div>
+      <div class="set-row">
+        <div><div class="set-rowt">Backups</div><div class="set-rows">${DB.length} removals · ${CASE_LOG.length} case messages in memory. Download a JSON snapshot anytime.</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm" onclick="exportRemovals()">Export removals</button><button class="btn btn-sm" onclick="exportCaseLog()">Export case log</button></div>
+      </div>
+      <div class="set-row">
+        <div><div class="set-rowt">Clear case log</div><div class="set-rows">Removes every generated case message. Your removals and their data are not touched.</div></div>
+        <button class="btn btn-sm btn-red" onclick="if(confirm('Clear all case log entries?')){CASE_LOG=[];saveCaseLog();flashSaved('Case log cleared');renderSettings();}">Clear log</button>
+      </div>
+    </div>`;
 }
 
 // INIT --
