@@ -87,35 +87,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13
 .nav-badge{font-size:10.5px;background:var(--bg4);color:var(--text2);padding:1px 7px;border-radius:20px;font-weight:600;flex-shrink:0;font-variant-numeric:tabular-nums}
 .nav-item.active .nav-badge{background:var(--blue-dim);color:var(--blue)}
 .nav-alert-dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;animation:pulse 2s infinite}
-.main{flex:1;overflow:hidden;display:flex;flex-direction:column;min-width:0;position:relative}
-.topbar{padding:14px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:18px;background:var(--bg2);flex-shrink:0;position:relative;z-index:120}
-.topbar-left{min-width:180px}
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.topbar{padding:14px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg2);flex-shrink:0}
 .topbar-left h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
 .topbar-left p{font-size:11px;color:var(--text3);margin-top:1px}
-.topbar-actions{display:flex;gap:10px;align-items:center;margin-left:auto;flex-shrink:0}
-
-/* Universal search — available from every page */
-.g-search{position:relative;flex:1;max-width:520px;min-width:240px;margin-left:auto}
-.g-search-box{height:40px;display:flex;align-items:center;gap:9px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:0 10px 0 12px;transition:border-color .15s,box-shadow .15s,background .15s}
-.g-search:focus-within .g-search-box{border-color:var(--blue);background:var(--bg2);box-shadow:0 0 0 3px var(--blue-bg)}
-.g-search-icon{width:15px;height:15px;color:var(--text3);flex-shrink:0}
-.g-search-input{min-width:0;flex:1;border:0;outline:0;background:none;color:var(--text);font:500 12px var(--font)}
-.g-search-input::placeholder{color:var(--text3)}
-.g-search-key{font:700 9px var(--font);color:var(--text3);background:var(--bg4);border:1px solid var(--border2);border-radius:5px;padding:2px 6px;white-space:nowrap}
-.g-results{display:none;position:absolute;left:0;right:0;top:47px;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;box-shadow:0 18px 48px rgba(0,0,0,.52);overflow:hidden;z-index:500}
-.g-results.open{display:block}
-.g-results-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--border);font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text3)}
-.g-result{width:100%;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:left;cursor:pointer;font-family:var(--font);transition:background .12s}
-.g-result:last-child{border-bottom:0}
-.g-result:hover,.g-result.on{background:var(--bg3)}
-.g-result-main{flex:1;min-width:0}
-.g-result-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g-result-ids{font:10px var(--mono);color:var(--text3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g-result-area{font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:20px;white-space:nowrap}
-.g-result-status{font-size:10px;color:var(--text3);white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
-.g-empty{padding:18px;text-align:center;color:var(--text3);font-size:11px}
-@media(max-width:1200px){.g-search{max-width:360px}.g-search-key{display:none}}
-@media(max-width:980px){#sellerfuse-btn{display:none!important}.topbar-left{min-width:145px}}
 .content{flex:1;overflow-y:auto;padding:20px 24px}
 
 /* Tiles */
@@ -167,11 +142,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13
 /* Table */
 .tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
 .tbl-scroll{overflow-x:auto}
-.active-bottom-scroll{display:none;position:absolute;left:24px;right:24px;bottom:2px;height:9px;overflow-x:auto;overflow-y:hidden;z-index:80;background:transparent;border:0;border-radius:5px;box-shadow:none;scrollbar-width:thin;scrollbar-color:var(--blue) var(--bg3)}
-.active-bottom-scroll::-webkit-scrollbar{height:8px}
-.active-bottom-scroll::-webkit-scrollbar-track{background:var(--bg3);border-radius:5px}
-.active-bottom-scroll::-webkit-scrollbar-thumb{background:var(--blue);border:1px solid var(--bg3);border-radius:6px}
-.active-bottom-scroll-inner{height:1px;pointer-events:none}
 table{width:100%;border-collapse:collapse;font-size:12px}
 thead tr{background:var(--bg3)}
 th{padding:12px 12px;text-align:left;font-weight:700;color:var(--blue);font-size:12px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--blue-dim);cursor:pointer;transition:all .15s}
@@ -213,6 +183,12 @@ body.light-mode #main-table tbody tr:nth-child(even){background:rgba(0,0,0,.022)
 .h-table tbody tr:nth-child(even){background:rgba(255,255,255,.014)}
 .h-table tbody tr:hover{background:var(--bg3)!important}
 body.light-mode .h-table tbody tr:nth-child(even){background:rgba(0,0,0,.018)}
+/* Inline audit-note input (Active table) */
+.note-inp{width:92px;max-width:92px;background:transparent;border:1px solid transparent;border-radius:5px;padding:4px 6px;color:var(--text2);font-size:11px;font-family:var(--font);outline:none;transition:border-color .12s,background .12s;text-overflow:ellipsis}
+.note-inp::placeholder{color:var(--text3);opacity:.55}
+.note-inp:hover{border-color:var(--border2);background:var(--bg3)}
+.note-inp:focus{border-color:var(--blue);background:var(--bg3);color:var(--text);width:200px;max-width:200px}
+.note-inp.has{color:var(--amber);font-weight:600;background:var(--amber-bg);border-color:var(--amber-dim)}
 .ad-date{line-height:1.1}
 .ad-dm{display:block;font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--text)}
 .ad-mo{display:block;font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
@@ -431,27 +407,17 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .au-chip .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
 .au-extra{font-size:10px;color:var(--text3);margin-left:2px}
 
-/* Closed workspace — final outcomes, finance, filters and clean tables */
-.closed-intro{display:flex;align-items:center;gap:13px;padding:13px 15px;margin-bottom:12px;background:linear-gradient(100deg,var(--green-bg),var(--bg2) 58%);border:1px solid var(--green-dim);border-radius:12px;box-shadow:var(--shadow-tile)}
-.closed-intro-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);color:var(--green);font-size:18px;font-weight:800;flex-shrink:0}
-.closed-intro-copy{flex:1;min-width:0}
-.closed-intro-title{font-size:13px;font-weight:800;color:var(--text)}
-.closed-intro-sub{font-size:10.5px;color:var(--text2);margin-top:2px}
-.closed-intro-rule{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--green);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.24);border-radius:20px;padding:5px 10px;white-space:nowrap}
-.h-kpis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px;margin-bottom:14px}
-.h-kpi.hero{grid-column:span 3}
-.h-kpi.recovery{grid-column:span 2}
-.h-kpi.reimbursed-total{grid-column:span 2}
-.h-kpi.closed-total{grid-column:span 2}
-.h-kpi.closed-breakdown{grid-column:span 3}
+/* History — rebuilt: KPIs, segmented controls, outcome sections, clean table */
+.h-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-bottom:16px}
+.h-kpi.hero{grid-column:span 2}
 .h-kpi{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:13px 15px;box-shadow:var(--shadow-tile)}
 .h-kpi.hero{border-top:2px solid var(--net,var(--green))}
 .h-kpi-l{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:7px}
 .h-kpi-v{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .h-kpi.hero .h-kpi-v{font-size:27px}
 .h-kpi-sub{font-size:10.5px;color:var(--text3);margin-top:5px;line-height:1.35}
-@media(max-width:1180px){.h-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}.h-kpi.hero,.h-kpi.closed-breakdown{grid-column:span 3}.h-kpi.recovery,.h-kpi.reimbursed-total,.h-kpi.closed-total{grid-column:span 2}}
-@media(max-width:760px){.h-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.h-kpi.hero,.h-kpi.closed-breakdown,.h-kpi.recovery,.h-kpi.reimbursed-total,.h-kpi.closed-total{grid-column:span 1}.closed-intro{align-items:flex-start}.closed-intro-rule{display:none}}
+@media(max-width:1100px){.h-kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.h-kpis{grid-template-columns:repeat(2,1fr)}}
 /* History insights band */
 .h-ins{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px;margin-bottom:16px}
 .h-ins-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-tile)}
@@ -496,7 +462,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .h-subfilter button{background:none;border:none;color:var(--blue);cursor:pointer;font-size:11px;padding:1px 5px;font-weight:800;border-radius:50%}
 .h-subfilter button:hover{background:var(--blue-dim)}
 
-.h-controls{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px;box-shadow:var(--shadow-tile)}
+.h-controls{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
 .h-controls-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .h-search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:0 12px;transition:border .12s}
 .h-search:focus-within{border-color:var(--blue)}
@@ -684,11 +650,6 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
   .nav-label,.nav-badge{display:none!important}
   .nav-item{justify-content:center;padding:8px;min-width:44px}
   .main{height:calc(100vh - 56px)}
-  .topbar{padding:10px 12px;gap:10px;flex-wrap:wrap}
-  .topbar-left{min-width:0;flex:1}
-  .g-search{order:3;max-width:none;min-width:100%;margin-left:0}
-  .topbar-actions{gap:6px}
-  #topbar-clock,#sellerfuse-btn{display:none!important}
 }
 </style>
 </head>
@@ -725,7 +686,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
       </button>
       <button class="nav-item" id="nav-hist" onclick="navTo('hist')">
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span class="nav-label">Closed</span>
+        <span class="nav-label">History</span>
         <span class="nav-badge" id="nb-hist">0</span>
       </button>
       <button class="nav-item" id="nav-caselog" onclick="navTo('caselog')">
@@ -769,15 +730,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
         <h2 id="page-title">Overview</h2>
         <p id="page-sub">Your removals at a glance</p>
       </div>
-      <div class="g-search" id="global-search">
-        <div class="g-search-box">
-          <svg class="g-search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <input class="g-search-input" id="global-search-input" type="search" autocomplete="off" placeholder="Search every removal, SKU or ID…" aria-label="Search all removals" aria-controls="global-search-results" aria-expanded="false" onfocus="if(this.value) renderGlobalSearch(this.value)" oninput="renderGlobalSearch(this.value)" onkeydown="handleGlobalSearchKey(event)">
-          <span class="g-search-key">⌘ K</span>
-        </div>
-        <div class="g-results" id="global-search-results" role="listbox" aria-label="Universal search results"></div>
-      </div>
-      <div class="topbar-actions">
+      <div style="display:flex;gap:10px;align-items:center">
         <!-- PERSISTENT UK CLOCK — refined fintech time chip -->
         <div id="topbar-clock" style="display:flex;align-items:center;gap:10px;padding:7px 13px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px" title="UK time (Europe/London)">
           <span style="position:relative;display:flex;width:7px;height:7px;flex-shrink:0">
@@ -789,7 +742,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
             <div style="font-size:8.5px;color:var(--text3);font-weight:600;margin-top:1px;text-transform:uppercase;letter-spacing:.06em"><span id="tb-clock-day">--</span> · <span id="tb-clock-date">--/--</span> · UK</div>
           </div>
         </div>
-        <a href="https://app.sellerfuse.com/your-orders?status=Removal+Order" target="_blank"
+        <a href="https://app.sellerfuse.com/reconcile/dashboard?tab=removals" target="_blank"
           id="sellerfuse-btn"
           style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;color:var(--text);text-decoration:none;font-size:12px;font-weight:600;transition:all .15s"
           onmouseover="this.style.borderColor='var(--cyan)';this.style.background='var(--bg4)'" onmouseout="this.style.borderColor='var(--border2)';this.style.background='var(--bg3)'"
@@ -935,7 +888,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
           </a>
         </div>
         <div style="padding:14px 0;border-bottom:1px solid var(--border)">
-          <input type="text" id="search-active" placeholder="Search by product name, ASIN, or Removal ID..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text1);font-size:14px" onkeyup="filterActiveTable()">
+          <input type="text" id="search-active" autocomplete="off" spellcheck="false" placeholder="Search by product name, ASIN, or Removal ID..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text1);font-size:14px" onkeyup="filterActiveTable()">
         </div>
         <div class="filter-row" id="filter-row"></div>
         <div class="tbl-wrap">
@@ -955,14 +908,12 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
                 <th>Status</th>
                 <th title="Was this already reimbursed before the removal? Click a cell to toggle.">Reimb?</th>
                 <th>Deadline</th>
+                <th title="Quick audit notes — e.g. whether the stock has arrived. Saves automatically and also shows in Details.">Notes</th>
                 <th>Actions</th>
               </tr></thead>
               <tbody id="tbl-body"></tbody>
             </table>
           </div>
-        </div>
-        <div id="active-bottom-scroll" class="active-bottom-scroll" role="region" aria-label="Scroll the Active Removals table left and right" tabindex="0">
-          <div id="active-bottom-scroll-inner" class="active-bottom-scroll-inner"></div>
         </div>
       </div>
       <!-- REIMBURSEMENTS PAGE -->
@@ -979,7 +930,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
           </a>
         </div>
         <div style="padding:14px 0;border-bottom:1px solid var(--border)">
-          <input type="text" id="search-reimb" placeholder="Search by product name, ASIN, or Removal ID..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text1);font-size:14px" onkeyup="filterReimbCards()">
+          <input type="text" id="search-reimb" autocomplete="off" spellcheck="false" placeholder="Search by product name, ASIN, or Removal ID..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text1);font-size:14px" onkeyup="filterReimbCards()">
         </div>
         <div class="filter-row" id="reimb-filter-row"></div>
         <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)">
@@ -1115,15 +1066,6 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
       <!-- HISTORY PAGE -->
       <div id="page-hist" style="display:none">
 
-        <div class="closed-intro">
-          <div class="closed-intro-icon">✓</div>
-          <div class="closed-intro-copy">
-            <div class="closed-intro-title">Closed removals</div>
-            <div class="closed-intro-sub">Reimbursed, Already reimbursed, Sent back as New, Sent back as Used, N/A, Sent out and Written off are all final closed outcomes.</div>
-          </div>
-          <div class="closed-intro-rule">No action required</div>
-        </div>
-
         <!-- KPI SUMMARY -->
         <div class="h-kpis" id="hist-kpis"></div>
 
@@ -1132,7 +1074,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
           <div class="h-controls-row">
             <div class="h-search">
               <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-              <input type="text" id="search-hist" placeholder="Filter closed records on this page…" oninput="renderHist()">
+              <input type="text" id="search-hist" autocomplete="off" spellcheck="false" placeholder="Search product, ASIN, SKU, Removal ID or Reimb ID…" oninput="renderHist()">
             </div>
             <div style="font-size:11.5px;color:var(--text2);font-weight:600;white-space:nowrap" id="hist-summary"></div>
           </div>
@@ -1162,8 +1104,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
               <button onclick="setHistSort('plhigh')">Best P/L</button>
               <button onclick="setHistSort('pllow')">Worst P/L</button>
             </div>
-            <span class="seg-lbl" style="margin-left:auto">Closed outcome</span>
-            <div class="filter-row" style="margin:0;gap:6px" id="hist-outcome-row"></div>
+            <div class="filter-row" style="margin:0 0 0 auto;gap:6px" id="hist-outcome-row"></div>
           </div>
         </div>
 
@@ -1178,7 +1119,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
         <div class="cl-toolbar">
           <div class="cl-search">
             <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            <input type="text" id="caselog-search" placeholder="Search product, order ID, issue or message…" oninput="renderCaseLog()">
+            <input type="text" id="caselog-search" autocomplete="off" spellcheck="false" placeholder="Search product, order ID, issue or message…" oninput="renderCaseLog()">
           </div>
           <div id="caselog-stats" class="cl-stats"></div>
           <button class="btn btn-sm" onclick="expandAllCaseLog(true)">Expand all</button>
@@ -1250,7 +1191,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
       <!-- AUDIT LOG PAGE -->
       <div id="page-auditlog" style="display:none">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
-          <input type="text" id="audit-search" placeholder="Search by product name, status, or date..." style="flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);font-size:13px" oninput="renderAuditLog()">
+          <input type="text" id="audit-search" autocomplete="off" spellcheck="false" placeholder="Search by product name, status, or date..." style="flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);font-size:13px" oninput="renderAuditLog()">
           <select id="audit-filter-status" style="padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);font-size:12px" onchange="renderAuditLog()">
             <option value="">All statuses</option>
             <option value="reimbursed">→ Reimbursed</option>
@@ -1319,11 +1260,11 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
   <div style="display:grid;gap:7px;margin-bottom:4px">
     <button class="ci-opt" style="--c:var(--green);--cb:var(--green-bg);--cd:var(--green-dim)" onclick="chooseCheckinOutcome('new');event.stopPropagation()">
       <div class="ci-opt-t" style="color:var(--green)">✓ Send back as New</div>
-      <div class="ci-opt-s">Perfect condition — relist as new. This closes the removal.</div>
+      <div class="ci-opt-s">Perfect condition — relist as new. Goes to History.</div>
     </button>
     <button class="ci-opt" style="--c:var(--blue);--cb:var(--blue-bg);--cd:var(--blue-dim)" onclick="chooseCheckinOutcome('used');event.stopPropagation()">
       <div class="ci-opt-t" style="color:var(--blue)">↩ Send back as Used</div>
-      <div class="ci-opt-s">Sellable but not as new — relist as used. This closes the removal.</div>
+      <div class="ci-opt-s">Sellable but not as new — relist as used. Goes to History.</div>
     </button>
     <button class="ci-opt" style="--c:var(--red);--cb:var(--red-bg);--cd:var(--red-dim)" onclick="chooseCheckinOutcome('claim');event.stopPropagation()">
       <div class="ci-opt-t" style="color:var(--red)">⚠ Claim reimbursement</div>
@@ -1331,10 +1272,10 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
     </button>
     <button class="ci-opt" style="--c:var(--amber);--cb:var(--amber-bg);--cd:var(--amber-dim)" onclick="chooseCheckinOutcome('na');event.stopPropagation()">
       <div class="ci-opt-t" style="color:var(--amber)">⊘ N/A — can't be claimed</div>
-      <div class="ci-opt-s">Arrived fine but not claimable (gated, policy). Records receipt and closes the removal.</div>
+      <div class="ci-opt-s">Arrived fine but not claimable (gated, policy). Records receipt, goes to History for you to deal with.</div>
     </button>
     <button class="ci-opt" id="ci-opt-already" style="--c:var(--purple);--cb:var(--purple-bg);--cd:var(--purple-dim)" onclick="chooseCheckinOutcome('alreadyreimb');event.stopPropagation()">
-      <div class="ci-opt-t" style="color:var(--purple)">↳ Already reimbursed / Close removal</div>
+      <div class="ci-opt-t" style="color:var(--purple)">↳ Already reimbursed / Send to History</div>
       <div class="ci-opt-s">Already paid out before removal — just check in the stock and close, no new claim.</div>
     </button>
   </div>
@@ -1803,8 +1744,7 @@ const SC = Object.fromEntries(STATUS_LIST.map(s=>[s.v,s.cls]));
 
 const ACTIVE_STATUSES = ['transit','arrived'];
 const REIMB_STATUSES  = ['checkdiscord','mscsubmit','mscreview','mscapproved','mscreduced','mscdenied','mscneedsdoc','escalated','caseopen','reimbpending'];
-const CLOSED_STATUSES = ['reimbursed','alreadyreimbursed','na','sentnew','sentused','sentout','writeoff'];
-const HIST_STATUSES   = CLOSED_STATUSES; // Backwards-compatible internal alias.
+const HIST_STATUSES   = ['reimbursed','alreadyreimbursed','na','sentnew','sentused','sentout','writeoff'];
 
 let PDF_IMAGES = []; // {dataUrl, name}
 let CASE_LOG = []; // {id, ts, removalName, removalOid, issues:[{label,note}], message}
@@ -1957,7 +1897,7 @@ function navTo(page) {
     active:['Active Removals','In transit and arrived at BDL'],
     reimb:['Reimbursements','Case tracking, MSC status, claim updates'],
     case:['Case Generator','Build and copy Amazon Seller Support message'],
-    hist:['Closed','Final outcomes — reimbursed, returned, N/A and written off'],
+    hist:['History','Reimbursed, sent back out, written off'],
     caselog:['Case Log','Every generated case message -- review and improve'],
     pdf:['PDF Builder','Bundle Discord photos into one PDF for Seller Central'],
     auditlog:['Audit Log','Every status change across all removals — full history'],
@@ -1994,112 +1934,6 @@ function updateBadges() {
   const alertDot = document.getElementById('reimb-alert');
   if(alertDot) alertDot.style.display = (reimbCount > 0 && overdue > 0) ? 'inline-block' : 'none';
 }
-
-// UNIVERSAL SEARCH — searches every removal regardless of its current page/status.
-let GLOBAL_SEARCH_RESULTS = [];
-let GLOBAL_SEARCH_INDEX = -1;
-
-function globalEscape(value) {
-  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-}
-
-function globalSearchArea(r) {
-  if (CLOSED_STATUSES.includes(r.status)) return {page:'hist', label:'Closed', color:'var(--green)', bg:'var(--green-bg)'};
-  if (REIMB_STATUSES.includes(r.status)) return {page:'reimb', label:'Claim', color:'var(--cyan)', bg:'var(--cyan-bg)'};
-  return {page:'active', label:'Active', color:'var(--blue)', bg:'var(--blue-bg)'};
-}
-
-function closeGlobalSearch(clearInput=false) {
-  const input = document.getElementById('global-search-input');
-  const panel = document.getElementById('global-search-results');
-  if (panel) { panel.classList.remove('open'); panel.innerHTML = ''; }
-  if (input) {
-    input.setAttribute('aria-expanded', 'false');
-    if (clearInput) input.value = '';
-  }
-  GLOBAL_SEARCH_RESULTS = [];
-  GLOBAL_SEARCH_INDEX = -1;
-}
-
-function renderGlobalSearch(rawQuery) {
-  const input = document.getElementById('global-search-input');
-  const panel = document.getElementById('global-search-results');
-  if (!input || !panel) return;
-  const q = String(rawQuery || '').trim().toLowerCase();
-  GLOBAL_SEARCH_INDEX = -1;
-  if (q.length < 2) { closeGlobalSearch(false); return; }
-
-  const ranked = DB.map(r => {
-    const values = [r.name,r.asin,r.sku,r.fnsku,r.oid,r.reimbid,r.lpn,SL[r.status],r.reason].filter(Boolean).map(v=>String(v).toLowerCase());
-    if (!values.some(v=>v.includes(q))) return null;
-    let score = 4;
-    if (values.some(v=>v===q)) score = 0;
-    else if ([r.asin,r.sku,r.fnsku,r.oid,r.reimbid,r.lpn].filter(Boolean).some(v=>String(v).toLowerCase().startsWith(q))) score = 1;
-    else if (String(r.name||'').toLowerCase().startsWith(q)) score = 2;
-    else if (values.some(v=>v.startsWith(q))) score = 3;
-    return {r, score};
-  }).filter(Boolean).sort((a,b)=>a.score-b.score || String(a.r.name||'').localeCompare(String(b.r.name||'')));
-
-  GLOBAL_SEARCH_RESULTS = ranked.slice(0,8).map(x=>x.r);
-  panel.classList.add('open');
-  input.setAttribute('aria-expanded', 'true');
-
-  if (!GLOBAL_SEARCH_RESULTS.length) {
-    panel.innerHTML = `<div class="g-empty">No removals match “${globalEscape(rawQuery)}”. Try an ASIN, SKU, Removal ID or Reimbursement ID.</div>`;
-    return;
-  }
-
-  panel.innerHTML = `
-    <div class="g-results-head"><span>Search all removals</span><span>${ranked.length} match${ranked.length!==1?'es':''}</span></div>
-    ${GLOBAL_SEARCH_RESULTS.map((r,index)=>{
-      const area = globalSearchArea(r);
-      const ids = [r.asin,r.sku,r.oid,r.reimbid].filter(Boolean).slice(0,2).join(' · ');
-      return `<button class="g-result" type="button" role="option" data-search-index="${index}" data-record-id="${encodeURIComponent(r.id)}" onclick="openGlobalResult(this.dataset.recordId)">
-        <div class="g-result-main"><div class="g-result-name">${globalEscape(r.name||'Untitled removal')}</div><div class="g-result-ids">${globalEscape(ids||r.fnsku||'No identifier')}</div></div>
-        <span class="g-result-status">${globalEscape(SL[r.status]||r.status||'Unknown')}</span>
-        <span class="g-result-area" style="color:${area.color};background:${area.bg}">${area.label}</span>
-      </button>`;
-    }).join('')}`;
-}
-
-function setGlobalSearchIndex(nextIndex) {
-  const panel = document.getElementById('global-search-results');
-  if (!panel || !GLOBAL_SEARCH_RESULTS.length) return;
-  const buttons = [...panel.querySelectorAll('.g-result')];
-  GLOBAL_SEARCH_INDEX = (nextIndex + buttons.length) % buttons.length;
-  buttons.forEach((button,index)=>button.classList.toggle('on', index===GLOBAL_SEARCH_INDEX));
-  buttons[GLOBAL_SEARCH_INDEX]?.scrollIntoView({block:'nearest'});
-}
-
-function handleGlobalSearchKey(event) {
-  if (event.key === 'ArrowDown') { event.preventDefault(); setGlobalSearchIndex(GLOBAL_SEARCH_INDEX + 1); }
-  else if (event.key === 'ArrowUp') { event.preventDefault(); setGlobalSearchIndex(GLOBAL_SEARCH_INDEX - 1); }
-  else if (event.key === 'Enter' && GLOBAL_SEARCH_RESULTS.length) {
-    event.preventDefault();
-    const index = GLOBAL_SEARCH_INDEX >= 0 ? GLOBAL_SEARCH_INDEX : 0;
-    openGlobalResult(encodeURIComponent(GLOBAL_SEARCH_RESULTS[index].id));
-  } else if (event.key === 'Escape') { closeGlobalSearch(false); event.currentTarget.blur(); }
-}
-
-function openGlobalResult(encodedId) {
-  const id = decodeURIComponent(encodedId);
-  const r = DB.find(item=>String(item.id)===String(id));
-  if (!r) return;
-  const area = globalSearchArea(r);
-  closeGlobalSearch(true);
-  navTo(area.page);
-  requestAnimationFrame(()=>openDetail(r.id));
-}
-
-document.addEventListener('keydown', event => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase()==='k') {
-    event.preventDefault();
-    document.getElementById('global-search-input')?.focus();
-  }
-});
-document.addEventListener('click', event => {
-  if (!event.target.closest('#global-search')) closeGlobalSearch(false);
-});
 
 // ACTIVE PAGE --
 function renderActive() {
@@ -2141,6 +1975,15 @@ function renderActive() {
     const on = !!r.already_reimbursed;
     return `<span class="yn ${on?'yn-yes':'yn-no'}" style="cursor:pointer" title="Was this already reimbursed before the removal? Click to toggle." onclick="event.stopPropagation();toggleAlreadyReimb('${r.id}',event)">${on?'Yes':'No'}</span>`;
   };
+  // Quick audit notes — writes to `mscnotes`, the same field shown as "General notes"
+  // in the Details modal, so nothing new is needed in the Supabase schema.
+  const noteCell = (r) => {
+    const v = (r.mscnotes||'').replace(/"/g,'&quot;');
+    return `<input class="note-inp${v?' has':''}" value="${v}" placeholder="+ note"
+      title="${v?v.replace(/"/g,'&quot;'):'Add an audit note (e.g. arrived / not arrived)'}"
+      onclick="event.stopPropagation()"
+      onchange="upd('${r.id}','mscnotes',this.value);this.classList.toggle('has',!!this.value.trim());this.title=this.value||'Add an audit note'">`;
+  };
   
   const dateColor = (dateStr) => {
     return 'var(--text)'; // White text
@@ -2157,7 +2000,11 @@ function renderActive() {
     const stc = r.status==='arrived' ? 'var(--amber)' : 'var(--blue)';
     const stb = r.status==='arrived' ? 'var(--amber-bg)' : 'var(--blue-bg)';
     const spine = isOld ? '#f05050' : stc;
-    return `<tr class="ar-row${isOld?' ar-old':''}">
+    // Full searchable text — the visible product name is truncated to 30 chars, so
+    // searching the rendered DOM text missed matches later in long names (e.g. "Lavarion").
+    const searchBlob = [r.name, r.asin, r.fnsku, r.sku, r.oid, r.reason, r.lpn, SL[r.status], r.mscnotes]
+      .filter(Boolean).join(' ').toLowerCase().replace(/"/g,'&quot;');
+    return `<tr class="ar-row${isOld?' ar-old':''}" data-search="${searchBlob}">
     <td style="box-shadow:inset 3px 0 0 ${spine}">${formatDate(r.dsub, isOld)}</td>
     <td>
       <div style="font-weight:600;font-size:12px;color:${isOld?'#f05050':'var(--blue)'};cursor:pointer" title="Open details — ${r.name}" onclick="openDetail('${r.id}')">${r.name.length>30?r.name.slice(0,30)+'…':r.name}</div>
@@ -2184,6 +2031,7 @@ function renderActive() {
     </td>
     <td>${reimbCell(r)}</td>
     <td>${deadlineCell(r)}</td>
+    <td>${noteCell(r)}</td>
     <td>
       <div style="display:flex;gap:4px">
         <button class="btn btn-sm" onclick="openDetail('${r.id}')">Details</button>
@@ -2191,58 +2039,13 @@ function renderActive() {
       </div>
     </td>
   </tr>`;
-  }).join('') : `<tr class="empty-row"><td colspan="14">No removals in this status</td></tr>`;
+  }).join('') : `<tr class="empty-row"><td colspan="15">No removals in this status</td></tr>`;
 
   // Restore search value and re-apply filter if user was searching
   if (currentSearch) {
     const el = document.getElementById('search-active');
     if (el) { el.value = currentSearch; filterActiveTable(); }
   }
-
-  requestAnimationFrame(updateActiveBottomScroll);
-}
-
-let activeScrollSyncing = false;
-
-function updateActiveBottomScroll() {
-  const tableScroll = document.querySelector('#page-active .tbl-scroll');
-  const bottomScroll = document.getElementById('active-bottom-scroll');
-  const bottomInner = document.getElementById('active-bottom-scroll-inner');
-  if (!tableScroll || !bottomScroll || !bottomInner) return;
-
-  bottomInner.style.width = `${tableScroll.scrollWidth}px`;
-  const hasHorizontalOverflow = tableScroll.scrollWidth > tableScroll.clientWidth + 1;
-  bottomScroll.style.display = hasHorizontalOverflow ? 'block' : 'none';
-  if (hasHorizontalOverflow) bottomScroll.scrollLeft = tableScroll.scrollLeft;
-}
-
-function setupActiveTableScroll() {
-  const tableScroll = document.querySelector('#page-active .tbl-scroll');
-  const bottomScroll = document.getElementById('active-bottom-scroll');
-  const table = document.getElementById('main-table');
-  if (!tableScroll || !bottomScroll || bottomScroll.dataset.ready === '1') return;
-
-  bottomScroll.dataset.ready = '1';
-  tableScroll.addEventListener('scroll', () => {
-    if (activeScrollSyncing) return;
-    activeScrollSyncing = true;
-    bottomScroll.scrollLeft = tableScroll.scrollLeft;
-    activeScrollSyncing = false;
-  }, { passive: true });
-  bottomScroll.addEventListener('scroll', () => {
-    if (activeScrollSyncing) return;
-    activeScrollSyncing = true;
-    tableScroll.scrollLeft = bottomScroll.scrollLeft;
-    activeScrollSyncing = false;
-  }, { passive: true });
-
-  window.addEventListener('resize', updateActiveBottomScroll, { passive: true });
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(updateActiveBottomScroll);
-    observer.observe(tableScroll);
-    if (table) observer.observe(table);
-  }
-  updateActiveBottomScroll();
 }
 
 function setActiveFilter(f) { ACTIVE_FILTER = f; renderActive(); }
@@ -3044,7 +2847,7 @@ function renderHistInsights(items){
    </div>
    <div class="h-ins">
      <div class="h-ins-card">
-       <div class="h-ins-t">Closed outcome mix · ${total} <span style="color:var(--text3);font-weight:600;text-transform:none;letter-spacing:0">click to filter</span></div>
+       <div class="h-ins-t">Where these removals ended up · ${total} <span style="color:var(--text3);font-weight:600;text-transform:none;letter-spacing:0">click to filter</span></div>
        <div class="h-mix">${segs}</div>
        <div class="h-mix-legend">${legend}</div>
      </div>
@@ -3105,9 +2908,6 @@ function renderHist() {
   const netCol = net>0?'var(--green)':net<0?'var(--red)':'var(--text3)';
   const newC  = items.filter(r=>r.status==='sentnew').length;
   const usedC = items.filter(r=>r.status==='sentused').length;
-  const naC   = items.filter(r=>r.status==='na').length;
-  const closedCount = items.length;
-  const returnedClosed = newC + usedC + naC;
   // Recovery rate = reimbursed ÷ COG of those units
   const recPct = totCogR>0 ? (totReimb/totCogR*100) : null;
   const recCol = recPct==null?'var(--text3)':recPct>=100?'var(--green)':recPct>=90?'var(--amber)':'var(--red)';
@@ -3120,10 +2920,12 @@ function renderHist() {
       <div class="h-kpi-v" style="color:${netCol}">${net>=0?'+':'−'}${fmtMoney(Math.abs(net))}</div>
       <div class="h-kpi-sub">${net>=0?'Recovered more than cost':'Recovered less than cost'} · Reimbursed − COG</div>
     </div>
-    <div class="h-kpi recovery"><div class="h-kpi-l">Recovery rate</div><div class="h-kpi-v" style="color:${recCol}">${recPct==null?'—':recPct.toFixed(1)+'%'}</div><div class="h-kpi-sub">${fmtMoney(totReimb)} of ${fmtMoney(totCogR)} COG</div></div>
-    <div class="h-kpi reimbursed-total clickable" onclick="setHistOutcome('reimbursed')" title="Show reimbursed closed records"><div class="h-kpi-l">Reimbursed</div><div class="h-kpi-v" style="color:var(--green)">${fmtMoney(totReimb)}</div><div class="h-kpi-sub">${reimbItems.length} closed${avgDays!=null?' · ~'+avgDays+'d avg':''}</div></div>
-    <div class="h-kpi closed-total clickable" onclick="setHistOutcome('all')" title="Show every closed record"><div class="h-kpi-l">Closed records</div><div class="h-kpi-v" style="color:var(--text)">${closedCount}</div><div class="h-kpi-sub">All final outcomes in view</div></div>
-    <div class="h-kpi closed-breakdown"><div class="h-kpi-l">Returned / non-claimable · closed</div><div class="h-kpi-v" style="color:var(--cyan)">${returnedClosed}</div><div class="h-kpi-sub"><span style="color:var(--cyan)">${newC} New</span> · <span style="color:var(--blue)">${usedC} Used</span> · <span style="color:var(--amber)">${naC} N/A</span></div></div>`;
+    <div class="h-kpi"><div class="h-kpi-l">Recovery rate</div><div class="h-kpi-v" style="color:${recCol}">${recPct==null?'—':recPct.toFixed(1)+'%'}</div><div class="h-kpi-sub">reimbursed ÷ COG</div></div>
+    <div class="h-kpi"><div class="h-kpi-l">Total reimbursed</div><div class="h-kpi-v" style="color:var(--green)">${fmtMoney(totReimb)}</div><div class="h-kpi-sub">paid by Amazon</div></div>
+    <div class="h-kpi"><div class="h-kpi-l">COG reimbursed</div><div class="h-kpi-v">${fmtMoney(totCogR)}</div><div class="h-kpi-sub">cost of those units</div></div>
+    <div class="h-kpi clickable" onclick="setHistOutcome('reimbursed')" title="Filter to reimbursed"><div class="h-kpi-l"># Reimbursed</div><div class="h-kpi-v" style="color:var(--green)">${reimbItems.length}</div><div class="h-kpi-sub">${avgDays!=null?'~'+avgDays+'d avg to pay':'&nbsp;'}</div></div>
+    <div class="h-kpi clickable" onclick="setHistOutcome('sentnew')" title="Filter to sent-back New"><div class="h-kpi-l">Sent back · New</div><div class="h-kpi-v" style="color:var(--cyan)">${newC}</div></div>
+    <div class="h-kpi clickable" onclick="setHistOutcome('sentused')" title="Filter to sent-back Used"><div class="h-kpi-l">Sent back · Used</div><div class="h-kpi-v" style="color:var(--blue)">${usedC}</div></div>`;
   renderHistInsights(items);
 
   document.getElementById('hist-summary').textContent = `${items.length} removal${items.length!==1?'s':''} in view`;
@@ -3131,7 +2933,7 @@ function renderHist() {
   // Outcome filter chips (counts within the current period, ignoring outcome filter itself)
   const oc = k=>inPeriodSet.filter(r=>histOutcome(r.status).key===k).length;
   const outDefs = [
-    {v:'all',l:'All closed',n:inPeriodSet.length},
+    {v:'all',l:'All outcomes',n:inPeriodSet.length},
     {v:'reimbursed',l:'Reimbursed',n:oc('reimbursed')},
     {v:'alreadyreimbursed',l:'Already reimb.',n:oc('alreadyreimbursed')},
     {v:'sentnew',l:'Sent New',n:oc('sentnew')},
@@ -4874,11 +4676,11 @@ function showTileDrill(key) {
 // remaining units stay Active until they're dealt with separately.
 let CHECKIN_TYPE = null;
 const CHECKIN_MAP = {
-  new:          {status:'sentnew',          cond:'New',  label:'Sent back as New',    dest:'Closed'},
-  used:         {status:'sentused',         cond:'Used', label:'Sent back as Used',   dest:'Closed'},
+  new:          {status:'sentnew',          cond:'New',  label:'Sent back as New',    dest:'History'},
+  used:         {status:'sentused',         cond:'Used', label:'Sent back as Used',   dest:'History'},
   claim:        {status:'checkdiscord',     cond:'',     label:'Claim reimbursement', dest:'Reimbursements'},
-  na:           {status:'na',               cond:'',     label:'N/A — not claimable', dest:'Closed'},
-  alreadyreimb: {status:'alreadyreimbursed',cond:'',     label:'Already reimbursed',  dest:'Closed'},
+  na:           {status:'na',               cond:'',     label:'N/A — not claimable', dest:'History'},
+  alreadyreimb: {status:'alreadyreimbursed',cond:'',     label:'Already reimbursed',  dest:'History'},
 };
 
 function openCheckin(id) {
@@ -5613,41 +5415,37 @@ function copyText(text, btn) {
 }
 
 function generateRetSku(sku) {
-  const original = String(sku || '').trim();
-  if (!original) return '';
-
-  const parts = original.split('_').filter(Boolean);
-
-  // A SKU already using the new return format is valid as-is.
-  if (parts.length >= 2 && parts.at(-2) === '1' && /^ret$/i.test(parts.at(-1))) {
-    return original;
-  }
-
-  // Legacy pattern:
-  // [Channel]_[BuyCost]_[Date]_[SellPrice]_[optional Source...]_[Qty]
-  // The old data contains both missing sources and mistyped 5-digit dates, so
-  // the date's exact length must not decide whether the return SKU is shown.
-  if (parts.length >= 5) {
-    const channel = parts[0];
-    const buyCost = parts[1];
-    const sellPrice = parts[3];
-    const source = parts.slice(4, -1).join('_');
-    return [channel, buyCost, sellPrice, source, '1', 'Ret'].filter(Boolean).join('_');
-  }
-
-  // Keep a visible/copyable return SKU even for an unexpected short legacy SKU.
-  return `${original}_1_Ret`;
+  if (!sku) return '';
+  
+  // Pattern: [Channel]_[BuyCost]_[DATE-4digits]_[SellPrice]_[Source]_[Qty]
+  // RET SKU: [Channel]_[BuyCost]_[SellPrice]_[Source]_01_Ret
+  
+  const parts = sku.split('_');
+  if (parts.length < 6) return ''; // Invalid format
+  
+  const channel = parts[0];
+  const buyCost = parts[1];
+  const dateSegment = parts[2]; // This is the 4-digit date we remove
+  const sellPrice = parts[3];
+  const source = parts[4];
+  
+  // Check if parts[2] is a 4-digit date (to confirm format)
+  if (!/^\d{4}$/.test(dateSegment)) return ''; // Not a valid date segment
+  
+  // Quantity segment is always zero-padded "01" to match the SKU convention (_01/_02/_03)
+  return `${channel}_${buyCost}_${sellPrice}_${source}_01_Ret`;
 }
 
 // SEARCH & FILTER FUNCTIONS
 function filterActiveTable() {
-  const query = document.getElementById('search-active').value.toLowerCase();
+  const query = document.getElementById('search-active').value.toLowerCase().trim();
   const rows = document.querySelectorAll('#tbl-body tr');
-  
+
   rows.forEach(row => {
-    const text = row.textContent.toLowerCase();
-    const match = text.includes(query);
-    row.style.display = match ? '' : 'none';
+    // Match against the row's full data (data-search), falling back to visible text.
+    // The product name is truncated on screen, so DOM text alone misses later words.
+    const hay = row.getAttribute('data-search') || row.textContent.toLowerCase();
+    row.style.display = hay.includes(query) ? '' : 'none';
   });
 }
 
@@ -5883,7 +5681,6 @@ function renderSettings(){
     const btn=sb.querySelector('.sidebar-toggle');
     if(btn) btn.textContent='›';
   }
-  setupActiveTableScroll();
   navTo('overview');
 })();
 </script>
