@@ -408,16 +408,30 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .au-extra{font-size:10px;color:var(--text3);margin-left:2px}
 
 /* History — rebuilt: KPIs, segmented controls, outcome sections, clean table */
-.h-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-bottom:16px}
+/* 6 tiles + a hero that spans 2 = 8 units, so the grid is a multiple of 8/4/2
+   to avoid a ragged last row with dead space. */
+.h-kpis{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin-bottom:16px}
 .h-kpi.hero{grid-column:span 2}
+@media(max-width:1400px){.h-kpis{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:860px){.h-kpis{grid-template-columns:repeat(2,1fr)}}
 .h-kpi{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:13px 15px;box-shadow:var(--shadow-tile)}
 .h-kpi.hero{border-top:2px solid var(--net,var(--green))}
 .h-kpi-l{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:7px}
 .h-kpi-v{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .h-kpi.hero .h-kpi-v{font-size:27px}
 .h-kpi-sub{font-size:10.5px;color:var(--text3);margin-top:5px;line-height:1.35}
-@media(max-width:1100px){.h-kpis{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.h-kpis{grid-template-columns:repeat(2,1fr)}}
+/* Detail-modal copyable ID chips */
+.dm-chip{font-family:var(--mono);font-size:11px;color:var(--text2);cursor:pointer;background:var(--bg4);padding:3px 9px;border-radius:5px;border:1px solid var(--border2);transition:all .12s;user-select:all}
+.dm-chip:hover{background:var(--bg5);color:var(--text);border-color:var(--text3)}
+.dm-chip:active{transform:scale(.97)}
+.dm-chip.blue{color:var(--blue)} .dm-chip.red{color:var(--red)} .dm-chip.green{color:var(--green)}
+.dm-chip.static{cursor:default;font-family:var(--font);color:var(--text3);user-select:none}
+.dm-chip.static:hover{background:var(--bg4);color:var(--text3);border-color:var(--border2)}
+/* Collapsible History sections */
+.h-sect-hdr{cursor:pointer;user-select:none}
+.h-sect-chev{font-size:13px;color:var(--text3);transition:transform .2s;flex-shrink:0;margin-right:-3px}
+.h-sect:not(.collapsed) .h-sect-chev{transform:rotate(90deg)}
+.h-sect.collapsed .h-sect-hdr{border-bottom:none}
 /* History insights band */
 .h-ins{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px;margin-bottom:16px}
 .h-ins-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-tile)}
@@ -440,6 +454,15 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .h-reason-bar span{display:block;height:100%;background:var(--blue);border-radius:4px}
 .h-reason-row .ct{font-size:11.5px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;width:26px;text-align:right}
 @media(max-width:1000px){.h-ins{grid-template-columns:1fr}}
+/* month picker + hidden-rows warning */
+.h-monthpick{background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:4px 10px;color:var(--text2);font-size:11px;font-family:var(--font);cursor:pointer;outline:none;transition:all .12s}
+.h-monthpick:hover{color:var(--text);border-color:var(--text3)}
+.h-monthpick.on{background:var(--blue-bg);border-color:var(--blue-dim);color:var(--blue);font-weight:600}
+.h-datewarn{display:flex;align-items:center;gap:11px;background:var(--amber-bg);border:1px solid var(--amber-dim);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:11.5px;color:var(--text2);line-height:1.45}
+.h-datewarn>span{font-size:15px;color:var(--amber);flex-shrink:0}
+.h-datewarn b{color:var(--text)}
+.h-datewarn button{margin-left:auto;flex-shrink:0;background:var(--amber);border:none;color:#1a1100;font-weight:700;font-size:11px;border-radius:6px;padding:5px 11px;cursor:pointer;font-family:var(--font)}
+.h-datewarn button:hover{filter:brightness(1.08)}
 /* trend chart */
 .h-trend-card{margin-bottom:12px}
 .h-trend-chart{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:4px}
@@ -488,24 +511,43 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .h-tscroll::-webkit-scrollbar-thumb,.tbl-scroll::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:6px;border:2px solid var(--bg2)}
 .h-tscroll::-webkit-scrollbar-thumb:hover,.tbl-scroll::-webkit-scrollbar-thumb:hover{background:var(--border2)}
 .h-tscroll::-webkit-scrollbar-track,.tbl-scroll::-webkit-scrollbar-track{background:var(--bg2)}
-.h-table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:820px}
-.h-table th{text-align:left;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--text3);padding:8px 8px;border-bottom:1px solid var(--border);white-space:nowrap;background:var(--bg2)}
-.h-table td{padding:8px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+/* Long sections scroll inside themselves with the header pinned — the Reimbursed
+   section alone is 144 rows, so a page-scrolled table loses its header instantly. */
+.h-tscroll{max-height:min(68vh,600px)}
+.h-table{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px;min-width:820px}
+.h-table th{text-align:center;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--text3);padding:8px;border-bottom:1px solid var(--border2);white-space:nowrap;background:var(--bg3);position:sticky;top:0;z-index:3}
+.h-table td{padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:middle;text-align:center}
+/* Product is prose — it stays left aligned. Everything else is centred so each
+   value sits directly under its own header instead of drifting to the edges. */
+.h-table th.c-prod,.h-table td.c-prod{text-align:left}
+.h-table .h-num,.h-table .h-dt,.h-table .h-mono{display:inline-block;text-align:center}
+/* Column sizing by role (works for both the money and sent-back column sets).
+   Product is what you actually read, so it gets the leftover room. */
+.h-table .c-dt{width:92px}
+.h-table .c-prod{min-width:250px}
+.h-table .c-id{width:104px;max-width:104px;overflow:hidden}
+.h-table .c-sku{width:172px;max-width:172px;overflow:hidden}
+.h-table .c-num{width:84px}
+.h-table .c-act{width:118px}
 .h-table th:first-child,.h-table td:first-child{padding-left:14px}
 .h-table th:last-child,.h-table td:last-child{padding-right:14px}
 .h-table tbody tr:last-child td{border-bottom:none}
 .h-table tbody tr:hover{background:var(--bg3)}
-.h-name{font-size:12px;font-weight:600;color:var(--blue);cursor:pointer;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-name{font-size:12px;font-weight:600;color:var(--blue);cursor:pointer;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h-reason{display:inline-block;font-size:9.5px;margin-top:3px;padding:1px 7px;border-radius:10px;background:var(--bg4);color:var(--text3);font-weight:600}
 .h-mono{font-family:var(--mono);font-size:11px;color:var(--text2);white-space:nowrap}
 .h-mono.copy{cursor:pointer;transition:color .12s}
 .h-mono.copy:hover{color:var(--text)}
 .h-dt{font-family:var(--font);font-variant-numeric:tabular-nums;font-size:12px;font-weight:500;color:var(--text2);white-space:nowrap}
 .h-dt.none{color:var(--text3)}
-.h-num{font-family:var(--font);font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;text-align:right;white-space:nowrap}
-.h-th-r{text-align:right}
+.h-num{font-family:var(--font);font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;text-align:center;white-space:nowrap}
+.h-th-r{text-align:center}
 .h-out{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
 .h-out .dot{width:6px;height:6px;border-radius:50%}
+/* Reopen actions are rare — reveal them on row hover so they stop competing
+   with the data for attention (kept keyboard-reachable via :focus-within). */
+.h-table tbody tr .h-restore{opacity:0;transition:opacity .12s,color .12s,border-color .12s}
+.h-table tbody tr:hover .h-restore,.h-table tbody tr:focus-within .h-restore{opacity:1}
 .h-restore{font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);cursor:pointer;font-family:var(--font);transition:all .12s;white-space:nowrap}
 .h-restore:hover{color:var(--text);border-color:var(--text3)}
 /* outcome row accents */
@@ -534,8 +576,8 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .set-rows{font-size:11px;color:var(--text3);margin-top:2px;max-width:520px;line-height:1.4}
 
 /* Reimbursement cards — v3 (compact, chevron pipeline) */
-.rc{position:relative;border-radius:9px;margin-bottom:8px;border:1px solid var(--border2);background:var(--bg2);transition:border-color .15s,box-shadow .15s}
-.rc:hover{border-color:var(--rc-spine,var(--border2));box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.rc{position:relative;border-radius:11px;margin-bottom:12px;border:1px solid var(--border2);background:var(--bg2);transition:border-color .15s,box-shadow .15s,transform .12s;box-shadow:var(--shadow-tile)}
+.rc:hover{border-color:var(--rc-spine,var(--border2));box-shadow:0 4px 18px rgba(0,0,0,.3)}
 .rc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rc-spine,var(--border2));z-index:3;border-radius:9px 0 0 9px}
 .rc-checkdiscord {--rc-spine:#a78bfa}
 .rc-mscsubmit   {--rc-spine:#4d8ef0}
@@ -550,7 +592,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .rc>*{position:relative;z-index:1}
 .rc::before{z-index:3}
 /* Header — tight single line where possible */
-.rc-header{padding:8px 13px 7px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:60}
+.rc-header{padding:12px 16px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:relative;z-index:60}
 .rc-header-left{flex:1;min-width:0}
 .rc-name{font-size:12.5px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:4px;user-select:text;letter-spacing:-.01em}
 .rc-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px}
@@ -563,7 +605,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .rc-statustag{display:inline-flex;align-items:center;gap:5px}
 .rc-tag-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
 /* Chevron pipeline */
-.rc-progress{padding:2px 13px 8px}
+.rc-progress{padding:2px 16px 10px}
 .rc-pipe{display:flex;align-items:stretch;gap:0;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
 .rc-pseg{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 6px 5px 14px;font-size:9.5px;font-weight:700;color:var(--text3);background:var(--bg3);position:relative;white-space:nowrap;letter-spacing:.01em;min-width:0}
 .rc-pseg:first-child{padding-left:9px}
@@ -580,16 +622,86 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .rc-pseg.warn .rc-pseg-num{background:#f5a623;color:#1a1100}
 .rc-pseg-sub{font-size:8px;font-weight:700;opacity:.85;margin-left:2px}
 /* Body */
-.rc-body{display:grid;grid-template-columns:1fr 200px;border-top:1px solid var(--border)}
-.rc-left{padding:7px 13px}
+.rc-body{display:grid;grid-template-columns:1fr 226px;border-top:1px solid var(--border)}
+/* Two field columns — a single full-width list left ~700px of dead space between
+   each label and its value on a wide card. */
+.rc-left{padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start}
+.rc-left .rc-section-lbl{grid-column:1/-1}
+/* Rows carrying a wide control (URLs) take the full width */
+.rc-left .rc-field-row.rc-row-wide{grid-column:1/-1}
+/* ── Modernised card surfaces: softer dividers, clearer section headings,
+      consistent focus rings and a subtle hover on each row. ── */
+.rc-left .rc-section-lbl{display:flex;align-items:center;gap:7px;font-size:9.5px;font-weight:800;letter-spacing:.13em;color:var(--text2)}
+.rc-left .rc-section-lbl::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rc-spine,var(--border2));flex-shrink:0}
+.rc-field-row{border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent);border-radius:6px;transition:background .12s}
+.rc-field-row:hover{background:color-mix(in srgb,var(--bg3) 65%,transparent)}
+.rc-field-name{letter-spacing:.01em}
+.rc-field-val .inl-input{border-radius:7px;background:var(--bg2);border-color:var(--border2);transition:border-color .12s,box-shadow .12s}
+.rc-field-val .inl-input:hover{border-color:var(--text3)}
+.rc-field-val .inl-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.rc-header{background:linear-gradient(180deg,color-mix(in srgb,var(--bg3) 55%,transparent),transparent)}
+.rc-name{font-size:13px;letter-spacing:-.015em}
+
+/* ── Contrast pass: the pipeline and timeline were 7.5–9.5px grey on near-black,
+      which is unreadable. Bigger type, lifted colours, stronger surfaces. ── */
+/* ── Process bar: a single track with milestone markers. No blocks, no glow. ── */
+.rc .rc-steps{position:relative;padding:3px 6px 0}
+.rc .rc-steps-track{position:absolute;left:calc(10% + 6px);right:calc(10% + 6px);top:14px;height:3px;
+  background:var(--bg5);border-radius:3px;overflow:hidden}
+/* Static value + transition, deliberately NOT a keyframe animation: if the tab is
+   backgrounded the animation clock freezes and a keyframed bar renders EMPTY. */
+.rc .rc-steps-fill{display:block;height:100%;width:100%;border-radius:3px;background:var(--text2);
+  transform-origin:left center;transform:scaleX(var(--p,0));
+  transition:transform 1s cubic-bezier(.4,0,.2,1)}
+.rc .rc-steps-fill.done{background:#3dd68c}
+.rc .rc-steps-row{display:flex;position:relative;z-index:2}
+.rc .rc-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.rc .rc-step-dot{width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10.5px;font-weight:800;background:var(--bg2);border:2px solid var(--bg5);color:var(--text3);
+  box-shadow:0 0 0 4px var(--bg2);transition:all .2s ease}
+.rc .rc-step-lbl{font-size:10.5px;font-weight:700;color:var(--text3);text-align:center;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:100%;transition:color .2s ease}
+/* completed */
+.rc .rc-step.done .rc-step-dot{background:#3dd68c;border-color:#3dd68c;color:#04130b}
+.rc .rc-step.done .rc-step-lbl{color:var(--text2)}
+/* where it is now — ring + soft halo, no fill block */
+.rc .rc-step.active .rc-step-dot{border-color:var(--text);color:var(--text);background:var(--bg2);
+  box-shadow:0 0 0 4px var(--bg2),0 0 0 6px color-mix(in srgb,var(--text) 22%,transparent)}
+.rc .rc-step.active .rc-step-lbl{color:var(--text)}
+/* problem / needs attention */
+.rc .rc-step.err .rc-step-dot{border-color:#f05050;color:#ff8080;box-shadow:0 0 0 4px var(--bg2)}
+.rc .rc-step.err .rc-step-lbl{color:#ff8080}
+.rc .rc-step.warn .rc-step-dot{border-color:#f5a623;color:#ffc45c;box-shadow:0 0 0 4px var(--bg2)}
+.rc .rc-step.warn .rc-step-lbl{color:#ffc45c}
+.rc .rc-pseg-sub{font-size:9.5px;font-weight:700;opacity:.8;margin-left:3px}
+.rc .rc-pseg-time{background:var(--bg4);color:var(--text2);margin-left:4px}
+.rc .rc-tl-lbl{font-size:9.5px;color:var(--text2);letter-spacing:.09em}
+.rc .rc-tl-days{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--bg4);border:1px solid var(--border2)}
+.rc .rc-tl-tick{font-size:9.5px;color:var(--text2);font-weight:700}
+/* Rounded, softly-lit track rather than a flat 6px bar */
+.rc .rc-tl-track{height:9px;background:var(--bg4);border-radius:99px;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.rc .rc-tl-fill{border-radius:99px;filter:saturate(1.1)}
+.rc .rc-tl-risk{border-radius:0 99px 99px 0}
+.rc .rc-tl-now{width:3px;height:15px;top:-3px;border-radius:99px;box-shadow:0 0 0 3px var(--bg2),0 0 10px rgba(255,255,255,.35)}
+.rc .rc-tl-ticks{margin-top:6px}
+.rc .rc-section-lbl{color:var(--text2)}
+/* Small "ASIN / FNSKU / SKU" prefixes in the header row */
+.rc-meta > span:not(.rc-copy):not(.rc-tag){color:var(--text2)!important;font-weight:700}
 .rc-section-lbl{font-size:8px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin:5px 0 1px;opacity:.7}
 .rc-section-lbl:first-child{margin-top:0}
-.rc-field-row{display:flex;align-items:center;justify-content:space-between;padding:3.5px 0;border-bottom:1px solid var(--border)}
+/* Field rows are a fixed 2-column grid so every label, value and input lines up
+   down the card instead of each row landing wherever its content ends. */
+.rc-field-row{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}
 .rc-field-row:last-child{border-bottom:none}
 .rc-field-emph .rc-field-name,.rc-field-emph .rc-field-val{font-weight:700}
-.rc-field-name{font-size:11px;color:var(--text3);font-weight:500}
-.rc-field-val{font-size:11.5px;font-weight:500;text-align:right;cursor:pointer;user-select:text}
-.rc-right{background:var(--bg3);border-left:1px solid var(--border);padding:9px 11px;position:relative;z-index:1;display:flex;flex-direction:column}
+.rc-field-name{font-size:11px;color:var(--text3);font-weight:600}
+.rc-field-val{font-size:11.5px;font-weight:500;text-align:right;cursor:pointer;user-select:text;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+/* One consistent control width so the inputs form a clean right-hand column */
+.rc-field-val .inl-input{width:150px!important;flex:0 0 150px;font-size:11px!important;padding:5px 8px}
+.rc-field-val .inl-input[type="number"]{width:96px!important;flex:0 0 96px}
+.rc-left .rc-section-lbl{font-size:9px;letter-spacing:.12em;opacity:1;color:var(--text3);margin:12px 0 3px;padding-top:8px;border-top:1px solid var(--border)}
+.rc-left .rc-section-lbl:first-child{margin-top:0;padding-top:0;border-top:none}
+.rc-right{background:var(--bg3);border-left:1px solid var(--border);padding:12px 14px;position:relative;z-index:1;display:flex;flex-direction:column}
 .rc-right-spacer{flex:1;min-height:8px}
 .rc-right-act{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;font-size:11px;font-weight:800;padding:8px 10px;border-radius:8px;border:1px solid;cursor:pointer;white-space:nowrap;transition:filter .12s,transform .1s;font-family:var(--font);margin-top:8px}
 .rc-right-act:hover{filter:brightness(1.13);transform:translateY(-1px)}
@@ -601,7 +713,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .rc-right-sub{font-size:10.5px;color:var(--text3);margin-bottom:8px;line-height:1.4}
 .rc-alert{display:flex;align-items:center;gap:8px;padding:7px 13px;font-size:11.5px;font-weight:600;border-radius:9px 9px 0 0}
 .rc-alert-ico{font-size:13px;flex-shrink:0;line-height:1}
-.rc-footer{padding:7px 13px;border-top:1px solid var(--border);display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:var(--bg2);border-radius:0 0 9px 9px}
+.rc-footer{padding:10px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:var(--bg3);border-radius:0 0 11px 11px}
 .rc-age{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:6px;margin-left:auto;white-space:nowrap;flex-shrink:0}
 .rc-msc-date-input{background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:5px 8px;color:var(--text);font-size:11px;font-family:var(--font);outline:none;width:100%;margin-top:5px}
 .rc-msc-date-input:focus{border-color:currentColor}
@@ -610,7 +722,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 /* time-in-status tag on the active chevron */
 .rc-pseg-time{display:inline-flex;align-items:center;font-size:8px;font-weight:800;padding:1px 5px;border-radius:20px;margin-left:2px;background:rgba(255,255,255,.22);color:#fff;letter-spacing:.02em}
 /* 55/60-day Amazon clock timeline */
-.rc-timeline{padding:6px 13px 9px}
+.rc-timeline{padding:8px 16px 12px}
 .rc-tl-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
 .rc-tl-lbl{font-size:8px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.1em}
 .rc-tl-days{font-size:10px;font-weight:800;letter-spacing:.01em}
@@ -702,7 +814,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="nav-label">Audit Log</span>
       </button>
-      <button class="nav-item" id="nav-settings" onclick="navTo('settings')">
+            <button class="nav-item" id="nav-settings" onclick="navTo('settings')">
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.3" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M14.5 8h-2M3.5 8h-2M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4M12.6 12.6l-1.4-1.4M4.8 4.8L3.4 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
         <span class="nav-label">Settings</span>
       </button>
@@ -1080,6 +1192,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
           </div>
           <div class="h-controls-row">
             <div class="filter-row" style="margin-bottom:0;gap:6px" id="hist-filter-row"></div>
+            <select id="hist-month-pick" class="h-monthpick" onchange="setHistMonth(this.value)" title="Jump to a specific month"></select>
             <div id="hist-custom-range" style="display:none;align-items:center;gap:6px">
               <input type="date" id="hist-from" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:4px 8px;color:var(--text);font-size:11px;font-family:var(--font)" onchange="renderHist()">
               <span style="font-size:11px;color:var(--text3)">to</span>
@@ -1089,8 +1202,8 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
           <div class="h-controls-row">
             <span class="seg-lbl">Dates by</span>
             <div class="seg" id="hist-basis-seg">
-              <button class="on" onclick="setHistBasis('removal')">Removal date</button>
-              <button onclick="setHistBasis('reimb')">Reimbursed date</button>
+              <button class="on" onclick="setHistBasis('outcome')" title="When each removal finished — for reimbursed items this IS the reimbursement date; sent-back items use the date you sent them back">Outcome date</button>
+              <button onclick="setHistBasis('removal')" title="The original removal date — when it left Amazon">Removal date</button>
             </div>
             <span class="seg-lbl" style="margin-left:6px">Group</span>
             <div class="seg" id="hist-group-seg">
@@ -1107,6 +1220,8 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
             <div class="filter-row" style="margin:0 0 0 auto;gap:6px" id="hist-outcome-row"></div>
           </div>
         </div>
+
+        <div id="hist-datewarn"></div>
 
         <!-- INSIGHTS -->
         <div id="hist-insights"></div>
@@ -1207,6 +1322,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
       </div>
 
       <!-- SETTINGS PAGE -->
+
       <div id="page-settings" style="display:none">
         <div id="settings-body" style="max-width:900px"></div>
       </div>
@@ -1975,6 +2091,16 @@ function renderActive() {
     const on = !!r.already_reimbursed;
     return `<span class="yn ${on?'yn-yes':'yn-no'}" style="cursor:pointer" title="Was this already reimbursed before the removal? Click to toggle." onclick="event.stopPropagation();toggleAlreadyReimb('${r.id}',event)">${on?'Yes':'No'}</span>`;
   };
+  // Red RET SKU under the SKU. When one can't be built, say why instead of
+  // rendering an empty gap (previously it looked like the RET SKU was missing).
+  const retSkuCell = (r) => {
+    if (!r.sku) return '';
+    const ret = generateRetSku(r.sku);
+    if (ret) return `<div style="font-family:var(--mono);font-size:10px;color:#f05050;cursor:pointer;margin-top:2px;font-weight:600" onclick="event.stopPropagation();copyText('${ret}')" title="Click to copy RET SKU">${ret}</div>`;
+    const isRet = /_Ret(_|$)/i.test(r.sku);
+    const msg = isRet ? 'already a RET SKU' : 'no RET — check SKU format';
+    return `<div style="font-size:9px;color:var(--text3);margin-top:2px;font-style:italic" title="${isRet?'This SKU is already a return SKU, so there is nothing to generate.':'Expected format: Channel_BuyCost_Date_SellPrice_Source_Qty'}">${msg}</div>`;
+  };
   // Quick audit notes — writes to `mscnotes`, the same field shown as "General notes"
   // in the Details modal, so nothing new is needed in the Supabase schema.
   const noteCell = (r) => {
@@ -2007,7 +2133,7 @@ function renderActive() {
     return `<tr class="ar-row${isOld?' ar-old':''}" data-search="${searchBlob}">
     <td style="box-shadow:inset 3px 0 0 ${spine}">${formatDate(r.dsub, isOld)}</td>
     <td>
-      <div style="font-weight:600;font-size:12px;color:${isOld?'#f05050':'var(--blue)'};cursor:pointer" title="Open details — ${r.name}" onclick="openDetail('${r.id}')">${r.name.length>30?r.name.slice(0,30)+'…':r.name}</div>
+      <div style="font-weight:600;font-size:12px;color:${isOld?'#f05050':'var(--blue)'};cursor:pointer" onclick="openDetail('${r.id}')">${r.name.length>30?r.name.slice(0,30)+'…':r.name}</div>
       <div style="font-size:10px;color:var(--text3);margin-top:1px">${r.src==='amazon'?'Amazon auto':'Seller-initiated'}</div>
     </td>
     <td style="max-width:130px">${r.reason?reasonPill(r.reason):'<span style="color:var(--text3)">--</span>'}</td>
@@ -2016,7 +2142,7 @@ function renderActive() {
     <td style="font-family:var(--mono);font-size:11px;color:var(--text2)">${r.fnsku||'--'}</td>
     <td>
       <div style="font-family:var(--mono);font-size:11px;color:var(--text2);cursor:pointer" onclick="copyText('${r.sku}')" title="Click to copy">${r.sku||'--'}</div>
-      ${r.sku ? `<div style="font-family:var(--mono);font-size:10px;color:#f05050;cursor:pointer;margin-top:2px;font-weight:600" onclick="copyText('${generateRetSku(r.sku)}')" title="Click to copy RET SKU">${generateRetSku(r.sku)}</div>` : ''}
+      ${retSkuCell(r)}
     </td>
     <td style="font-family:var(--mono);font-size:11px">${r.oid?`<a href="https://sellercentral.amazon.co.uk/recoveryui/removal-order/detail?sourceRemovalOrderId=${r.oid}" target="_blank" style="color:var(--blue);text-decoration:none">${r.oid} ↗</a>`:'--'}</td>
     <td>${(()=>{const c=cogVal(r);const fromSku=!(r.cog>0)&&c>0;return c>0?`<span style="font-weight:600;color:var(--amber)"${fromSku?' title="Auto-derived from SKU"':''}>${fmtMoney(c)}</span>`:`<span style="color:var(--text3)">--</span>`;})()}</td>
@@ -2303,10 +2429,28 @@ function buildReimbCard(r, today) {
     let sub = '';
     if (i===1 && mscAttempts.length>1) sub = `<span class="rc-pseg-sub">#${mscAttempts.length}</span>`;
     else if (i===2 && r.status==='mscdenied' && lastMsc?.next_date) sub = `<span class="rc-pseg-sub">↻${fmtDate(lastMsc.next_date)}</span>`;
-    const segStyle = cls==='active' ? `background:${col};color:#fff` : '';
+    // active colour comes from --rc-spine in CSS so the gradient/sheen can apply
+    const segStyle = cls==='active' ? `--rc-spine:${col}` : '';
     const timeTag = (cls==='active' && _daysInStatus!==null) ? `<span class="rc-pseg-time">${_daysInStatus}d</span>` : '';
-    return `<div class="rc-pseg ${cls}" style="${segStyle}"><span class="rc-pseg-num">${num}</span>${stepLabels[i]}${sub}${timeTag}</div>`;
+    const tip = cls==='done' ? 'Completed' : cls==='active' ? `Current step${_daysInStatus!==null?` — ${_daysInStatus} day${_daysInStatus===1?'':'s'} here`:''}`
+              : cls==='err' ? 'Problem at this step' : cls==='warn' ? 'Needs attention' : 'Not reached yet';
+    return `<div class="rc-step ${cls}" title="${stepLabels[i]} — ${tip}">
+      <span class="rc-step-dot">${num}</span>
+      <span class="rc-step-lbl">${stepLabels[i]}${sub}${timeTag}</span>
+    </div>`;
   }).join('');
+
+  // Animated progress rail that runs under the chevrons — fills to wherever this
+  // claim has actually got to, so the bar reads as forward movement, not decoration.
+  const _liveIdx = stepStates.findIndex(s=>['active','err','warn'].includes(s));
+  const _doneCnt = stepStates.filter(s=>s==='done').length;
+  const _atIdx = _liveIdx >= 0 ? _liveIdx : Math.max(0, _doneCnt - 1);
+  // track runs dot-centre → dot-centre, so the fill is a straight fraction of the gaps
+  const _pct = Math.round((_atIdx / (stepStates.length - 1)) * 100);
+  // The rail shows *how far along* the claim is, so it keeps one calm colour
+  // regardless of status — the chevrons already carry red/amber signalling.
+  const _complete = r.status==='reimbursed';
+  const pipeTrack = `<div class="rc-steps-track"><span class="rc-steps-fill${_complete?' done':''}" style="--p:${(_complete?100:_pct)/100}"></span></div>`;
 
   // ── 55/60-day Amazon clock timeline ──
   const tlBase = (typeof deadlineBase==='function') ? deadlineBase(r) : (r.checking_date||r.darr||r.dsub||null);
@@ -2492,8 +2636,9 @@ function buildReimbCard(r, today) {
       <div class="rc-tags">${reasonTag}<span style="position:relative;display:inline-block"><span class="rc-tag rc-statustag" style="background:${col}1f;color:${col};border:1px solid ${col}55" onclick="event.stopPropagation();toggleStatusPop('${r.id}')" title="Click to change status"><span class="rc-tag-dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>${sc.label}<span class="rc-pop-chev">▾</span></span>${reimbStatusPopover(r)}</span></div>
     </div>
     <div class="rc-progress">
-      <div class="rc-pipe">
-        ${stepDots}
+      <div class="rc-steps">
+        ${pipeTrack}
+        <div class="rc-steps-row">${stepDots}</div>
       </div>
     </div>
     ${timelineHtml}
@@ -2509,9 +2654,9 @@ function buildReimbCard(r, today) {
         <div class="rc-field-row"><span class="rc-field-name">Case ID</span><span class="rc-field-val"><input class="inl-input" type="text" value="${latestCase?.id||''}" placeholder="enter case ID" style="width:140px;font-size:11px;font-family:var(--mono)" onchange="saveCaseId('${r.id}', this.value)">${latestCase?.id ? `<a href="https://sellercentral.amazon.co.uk/cu/case-dashboard/view-case?ref=sc_cd_lobby_vc_v3&ie=UTF&caseID=${latestCase.id}" target="_blank" style="color:var(--blue);margin-left:6px;text-decoration:none;font-size:11px">Open ↗</a>` : ''}</span></div>
         <div class="rc-field-row"><span class="rc-field-name">Reimb ID</span><span class="rc-field-val" style="display:flex;align-items:center;gap:6px"><input class="inl-input" type="text" value="${r.reimbid||''}" placeholder="e.g. 8318367312" style="width:140px;font-size:11px;font-family:var(--mono)" onchange="upd('${r.id}','reimbid',this.value);renderReimb()">${r.reimbid ? `<a href="https://sellercentral.amazon.co.uk/reportcentral/REIMBURSEMENTS/0/%7B%22filters%22:[%22%22,%22%22,%22${r.reimbid}%22,%22%22],%22pageOffset%22:1,%22searchDays%22:365%7D" target="_blank" style="color:var(--green);text-decoration:none;font-size:11px;white-space:nowrap;font-weight:600">View ↗</a>` : ''}</span></div>
         <div class="rc-section-lbl" style="margin-top:10px">Evidence</div>
-        <div class="rc-field-row"><span class="rc-field-name">Discord Photos</span><span class="rc-field-val" style="display:flex;gap:8px;align-items:center"><input class="inl-input" type="text" value="${r.discord_photos_link||''}" placeholder="Paste link" style="width:100px;font-size:11px;font-family:var(--mono);flex:1" onchange="upd('${r.id}','discord_photos_link',this.value);renderReimb()" title="Right-click message in Discord → Copy Message Link → Paste here">${r.discord_photos_link?`<button onclick="openDiscordWithLink('${r.discord_photos_link}')" style="background:#5865f2;border:1px solid #5865f2;color:white;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">→ Discord</button>`:''}</span></div>
+        <div class="rc-field-row rc-row-wide"><span class="rc-field-name">Discord Photos</span><span class="rc-field-val" style="display:flex;gap:8px;align-items:center"><input class="inl-input" type="text" value="${r.discord_photos_link||''}" placeholder="Paste link" style="width:100px;font-size:11px;font-family:var(--mono);flex:1" onchange="upd('${r.id}','discord_photos_link',this.value);renderReimb()" title="Right-click message in Discord → Copy Message Link → Paste here">${r.discord_photos_link?`<button onclick="openDiscordWithLink('${r.discord_photos_link}')" style="background:#5865f2;border:1px solid #5865f2;color:white;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">→ Discord</button>`:''}</span></div>
         <div class="rc-field-row"><span class="rc-field-name" style="${r.status==='mscneedsdoc'?'color:var(--purple);font-weight:700':''}">Invoice</span><span class="rc-field-val" style="display:flex;gap:6px;align-items:center">${r.invoice_link?`<a href="${r.invoice_link}" target="_blank" style="color:var(--purple);font-size:11px;font-weight:600;text-decoration:none">Open ↗</a>`:`<span style="font-size:11px;color:${r.status==='mscneedsdoc'?'var(--red)':'var(--text3)'}">${r.status==='mscneedsdoc'?'⚠ Not linked':'--'}</span>`}<button onclick="openDetail('${r.id}')" style="background:none;border:1px solid var(--border2);color:var(--text3);border-radius:4px;padding:2px 7px;font-size:10px;cursor:pointer">Add ↗</button></span></div>
-        ${r.damage?`<div class="rc-field-row"><span class="rc-field-name">Notes</span><span class="rc-field-val" style="font-size:11px;color:var(--text2);text-align:right;max-width:200px">${r.damage}</span></div>`:''}
+        ${r.damage?`<div class="rc-field-row rc-row-wide"><span class="rc-field-name">Notes</span><span class="rc-field-val" style="font-size:11px;color:var(--text2);text-align:right;max-width:200px">${r.damage}</span></div>`:''}
       </div>
       <div class="rc-right">
         ${rightContent}
@@ -2667,13 +2812,21 @@ function moveHistToActive(id) {
 // HISTORY PAGE — rebuilt
 let HIST_FILTER  = 'month';     // period: all | month | lastmonth | 30 | 60 | custom (default = this month)
 let HIST_SORT    = 'newest';    // newest | oldest | plhigh | pllow
-let HIST_BASIS   = 'removal';   // which date drives period + grouping: removal | reimb
+let HIST_BASIS   = 'outcome';   // which date drives period + grouping: outcome | reimb | removal
 let HIST_GROUP   = 'outcome';   // outcome | month
 let HIST_OUTCOME = 'all';       // all | reimbursed | sentnew | sentused | other
 let HIST_QUALITY = 'all';       // all | below | above  (table sub-filter from insight cards)
 let HIST_REASON  = 'all';       // all | <reason label> (table sub-filter from insight cards)
+let HIST_MONTH   = '';          // 'YYYY-MM' when a specific month is picked from the dropdown
 
-function setHistFilter(f){ HIST_FILTER=f; HIST_QUALITY='all'; HIST_REASON='all'; renderHist(); }
+function setHistFilter(f){ HIST_FILTER=f; HIST_MONTH=''; HIST_QUALITY='all'; HIST_REASON='all'; renderHist(); }
+function setHistMonth(v){
+  HIST_MONTH = v || '';
+  if(HIST_MONTH){ HIST_FILTER='pickmonth'; }
+  else if(HIST_FILTER==='pickmonth'){ HIST_FILTER='month'; }
+  HIST_QUALITY='all'; HIST_REASON='all';
+  renderHist();
+}
 function setHistBasis(b){ HIST_BASIS=b; renderHist(); }
 function setHistGroup(g){ HIST_GROUP=g; renderHist(); }
 function setHistSort(mode){ HIST_SORT=mode; renderHist(); }
@@ -2684,7 +2837,27 @@ function setHistReason(rv){ HIST_REASON = (HIST_REASON===rv?'all':rv); HIST_QUAL
 function scrollToHistTable(){ setTimeout(()=>{ const b=document.getElementById('hist-body'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); }, 40); }
 function syncSeg(id, activeIdx){ const el=document.getElementById(id); if(!el) return; [...el.children].forEach((b,i)=>b.classList.toggle('on', i===activeIdx)); }
 
-function histBasisDate(r){ return HIST_BASIS==='reimb' ? (r.dreim||'') : (r.dsub||''); }
+// Date that drives the period filter + month grouping.
+//  outcome = when this removal was actually finished (reimbursed items use the
+//            reimbursement date; sent-back / N/A items use when they were closed).
+//            Without this, sent-back items only had a removal date — often a
+//            previous month — so they vanished from "this month" views.
+//  reimb   = strictly the reimbursement date (blank for anything never reimbursed)
+//  removal = the original removal date
+function histClosedDate(r){
+  const s = r.status_changed_at ? String(r.status_changed_at).slice(0,10) : '';
+  return s || r.checking_date || r.darr || '';
+}
+function histBasisDate(r){
+  if(HIST_BASIS==='reimb')   return r.dreim || '';
+  if(HIST_BASIS==='removal') return r.dsub || '';
+  // outcome
+  if(r.status==='reimbursed') return r.dreim || histClosedDate(r) || r.dsub || '';
+  return histClosedDate(r) || r.dsub || '';
+}
+function histBasisLabel(){
+  return HIST_BASIS==='reimb' ? 'reimbursed date' : HIST_BASIS==='removal' ? 'removal date' : 'outcome date';
+}
 function histOutcome(status){
   if(status==='reimbursed')       return {key:'reimbursed',       label:'Reimbursed',        color:'var(--green)'};
   if(status==='alreadyreimbursed')return {key:'alreadyreimbursed',label:'Already reimbursed', color:'var(--purple)'};
@@ -2694,12 +2867,12 @@ function histOutcome(status){
   return {key:'other', label: SL[status]||status, color:'var(--text3)'};
 }
 function histSectionMeta(key){
-  if(key==='reimbursed')        return {title:'Reimbursed',          color:'var(--green)'};
-  if(key==='alreadyreimbursed') return {title:'Already reimbursed',  color:'var(--purple)'};
-  if(key==='sentnew')           return {title:'Sent back as New',    color:'var(--cyan)'};
-  if(key==='sentused')          return {title:'Sent back as Used',   color:'var(--blue)'};
-  if(key==='na')                return {title:'N/A — not claimable', color:'var(--amber)'};
-  return {title:'Other outcomes', color:'var(--text3)'};
+  if(key==='reimbursed')        return {key, title:'Reimbursed',          color:'var(--green)'};
+  if(key==='alreadyreimbursed') return {key, title:'Already reimbursed',  color:'var(--purple)'};
+  if(key==='sentnew')           return {key, title:'Sent back as New',    color:'var(--cyan)'};
+  if(key==='sentused')          return {key, title:'Sent back as Used',   color:'var(--blue)'};
+  if(key==='na')                return {key, title:'N/A — not claimable', color:'var(--amber)'};
+  return {key:'other', title:'Other outcomes', color:'var(--text3)'};
 }
 function histUnitNote(r){
   if(r.unit_note) return r.unit_note;
@@ -2711,7 +2884,7 @@ function histIdCell(val){
   return val ? `<span class="h-mono copy" onclick="event.stopPropagation();copyText('${val}')" title="${val} — click to copy">${val}</span>`
              : `<span class="h-mono" style="color:var(--text3)">—</span>`;
 }
-function histRow(r, showOutcome){
+function histRow(r, showOutcome, showMoney){
   const o = histOutcome(r.status);
   const cog = cogVal(r);
   const isReimb = r.status==='reimbursed';
@@ -2721,48 +2894,63 @@ function histRow(r, showOutcome){
     : `<span class="h-num" style="color:${net>0?'var(--green)':net<0?'var(--red)':'var(--text3)'}">${net>=0?'+':'−'}${fmtMoney(Math.abs(net))}</span>`;
   const cogHtml = cog>0 ? `<span class="h-num">${fmtMoney(cog)}</span>` : `<span class="h-num" style="color:var(--text3);font-weight:500">—</span>`;
   const ramtHtml = Number(r.ramt)>0 ? `<span class="h-num" style="color:var(--green)">${fmtMoney(r.ramt)}</span>` : `<span class="h-num" style="color:var(--text3)">—</span>`;
+  // Second date column: reimbursement date when the section has money, otherwise
+  // the date the item was actually closed (sent back / marked N/A).
+  const d2 = showMoney ? r.dreim : histClosedDate(r);
   return `<tr class="h-row-${o.key}" style="cursor:pointer" onclick="openDetail('${r.id}')" title="Open details">
-    <td style="box-shadow:inset 3px 0 0 ${o.color}"><span class="h-dt${r.dsub?'':' none'}">${r.dsub?fmtDate(r.dsub):'—'}</span></td>
-    <td><span class="h-dt${r.dreim?'':' none'}">${r.dreim?fmtDate(r.dreim):'—'}</span></td>
-    <td><div class="h-name" title="${r.name}">${r.name}</div>${(()=>{const rp=r.reason?reasonPill(r.reason):'';const u=histUnitNote(r);const un=u?`<span class="rtag" style="background:var(--amber-bg);color:var(--amber);margin-left:4px">${u}</span>`:'';return (rp||un)?`<div style="margin-top:4px">${rp}${un}</div>`:'';})()}</td>
-    <td>${histIdCell(r.asin)}</td>
-    <td>${histIdCell(r.sku)}</td>
-    <td>${histIdCell(r.oid)}</td>
-    <td>${histIdCell(r.reimbid)}</td>
-    <td class="h-th-r">${cogHtml}</td>
-    <td class="h-th-r">${ramtHtml}</td>
-    <td class="h-th-r">${netHtml}</td>
+    <td class="c-dt" style="box-shadow:inset 3px 0 0 ${o.color}"><span class="h-dt${r.dsub?'':' none'}">${r.dsub?fmtDate(r.dsub):'—'}</span></td>
+    <td class="c-dt"><span class="h-dt${d2?'':' none'}">${d2?fmtDate(d2):'—'}</span></td>
+    <td class="c-prod"><div class="h-name">${r.name}</div>${(()=>{const rp=r.reason?reasonPill(r.reason):'';const u=histUnitNote(r);const un=u?`<span class="rtag" style="background:var(--amber-bg);color:var(--amber);margin-left:4px">${u}</span>`:'';return (rp||un)?`<div style="margin-top:4px">${rp}${un}</div>`:'';})()}</td>
+    <td class="c-id">${histIdCell(r.asin)}</td>
+    <td class="c-sku">${histIdCell(r.sku)}</td>
+    <td class="c-id">${histIdCell(r.oid)}</td>
+    ${showMoney?`<td class="c-id">${histIdCell(r.reimbid)}</td>`:''}
+    <td class="h-th-r c-num">${cogHtml}</td>
+    ${showMoney?`<td class="h-th-r c-num">${ramtHtml}</td><td class="h-th-r c-num">${netHtml}</td>`:''}
     ${showOutcome?`<td><span class="h-out" style="background:${o.color}22;color:${o.color}"><span class="dot" style="background:${o.color}"></span>${o.label}</span></td>`:''}
-    <td class="h-th-r"><div style="display:inline-flex;gap:5px">${isReimb?`<button class="h-restore" onclick="event.stopPropagation();moveHistToReimb('${r.id}')" title="Reopen in Reimbursements">↩ Reimb</button>`:''}<button class="h-restore" onclick="event.stopPropagation();moveHistToActive('${r.id}')" title="Reopen in Active">↩ Active</button></div></td>
+    <td class="h-th-r c-act"><div style="display:inline-flex;gap:5px">${isReimb?`<button class="h-restore" onclick="event.stopPropagation();moveHistToReimb('${r.id}')" title="Reopen in Reimbursements">↩ Reimb</button>`:''}<button class="h-restore" onclick="event.stopPropagation();moveHistToActive('${r.id}')" title="Reopen in Active">↩ Active</button></div></td>
   </tr>`;
 }
+// Sections that aren't about money start collapsed — they're reference, not the
+// thing Jack reads first. State persists while the page is open.
+let HIST_COLLAPSE = {sentnew:true, sentused:true};
+function toggleHistSection(key){
+  HIST_COLLAPSE[key] = !HIST_COLLAPSE[key];
+  renderHist();
+}
 function histSection(meta, rows, showOutcome){
+  const key = meta.key || meta.title;
+  const collapsed = !!HIST_COLLAPSE[key];
   const cog  = rows.reduce((s,r)=>s+cogVal(r),0);
   const ramt = rows.reduce((s,r)=>s+Number(r.ramt||0),0);
   const cogReimb = rows.filter(r=>r.status==='reimbursed').reduce((s,r)=>s+cogVal(r),0);
   const net = ramt - cogReimb;
   const hasReimb = rows.some(r=>r.status==='reimbursed');
+  // Money columns only make sense where something was actually paid — otherwise
+  // they were four columns of em-dashes.
+  const showMoney = hasReimb || rows.some(r=>Number(r.ramt)>0);
   const netCol = net>0?'var(--green)':net<0?'var(--red)':'var(--text3)';
   const totals = hasReimb
     ? `<span class="h-tot">COG<b style="color:var(--text)">${fmtMoney(cogReimb)}</b></span>
        <span class="h-tot">Reimbursed<b style="color:var(--green)">${fmtMoney(ramt)}</b></span>
        <span class="h-tot">Net<b style="color:${netCol}">${net>=0?'+':'−'}${fmtMoney(Math.abs(net))}</b></span>`
     : `<span class="h-tot">Units<b style="color:var(--text)">${rows.length}</b></span>
-       <span class="h-tot">COG value<b style="color:var(--text)">${fmtMoney(cog)}</b></span>`;
+       <span class="h-tot">Stock value<b style="color:var(--text)">${fmtMoney(cog)}</b></span>`;
   const head = `<tr>
-    <th>Removal date</th><th>Reimbursed date</th><th>Product</th>
-    <th>ASIN</th><th>SKU</th><th>Removal ID</th><th>Reimb ID</th>
-    <th class="h-th-r">COG</th><th class="h-th-r">Reimbursed</th><th class="h-th-r">Net P/L</th>
-    ${showOutcome?'<th>Outcome</th>':''}<th class="h-th-r">Reopen</th>
+    <th class="c-dt">Removal date</th><th class="c-dt">${showMoney?'Reimbursed date':'Closed'}</th><th class="c-prod">Product</th>
+    <th class="c-id">ASIN</th><th class="c-sku">SKU</th><th class="c-id">Removal ID</th>${showMoney?'<th class="c-id">Reimb ID</th>':''}
+    <th class="h-th-r c-num">COG</th>${showMoney?'<th class="h-th-r c-num">Reimbursed</th><th class="h-th-r c-num">Net P/L</th>':''}
+    ${showOutcome?'<th>Outcome</th>':''}<th class="h-th-r c-act">Reopen</th>
   </tr>`;
-  return `<div class="h-sect">
-    <div class="h-sect-hdr">
+  return `<div class="h-sect${collapsed?' collapsed':''}">
+    <div class="h-sect-hdr" onclick="toggleHistSection('${String(key).replace(/'/g,"\\'")}')" title="${collapsed?'Show':'Hide'} these rows">
       <span class="h-sect-bar" style="--sec:${meta.color}"></span>
+      <span class="h-sect-chev">›</span>
       <span class="h-sect-title">${meta.title}</span>
       <span class="h-sect-count">${rows.length}</span>
       <div class="h-sect-tot">${totals}</div>
     </div>
-    <div class="h-tscroll"><table class="h-table"><thead>${head}</thead><tbody>${rows.map(r=>histRow(r,showOutcome)).join('')}</tbody></table></div>
+    ${collapsed?'':`<div class="h-tscroll"><table class="h-table"><thead>${head}</thead><tbody>${rows.map(r=>histRow(r,showOutcome,showMoney)).join('')}</tbody></table></div>`}
   </div>`;
 }
 
@@ -2875,8 +3063,27 @@ function renderHist() {
   const customRange = document.getElementById('hist-custom-range');
   if(customRange) customRange.style.display = HIST_FILTER==='custom' ? 'flex' : 'none';
 
+  // Month picker — every month that actually has closed removals, newest first
+  const mp = document.getElementById('hist-month-pick');
+  if(mp){
+    const seen = {};
+    DB.filter(r=>HIST_STATUSES.includes(r.status)).forEach(r=>{
+      const d = histBasisDate(r); if(!d) return;
+      const key = String(d).slice(0,7);
+      seen[key] = (seen[key]||0) + 1;
+    });
+    const keys = Object.keys(seen).sort().reverse();
+    mp.innerHTML = `<option value="">Jump to month…</option>` + keys.map(k=>{
+      const [y,m] = k.split('-');
+      const label = new Date(+y, +m-1, 1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+      return `<option value="${k}"${HIST_MONTH===k?' selected':''}>${label} (${seen[k]})</option>`;
+    }).join('');
+    mp.value = HIST_MONTH || '';
+    mp.classList.toggle('on', !!HIST_MONTH);
+  }
+
   // Sync segmented controls
-  syncSeg('hist-basis-seg', HIST_BASIS==='removal'?0:1);
+  syncSeg('hist-basis-seg', HIST_BASIS==='removal'?1:0);
   syncSeg('hist-group-seg', HIST_GROUP==='outcome'?0:1);
   syncSeg('hist-sort-seg',  {newest:0,oldest:1,plhigh:2,pllow:3}[HIST_SORT] ?? 0);
 
@@ -2884,6 +3091,7 @@ function renderHist() {
     if(HIST_FILTER==='all') return true;
     if(!dateStr) return false;
     const d = new Date(dateStr+'T00:00:00'); if(isNaN(d)) return false;
+    if(HIST_FILTER==='pickmonth') return String(dateStr).slice(0,7)===HIST_MONTH;
     if(HIST_FILTER==='month')     return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
     if(HIST_FILTER==='lastmonth'){ const lm=new Date(now.getFullYear(),now.getMonth()-1,1); return d.getMonth()===lm.getMonth()&&d.getFullYear()===lm.getFullYear(); }
     if(HIST_FILTER==='30')        return (now-d)/86400000<=30;
@@ -2892,7 +3100,19 @@ function renderHist() {
     return true;
   };
 
-  const inPeriodSet = DB.filter(r=>HIST_STATUSES.includes(r.status)).filter(r=>inPeriod(histBasisDate(r)));
+  const allClosed = DB.filter(r=>HIST_STATUSES.includes(r.status));
+  const inPeriodSet = allClosed.filter(r=>inPeriod(histBasisDate(r)));
+  // Items with no date on the chosen basis can never match a period — surface that
+  // rather than letting them silently disappear (e.g. sent-back items have no
+  // reimbursement date, so "Reimbursed date" hides them entirely).
+  const undatedCount = HIST_FILTER==='all' ? 0 : allClosed.filter(r=>!histBasisDate(r)).length;
+  const warnEl = document.getElementById('hist-datewarn');
+  if(warnEl){
+    warnEl.innerHTML = undatedCount ? `<div class="h-datewarn">
+      <span>⚠</span><div><b>${undatedCount} item${undatedCount!==1?'s':''} hidden</b> — no ${histBasisLabel()} recorded, so they can't fall in any period.
+      ${HIST_BASIS==='reimb'?'Items sent back or marked N/A are never reimbursed — switch <b>Dates by</b> to <b>Outcome date</b> to include them.':'Switch <b>Dates by</b>, or use <b>All time</b>, to see them.'}</div>
+      <button onclick="setHistFilter('all')">Show all time</button></div>` : '';
+  }
 
   let items = inPeriodSet.filter(r=>{
     if(HIST_OUTCOME!=='all' && histOutcome(r.status).key!==HIST_OUTCOME) return false;
@@ -3177,7 +3397,11 @@ function openDetail(id) {
 
   // Next MSC submit date from last denied attempt
   const lastDeniedAttempt = (r.msc_attempts||[]).slice().reverse().find(a=>a.outcome==='denied'&&a.next_date);
-  const nextMscDate = r.reupdate || lastDeniedAttempt?.next_date || '';
+  // Only chase the next MSC submission while the claim is still open — once an item
+  // is reimbursed / sent back / closed there is nothing left to resubmit, but the
+  // date lingers in the MSC attempt history so the banner used to show regardless.
+  const stillOpen = !HIST_STATUSES.includes(r.status);
+  const nextMscDate = stillOpen ? (r.reupdate || lastDeniedAttempt?.next_date || '') : '';
   const nextMscDaysLeft = nextMscDate ? Math.ceil((new Date(nextMscDate)-new Date())/86400000) : null;
   const today = new Date().toISOString().split('T')[0];
   const nextMscOverdue = nextMscDate && nextMscDate < today;
@@ -3187,11 +3411,13 @@ function openDetail(id) {
       <div style="flex:1;min-width:0">
         <div class="modal-title" style="margin-bottom:2px;font-size:14px;line-height:1.3">${r.name}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
-          ${r.asin?`<span onclick="navigator.clipboard.writeText('${r.asin}')" style="font-family:var(--mono);font-size:11px;color:var(--text3);cursor:pointer;background:var(--bg4);padding:2px 7px;border-radius:4px;border:1px solid var(--border)" title="Click to copy">${r.asin}</span>`:''}
-          ${r.fnsku?`<span onclick="navigator.clipboard.writeText('${r.fnsku}')" style="font-family:var(--mono);font-size:11px;color:var(--text3);cursor:pointer;background:var(--bg4);padding:2px 7px;border-radius:4px;border:1px solid var(--border)" title="Click to copy">${r.fnsku}</span>`:''}
-          ${r.sku?`<span onclick="navigator.clipboard.writeText('${r.sku}')" style="font-family:var(--mono);font-size:11px;color:var(--blue);cursor:pointer;background:var(--bg4);padding:2px 7px;border-radius:4px;border:1px solid var(--border)" title="Click to copy SKU">${r.sku}</span>`:''}
-          ${retSku?`<span onclick="navigator.clipboard.writeText('${retSku}')" style="font-family:var(--mono);font-size:11px;color:var(--red);cursor:pointer;background:var(--bg4);padding:2px 7px;border-radius:4px;border:1px solid var(--border)" title="Click to copy RET SKU">RET: ${retSku}</span>`:''}
-          <span style="font-size:11px;color:var(--text3);background:var(--bg4);padding:2px 7px;border-radius:4px;border:1px solid var(--border)">${SL[r.status]||r.status}</span>
+          ${r.asin?`<span class="dm-chip" onclick="copyText('${r.asin}',this)" title="Click to copy ASIN">${r.asin}</span>`:''}
+          ${r.fnsku?`<span class="dm-chip" onclick="copyText('${r.fnsku}',this)" title="Click to copy FNSKU">${r.fnsku}</span>`:''}
+          ${r.sku?`<span class="dm-chip blue" onclick="copyText('${r.sku}',this)" title="Click to copy SKU">${r.sku}</span>`:''}
+          ${retSku?`<span class="dm-chip red" onclick="copyText('${retSku}',this)" title="Click to copy RET SKU">RET: ${retSku}</span>`:''}
+          ${r.oid?`<span class="dm-chip" onclick="copyText('${r.oid}',this)" title="Click to copy Removal ID">${r.oid}</span>`:''}
+          ${r.reimbid?`<span class="dm-chip green" onclick="copyText('${r.reimbid}',this)" title="Click to copy Reimbursement ID">${r.reimbid}</span>`:''}
+          <span class="dm-chip static">${SL[r.status]||r.status}</span>
         </div>
       </div>
       <button onclick="closeModal('detail-overlay');renderPage(CURRENT_PAGE)" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:22px;padding:0;line-height:1;flex-shrink:0" title="Close">×</button>
@@ -5420,20 +5646,21 @@ function generateRetSku(sku) {
   // Pattern: [Channel]_[BuyCost]_[DATE-4digits]_[SellPrice]_[Source]_[Qty]
   // RET SKU: [Channel]_[BuyCost]_[SellPrice]_[Source]_01_Ret
   
+  // Already a return SKU — nothing to generate
+  if (/_Ret(_|$)/i.test(sku)) return '';
+
   const parts = sku.split('_');
-  if (parts.length < 6) return ''; // Invalid format
-  
-  const channel = parts[0];
-  const buyCost = parts[1];
-  const dateSegment = parts[2]; // This is the 4-digit date we remove
-  const sellPrice = parts[3];
-  const source = parts[4];
-  
-  // Check if parts[2] is a 4-digit date (to confirm format)
-  if (!/^\d{4}$/.test(dateSegment)) return ''; // Not a valid date segment
-  
-  // Quantity segment is always zero-padded "01" to match the SKU convention (_01/_02/_03)
-  return `${channel}_${buyCost}_${sellPrice}_${source}_01_Ret`;
+  if (parts.length < 5) return ''; // Not enough segments to work with
+
+  // Date segment is normally DDMM (4 digits) but real SKUs also carry 5- and
+  // 6-digit variants (e.g. 23066, 080626). Accept 4–6 digits — it's dropped anyway.
+  if (!/^\d{4,6}$/.test(parts[2])) return ''; // 3rd segment isn't a date
+
+  // General rule: drop the date segment and the trailing quantity, keep everything
+  // else in order, then append the return quantity. This covers the standard
+  // 6-part SKU and the shorter 5-part variants that omit the sell price or source.
+  const kept = parts.slice(0, 2).concat(parts.slice(3, parts.length - 1));
+  return kept.join('_') + '_01_Ret';
 }
 
 // SEARCH & FILTER FUNCTIONS
