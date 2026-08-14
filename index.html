@@ -664,14 +664,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 
 
 /* Where we are up to — bigger, roomier, and it answers the question it asks */
-.wwa-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 28px 18px;border-bottom:1px solid var(--border)}
+.wwa-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:15px 28px 13px;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:12;background:var(--bg2)}
 .wwa-t{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .wwa-s{font-size:13px;color:var(--text3);margin-top:3px;max-width:720px;line-height:1.5}
 .wwa-foot{padding:16px 28px;border-top:1px solid var(--border);display:flex;justify-content:flex-end}
 
-.wwa-headline{padding:20px 28px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center}
-.wwa-hl{display:flex;flex-direction:column;gap:2px}
-.wwa-hl b{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.wwa-headline{padding:13px 28px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;
+  position:sticky;top:73px;z-index:11;background:var(--bg2)}
+/* headline figures as proper tiles rather than floating numbers */
+.wwa-hl{display:flex;flex-direction:column;gap:3px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:10px;padding:10px 16px;min-width:118px}
+.wwa-hl b{font-size:29px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
 .wwa-hl span{font-size:10.5px;color:var(--text3);font-weight:700;letter-spacing:.05em}
 .wwa-say{flex:1;min-width:300px;font-size:14px;color:var(--text);line-height:1.6;padding-left:28px;border-left:1px solid var(--border)}
 
@@ -687,7 +691,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 .wwa-seg{display:block;height:100%;transition:opacity .12s}
 .wwa-seg:hover{opacity:.75}
 .wwa-stages{display:grid;gap:5px;margin-bottom:14px}
-.wwa-srow{display:grid;grid-template-columns:9px 118px 34px 1fr 88px 96px;gap:11px;align-items:center;font-size:12.5px}
+.wwa-srow{display:grid;grid-template-columns:9px 118px 34px 1fr 88px 46px 96px;gap:11px;align-items:center;font-size:12.5px}
 .wwa-sdot{width:9px;height:9px;border-radius:50%}
 .wwa-sk{color:var(--text);font-weight:600}
 .wwa-sn{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
@@ -704,12 +708,184 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 .wwa-l{font-size:13px;color:var(--text2);line-height:1.6;padding:6px 0 6px 13px;border-left:2px solid var(--c,var(--border2));margin-bottom:6px}
 .wwa-l b{color:var(--c,var(--text));font-weight:800}
 
+/* Since last week — rebuilt from status_log, not from a stored snapshot */
+.wwa-week{padding:20px 28px;border-bottom:1px solid var(--border)}
+.wwa-wk-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));gap:0;
+  border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.wwa-wk{padding:11px 15px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:2px;min-width:0}
+.wwa-wk:last-child{border-right:none}
+.wwa-wk span{font-size:9.5px;color:var(--text3);font-weight:800;letter-spacing:.06em}
+/* the money pair (£2,324.17 → £3,036.84) clipped at narrow grid widths when this
+   was nowrap — let it fall onto a second line instead of being cut off */
+.wwa-wk b{font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25}
+.wwa-wk b i{font-style:normal;color:var(--text3);font-weight:600;margin:0 3px}
+.wwa-wk em{font-style:normal;font-size:10.5px;font-weight:700}
+.wwa-wk em.up{color:var(--c-amber)} .wwa-wk em.down{color:var(--c-green)} .wwa-wk em.flat{color:var(--text3);font-weight:600}
+/* money coming back */
+.wwa-due{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;
+  border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.wwa-dueb{padding:12px 15px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:2px;min-width:0}
+.wwa-dueb:last-child{border-right:none}
+.wwa-dueb>span:first-child{font-size:9.5px;color:var(--text3);font-weight:800;letter-spacing:.06em}
+.wwa-dueb b{font-size:20px;font-weight:800;letter-spacing:-.025em;color:var(--c);font-variant-numeric:tabular-nums}
+.wwa-dueb em{font-style:normal;font-size:10.5px;color:var(--text3);font-weight:600}
+.wwa-duebar{display:block;height:4px;border-radius:3px;background:var(--bg5);overflow:hidden;margin-top:6px}
+.wwa-duebar i{display:block;height:100%;border-radius:3px}
+.wwa-landed{border:1px solid var(--border);border-radius:9px;padding:13px 15px}
+.wwa-landed-h{font-size:9.5px;color:var(--text3);font-weight:800;letter-spacing:.06em;margin-bottom:11px}
+.wwa-landed-h b{font-size:13px;color:var(--c-green);margin-left:8px;letter-spacing:-.01em}
+.wwa-bars{display:flex;align-items:flex-end;gap:16px;height:78px}
+.wwa-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;min-width:0}
+.wwa-bar-v{width:100%;max-width:64px;border-radius:4px 4px 0 0;min-height:3px}
+.wwa-bar em{font-style:normal;font-size:11px;font-weight:800;color:var(--text2);font-variant-numeric:tabular-nums}
+.wwa-bar-k{font-size:9.5px;color:var(--text3);font-weight:600}
+.wwa-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.wwa-panel{border:1px solid var(--border);border-radius:9px;padding:13px 15px;min-width:0}
+.wwa-rsn{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin-top:14px;
+  border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.wwa-rsnb{padding:10px 14px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:3px;min-width:0}
+.wwa-rsnb:last-child{border-right:none}
+.wwa-rsnb>span:first-child{font-size:10.5px;font-weight:700;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wwa-rsnb b{font-size:15px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wwa-rsnb em{font-style:normal;font-size:9.5px;color:var(--text3);font-weight:600}
+/* Condensed read: tables, no charts. Jack: "get rid of the waffle ... don't need
+   no graphs or line charts — table showing how things have gone in and out is fine" */
+.wwa-sec{padding:16px 28px;border-bottom:1px solid var(--border)}
+.wwa-sech{font-size:13.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:9px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wwa-sech em{font-style:normal;font-size:11px;color:var(--text3);font-weight:600}
+.wwa-tbl{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.wwa-tbl col.n{width:88px}
+.w-move  td:first-child,.w-move  th:first-child{width:230px}
+.w-stage td:first-child,.w-stage th:first-child{width:210px}
+.w-due   td:first-child,.w-due   th:first-child{width:230px}
+.w-list  td:first-child,.w-list  th:first-child{width:230px}
+.wwa-tbl th:not(:first-child):not(:last-child),.wwa-tbl td:not(:first-child):not(:last-child){width:76px}
+.wwa-tbl .sp{width:auto}
+/* the chip sits under the step name on every row, so heights are identical
+   instead of some wrapping and some not */
+.wwa-tbl.w-own td:first-child,.wwa-tbl.w-own th:first-child{width:210px;white-space:nowrap}
+.wwa-tbl.w-own td:first-child .ct{display:block;width:fit-content;margin:5px 0 0 21px}
+.wwa-tbl.w-big td:first-child,.wwa-tbl.w-big th:first-child{width:300px}
+.wwa-tbl.w-hold td:first-child,.wwa-tbl.w-hold th:first-child{width:170px}
+.w-big td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uu{display:block;font-size:9.5px;font-weight:600;color:var(--text3);margin-top:1px}
+.ct.hp-good{outline:1px solid color-mix(in srgb, var(--c-green) 40%, transparent)}
+.ct.hp-watch,.ct.hp-ready{outline:1px solid color-mix(in srgb, var(--c-amber) 45%, transparent)}
+.ct.hp-jack{outline:1px solid color-mix(in srgb, var(--c-pink) 45%, transparent)}
+.wwa-tbl td.note{color:var(--text3);font-weight:500;padding-left:18px}
+.wwa-trbig td{padding-top:9px;padding-bottom:9px}
+.wwa-trbig td:first-child{font-weight:800}
+/* two classes so this beats the generic .wwa-tbl :not(:first-child) width rule */
+.wwa-tbl.w-own td:nth-child(2),.wwa-tbl.w-own th:nth-child(2){width:158px;white-space:nowrap}
+.stepn{display:inline-block;min-width:15px;margin-right:7px;font-size:9.5px;font-weight:800;color:var(--text3)}
+.ct{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  border-radius:20px;padding:2px 9px;font-family:var(--font)}
+.ct::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.ct-sarah{color:var(--c-cyan);background:color-mix(in srgb, var(--c-cyan) 15%, transparent)}
+.ct-amazon{color:var(--text2);background:var(--bg5)}
+.ct-jack{color:var(--c-pink);background:color-mix(in srgb, var(--c-pink) 17%, transparent)}
+.ct-nobody{color:var(--text3);background:var(--bg5)}
+/* --text3 on --bg5 measured 4.07:1 in light mode — just under the readable mark */
+body.light-mode .ct-amazon,body.light-mode .ct-nobody,body.light-mode .hp-ok{color:var(--text)}
+body.light-mode .ct-sarah{color:color-mix(in srgb, var(--c-cyan) 68%, #000)}
+body.light-mode .ct-jack{color:color-mix(in srgb, var(--c-pink) 72%, #000)}
+.wwa-trzero td{opacity:.42}
+.hp{display:inline-block;margin-left:6px;font-size:8.5px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;border-radius:20px;padding:2px 8px;vertical-align:1px;font-family:var(--font)}
+.hp-good{color:var(--c-green);background:color-mix(in srgb, var(--c-green) 15%, transparent)}
+.hp-ok{color:var(--text3);background:var(--bg5)}
+.hp-watch{color:var(--c-amber);background:color-mix(in srgb, var(--c-amber) 15%, transparent)}
+.hp-ready{color:var(--c-amber);background:color-mix(in srgb, var(--c-amber) 20%, transparent);
+  border:1px solid color-mix(in srgb, var(--c-amber) 45%, transparent)}
+.hp-jack{color:var(--c-pink);background:color-mix(in srgb, var(--c-pink) 17%, transparent)}
+.hp-bad{color:var(--red);background:color-mix(in srgb, var(--red) 15%, transparent)}
+body.light-mode .hp-good{color:color-mix(in srgb, var(--c-green) 72%, #000)}
+body.light-mode .hp-watch,body.light-mode .hp-ready{color:color-mix(in srgb, var(--c-amber) 66%, #000)}
+body.light-mode .hp-jack{color:color-mix(in srgb, var(--c-pink) 72%, #000)}
+body.light-mode .hp-ok{color:var(--text2)}
+.wwa-hl b .of{font-size:12px;font-weight:700;color:var(--text3);margin-left:6px;letter-spacing:0}
+.wwa-tbl th{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);
+  text-align:left;padding:0 10px 6px 0;border-bottom:1px solid var(--border)}
+.wwa-tbl td{padding:7px 10px 7px 0;border-bottom:1px solid var(--border);color:var(--text2)}
+.wwa-tbl tr:last-child td{border-bottom:none}
+.wwa-tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wwa-tbl .b{font-weight:800;font-size:14px;color:var(--text)}
+.wwa-tbl .dim{color:var(--text3)}
+.wwa-tbl .up{color:var(--c-amber);font-weight:800}
+.wwa-tbl .down{color:var(--c-green);font-weight:800}
+.wwa-tbl .flat{color:var(--text3)}
+.wwa-tbl td i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.wwa-tbl td:first-child{color:var(--text);font-weight:600}
+.wwa-trtot td{border-top:1px solid var(--border2);color:var(--text3)}
+.wwa-trnew td{color:var(--text3)}
+/* What Sarah has done — the shift log */
+.wwa-tbl.w-work td:first-child,.wwa-tbl.w-work th:first-child{width:250px}
+.sl-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.sl-row{display:grid;grid-template-columns:56px 1fr 90px;gap:14px;align-items:center;
+  padding:9px 15px;border-bottom:1px solid var(--border)}
+.sl-row:last-child{border-bottom:none}
+.sl-row:hover{background:var(--bg3)}
+.sl-time{font-size:11.5px;font-weight:800;color:var(--text3);font-variant-numeric:tabular-nums}
+.sl-main{min-width:0}
+.sl-name{font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.sl-chip{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800;letter-spacing:.03em;color:var(--c);
+  background:color-mix(in srgb, var(--c) 14%, transparent);
+  border:1px solid color-mix(in srgb, var(--c) 32%, transparent);border-radius:20px;padding:2px 9px}
+.sl-chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c)}
+.sl-edit{font-size:9.5px;font-weight:600;color:var(--text3);background:var(--bg5);
+  border:1px solid var(--border2);border-radius:20px;padding:2px 9px}
+.sl-val{text-align:right;font-size:12px;font-weight:800;color:var(--c-amber);font-variant-numeric:tabular-nums}
+/* the two Overview popup buttons — one shared style, never wrapping */
+.wwa-btn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font-family:var(--font);font-size:11px;font-weight:800;letter-spacing:.01em;cursor:pointer;
+  color:var(--wb,var(--c-cyan));background:color-mix(in srgb, var(--wb,var(--c-cyan)) 10%, transparent);
+  border:1px solid color-mix(in srgb, var(--wb,var(--c-cyan)) 40%, transparent);
+  border-radius:20px;padding:6px 14px;line-height:1;
+  transition:filter .12s,transform .1s,border-color .12s}
+.wwa-btn:hover{filter:brightness(1.2);transform:translateY(-1px);border-color:var(--wb,var(--c-cyan))}
+.wwa-btn:active{transform:translateY(0)}
+.wwa-btn i{width:7px;height:7px;border-radius:50%;background:var(--wb,var(--c-cyan));
+  box-shadow:0 0 7px color-mix(in srgb, var(--wb,var(--c-cyan)) 70%, transparent)}
+.au-editline{font-size:11px;font-weight:600;color:var(--text2)}
+
+/* shift summary on the Audit Log */
+#audit-shift{margin-bottom:16px}
+.sh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:14px 18px;border:1px solid var(--border);border-radius:10px 10px 0 0;border-bottom:none;background:var(--bg3)}
+.sh-head b{font-size:14px;font-weight:800;letter-spacing:-.01em;display:block}
+.sh-head span{font-size:11.5px;color:var(--text3);font-weight:600}
+.sh-tot{text-align:right;flex-shrink:0}
+.sh-tot b{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--c-cyan);line-height:1}
+.sh-tot span{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--text3)}
+.sh-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:0;
+  border:1px solid var(--border);border-radius:0 0 10px 10px;overflow:hidden}
+.sh-card{padding:12px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:2px;min-width:0}
+.sh-card:last-child{border-right:none}
+.sh-card b{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--c);line-height:1}
+.sh-card span{font-size:11px;color:var(--text2);font-weight:600;line-height:1.35}
+.sh-card em{font-style:normal;font-size:9.5px;color:var(--text3)}
+.sh-empty{padding:16px 18px;border:1px dashed var(--border2);border-radius:10px;font-size:12px;color:var(--text3)}
+.sh-note{margin-top:9px;font-size:11px;color:var(--text3);line-height:1.5;padding:8px 12px;
+  border-left:2px solid var(--border2)}
+.wwa-newin{margin-top:10px;font-size:11.5px;color:var(--text3);line-height:1.5;
+  padding:8px 12px;border-radius:7px;background:var(--bg3);border:1px dashed var(--border2)}
+.wwa-newin b{color:var(--text2);font-weight:800}
+.wwa-wkpick{display:inline-flex;gap:3px;margin-left:10px;vertical-align:2px}
+.wwa-wkpick button{background:var(--bg2);border:1px solid var(--border2);color:var(--text3);border-radius:5px;
+  padding:2px 8px;font-size:10px;font-weight:800;font-family:var(--font);cursor:pointer;transition:all .12s}
+.wwa-wkpick button:hover{color:var(--text);border-color:var(--text3)}
+.wwa-wkpick button.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.wwa-sdelta{text-align:right;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+.wwa-sdelta.up{color:var(--c-amber)} .wwa-sdelta.down{color:var(--c-green)} .wwa-sdelta.flat{color:var(--text3)}
+@media(max-width:900px){.wwa-wk{border-right:none;border-bottom:1px solid var(--border)}}
 .wwa-total{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;border-top:1px solid var(--border);background:var(--bg3)}
 .wwa-total>div{padding:14px 20px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:3px}
 .wwa-total>div:last-child{border-right:none}
 .wwa-total span{font-size:10.5px;color:var(--text3);font-weight:600;letter-spacing:.03em}
+.wwa-total .tsub{font-style:normal;font-size:10px;color:var(--text3);font-weight:600;margin-top:1px}
 .wwa-total b{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-@media(max-width:900px){.wwa-srow{grid-template-columns:9px 1fr 34px 78px;}.wwa-sbar,.wwa-sleft{display:none}}
+@media(max-width:900px){.wwa-srow{grid-template-columns:9px 1fr 34px 46px 78px;}.wwa-sbar,.wwa-sleft{display:none}}
 .rc-body{display:block;padding:0}
 .rc-sec{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:9px 16px;border-top:1px solid var(--border);align-items:start}
 .rc-sec:first-child{border-top:none}
@@ -766,6 +942,28 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
   background:color-mix(in srgb, var(--c-amber) 11%, transparent);
   border:1px solid color-mix(in srgb, var(--c-amber) 30%, transparent);border-radius:7px;padding:5px 9px}
 .rc-blocked b{color:var(--c-amber);font-weight:800}
+.msc-elig{font-size:11.5px;line-height:1.5;color:var(--text2);margin-bottom:9px;padding:8px 11px;border-radius:7px;
+  border:1px solid color-mix(in srgb, var(--ec, var(--border2)) 32%, transparent);
+  background:color-mix(in srgb, var(--ec, var(--border2)) 9%, transparent)}
+.msc-elig b{color:var(--ec, var(--text));font-weight:800}
+.msc-elig-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.msc-elig-lbl{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text3)}
+.msc-elig-in{background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:4px 8px;
+  color:var(--text);font-size:11px;font-family:var(--font);outline:none}
+.msc-elig-in:focus{border-color:var(--ec, var(--blue))}
+.msc-elig-txt{font-size:11.5px;line-height:1.5}
+.msc-elig-go,.am-msc-btn{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;
+  font-family:var(--font);font-weight:800;border-radius:7px;transition:filter .12s,transform .1s}
+.msc-elig-go{font-size:10.5px;padding:4px 10px;color:var(--c-amber);
+  background:color-mix(in srgb, var(--c-amber) 14%, transparent);
+  border:1px solid color-mix(in srgb, var(--c-amber) 40%, transparent)}
+.am-msc-btn{font-size:11.5px;padding:6px 13px;margin-left:12px;color:var(--c-amber);
+  background:color-mix(in srgb, var(--c-amber) 16%, transparent);
+  border:1px solid color-mix(in srgb, var(--c-amber) 50%, transparent);vertical-align:middle}
+.msc-elig-go:hover,.am-msc-btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.msc-chip{display:inline-block;margin-top:4px;font-size:9px;font-weight:800;letter-spacing:.03em;
+  color:var(--mc);background:color-mix(in srgb, var(--mc) 14%, transparent);
+  border:1px solid color-mix(in srgb, var(--mc) 34%, transparent);border-radius:4px;padding:1px 5px;white-space:nowrap}
 @media(max-width:900px){.rc-statusgrid>.rc-statusnext{padding-left:0;border-left:none}}
 /* Block layout: the readiness checklist and next-step note stack normally under the
    attempts. Making this a flex row turned every checklist item into a flex child and
@@ -809,8 +1007,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
   border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
 /* still with Amazon: a slow breath so you can see which one is live */
 .rc-lad-card.is-live::after{content:"";position:absolute;inset:-1px;border-radius:9px;pointer-events:none;
-  border:1px solid var(--oc);opacity:.5;animation:ladbreathe 2.6s ease-in-out infinite}
-@keyframes ladbreathe{0%,100%{opacity:.16}50%{opacity:.6}}
+  border:1px solid var(--oc);opacity:.5}
 /* Extra detail floats under the attempt instead of growing it, so moving along
    the row never pushes the rest of the claim card up and down. */
 .rc-lad-more{position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);z-index:6;
@@ -837,10 +1034,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
   gap:3px;padding:0 10px;min-width:92px;align-self:center}
 .rc-lad-gapline{position:relative;width:100%;min-width:44px;height:1px;
   background-image:repeating-linear-gradient(90deg,var(--border2) 0 4px,transparent 4px 10px);
-  background-size:10px 1px;animation:ladflow 1.5s linear infinite}
+  background-size:10px 1px}
 .rc-lad-gapline::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);
   border-left:4px solid var(--border2);border-top:3px solid transparent;border-bottom:3px solid transparent}
-@keyframes ladflow{from{background-position:0 0}to{background-position:10px 0}}
 .rc-lad-gaptxt{font-size:9.5px;font-weight:700;color:var(--text3);text-align:center;line-height:1.35;white-space:nowrap}
 .rc-lad-delta{font-size:9.5px;font-weight:800;letter-spacing:.01em;border-radius:4px;padding:1px 5px;
   white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -851,8 +1047,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
   background:color-mix(in srgb, var(--red) 12%, transparent);
   border:1px solid color-mix(in srgb, var(--red) 30%, transparent);border-radius:4px;padding:1px 6px}
 @media(prefers-reduced-motion:reduce){
-  .rc-lad-gapline{animation:none}
-  .rc-lad-card.is-live::after{animation:none;opacity:.45}
   .rc-lad-card{transition:none}
   .rc-lad-more{transition:none;transform:none}
   .rc-lad-card:hover,.rc-lad-card:focus-visible{transform:none}}
@@ -1724,6 +1918,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
           </select>
           <button class="btn btn-sm" onclick="renderAuditLog()" title="Refresh">↻ Refresh</button>
         </div>
+        <div id="audit-shift"></div>
         <div id="audit-summary" style="font-size:11px;color:var(--text2);font-weight:600;margin-bottom:12px"></div>
         <div id="audit-body"></div>
       </div>
@@ -1791,17 +1986,21 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
     <div class="field"><label>Quantity</label><input id="a-qord" type="number" value="1" min="1"></div>
     <div class="field"><label>COG &pound; per unit <span class="am-lbl-note">inc VAT</span></label>
       <input id="a-cog" type="number" step="0.01" placeholder="e.g. 29.99" title="Cost price per unit — claims are units × this">
+      <div class="am-hint">Required once you enter an MSC submitted date below</div>
     </div>
   </div>
 
-  <div class="am-sect am-sect-key"><span class="am-sect-n">3</span> Before you log it <span class="am-sect-note">these protect the claim</span></div>
+  <div class="am-sect am-sect-key"><span class="am-sect-n">3</span> Submit the MSC now
+    <a class="am-msc-btn" href="https://sellercentral.amazon.co.uk/inventory-reimbursement/cost-management" target="_blank" rel="noopener">Open MSC tool &#8599;</a>
+    <span class="am-sect-note">do it here, before it ships &mdash; a rejection starts a 30-day wait</span></div>
   <div class="am-grid am-grid-key">
-    <div class="field am-req"><label>MSC Checked Date</label>
-      <input id="a-dmsc_checked" type="date" title="When you checked MSC eligibility in Seller Central">
-      <div class="am-hint am-hint-warn">Check MSC before logging</div>
+    <div class="field am-req"><label>MSC submitted on</label>
+      <input id="a-msc_submitted" type="date" title="The date you submitted the cost to Amazon in the MSC tool" onchange="document.getElementById('a-cog').closest('.field').classList.toggle('am-req', !!this.value)">
+      <div class="am-hint am-hint-warn">Open the MSC tool, submit it, then put the date here</div>
     </div>
-    <div class="field am-req"><label>MSC Status</label>
-      <select id="a-msc_check_status"><option value="">Choose&hellip;</option><option value="eligible">Eligible</option><option value="ineligible">Ineligible</option><option value="review">Under review</option></select>
+    <div class="field am-req"><label>Could you submit it?</label>
+      <select id="a-msc_check_status"><option value="">Choose&hellip;</option><option value="eligible">Yes &mdash; submitted</option><option value="ineligible">No &mdash; Amazon says not eligible</option><option value="review">Not sure &mdash; under review</option></select>
+      <div class="am-hint">Some items Amazon will not accept a cost on at all</div>
     </div>
     <div class="field am-req"><label>Already reimbursed by Amazon?</label>
       <select id="a-already-reimb">
@@ -1916,7 +2115,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
     <div class="field"><label>Amount Approved £ <span style="color:var(--text3);font-size:10px">(if different from COG submitted)</span></label><input type="number" id="am-approved-amt" step="0.01" placeholder="Leave blank if full COG approved"></div>
   </div>
   <div class="field" style="margin-top:10px"><label>Notes</label>
-    <textarea id="am-note" placeholder="e.g. Denied — policy mismatch. Will reduce COG by 20% on resubmission." style="min-height:60px"></textarea>
+    <textarea id="am-note" placeholder="e.g. Denied — policy mismatch. Invoice attached, resubmitting at full value." style="min-height:60px"></textarea>
   </div>
   <div class="modal-foot">
     <button class="btn btn-primary" onclick="saveMscAttempt()">Save MSC Attempt</button>
@@ -1971,12 +2170,26 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 </div>
 
 <!-- WHERE WE ARE UP TO -->
+<div class="overlay h" id="shift-overlay" onclick="closeBg(event,'shift-overlay')">
+<div class="modal" style="max-width:1120px;padding:0">
+  <div class="wwa-head">
+    <div>
+      <div class="wwa-t">What Sarah has done</div>
+      <div class="wwa-s">Every action logged against a removal, newest first — not just the ones that produced money</div>
+    </div>
+    <button class="am-x" onclick="closeModal('shift-overlay')" title="Close">&times;</button>
+  </div>
+  <div id="shift-modal-body"></div>
+  <div class="wwa-foot"><button class="btn btn-primary" onclick="closeModal('shift-overlay')">Right, got it</button></div>
+</div>
+</div>
+
 <div class="overlay h" id="wwa-overlay" onclick="closeBg(event,'wwa-overlay')">
-<div class="modal" style="max-width:1340px;padding:0">
+<div class="modal" style="max-width:1120px;padding:0">
   <div class="wwa-head">
     <div>
       <div class="wwa-t">Where we are up to</div>
-      <div class="wwa-s">A straight read of every claim we have open, so the counts in the sidebar mean something</div>
+      <div class="wwa-s">Sarah runs the admin — this is where it has got to, what she moved this week, and what falls due next</div>
     </div>
     <button class="am-x" onclick="closeModal('wwa-overlay')" title="Close">&times;</button>
   </div>
@@ -2136,6 +2349,114 @@ const CHANGELOG = [
      pain:'The five claims sitting with Jack \u2014 \u00a3400.13 \u2014 all showed no MSC activity despite two or three logged attempts each. Anyone picking one up would have started the MSC process again from scratch.',
      d:'Once a claim was escalated, the progress bar reset its MSC step to untouched even when two or three attempts had been made and logged.',
      impact:'The 5 escalated claims now show the work already done on them, so nobody restarts an MSC that has already been through three rounds.'},
+    {t:'fix', title:'The \u201cdays to clear\u201d figures were made up',
+     pain:'Every forecast in the app was built on numbers nobody had measured \u2014 24 days to clear a not-started claim, 9 for an open case. If those are wrong, so is every total built on them, and the whole popup reads as authoritative while being guesswork.',
+     d:'The real time spent in each stage is now measured from the timestamped status history \u2014 337 recorded transitions. Where fewer than five claims have been through a stage the old estimate is kept rather than trusting a thin sample. Waiting to retry is also its own row now instead of being lumped in with Result in, because a 30-day wait is nothing like a claim with an answer sitting on it.',
+     impact:'The pipeline is much faster than the app was claiming: not started 24d \u2192 11d, MSC submitted 18d \u2192 9d, case open 9d \u2192 5d. Typical time to clear went from ~17 days to ~12, and that figure is now measured rather than invented.'},
+    {t:'change', title:'\u201cIs the process working?\u201d \u2014 what the last three months actually prove',
+     pain:'There was no way to tell whether any of this is working, or whether pushing a rejected claim again is worth the effort or just stubbornness.',
+     d:'Three measured readings from history: approval rate by attempt number, recovery rate month by month, and which removal reasons actually pay. Plus the typical time from logging a claim to the money landing.',
+     impact:'It settles the resubmission question with evidence \u2014 a first submission is approved 38% of the time and later attempts 51%, and \u00a34,324.81 of everything recovered came from claims that were rejected at least once. Recovery rate has gone 69% in June to 88% in July to 98% in August. Overstocked removals pay 1 time in 11, which is worth knowing before time goes into them.'},
+    {t:'change', title:'\u201cWhen does the money come back?\u201d \u2014 the board put on a calendar',
+     pain:'Knowing 75 claims are open does not tell you when any of it turns into money. The question that actually matters \u2014 how much is coming back and how soon \u2014 had no answer anywhere.',
+     d:'Every open claim is placed on the calendar by the stage it is at, and a claim inside a 30-day wait counts from the day that wait ends rather than today. That gives three buckets with money against each: within 7 days, 8 to 30 days, over a month, plus anything past the 60-day window shown separately as unrecoverable. Underneath it, what has actually landed each of the last four weeks \u2014 real reimbursements, not forecast \u2014 and whether the average claim is nearer to paying out than it was last week.',
+     impact:'Right now: \u00a3287.98 due back within a week across 11 claims, \u00a32,460.61 more inside a month, and the average claim is 3 days nearer to paying than it was 7 days ago. \u00a3319.56 landed this week against \u00a353.45 last.'},
+    {t:'fix', title:'Logging an MSC result left no trace \u2014 22 of yesterday\u2019s were invisible',
+     pain:'The biggest single chunk of a removals shift is reading MSC results off Amazon and recording them. The + MSC form saved the attempt but wrote nothing to the activity trail, and neither did the automatic status change that follows \u2014 so a day spent doing exactly that read as a day where almost nothing happened.',
+     d:'Saving an MSC result now writes a proper line: the status move where one happens, or an attempt line where the status was already right. The four reopen/restore buttons log too. And because every attempt already carries its own date, the ones logged before this fix are recovered retroactively \u2014 the shift view merges them in where the trail has nothing for that record.',
+     impact:'Yesterday went from 15 visible actions to 36 \u2014 the 22 MSC results Sarah logged were there all along. The audit page also now shows edits and attempts as their own entries instead of dressing them up as status moves.'},
+    {t:'fix', title:'A removal with minus one units was subtracting from every total',
+     pain:'One record stored a unit count of \u22121, so its value came off the board instead of adding to it. Every unit count, every cost-at-stake figure and every money total in the app was quietly out by that amount, and nothing looked wrong.',
+     d:'A unit count below one is always wrong, so it is now clamped to one wherever a value is worked out, and the units box on a claim will not accept anything less than one.',
+     impact:'Stock touched on the last shift went from \u00a31,038.79 to \u00a31,102.21 \u2014 the \u00a363 that record had been deducting. It is worth correcting the record itself; until then the app just refuses to count it as negative.'},
+    {t:'change', title:'A button that shows what has actually been done',
+     pain:'Asking "what has she been doing" had no answer short of reading the audit list line by line, and most of a removals shift produces no money the same day.',
+     d:'"What has Sarah done?" sits next to "Where are we up to?" on the Overview. It opens on the last 24 hours \u2014 switchable to 12h, 48h or 7 days \u2014 with actions logged, removals touched, stock worked, money that actually landed and the first and last time anything happened. Then what the work was, with a line on each saying why it counts as work, and every removal she touched with its times and what changed on it.',
+     impact:'Yesterday reads as 15 actions across 13 removals, \u00a31,102.21 of stock, 10:32 to 17:44 \u2014 of which 10 were Seller Support cases opened by hand. None of that produced money the same day, which is the point.'},
+    {t:'change', title:'You can now see what actually got done on a shift',
+     pain:'Most of a day on removals produces no money \u2014 it produces cases opened, results logged and evidence attached. From the outside a productive shift and an idle one looked identical, and there was no way to check without reading the whole audit list line by line.',
+     d:'The Audit Log opens with a summary of the last 24 hours: cases opened, MSC results logged, MSCs submitted, items checked in, claims closed and paid, escalations, and details filled in \u2014 with the number of removals touched, the stock value behind them and the first and last time anything was logged.',
+     impact:'For the shift just gone: 15 logged actions across 13 removals, \u00a31,038.79 of stock, 10:32 to 17:44 \u2014 10 cases opened with Amazon. That is a full day of work that produced no money yet by design, because a case has to be opened before Amazon pays anything.'},
+    {t:'fix', title:'Filling in a COG or pasting a link left no trace at all',
+     pain:'Only status changes were ever recorded. Everything else \u2014 entering costs, attaching Discord evidence, adding invoice links, logging reimbursement IDs \u2014 happened invisibly, so a shift spent on exactly the detail work the claims need looked like a shift where nothing happened.',
+     d:'Fourteen fields now write a dated line to the record\u2019s history when they change, showing what it was and what it became. They appear in the Audit Log alongside status changes and are counted separately in the shift summary. The trail is capped per record so it cannot grow without limit, and the week-on-week comparisons ignore these entries so they only ever read real status moves.',
+     impact:'From today the invisible half of the job is visible. Anything before today only has status changes, so older days will always look quieter than they actually were.'},
+    {t:'process', title:'Nothing can be marked reimbursed without the amount and the date',
+     pain:'44 records were closed as reimbursed with no date on them \u2014 \u00a32,169.89 that counts in the all-time total but is invisible to every week-by-week figure. \u201cRecovered this week\u201d and the time-to-money split are both computed off the ones that do have dates, so the app has been quietly understating what came back.',
+     d:'The Mark reimbursed form always stamped both; the status dropdown did not, which is where all 44 came from. Changing status straight to Reimbursed without an amount now stops and opens the proper form instead, and the date is stamped on the way through. Anything that does slip through and is under 30 days old goes to the very top of the action queue \u2014 above everything, including approved claims waiting on a case.',
+     impact:'It is fill it in or leave it at Reimbursement pending, which is the honest place for money that has not landed. The 44 historic ones are all older than 30 days and are deliberately left alone \u2014 they are not Sarah\u2019s to chase and the queue ignores them.'},
+    {t:'fix', title:'The app stuttered every few seconds \u2014 65 animations running non-stop',
+     pain:'A permanent stutter makes every page feel broken, and it was worst while reading the very popup meant to be a calm check on things.',
+     d:'The MSC ladder connectors had a flowing dashed line and the live attempt had a breathing outline. Both animated properties the browser has to repaint on the main thread, both ran forever \u2014 and because pages are hidden rather than destroyed, all 37 of them kept running even when you were on a different page. Both are now static; the dashed line and arrow are still there.',
+     impact:'Animated elements on screen at once went from 65 to 12, and the 12 left are the small alert dots that were always there. The stutter is gone.'},
+    {t:'change', title:'The popup cut back again \u2014 fewer rows, fewer columns, one section less',
+     pain:'It had grown to six sections and an eight-column table. Right idea, too much of it.',
+     d:'The step table lost the Units and Change columns (units now sit under the count where they differ) and merged the two "result is in, we need to act" states into one, since they are the same job. Steps with nothing in them are hidden rather than shown greyed. Whose court and how it reads are one chip instead of two. The "Where the money actually is" section has gone.',
+     impact:'Eight rows and five columns instead of ten and eight, and five sections instead of six.'},
+    {t:'change', title:'\u201cWho is holding things up\u201d \u2014 the clock split between us, Amazon and the waits',
+     pain:'When a claim takes longer there was no way to tell whether that is Sarah being slow, Amazon being slow, or a rule we cannot do anything about. Without that, a slower month looks like somebody\u2019s fault when usually it is not.',
+     d:'Every finished claim\u2019s history is walked and each gap banked against whoever owned the status it was sitting in. Days per claim, share of the clock, and early-on against lately for each of Sarah, Amazon and the enforced 30-day wait \u2014 with a verdict written out rather than left to interpretation.',
+     impact:'Across 101 finished claims: Sarah holds 17% of the clock at 1.5 days a claim and has got quicker, not slower (1.6 \u2192 1.4). Amazon is 40% and flat. The whole slowdown \u2014 6 days a claim to 11.3 \u2014 is rejections going into the 30-day wait, which went from 1 day a claim to 6.5.'},
+    {t:'change', title:'The key numbers stay on screen while you scroll the popup',
+     pain:'The five headline figures scrolled away immediately, so by the time you were reading the flow table you had lost what you were measuring it against.',
+     d:'The title bar and the number strip are pinned to the top of the popup. Both were tightened so they take less room while pinned.',
+     impact:'The numbers stay in view for the whole scroll.'},
+    {t:'fix', title:'\u201cRecoverable today\u201d was not money Amazon had agreed to',
+     pain:'It read as \u201cthis much is coming back\u201d when it was really \u201cthis much is attached to jobs on the list\u201d \u2014 including claims Amazon has never even seen. Two very different numbers under a label that promised the first one.',
+     d:'It was the value of everything actionable today: things to confirm, things needing a step, and cases to chase. It is now \u201cAmazon has agreed\u201d \u2014 approved, agreed-but-reduced, and already paid awaiting confirmation. Nothing else counts.',
+     impact:'\u00a31,182.09 became \u00a3316.92 across 14 claims. The smaller number is the one you can actually rely on.'},
+    {t:'change', title:'The popup now follows the route a removal actually travels',
+     pain:'Grouping by whose turn it is answered one question but lost the shape of the process \u2014 you could not see where a claim had got to, only who was holding it.',
+     d:'One table, ten numbered steps in real order: in transit \u2192 arrived \u2192 checked in \u2192 MSC with Amazon \u2192 rejected and in the wait \u2192 blocked on an invoice \u2192 agreed, open a case \u2192 case with Amazon \u2192 escalated \u2192 paid, confirm and close. Each step carries whose court it is in and how that reads, and empty steps stay visible and greyed so the flow is never broken. It now covers everything live, not just claims, so in-transit stock is on the same picture.',
+     impact:'The steps add up to the live total exactly, so nothing hides between them \u2014 and where a claim has got to and whether anyone needs to act are answered on the same line.'},
+    {t:'change', title:'Where we are up to \u2014 written for Jack reading it, not for the person doing the work',
+     pain:'It was written as a to-do list addressed to whoever opened it, which is wrong twice over: the admin is entirely Sarah\u2019s, and the person opening this is Jack. So a big pile at "ready to confirm" read as a problem when it is the opposite \u2014 it is Sarah\u2019s output.',
+     d:'Every row now says whose court the ball is in and, separately, how that reads: ready to confirm is GOOD, action needed should be KEPT LOW, not started and waiting on Amazon are NORMAL, a wait that has ended says ACT NOW, and anything with Jack says ON YOU. Counts show removal lines and units side by side, since 75 lines is 137 units. A "Due in the next 7 days" section replaced the old to-do list: MSC waits ending, results due, cases about to go quiet, MD deadlines, windows closing and money expected to land. Stock arriving is deliberately not in it \u2014 removals have no predictable arrival date, so any number there would be invented.',
+     impact:'The popup answers what it is actually asked: what the situation is, whether it is healthy, and what lands next week. The only line that is genuinely yours is the 5 escalations.'},
+    {t:'change', title:'Where we are up to \u2014 four tables, and the comparison put back',
+     pain:'It had grown into charts, bar graphs and paragraphs of commentary, and the one thing being asked of it \u2014 how does this compare to a week ago \u2014 had to be worked out by reading. A popup you have to read is a popup you stop opening.',
+     d:'No charts, no commentary. The board is grouped by who it is sitting with rather than by pipeline stage name \u2014 confirm the reimbursement, on us, not started, waiting on Amazon, locked in a 30-day wait, with Jack \u2014 because whose turn it is was the actual question, not what the paperwork stage is called. "What moved" takes the claims that were open on the comparison date and splits them by what happened: finished and paid, pushed forward, slid back, stuck on us, stuck on Amazon \u2014 with a share of the total against each. "Then and now" puts every stage side by side, the count then, the count now and the change, down to open claims and cost of goods on the board. The table columns are fixed so the numbers sit next to their labels instead of across a gap.',
+     impact:'The first table now says whose turn it is: 17 sitting on us, 13 with Amazon, 36 not started, 4 locked, 5 with Jack \u2014 each against where it was a week ago, with a plain line saying what exactly is needed. Then what moved, including money actually banked: \u00a3476.55 confirmed in the last 7 days against \u00a353.45 the week before, straight off the reimbursed records.'},
+    {t:'change', title:'\u201cDid last week\u2019s claims actually move?\u201d \u2014 new arrivals kept out of it',
+     pain:'Mixing new stock into the comparison made a good week look like a bad one. 45 claims becoming 75 reads as falling behind, when in fact 23 of the original 45 were cleared or pushed on and the other 30 were boxes that had only just landed. Judging the work by the size of the pile punishes a busy intake week.',
+     d:'The comparison now follows one group only: exactly the claims that were already open on the date you are comparing against. Finished and paid, pushed forward a stage, not budged, and slid back \u2014 with the money recovered from that group. Anything logged after that date is stated separately and explicitly does not count against it.',
+     impact:'It answers the actual question \u2014 is the pile being worked \u2014 rather than how much stock arrived. Last 7 days: 51% of the pile moved on, \u00a3313.60 recovered, and 7 of the 22 that did not budge are waiting on us rather than Amazon. Over 30 days it is 68%.'},
+    {t:'change', title:'\u201cWhere are we up to\u201d now shows the movement, not just the position',
+     pain:'A snapshot cannot tell you whether you are winning. 75 open claims is either fine or alarming depending entirely on whether it was 45 or 95 last week, and there was no way to know which.',
+     d:'Every status change has been written to the record\u2019s history with a timestamp since May \u2014 513 of them \u2014 so last week\u2019s board can be rebuilt exactly rather than estimated. The popup now opens with a Since last week band: open claims and COG then vs now, how many came in, how many finished, how many moved a stage, and how many have not budged. Each stage row carries its own change. The window switches between 7, 14 and 30 days.',
+     impact:'It works on the history already recorded, so the comparison was there the first time you opened it \u2014 nothing had to be collected for a week first. Right now: 45 \u2192 75 claims, 38 in against 8 finished, and 22 have not moved a stage in a week \u2014 7 of those are waiting on us, not Amazon.'},
+    {t:'fix', title:'The eligibility date and the MSC rejection date were the same field',
+     pain:'The rejection date is what the 30-day wait counts from. Anything that quietly moves it moves the date a claim comes back into the queue \u2014 or stops it coming back at all.',
+     d:'Both were stored in dmsc_checked. Logging a rejection overwrote whatever the intake form had put there, and editing it back as an "eligibility date" would have shifted the wait. The intake form no longer writes to it and there is no second place to edit it: dmsc_checked is the MSC rejection date and nothing else.',
+     impact:'The 30-day clock can now only be set from the one place that should set it \u2014 logging the rejection.'},
+    {t:'change', title:'Section 3 of Log new removal is just: submit the MSC',
+     pain:'It had grown into four fields asking about eligibility, an eligibility date, a submission date and reimbursement \u2014 which is not how MSC works. You open the tool, you submit the cost, and either it takes it or it does not.',
+     d:'It is now "Submit the MSC now" with an Open MSC tool button that goes straight to the Amazon cost management page, the date you submitted it, and whether Amazon took it. The submitted date is required unless Amazon will not accept a cost on that item.',
+     impact:'One trip to Amazon, done from a button on the form, and the claim is live from the day the removal is logged.'},
+    {t:'process', title:'Logging an MSC now means filling it in properly',
+     pain:'A half-logged attempt is worse than none. No amount means the claim shows no value on any page and never appears in what we are owed. No rejection date means the 30-day clock has nothing to count from, so that claim never comes back into the queue \u2014 it just goes quiet, and quiet claims are the ones that expire.',
+     d:'The + MSC form now refuses to save without the pieces that make the attempt mean something: the date submitted, the COG claimed, the rejection date on anything denied or not accepted, and the amount agreed on a reduced approval. Each one says why it is needed rather than just refusing. The Log-new-removal form does the same \u2014 an MSC submitted date requires a COG.',
+     impact:'Every logged attempt now carries a value and, where it was refused, a date the wait runs from. Nothing can be entered in a state where it quietly drops out of the process.'},
+    {t:'process', title:'The MSC now goes in when the removal is logged, not after check-in',
+     pain:'Waiting for the box to physically arrive before submitting threw away weeks. If Amazon rejects it a 30-day wait starts \u2014 starting that clock two weeks late means finishing two weeks late, and on a claim near the 60-day window it can mean not finishing at all.',
+     d:'The Log-new-removal form now takes an MSC submitted date and logs it as attempt 1 there and then. The claim runs on its own clock from that point, whether or not the stock has landed: Active rows carry an MSC chip (MSC in 3d / MSC result due (10d) / MSC wait 21d), and a result that is due on an item still in transit gets its own group in the action queue instead of being buried. Checking the box in is now a separate job from working the claim.',
+     impact:'Every day between logging a removal and it turning up is a day the claim can be moving. On a rejection, the 30-day wait is already running by the time the box arrives.'},
+    {t:'change', title:'The eligibility check can be filled in from the Details popup',
+     pain:'If it was skipped at intake, the only way to fix it was to go back to Seller Central and look the item up again \u2014 days or weeks later, for something somebody had already checked once.',
+     d:'The eligibility answer and its date are editable on the Details popup, above MSC Submissions. Record it once and it stays recorded.',
+     impact:'Nobody has to re-check an item that has already been checked.'},
+    {t:'change', title:'N/A and Other outcomes start collapsed in History',
+     pain:'Thirteen not-claimable rows opened by default above the sections that actually carry money.',
+     d:'"N/A \u2014 not claimable" and "Other outcomes" now start folded, like Sent back as New and Used already did. One click opens them.',
+     impact:'History opens on the money.'},
+    {t:'fix', title:'The MSC eligibility check was required, saved, then shown nowhere',
+     pain:'A brand new removal shows "No MSC submissions logged yet" straight after you were forced to fill in an MSC status \u2014 which reads like the app lost what you typed. Worse, one claim in the system had already been marked ineligible by Amazon and nothing anywhere said so, so it sat in the pipeline waiting to be worked.',
+     d:'They are two different things that were both called MSC Status. The one on the Log-new-removal form is the eligibility look-up \u2014 will Amazon entertain a claim on this item at all \u2014 done before the removal is logged. "MSC Submissions" in the Details popup is the claims you have actually put in, which on a new removal is correctly none. The intake fields are now called "MSC eligibility checked on" and "Is it MSC eligible?", and the answer is shown on the Details popup above the submissions. An item marked ineligible now says so as its next step: escalate or write it off, do not submit.',
+     impact:'Nothing was ever lost \u2014 but a required field that then vanishes reads as a bug, and an ineligible claim quietly sitting in the queue is wasted VA time.'},
+    {t:'fix', title:'Two places were still telling us to knock 20% off',
+     pain:'The whole point of removing the 20% nudge was that we stopped talking ourselves down. Leaving the instruction in the note box and the submissions header meant it was still being read as house policy.',
+     d:'The suggestion was pulled out of the logic in v0.8, but two pieces of text survived: the placeholder in the MSC note box ("Will reduce COG by 20% on resubmission") and the MSC Submissions helper line ("COG reduced ~20% on resubmission"). Both now say the figure is your call.',
+     impact:'There is no longer anywhere in the app that suggests resubmitting for less.'},
     {t:'fix', title:'34 claims were shown as having no Discord evidence when they did',
      pain:'\u201cDiscord evidence \u2717\u201d on a claim that has a perfectly good link on it sends the VA back to Discord to find something already there. It also held claims out of \u201cready to submit\u201d that were ready.',
      d:'The check only accepted links on discord.com. Most saved links use discordapp.com \u2014 Discord\u2019s older domain, which its own app still hands out \u2014 so they were read as no link at all. It now accepts discord.com, discordapp.com and the canary/ptb builds.',
@@ -2623,6 +2944,7 @@ const SETTINGS_DEFAULTS = {
   hardDeadlineDays: 60,       // Amazon's hard 60-day claim cutoff
   mscWaitDays: 30,            // required wait between MSC resubmissions
   reimbVerifyDays: 5,
+  compareDays: 7,          // the window "Since last week" compares against
   caseOpenMaxDays: 5,        // Amazon cases go stale fast — chase at 5 days of silence
   caseSnoozeDays: 3,         // how long the "give it a few more days" button defers a chase
   escalatedMaxDays: 14,   // how long something may sit with Jack before it's overdue
@@ -2798,13 +3120,44 @@ function syncViews() {
     try { renderPage(CURRENT_PAGE); } catch(e) {}
   }, 140);
 }
+// Fields worth a line in the activity trail. Entering a COG or pasting an
+// evidence link is real work that used to leave no trace anywhere, so a shift
+// spent doing it looked like a shift where nothing happened.
+const TRACKED_EDITS = {
+  cog:'COG', ramt:'reimbursed amount', reimbid:'reimbursement ID', qord:'units',
+  discord_photos_link:'Discord evidence', invoice_link:'supplier invoice',
+  reupdate:'next MSC date', dmsc_checked:'MSC rejection date',
+  msc_check_status:'MSC eligibility', damage:'damage note', unit_note:'unit note',
+  mscnotes:'notes', lpn:'LPN', checking_date:'check-in date',
+};
+const MAX_LOG = 60;   // keep the trail useful without letting it grow forever
+function logActivity(r, text) {
+  if (!r) return null;
+  if (!Array.isArray(r.status_log)) r.status_log = [];
+  r.status_log.push(`${new Date().toISOString()} | edit \u00b7 ${text}`);
+  if (r.status_log.length > MAX_LOG) r.status_log = r.status_log.slice(-MAX_LOG);
+  return r.status_log;
+}
+function shortVal(v) {
+  const t = String(v == null ? '' : v).trim();
+  if (!t) return 'blank';
+  if (/^https?:/i.test(t)) return 'link';
+  return t.length > 24 ? t.slice(0,24)+'\u2026' : t;
+}
+
 function upd(id, key, val) {
   const r = DB.find(x=>x.id===id);
   if (r) {
+    const before = r[key];
     r[key] = val;
+    const payload = { [key]: val };
+    if (TRACKED_EDITS[key] && String(before ?? '') !== String(val ?? '')) {
+      const log = logActivity(r, `${TRACKED_EDITS[key]} ${shortVal(before)} \u2192 ${shortVal(val)}`);
+      if (log) payload.status_log = log;
+    }
     // Save to Supabase async
     if (SUPABASE_READY && window.sbClient) {
-      updateInSupabase(id, { [key]: val });
+      updateInSupabase(id, payload);
     }
     syncViews();   // keep every other view in step with this edit
   }
@@ -2969,8 +3322,28 @@ function renderActive() {
   const lpn4 = lpn => { if(!lpn) return '<em style="color:var(--text3);font-size:11px">--</em>'; const m=lpn.match(/\d+/g); if(!m) return lpn; const digits=m.join(''); return `<span title="${lpn}" style="cursor:help;font-family:var(--mono);font-size:11px">${digits.slice(-4)}</span>`; };
   const statusBadge = r => {
     const s = STATUS_LIST.find(x=>x.v===r.status);
-    return `<span class="sbadge sb-${r.status}">${s?.l||r.status}</span>`;
+    return `<span class="sbadge sb-${r.status}">${s?.l||r.status}</span>${mscChip(r)}`;
   };
+  // The claim runs on its own clock now that the MSC goes in before the box
+  // arrives, so the Active row has to show both.
+  function mscChip(r) {
+    const att = r.msc_attempts || [];
+    if (!att.length) return '';
+    const last = att[att.length-1];
+    const w = mscWaitState(r);
+    let txt, col;
+    if (w && !w.ready)       { txt = `MSC wait ${w.daysLeft}d`;  col = 'var(--c-blue)'; }
+    else if (w && w.ready)   { txt = `MSC #${w.nextNo} due`;     col = 'var(--c-amber)'; }
+    else if (last.outcome==='approved')          { txt = 'MSC approved'; col = 'var(--c-green)'; }
+    else if (last.outcome==='approved-reduced')  { txt = 'MSC reduced';  col = 'var(--c-amber)'; }
+    else if (last.outcome==='review'||last.outcome==='pending') {
+      const d = daysApart(last.date, new Date().toISOString().slice(0,10));
+      const late = d !== null && d >= (SETTINGS.mscResultDays||5);
+      txt = late ? `MSC result due (${d}d)` : `MSC in${d!==null?` ${d}d`:''}`;
+      col = late ? 'var(--c-amber)' : 'var(--c-cyan)';
+    } else { txt = `MSC \u00d7${att.length}`; col = 'var(--text3)'; }
+    return `<span class="msc-chip" title="Attempt ${att.length}${last.date?' submitted '+fmtDate(last.date):''} \u2014 the claim clock runs whether or not the box has landed" style="--mc:${col}">${txt}</span>`;
+  }
   document.getElementById('tbl-body').innerHTML = rows.length ? rows.map(r=>{
     const daysOld = Math.ceil((new Date() - new Date(r.dsub||'2099-01-01'))/86400000);
     const isOld = daysOld > 60;
@@ -3004,6 +3377,7 @@ function renderActive() {
           ${STATUS_LIST.filter(s=>ACTIVE_STATUSES.includes(s.v)||s.v===r.status).map(s=>`<option value="${s.v}"${r.status===s.v?' selected':''}>${s.l}</option>`).join('')}
         </select>
       </div>
+      ${mscChip(r)}
     </td>
     <td>${reimbCell(r)}</td>
     <td>${deadlineCell(r)}</td>
@@ -3352,7 +3726,7 @@ function reimbPanelExtras(r, col) {
         ${row(okCase,'Case ID added','optional early')}
       </div></div>`;
   }
-  const atRisk = cogVal(r) * (r.qord||1);
+  const atRisk = cogVal(r) * qtyOf(r);
   const riskLine = atRisk>0 ? `<div class="rc-risk"><span>COG at risk</span><b>${fmtMoney(atRisk)}</b></div>` : '';
   // A quiet case can be held back from the card as well as from the action list.
   const _snz = caseSnoozedUntil(r);
@@ -3694,7 +4068,7 @@ function buildReimbCard(r, today) {
           <a href="https://sellercentral.amazon.co.uk/inventory-reimbursement/cost-management" target="_blank" style="font-size:9.5px;font-weight:700;color:var(--amber);background:var(--amber-bg);border:1px solid color-mix(in srgb, var(--amber) 27%, transparent);border-radius:4px;padding:1px 7px;text-decoration:none;margin-left:4px;transition:all .12s" onmouseover="this.style.borderColor='var(--amber)'" onmouseout="this.style.borderColor='color-mix(in srgb, var(--amber) 27%, transparent)'">MSC ↗</a>
         </div>
       </div>
-      <div class="rc-tags">${(r.qord||1)>1?`<span class="rc-tag" style="background:var(--cyan-bg);color:var(--cyan);border:1px solid var(--cyan-dim)" title="This claim covers ${r.qord} units">×${r.qord} units</span>`:''}${reasonTag}<span style="position:relative;display:inline-block"><span class="rc-tag rc-statustag" style="background:${withAlpha(col,'1f')};color:${col};border:1px solid ${withAlpha(col,'55')}" onclick="event.stopPropagation();toggleStatusPop('${r.id}')" title="Click to change status"><span class="rc-tag-dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>${sc.label}<span class="rc-pop-chev">▾</span></span>${reimbStatusPopover(r)}</span></div>
+      <div class="rc-tags">${qtyOf(r)>1?`<span class="rc-tag" style="background:var(--cyan-bg);color:var(--cyan);border:1px solid var(--cyan-dim)" title="This claim covers ${r.qord} units">×${r.qord} units</span>`:''}${reasonTag}<span style="position:relative;display:inline-block"><span class="rc-tag rc-statustag" style="background:${withAlpha(col,'1f')};color:${col};border:1px solid ${withAlpha(col,'55')}" onclick="event.stopPropagation();toggleStatusPop('${r.id}')" title="Click to change status"><span class="rc-tag-dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>${sc.label}<span class="rc-pop-chev">▾</span></span>${reimbStatusPopover(r)}</span></div>
     </div>
     <div class="rc-topbars">
       <div class="rc-progress">
@@ -3732,7 +4106,7 @@ function buildReimbCard(r, today) {
         <div class="rc-sec-main">
           <label class="rc-f"><span class="rc-f-l">Units claiming</span>
             <span class="rc-f-v"><span style="color:${rcUnits>1?'var(--cyan)':'var(--text2)'};font-weight:700">${rcUnits}</span>
-              <input class="inl-input rc-f-in" type="number" min="1" step="1" value="${rcUnits}" title="How many units this claim covers" onchange="upd('${r.id}','qord',+this.value);flashSaved(this);renderReimb()"></span></label>
+              <input class="inl-input rc-f-in" type="number" min="1" step="1" value="${rcUnits}" title="How many units this claim covers" onchange="upd('${r.id}','qord',Math.max(1,Math.round(+this.value)||1));this.value=qtyOf(DB.find(x=>x.id==='${r.id}'));flashSaved(this);renderReimb()"></span></label>
           <label class="rc-f"><span class="rc-f-l">Cost of goods${rcUnits>1?' · per unit':''}</span>
             <span class="rc-f-v">${cogDisplay}
               <input class="inl-input rc-f-in" type="number" step="0.01" value="${cog||''}" placeholder="0.00" onchange="upd('${r.id}','cog',+this.value);flashSaved(this);renderReimb()"></span></label>
@@ -3876,10 +4250,13 @@ function moveRimbBack() {
   const id = document.getElementById('markreimb-rid').value;
   const r = DB.find(x=>x.id===id);
   if(!r) return;
+  if (!r.status_log) r.status_log = [];
+  r.status_log.push(`${new Date().toISOString()} | ${r.status} \u2192 arrived (put back to Active)`);
+  r.status_changed_at = new Date().toISOString();
   r.status = 'arrived';
   
   if (SUPABASE_READY && window.sbClient) {
-    updateInSupabase(id, { status: 'arrived' });
+    updateInSupabase(id, { status: 'arrived', status_changed_at: r.status_changed_at, status_log: r.status_log });
   }
   
   closeModal('markreimb-overlay');
@@ -3891,12 +4268,15 @@ function moveRimbBack() {
 function moveReimbToActive(id) {
   const r = DB.find(x=>x.id===id);
   if(!r) return;
+  if (!r.status_log) r.status_log = [];
+  r.status_log.push(`${new Date().toISOString()} | ${r.status} \u2192 transit (moved back to in transit)`);
+  r.status_changed_at = new Date().toISOString();
   r.status = 'transit';
   r.checking_date = '';
   r.darr = '';
 
   if (SUPABASE_READY && window.sbClient) {
-    updateInSupabase(id, { status: 'transit', checking_date: null, darr: null });
+    updateInSupabase(id, { status: 'transit', checking_date: null, darr: null, status_changed_at: r.status_changed_at, status_log: r.status_log });
   }
 
   renderReimb();
@@ -3907,10 +4287,13 @@ function moveReimbToActive(id) {
 function moveHistToReimb(id) {
   const r = DB.find(x=>x.id===id);
   if(!r) return;
+  if (!r.status_log) r.status_log = [];
+  r.status_log.push(`${new Date().toISOString()} | ${r.status} \u2192 checkdiscord (reopened from History)`);
+  r.status_changed_at = new Date().toISOString();
   r.status = 'checkdiscord';
   
   if (SUPABASE_READY && window.sbClient) {
-    updateInSupabase(id, { status: 'checkdiscord' });
+    updateInSupabase(id, { status: 'checkdiscord', status_changed_at: r.status_changed_at, status_log: r.status_log });
   }
   
   renderHist();
@@ -3921,10 +4304,13 @@ function moveHistToReimb(id) {
 function moveHistToActive(id) {
   const r = DB.find(x=>x.id===id);
   if(!r) return;
+  if (!r.status_log) r.status_log = [];
+  r.status_log.push(`${new Date().toISOString()} | ${r.status} \u2192 arrived (reopened from History to Active)`);
+  r.status_changed_at = new Date().toISOString();
   r.status = 'arrived';
   
   if (SUPABASE_READY && window.sbClient) {
-    updateInSupabase(id, { status: 'arrived' });
+    updateInSupabase(id, { status: 'arrived', status_changed_at: r.status_changed_at, status_log: r.status_log });
   }
   
   renderHist();
@@ -4074,7 +4460,7 @@ function histRow(r, showOutcome, showMoney){
 }
 // Sections that aren't about money start collapsed — they're reference, not the
 // thing Jack reads first. State persists while the page is open.
-let HIST_COLLAPSE = {sentnew:true, sentused:true};
+let HIST_COLLAPSE = {sentnew:true, sentused:true, na:true, other:true};
 function toggleHistSection(key){
   HIST_COLLAPSE[key] = !HIST_COLLAPSE[key];
   renderHist();
@@ -4379,6 +4765,15 @@ function renderHist() {
 function changeStatus(id, val, page) {
   const r = DB.find(x=>x.id===id);
   if (r) {
+    // Reimbursed means the money is in and we know when. Without an amount there
+    // is nothing to record, so send it through the proper form instead of taking
+    // a status change that would land as a blank in the books.
+    if (val === 'reimbursed' && !(Number(r.ramt) > 0)) {
+      alert('Before this can be marked reimbursed it needs the amount Amazon paid and the date it landed.\n\nIf the money has not arrived yet, leave it at "Reimbursement pending" — waiting to confirm is the correct place for it.');
+      markReimbursed(id);
+      return;
+    }
+    if (val === 'reimbursed' && !r.dreim) r.dreim = new Date().toISOString().split('T')[0];
     const timestamp = new Date().toISOString();
     const oldStatus = r.status;
     const logEntry = `${timestamp} | ${oldStatus} → ${val}`;
@@ -4392,6 +4787,7 @@ function changeStatus(id, val, page) {
       status_log: r.status_log,
       status_changed_at: timestamp
     };
+    if (val === 'reimbursed' && r.dreim) updates.dreim = r.dreim;
 
     // Clear reupdate when status moves past MSC denial stage
     // — no point showing overdue reupdate if MSC approved / case open / reimb pending
@@ -4444,6 +4840,13 @@ function claimSteps(r) {
 
   const wait = () => { out.waiting = true; return out; };
 
+  // Amazon said no at the eligibility check, so a submission will not be accepted.
+  if (r.msc_check_status === 'ineligible' && !HIST_STATUSES.includes(r.status)) {
+    S.push({t:'Amazon will not accept a cost on this item, so an MSC submission is not possible.'});
+    S.push({t:'Escalate it to Jack or write it off \u2014 do not spend time submitting.'});
+    return wait();
+  }
+
   // An overdue re-update outranks whatever the status says.
   if (r.reupdate && r.reupdate < today && !HIST_STATUSES.includes(r.status)) {
     S.push({t:`Decide the figure for attempt #${nextNo}.${prev?` Attempt ${att.length} went in at ${prev} — the new one is your call, not the app's.`:''}`});
@@ -4453,9 +4856,30 @@ function claimSteps(r) {
   }
 
   switch (r.status) {
-    case 'transit':
-      S.push({t:'Nothing to do yet — the box has not landed. Check it in on the Active page when it arrives.'});
-      return wait();
+    case 'transit': {
+      // The box being in transit does not mean the claim is idle — the MSC may
+      // already be in with Amazon and running its own clock.
+      const sub = last && (last.outcome==='review'||last.outcome==='pending') ? last : null;
+      if (sub) {
+        const d = daysApart(sub.date, today);
+        if (d !== null && d >= sla) {
+          S.push({t:`The MSC has been with Amazon ${d} days and they answer within ${sla}. Open the MSC tool and read the result.`, go:{l:'MSC tool \u2197', h:SC_MSC}});
+          S.push({t:'Log it here. If it is rejected the 30-day wait starts straight away, whether or not the box has landed.', go:{l:'+ MSC', c:`openAddMsc('${r.id}')`}});
+        } else {
+          S.push({t:`MSC submitted${sub.date?` on ${fmtDate(sub.date)}`:''} and with Amazon. Nothing to do on the claim${d!==null?` for ${sla-d} more day${sla-d!==1?'s':''}`:''}.`});
+          S.push({t:'Check the box in on the Active page when it lands.'});
+          wait();
+        }
+      } else if (!att.length) {
+        S.push({t:'Submit the MSC now \u2014 do not wait for the box to arrive. Any rejection starts a 30-day wait, so the earlier it goes in the earlier that is over.', go:{l:'MSC tool \u2197', h:SC_MSC}});
+        S.push({t:'Log the submission here.', go:{l:'+ MSC', c:`openAddMsc('${r.id}')`}});
+        S.push({t:'Check the box in on the Active page when it lands.'});
+      } else {
+        S.push({t:'Check the box in on the Active page when it lands \u2014 the MSC side is up to date.'});
+        wait();
+      }
+      break;
+    }
 
     case 'arrived':
       S.push({t:'Open the Active page and press Check in on this row.'});
@@ -4492,7 +4916,7 @@ function claimSteps(r) {
       break;
 
     case 'mscreduced':
-      S.push({t:`Amazon agreed less than we claimed${cog&&r.ramt?` — ${fmtMoney(cog*(r.qord||1)-r.ramt)} short`:''}. Generate the case wording.`, go:{l:'Case msg', c:`openCaseGenModal('${r.id}')`}});
+      S.push({t:`Amazon agreed less than we claimed${cog&&r.ramt?` — ${fmtMoney(cog*qtyOf(r)-r.ramt)} short`:''}. Generate the case wording.`, go:{l:'Case msg', c:`openCaseGenModal('${r.id}')`}});
       S.push({t:'Open a Seller Support case with it and put the shortfall to them.', go:{l:'Seller Support ↗', h:'https://sellercentral.amazon.co.uk/cu/contact-us'}});
       S.push({t:'Log the case ID here.', go:{l:'+ Case', c:`openAddCase('${r.id}')`}});
       break;
@@ -4834,7 +5258,8 @@ function openDetail(id) {
 
     <div class="sep"></div>
     <div class="modal-sub" style="color:var(--amber)">MSC Submissions</div>
-    <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Each MSC submission tracked separately. 30-day wait between attempts. COG reduced ~20% on resubmission.</div>
+    ${mscEligibilityLine(r)}
+    <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Every submission is kept, never overwritten. Amazon enforces a ${SETTINGS.mscWaitDays||30}-day wait between attempts. The figure you resubmit at is your call.</div>
     <div id="dm-msc-${r.id}"></div>
     <button class="btn btn-sm" style="margin-top:8px;background:var(--amber-bg);border-color:var(--amber);color:var(--amber);font-weight:700" onclick="openAddMsc('${r.id}')">+ Log MSC Submission</button>
 
@@ -4922,17 +5347,26 @@ function saveAdd() {
   const qord = +document.getElementById('a-qord').value;
   let reason = document.getElementById('a-reason').value.trim();
   if (reason === '__other') reason = document.getElementById('a-reason-other').value.trim();
-  const mscDate   = document.getElementById('a-dmsc_checked').value;
   const mscStatus = document.getElementById('a-msc_check_status').value;
   const alreadyReimb = document.getElementById('a-already-reimb').value === 'yes';
+  const mscSubmitted = document.getElementById('a-msc_submitted').value;
 
   if (!name || !asin) { alert('Product name and ASIN are required'); return; }
   if (!qord || qord < 1) { alert('Unit Quantity is required (minimum 1)'); return; }
   if (!reason) { alert('Reason for removal is required'); return; }
-  // MSC must be checked in Seller Central before a removal is logged — the 60-day
-  // clock starts at the removal date, so a missed check costs the whole claim.
-  if (!mscDate)   { alert('MSC Checked Date is required — check MSC in Seller Central first'); return; }
-  if (!mscStatus) { alert('MSC Status is required — choose Eligible, Ineligible or Under review'); return; }
+  // The MSC goes in at this point, not after check-in — the 60-day window and any
+  // rejection wait both run from here, so a submission put off is time thrown away.
+  if (!mscStatus) { alert('Answer "Could you submit it?" — use the Open MSC tool button, then say what happened'); return; }
+  if (mscStatus !== 'ineligible' && !mscSubmitted) {
+    alert('MSC submitted on is required \u2014 open the MSC tool, submit the cost, then put the date here. If Amazon will not take one, choose "No — Amazon says not eligible".');
+    document.getElementById('a-msc_submitted').focus(); return;
+  }
+  // A submission with no figure leaves an attempt reading "No amount" and the claim
+  // showing no value on any page.
+  if (mscSubmitted && !(parseFloat(document.getElementById('a-cog').value) > 0)) {
+    alert('COG is required when you log an MSC submission \u2014 it is the amount being claimed.');
+    document.getElementById('a-cog').focus(); return;
+  }
   
   const newRemoval = {
     id: crypto.randomUUID(), name, asin,
@@ -4942,29 +5376,34 @@ function saveAdd() {
     dsub:  document.getElementById('a-dsub').value,
     qord:  qord,
     src:   document.getElementById('a-src').value,
-    dmsc_checked: document.getElementById('a-dmsc_checked').value,
-    msc_check_status: document.getElementById('a-msc_check_status').value,
     reason: reason,
-    dmsc_checked: mscDate,
     msc_check_status: mscStatus,
+    dmsc_checked: '',   // reserved for the MSC rejection date — see setMscRejectionDate
     already_reimbursed: alreadyReimb,
     status:'transit',
     msku:'',ean:'',shipid:'',tracking:'',amid:'',qdis:0,qcan:0,qpen:1,
     cog: parseFloat(document.getElementById('a-cog').value)||0,lpn:'',disp:'Unsellable',cond:'Damaged',
-    darr:'',ddeliv:'',dreim:'',checking_date:'',cases:[],msc_attempts:[],reimbid:'',ramt:0,mscnotes:'',damage:'',reupdate:'',discord_photos_link:'',invoice_link:'',invoice_notes:'',
+    darr:'',ddeliv:'',dreim:'',checking_date:'',cases:[],reimbid:'',ramt:0,mscnotes:'',damage:'',reupdate:'',discord_photos_link:'',invoice_link:'',invoice_notes:'',
+    // Attempt 1 is logged here rather than after check-in. The 60-day window and,
+    // if Amazon rejects it, the 30-day wait both run from the submission date — so
+    // waiting for the box to arrive before submitting throws that time away.
+    msc_attempts: mscSubmitted
+      ? [{ num:1, date:mscSubmitted, cog:parseFloat(document.getElementById('a-cog').value)||0,
+           outcome:'review', note:'Submitted at the point the removal was logged' }]
+      : [],
     status_log: [
       new Date().toISOString().split('T')[0] + ' ' + new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) + ' — Added to system'
     ]
   };
   
   DB.unshift(newRemoval);
-  ['a-name','a-asin','a-fnsku','a-sku','a-oid','a-reason','a-reason-other','a-cog','a-dmsc_checked'].forEach(id=>{const e=document.getElementById(id); if(e) e.value='';});
+  ['a-name','a-asin','a-fnsku','a-sku','a-oid','a-reason','a-reason-other','a-cog','a-msc_submitted'].forEach(id=>{const e=document.getElementById(id); if(e) e.value='';});
   document.getElementById('a-msc_check_status').value='';
   document.getElementById('a-already-reimb').value='no';
   document.getElementById('a-reason-other').style.display='none';
   document.getElementById('a-qord').value='1';
-  document.getElementById('a-dmsc_checked').value='';
   document.getElementById('a-msc_check_status').value='';
+  document.getElementById('a-cog').closest('.field').classList.remove('am-req');
   closeModal('add-overlay');
   renderPage(CURRENT_PAGE);
   
@@ -4972,6 +5411,33 @@ function saveAdd() {
   if (SUPABASE_READY && window.sbClient) {
     saveToSupabase(newRemoval);
   }
+}
+
+// The eligibility check is a different thing to a submission: it is the one-off
+// "will Amazon entertain an MSC on this at all" look-up done before the removal is
+// logged. It was required on the intake form, saved, and then displayed nowhere —
+// so an item Amazon had already declared ineligible looked like any other claim.
+function mscEligibilityLine(r) {
+  const v = r.msc_check_status || '';
+  const M = {
+    eligible:   {c:'var(--c-green)', t:'<b>Submitted</b> \u2014 Amazon accepted a cost on this item.'},
+    ineligible: {c:'var(--red)',     t:'<b>Amazon will not take a cost on this item.</b> No MSC submission is possible \u2014 escalate to Jack or write it off rather than spending time on it.'},
+    review:     {c:'var(--c-blue)',  t:'<b>Under review</b> \u2014 confirm the outcome in the MSC tool.'},
+  };
+  const m = M[v] || {c:'var(--c-amber)', t:'<b>Not recorded.</b> Open the MSC tool, see whether it takes a cost on this item, and set it here \u2014 then nobody has to look it up again.'};
+  return `<div class="msc-elig" style="--ec:${m.c}">
+    <div class="msc-elig-row">
+      <span class="msc-elig-lbl">MSC accepted?</span>
+      <select class="msc-elig-in" onchange="upd('${r.id}','msc_check_status',this.value);flashSaved(this);openDetail('${r.id}')" title="Does Amazon accept an MSC on this item at all?">
+        <option value=""${!v?' selected':''}>Not recorded</option>
+        <option value="eligible"${v==='eligible'?' selected':''}>Yes \u2014 submitted</option>
+        <option value="ineligible"${v==='ineligible'?' selected':''}>No \u2014 not eligible</option>
+        <option value="review"${v==='review'?' selected':''}>Under review</option>
+      </select>
+      <a class="msc-elig-go" href="https://sellercentral.amazon.co.uk/inventory-reimbursement/cost-management" target="_blank" rel="noopener">Open MSC tool \u2197</a>
+    </div>
+    <div class="msc-elig-txt">${m.t}</div>
+  </div>`;
 }
 
 function renderDetailCases(id) {
@@ -5135,6 +5601,20 @@ function saveMscAttempt() {
   const nextDate = document.getElementById('am-next-date').value;
   const cogVal = parseFloat(document.getElementById('am-cog').value)||0;
   const approvedAmt = parseFloat(document.getElementById('am-approved-amt').value)||0;
+  const subDate = document.getElementById('am-date').value;
+
+  // An attempt with pieces missing is worse than no attempt: the ladder shows
+  // "No amount", the 30-day clock has nothing to count from, and somebody has to
+  // go back to Seller Central to find what was already in front of them.
+  const bad = (msg, id) => { alert(msg); const e=document.getElementById(id); if(e){e.focus(); e.style.borderColor='var(--red)'; setTimeout(()=>e.style.borderColor='',2500);} };
+  if (!subDate) { bad('Date Submitted is required \u2014 the 60-day window and any wait are both counted from it.', 'am-date'); return; }
+  if (!(cogVal > 0)) { bad('COG Submitted is required \u2014 it is the amount being claimed. Without it the claim shows no value anywhere.', 'am-cog'); return; }
+  if ((outcome==='denied' || outcome==='error') && !denialDate) {
+    bad('Rejection date is required on a denied or not-accepted attempt \u2014 the ' + (SETTINGS.mscWaitDays||30) + '-day wait is worked out from it, and without it this claim will never come back into the queue.', 'am-denial-date'); return;
+  }
+  if (outcome==='approved-reduced' && !(approvedAmt > 0)) {
+    bad('Amount Amazon agreed is required on a reduced approval \u2014 it is what the shortfall is measured against.', 'am-approved-amt'); return;
+  }
 
   const unitsVal = parseInt(document.getElementById('am-units').value)||1;
 
@@ -5174,8 +5654,14 @@ function saveMscAttempt() {
   // Never auto-change status if item is still in transit or arrived (Jack checks those in)
   const canAutoStatus = REIMB_STATUSES.includes(r.status);
 
+  let _stLogged = false;
+  const _logMove = to => { const ts = new Date().toISOString();
+    if (!r.status_log) r.status_log = [];
+    r.status_log.push(`${ts} | ${r.status} \u2192 ${to} (MSC ${outcome})`);
+    _stLogged = true; updates.status_log = r.status_log; };
   // Auto-set status to mscdenied
   if (outcome === 'denied' && r.status !== 'mscdenied' && canAutoStatus) {
+    _logMove('mscdenied');
     r.status = 'mscdenied';
     r.status_changed_at = new Date().toISOString();
     updates.status = 'mscdenied';
@@ -5183,6 +5669,7 @@ function saveMscAttempt() {
   }
   // Auto-set status to mscapproved/mscreduced
   if ((outcome === 'approved' || outcome === 'approved-reduced') && !['mscapproved','mscreduced'].includes(r.status) && canAutoStatus) {
+    _logMove(outcome === 'approved-reduced' ? 'mscreduced' : 'mscapproved');
     r.status = outcome === 'approved-reduced' ? 'mscreduced' : 'mscapproved';
     r.status_changed_at = new Date().toISOString();
     updates.status = r.status;
@@ -5192,11 +5679,21 @@ function saveMscAttempt() {
     updates.reupdate = null;
   }
   // Auto-set status to mscreview when submitted/pending — only if already in reimb flow
-  if ((outcome === 'pending' || outcome === 'review') && canAutoStatus) {
+  if ((outcome === 'pending' || outcome === 'review') && canAutoStatus && r.status !== 'mscreview') {
+    _logMove('mscreview');
     r.status = 'mscreview';
     r.status_changed_at = new Date().toISOString();
     updates.status = 'mscreview';
     updates.status_changed_at = r.status_changed_at;
+  }
+
+  // The attempt itself is work even when the status did not move — a re-logged
+  // result or an attempt on an item still in transit was leaving no trace at all.
+  if (!_stLogged) {
+    if (!r.status_log) r.status_log = [];
+    r.status_log.push(`${new Date().toISOString()} | msc \u00b7 attempt #${attempt.num} logged \u2014 ${outcome}${attempt.cog?' '+fmtMoney(attempt.cog):''}`);
+    if (r.status_log.length > MAX_LOG) r.status_log = r.status_log.slice(-MAX_LOG);
+    updates.status_log = r.status_log;
   }
 
   if (SUPABASE_READY && window.sbClient) {
@@ -5412,6 +5909,12 @@ function cogFromSku(sku) {
   return (isFinite(buy) && buy > 0) ? buy : null;
 }
 // Effective COG for display: use the stored value if set, otherwise fall back to the SKU.
+// A unit count below 1 is always wrong, and a negative one silently subtracts
+// from every total on every page. One record was stored with qord:-1.
+function qtyOf(r) {
+  const n = Math.round(Number((r && r.qord) || 1));
+  return (!isFinite(n) || n < 1) ? 1 : n;
+}
 function cogVal(r) {
   const stored = Number(r.cog || 0);
   if (stored > 0) return stored;
@@ -5441,15 +5944,238 @@ function reasonPill(reason){
 // A plain-English read of the whole board. "45 in Active" and "60 in Reimbursements"
 // are meaningless on their own — 60 could be 60 brand-new claims or 59 about to pay
 // out. This says which, in sentences, so the sidebar counts can be trusted.
+
+// ── Where the board was N days ago ───────────────────────────────────────────
+// Every status change is already written to status_log with a timestamp
+// ("2026-08-11T12:54:22.453Z | caseopen → reimbpending"), 513 of them going back
+// to May. So last week's board can be rebuilt exactly rather than guessed at, and
+// no snapshot has to be taken and stored first — it works on the history we have.
+const ALL_STATUSES = [...ACTIVE_STATUSES, ...REIMB_STATUSES, ...HIST_STATUSES];
+function _logTransitions(r) {
+  return (r.status_log||[]).map(String)
+    .map(e => e.match(/^(\S+)\s*\|\s*(\S*)\s*→\s*(\S+)/))
+    .filter(Boolean)
+    .map(m => ({ t:new Date(m[1]), from:m[2]||'', to:m[3] }))
+    // status_log also carries edit entries now; only real status moves count here
+    .filter(x => !isNaN(x.t) && ALL_STATUSES.includes(x.to))
+    .sort((a,b) => a.t - b.t);
+}
+function createdAt(r) {
+  const first = (r.status_log||[])[0];
+  if (first && /Added to system/.test(first)) {
+    const t = new Date(String(first).split(' —')[0]);
+    if (!isNaN(t)) return t;
+  }
+  return r.dsub ? new Date(r.dsub) : null;
+}
+// The status this record held at `when`, or null if it did not exist yet.
+function statusAt(r, when) {
+  const made = createdAt(r);
+  if (made && made > when) return null;
+  const tr = _logTransitions(r);
+  const before = tr.filter(x => x.t <= when);
+  if (before.length) return before[before.length-1].to;
+  if (tr.length) return tr[0].from || 'transit';  // whatever preceded the first move
+  return r.status;                                 // never moved, so it was this all along
+}
+function daysAgoDate(n) {
+  const t = new Date(); t.setHours(23,59,59,999); t.setDate(t.getDate()-n); return t;
+}
+
+function setCompareDays(n) {
+  SETTINGS.compareDays = n;
+  saveSettings();
+  const body = document.getElementById('wwa-modal-body');
+  if (body) body.innerHTML = whereWeAreUpTo();
+}
+
+
+// ── How long each stage ACTUALLY takes ───────────────────────────────────────
+// The "days to clear" figures were invented constants. Every status change is
+// timestamped in status_log, so the real median time spent in each status can be
+// measured instead — and where too few claims have been through a stage to trust
+// it, the estimate is kept. Cached because it walks every record.
+let _stageTimeCache = null;
+function measuredStageDays() {
+  if (_stageTimeCache) return _stageTimeCache;
+  const buckets = {};
+  DB.forEach(r => {
+    const tr = _logTransitions(r);
+    for (let i = 0; i < tr.length - 1; i++) {
+      const d = Math.round((tr[i+1].t - tr[i].t) / 86400000);
+      if (d < 0 || d > 200) continue;            // clock skew / imports
+      (buckets[tr[i].to] = buckets[tr[i].to] || []).push(d);
+    }
+  });
+  const out = {};
+  Object.keys(buckets).forEach(k => {
+    const a = buckets[k].sort((x,y) => x-y);
+    out[k] = { n:a.length, median:a[Math.floor(a.length/2)] };
+  });
+  return (_stageTimeCache = out);
+}
+// Days from a status to the money landing, following the real route through the
+// pipeline. MIN_SAMPLE keeps a thin stage from swinging the whole forecast.
+const MIN_SAMPLE = 5;
+function daysToMoney(status) {
+  const M = measuredStageDays();
+  const t = (k, fallback) => (M[k] && M[k].n >= MIN_SAMPLE) ? Math.max(0, M[k].median) : fallback;
+  const payOut  = t('reimbpending', 3);
+  const caseUp  = t('caseopen', 6) + payOut;
+  const result  = Math.max(1, t('mscapproved', 2)) + caseUp;
+  const inMsc   = t('mscreview', 5) + result;
+  const notYet  = t('checkdiscord', 3) + inMsc;
+  const wait    = t('mscdenied', SETTINGS.mscWaitDays || 30) + inMsc;
+  const doc     = t('mscneedsdoc', 8) + result;
+  const jack    = t('escalated', 14) + result;
+  return { checkdiscord:notYet, mscsubmit:inMsc, mscreview:inMsc,
+    mscapproved:result, mscreduced:result, mscneedsdoc:doc, mscdenied:wait,
+    caseopen:caseUp, reimbpending:payOut, escalated:jack, mdsent:jack }[status] ?? 20;
+}
+function stageSampleNote() {
+  const M = measuredStageDays();
+  const n = Object.values(M).reduce((a,x)=>a+x.n, 0);
+  const thin = ['checkdiscord','mscreview','caseopen','reimbpending'].filter(k=>!M[k] || M[k].n < MIN_SAMPLE);
+  return { n, thin };
+}
+
+// ── WHAT HAS BEEN DONE, NOT WHAT IT PRODUCED ─────────────────────────────
+// A removals shift mostly produces cases opened and results logged, none of which
+// moves money that day. Read from the same status_log the audit page uses, so it
+// covers status moves and, from 14 Aug, the field edits that used to be invisible.
+function shiftWindowActions(hrs) {
+  const since = Date.now() - hrs*3600*1000;
+  const out = [];
+  DB.forEach(r => (r.status_log||[]).forEach(raw => {
+    const e = String(raw);
+    const m = e.match(/^(\S+)\s*\|\s*(.+)$/);
+    if (!m) return;
+    const t = new Date(m[1]);
+    if (isNaN(t) || t < since) return;
+    const body = m[2].trim();
+    const isEdit = /^edit\s*\u00b7/.test(body);
+    const mv = body.match(/^(\S*)\s*\u2192\s*(\S+)/);
+    out.push({ r, t, isEdit,
+      to: (!isEdit && mv && ALL_STATUSES.includes(mv[2])) ? mv[2] : null,
+      from: (!isEdit && mv) ? (mv[1]||'') : '',
+      text: isEdit ? body.replace(/^edit\s*\u00b7\s*/,'') : body });
+  }));
+  // MSC attempts carry their own date, so work from BEFORE attempt-logging existed
+  // can still be recovered. Only added where the log has nothing MSC-shaped for
+  // that record in the window — otherwise the same action would count twice.
+  const MSCish = new Set(['mscsubmit','mscreview','mscapproved','mscreduced','mscdenied','mscneedsdoc']);
+  const covered = new Set(out.filter(a => (a.to && MSCish.has(a.to)) || /^msc \u00b7/.test(a.text||'')).map(a=>a.r.id));
+  DB.forEach(r => {
+    if (covered.has(r.id)) return;
+    (r.msc_attempts||[]).forEach((a,i) => {
+      if (!a.date) return;
+      const t = new Date(a.date + 'T12:00:00');
+      if (isNaN(t) || t < since || t > new Date()) return;
+      out.push({ r, t, isEdit:false, to:null,
+        text:`msc \u00b7 attempt #${a.num||i+1} \u2014 ${a.outcome||'logged'}${a.cog?' '+fmtMoney(a.cog):''}` });
+    });
+  });
+  return out.sort((a,b) => b.t - a.t);
+}
+
+function openShiftLog() {
+  const body = document.getElementById('shift-modal-body');
+  if (!body) return;
+  body.innerHTML = shiftLogHtml();
+  document.getElementById('shift-overlay').classList.remove('h');
+}
+function setShiftHours(n) {
+  SETTINGS.shiftHours = n; saveSettings();
+  const body = document.getElementById('shift-modal-body');
+  if (body) body.innerHTML = shiftLogHtml();
+}
+
+function shiftLogHtml() {
+  const hrs = SETTINGS.shiftHours || 24;
+  const acts = shiftWindowActions(hrs);
+  const pick = [12,24,48,168].map(n=>`<button class="${n===hrs?'on':''}" onclick="setShiftHours(${n})">${n===168?'7d':n+'h'}</button>`).join('');
+  if (!acts.length) return `
+    <div class="wwa-sec"><div class="wwa-sech">Nothing logged<span class="wwa-wkpick">${pick}</span></div>
+    <div class="sh-empty">No action has been recorded against any removal in the last ${hrs} hours.</div></div>`;
+
+  const moves = acts.filter(a=>a.to), edits = acts.filter(a=>a.isEdit);
+  const mscLogs = acts.filter(a=>!a.to && !a.isEdit && /^msc \u00b7/.test(a.text));
+  const touched = [...new Set(acts.map(a=>a.r.id))].map(id=>DB.find(r=>r.id===id)).filter(Boolean);
+  const stock = touched.reduce((a,r)=>a+cogVal(r)*qtyOf(r),0);
+  const hhmm = d => String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const times = acts.map(a=>a.t).sort((a,b)=>a-b);
+  const nTo = (...ss) => moves.filter(m=>ss.includes(m.to)).length;
+
+  const WORK = [
+    {k:'Cases opened with Amazon', n:nTo('caseopen'),   c:'var(--c-cyan)',   w:'each one had to be written and raised by hand'},
+    {k:'MSC results logged',       n:nTo('mscapproved','mscreduced','mscdenied','mscneedsdoc')+mscLogs.length, c:'var(--c-amber)', w:'read off the MSC tool and recorded'},
+    {k:'MSCs submitted',           n:nTo('mscsubmit','mscreview'), c:'var(--c-blue)', w:'costs put to Amazon'},
+    {k:'Checked in / started',     n:nTo('arrived','checkdiscord'), c:'var(--c-purple)', w:'stock received and claims opened up'},
+    {k:'Closed and paid',          n:nTo('reimbursed','reimbpending'), c:'var(--c-green)', w:'money confirmed and taken off the board'},
+    {k:'Escalated',                n:nTo('escalated','mdsent'), c:'var(--c-pink)', w:'passed to you'},
+    {k:'Details filled in',        n:edits.length, c:'var(--text2)', w:'COGs, evidence links, IDs — invisible before 14 Aug'},
+  ].filter(x=>x.n);
+
+  // money that actually landed inside the window
+  const paid = touched.filter(r=>r.status==='reimbursed' && r.dreim &&
+    (Date.now()-new Date(r.dreim))/3600000 <= hrs+24);
+  const paidAmt = paid.reduce((a,r)=>a+Number(r.ramt||0),0);
+
+  const byRec = {};
+  acts.forEach(a=>{ (byRec[a.r.id] = byRec[a.r.id] || {r:a.r, list:[]}).list.push(a); });
+  const recs = Object.values(byRec).sort((a,b)=>b.list[0].t - a.list[0].t);
+
+  const chip = a => a.to
+    ? `<span class="sl-chip" style="--c:${(STATE_CONFIG[a.to]||{}).color||'var(--text3)'}">${(SL[a.to]||a.to)}</span>`
+    : /^msc \u00b7/.test(a.text)
+      ? `<span class="sl-chip" style="--c:var(--c-amber)">${a.text.replace(/^msc \u00b7 /,'')}</span>`
+      : `<span class="sl-edit">${a.text}</span>`;
+
+  return `
+    <div class="wwa-headline">
+      <div class="wwa-hl"><b style="color:var(--c-cyan)">${acts.length}</b><span>ACTIONS LOGGED</span></div>
+      <div class="wwa-hl"><b>${touched.length}</b><span>REMOVALS TOUCHED</span></div>
+      <div class="wwa-hl"><b style="color:var(--c-amber)">${fmtMoney(stock)}</b><span>OF STOCK WORKED</span></div>
+      <div class="wwa-hl"><b style="color:${paidAmt?'var(--c-green)':'var(--text3)'}">${fmtMoney(paidAmt)}</b><span>ACTUALLY LANDED</span></div>
+      <div class="wwa-hl"><b>${hhmm(times[0])}<span class="of">to ${hhmm(times[times.length-1])}</span></b><span>ACTIVE BETWEEN</span></div>
+    </div>
+
+    <div class="wwa-sec">
+      <div class="wwa-sech">What the work was<span class="wwa-wkpick">${pick}</span>
+        <em>${moves.length} stage move${moves.length!==1?'s':''}${edits.length?` and ${edits.length} detail${edits.length!==1?'s':''} filled in`:''} \u2014 most of it does not turn into money the same day</em></div>
+      <table class="wwa-tbl w-work">
+        <tr><th>What got done</th><th class="r">Count</th><th>Why that is work</th></tr>
+        ${WORK.map(w=>`<tr><td><i style="background:${w.c}"></i>${w.k}</td>
+          <td class="r b" style="color:${w.c}">${w.n}</td><td class="note">${w.w}</td></tr>`).join('')}
+      </table>
+    </div>
+
+    <div class="wwa-sec">
+      <div class="wwa-sech">Every removal she touched<em>${recs.length} in the last ${hrs} hours, most recent first</em></div>
+      <div class="sl-list">
+        ${recs.map(x=>`<div class="sl-row">
+          <div class="sl-time">${hhmm(x.list[0].t)}</div>
+          <div class="sl-main">
+            <div class="sl-name" title="${x.r.name.replace(/"/g,'&quot;')}">${x.r.name.length>62?x.r.name.slice(0,62)+'\u2026':x.r.name}</div>
+            <div class="sl-acts">${x.list.slice().reverse().map(chip).join('')}</div>
+          </div>
+          <div class="sl-val">${cogVal(x.r)>0?fmtMoney(cogVal(x.r)*qtyOf(x.r)):'—'}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
 function whereWeAreUpTo() {
   const age = r => r.status_changed_at ? Math.floor((Date.now()-new Date(r.status_changed_at))/86400000) : 0;
-  const money = l => fmtMoney(l.reduce((a,r)=>a+cogVal(r)*(r.qord||1),0));
-  const sum   = l => l.reduce((a,r)=>a+cogVal(r)*(r.qord||1),0);
+  const money = l => fmtMoney(l.reduce((a,r)=>a+cogVal(r)*qtyOf(r),0));
+  const sum   = l => l.reduce((a,r)=>a+cogVal(r)*qtyOf(r),0);
   const A = DB.filter(r=>ACTIVE_STATUSES.includes(r.status));
   const R = DB.filter(r=>REIMB_STATUSES.includes(r.status));
   const H = DB.filter(r=>HIST_STATUSES.includes(r.status));
   const maxCase = SETTINGS.caseOpenMaxDays || 5;
   const b = t => `<b>${t}</b>`;
+  const cog = l => l.reduce((a,x)=>a+cogVal(x.r||x)*((x.r||x).qord||1), 0);
+  const pc  = (n,d) => d ? Math.round(n/d*100)+'%' : '—';
   const line = (txt,col) => `<div class="wwa-l"${col?` style="--c:${col}"`:''}>${txt}</div>`;
 
   const transit  = A.filter(r=>r.status==='transit');
@@ -5471,14 +6197,65 @@ function whereWeAreUpTo() {
   // Five stages, plus a typical number of days still to run from each one, so the
   // question "how long until these are done" has an actual answer.
   const STAGE = [
-    {k:'Not started',   c:'var(--c-purple)', left:24, has:r=>r.status==='checkdiscord'},
-    {k:'MSC submitted', c:'var(--c-blue)',   left:18, has:r=>['mscsubmit','mscreview'].includes(r.status)},
-    {k:'Result in',     c:'var(--c-amber)',  left:14, has:r=>['mscapproved','mscreduced','mscdenied','mscneedsdoc'].includes(r.status)},
-    {k:'Case open',     c:'var(--c-cyan)',   left:9,  has:r=>r.status==='caseopen'},
-    {k:'Paying out',    c:'var(--c-green)',  left:3,  has:r=>r.status==='reimbpending'},
-    {k:'With Jack',     c:'var(--c-pink)',   left:14, has:r=>['escalated','mdsent'].includes(r.status)},
+    {k:'Not started',   c:'var(--c-purple)', left:daysToMoney('checkdiscord'), has:r=>r.status==='checkdiscord'},
+    {k:'MSC submitted', c:'var(--c-blue)',   left:daysToMoney('mscreview'),     has:r=>['mscsubmit','mscreview'].includes(r.status)},
+    {k:'Result in',     c:'var(--c-amber)',  left:daysToMoney('mscapproved'),   has:r=>['mscapproved','mscreduced','mscneedsdoc'].includes(r.status)},
+    {k:'Waiting to retry', c:'var(--c-blue)', left:daysToMoney('mscdenied'),    has:r=>r.status==='mscdenied'},
+    {k:'Case open',     c:'var(--c-cyan)',   left:daysToMoney('caseopen'),      has:r=>r.status==='caseopen'},
+    {k:'Paying out',    c:'var(--c-green)',  left:daysToMoney('reimbpending'),  has:r=>r.status==='reimbpending'},
+    {k:'With Jack',     c:'var(--c-pink)',   left:daysToMoney('escalated'),     has:r=>['escalated','mdsent'].includes(r.status)},
   ];
-  const stages = STAGE.map(st=>{ const items=R.filter(st.has); return {...st, n:items.length, cog:sum(items), items}; });
+  // ── SAME BOARD, SEVEN DAYS AGO ─────────────────────────────────────────────
+  const WK = SETTINGS.compareDays || 7;
+  const then = daysAgoDate(WK);
+  const wasOpen = [];      // {r, st} — claims that were in Reimbursements a week ago
+  let cameIn = [], wentOut = [];
+  DB.forEach(r=>{
+    const was = statusAt(r, then);
+    const nowH = HIST_STATUSES.includes(r.status);
+    const wasR = was && REIMB_STATUSES.includes(was);
+    const isR  = REIMB_STATUSES.includes(r.status);
+    if (wasR) wasOpen.push({r, st:was});
+    if (!was && isR) cameIn.push(r);                 // did not exist, now a claim
+    else if (was && !wasR && isR) cameIn.push(r);    // was in transit, now a claim
+    if (wasR && nowH) wentOut.push(r);               // finished and off the board
+  });
+  // wasOpen is claims only (used by the movement table); wasLive is the whole flow.
+  const wasLive = [];
+  DB.forEach(r=>{ const was = statusAt(r, then);
+    if (was && !HIST_STATUSES.includes(was)) wasLive.push({r, st:was}); });
+  const thenCount = wasOpen.length;
+  const thenCog   = wasOpen.reduce((a,x)=>a+cogVal(x.r)*qtyOf(x.r),0);
+  const nowCog    = sum(R);
+  // How far along the route to money a status sits. Used to tell a claim that went
+  // FORWARD from one that slid back — a rejection after an approval is not progress.
+  const RANK = { transit:0, arrived:0, checkdiscord:1, mscsubmit:2, mscreview:2, mscdenied:2,
+    mscneedsdoc:2.5, mscapproved:3, mscreduced:3, escalated:3.5, mdsent:3.5,
+    caseopen:4, reimbpending:5 };
+  const rankOf = st => HIST_STATUSES.includes(st) ? 6 : (RANK[st] ?? 1);
+
+  // ── THE ONLY QUESTION THAT MATTERS: did last week's claims move? ───────────
+  // New arrivals are deliberately kept out of this. A week where 38 boxes landed
+  // is not a worse week — the test is whether the claims already in the pile got
+  // pushed on, so those are counted on their own.
+  const cohort  = wasOpen;                       // exactly the claims open WK days ago
+  const done    = cohort.filter(x=>HIST_STATUSES.includes(x.r.status));
+  const stillHere = cohort.filter(x=>REIMB_STATUSES.includes(x.r.status));
+  const forward = stillHere.filter(x=>rankOf(x.r.status) >  rankOf(x.st));
+  const back    = stillHere.filter(x=>rankOf(x.r.status) <  rankOf(x.st));
+  const stuck   = stillHere.filter(x=>rankOf(x.r.status) === rankOf(x.st));
+  const stuckOnYou = stuck.filter(x=>actNow.includes(x.r)||closeNow.includes(x.r)||chase.includes(x.r));
+  const shifted = done.length + forward.length;
+  const shiftedPct = cohort.length ? Math.round(shifted/cohort.length*100) : 0;
+  const cohortCash = done.filter(x=>x.r.status==='reimbursed').reduce((a,x)=>a+Number(x.r.ramt||0),0);
+  const moved = forward;                          // kept for the stage-delta wording
+
+  const _ss = stageSampleNote();
+  const stages = STAGE.map(st=>{
+    const items = R.filter(st.has);
+    const wasN  = wasOpen.filter(x=>st.has({status:x.st})).length;
+    return {...st, n:items.length, cog:sum(items), items, wasN, delta:items.length-wasN};
+  });
   const biggest = stages.slice().sort((a,b)=>b.n-a.n)[0];
   const avgLeft = R.length ? Math.round(stages.reduce((a,st)=>a+st.left*st.n,0)/R.length) : 0;
   const halfWay = stages.filter(st=>st.left<=14).reduce((a,st)=>a+st.n,0);
@@ -5496,8 +6273,217 @@ function whereWeAreUpTo() {
       <span class="wwa-sn" style="color:${st.c}">${st.n}</span>
       <span class="wwa-sbar"><span style="width:${(st.n/R.length*100).toFixed(1)}%;background:${st.c}"></span></span>
       <span class="wwa-scog">${st.cog>0?fmtMoney(st.cog):'—'}</span>
-      <span class="wwa-sleft">~${st.left}d to clear</span>
+      <span class="wwa-sdelta ${st.delta>0?'up':st.delta<0?'down':'flat'}" title="${st.wasN} here ${WK} days ago">${st.delta>0?'+'+st.delta:st.delta<0?st.delta:'—'}</span>
+      <span class="wwa-sleft" title="Measured from ${_ss.n} recorded status changes">~${st.left}d to money</span>
     </div>`).join('');
+
+  // ── WHEN DOES THE MONEY ACTUALLY COME BACK ────────────────────────────────
+  // Each stage carries a typical number of days still to run. A claim inside a
+  // 30-day wait cannot start running those down until the wait ends, so its clock
+  // starts from the eligible date, not today.
+  const leftFor = st => daysToMoney(st);
+  const dueInDays = r => {
+    const w = mscWaitState(r);
+    // Inside a wait the clock only starts when the wait ends — but daysToMoney
+    // already includes the full wait for mscdenied, so use the real days left.
+    if (w && !w.ready) return w.daysLeft + daysToMoney('mscreview');
+    return leftFor(r.status);
+  };
+  const BUCKET = [
+    {k:'Within 7 days',  c:'var(--c-green)', t:d=>d<=7},
+    {k:'8 to 30 days',   c:'var(--c-cyan)',  t:d=>d>7&&d<=30},
+    {k:'Over a month',   c:'var(--c-amber)', t:d=>d>30},
+  ];
+  const live   = R.filter(r=>!claimExpired(r));
+  const gone   = R.filter(r=>claimExpired(r));
+  const due    = BUCKET.map(bk=>{ const items=live.filter(r=>bk.t(dueInDays(r))); return {...bk, n:items.length, cog:sum(items)}; });
+  const soon   = due[0];
+
+  // What has actually landed, week by week — the only number that is real money.
+  const weekOf = n => { const a=new Date(); a.setHours(0,0,0,0); a.setDate(a.getDate()-n*7); const b=new Date(a); b.setDate(b.getDate()+7); return [a,b]; };
+  const landed = [0,1,2,3].map(i=>{ const [a,b]=weekOf(i+1);
+    const rows = DB.filter(r=>r.dreim && Number(r.ramt)>0 && new Date(r.dreim)>=a && new Date(r.dreim)<b);
+    return { i, n:rows.length, amt:rows.reduce((x,r)=>x+Number(r.ramt||0),0) }; });
+  const landedNow = landed[0], landedPrev = landed[1];
+  const land4 = landed.reduce((a,x)=>a+x.amt,0);
+  const maxLand = Math.max(1, ...landed.map(x=>x.amt));
+
+  // Is the board getting closer to done, or further away?
+  const daysNow  = live.reduce((a,r)=>a+dueInDays(r),0);
+  const daysThen = wasOpen.reduce((a,x)=>a+leftFor(x.st),0);
+  const avgThen  = thenCount ? Math.round(daysThen/thenCount) : 0;
+  const closer   = avgThen - avgLeft;   // positive = each claim is nearer than it was
+
+  // how long a finished claim actually took, start to money
+  const cyc = DB.filter(r=>r.status==='reimbursed'&&r.dreim&&createdAt(r))
+    .map(r=>Math.round((new Date(r.dreim)-createdAt(r))/86400000)).filter(d=>d>=0&&d<300).sort((a,b)=>a-b);
+  const cycMed = cyc.length ? cyc[Math.floor(cyc.length/2)] : null;
+
+  const approachingSoon = R.filter(r=>{const d=deadline60(r);return d!==null&&d>=0&&d<=14;}).length;
+  // Confirmed money in over the same window \u2014 reimbursed records with a
+  // reimbursement date inside it. This is banked, not forecast.
+  const recWin = DB.filter(r=>r.dreim && Number(r.ramt)>0 && new Date(r.dreim) >= then);
+  const recWinAmt = recWin.reduce((a,r)=>a+Number(r.ramt||0), 0);
+  const prevFrom = daysAgoDate(WK*2);
+  const recPrev = DB.filter(r=>r.dreim && Number(r.ramt)>0 && new Date(r.dreim) >= prevFrom && new Date(r.dreim) < then);
+  const recPrevAmt = recPrev.reduce((a,r)=>a+Number(r.ramt||0), 0);
+
+  // ── WHO IS EACH CLAIM SITTING WITH ────────────────────────────────────────
+  // Pipeline stage names describe the paperwork. The question being asked is
+  // whose turn it is, so the board is grouped by that instead: ours, Amazon's,
+  // locked, Jack's. Both columns use the same status rules so then and now are
+  // comparable.
+  // The admin is 100% Sarah's; this popup is Jack's read on it. So the rows say
+  // whose court the ball is in and, separately, whether that is fine or not —
+  // a big "ready to confirm" pile is Sarah's output, not a problem.
+  // The real route a removal takes, in order — ACTIVE_STATUSES first, then through
+  // REIMB_STATUSES to the money. Each step also says whose court it is in, because
+  // the stage alone never answered whether anything needs doing.
+  const OWNMAP = [
+    {k:'1 · In transit',      c:'var(--c-blue)',   st:['transit'],                    who:'Amazon', health:'ok'},
+    {k:'2 · Arrived',         c:'var(--c-amber)',  st:['arrived'],                    who:'Sarah',  health:'watch'},
+    {k:'3 · Checked in',      c:'var(--c-purple)', st:['checkdiscord'],               who:'Sarah',  health:'ok'},
+    {k:'4 · MSC submitted',   c:'var(--c-cyan)',   st:['mscsubmit','mscreview'],      who:'Amazon', health:'ok'},
+    {k:'5 · In the wait',     c:'var(--c-blue)',   st:['mscdenied'],                  who:'Nobody', health:'ok'},
+    {k:'6 · Result in',       c:'var(--c-amber)',  st:['mscapproved','mscreduced','mscneedsdoc'], who:'Sarah', health:'watch'},
+    {k:'7 · Case open',       c:'var(--c-cyan)',   st:['caseopen'],                   who:'Amazon', health:'ok'},
+    {k:'8 · Escalated',       c:'var(--c-pink)',   st:['escalated','mdsent'],         who:'Jack',   health:'jack'},
+    {k:'9 · Paid, to confirm',c:'var(--c-green)',  st:['reimbpending'],               who:'Sarah',  health:'good'},
+  ];
+  const ageOf = r => r.status_changed_at ? Math.floor((Date.now()-new Date(r.status_changed_at))/86400000) : null;
+  const readyNow = R.filter(r=>r.status==='mscdenied' && mscWaitState(r)?.ready);
+  // The flow starts before a claim exists, so rows are drawn from everything that
+  // is not yet closed — transit and arrived included, not just REIMB_STATUSES.
+  const LIVE = DB.filter(r=>!HIST_STATUSES.includes(r.status));
+  const unitsOf = l => l.reduce((a,r)=>a+qtyOf(r.r||r), 0);
+  const NOTES = {
+    '1 · In transit':    ()=>'Amazon has sent it — nothing to do until it lands at BDL',
+    '2 · Arrived':       ()=>'landed — needs checking in before any claim can start',
+    '3 · Checked in':    ()=>'everything you send to Discord lands here first, waiting on the MSC',
+    '4 · MSC submitted': ()=>{const sla=SETTINGS.mscResultDays||5;
+      const late=R.filter(r=>['mscsubmit','mscreview'].includes(r.status)&&ageOf(r)!==null&&ageOf(r)>=sla).length;
+      return late?`${late} past the ${sla}-day answer time — read the result`:`with Amazon, they answer within ${sla} days`;},
+    '5 · In the wait':   ()=>{const w=R.filter(r=>r.status==='mscdenied').map(r=>mscWaitState(r)).filter(x=>x&&!x.ready).map(x=>x.eligibleOn).sort();
+      return readyNow.length?`${readyNow.length} off the wait and resubmittable now${w.length?` · next ${fmtDate(w[0])}`:''}`
+        : (w.length?`rejected — nothing can be touched until ${fmtDate(w[0])}`:'enter the rejection date to start the clock');},
+    '6 · Result in':     ()=>{const bits=[];
+      const noCase=R.filter(r=>['mscapproved','mscreduced'].includes(r.status));
+      if(noCase.length) bits.push(`${noCase.length} agreed, need${noCase.length===1?'s':''} a case opening`);
+      const doc=R.filter(r=>r.status==='mscneedsdoc');
+      if(doc.length) bits.push(`${doc.length} blocked on an invoice`);
+      return bits.join(' · ')||'nothing waiting on us here';},
+    '7 · Case open':     ()=>chase.length?`${chase.length} gone quiet past ${maxCase}d — chase ${chase.length===1?'it':'them'}`:'with Amazon, all inside the normal reply time',
+    '8 · Escalated':     ()=>'waiting on you to email the MD, then react on Discord',
+    '9 · Paid, to confirm':()=>'Amazon has paid or agreed — Sarah checks it landed and closes it',
+  };
+  const OWN = OWNMAP.map(o=>{
+    const items = LIVE.filter(r=>o.st.includes(r.status));
+    const wasN  = wasLive.filter(x=>o.st.includes(x.st)).length;
+    let health = o.health;
+    if (o.health==='watch' && !items.length) health='good';
+    if (o.who==='Jack'     && !items.length) health='good';
+    if (o.k==='5 · In the wait' && readyNow.length) health='ready';
+    if (o.k==='4 · MSC submitted' && items.some(r=>ageOf(r)!==null&&ageOf(r)>=(SETTINGS.mscResultDays||5))) health='watch';
+    if (o.k==='7 · Case open' && chase.length) health='watch';
+    return {...o, n:items.length, u:unitsOf(items), wasN, d:items.length-wasN,
+      cog:sum(items), note:NOTES[o.k](), health};
+  }).filter(o=>o.n || o.wasN);   // an empty step tells you nothing — drop it
+  // Built from the same rows, so the summary can never disagree with the table.
+  const whoN = w => OWN.filter(o=>o.who===w).reduce((a,o)=>a+o.n,0);
+  const onUsN   = whoN('Sarah') + readyNow.length;
+  const amazonN = whoN('Amazon');
+  const lockedN = whoN('Nobody') - readyNow.length;
+  const ownSummary = [
+    `${onUsN} on Sarah`, `${amazonN} with Amazon`,
+    lockedN ? `${lockedN} in a wait` : null,
+    whoN('Jack') ? `${whoN('Jack')} with you` : null,
+  ].filter(Boolean).join(' \u00b7 ');
+  // Money Amazon has actually agreed to pay — approved, reduced-but-agreed, or
+  // already paid and waiting to be confirmed. NOT the same as "things to do today",
+  // which is what this figure used to be and it read as a promise it could not keep.
+  const agreed = R.filter(r=>['mscapproved','mscreduced','reimbpending'].includes(r.status));
+
+  const HL = {good:'good', ok:'normal', watch:'keep low', ready:'act now', jack:'on you', bad:'overdue'};
+
+  // ── WHAT IS DUE IN THE NEXT 7 DAYS ────────────────────────────────────────
+  // Only things that genuinely have a date attached. Stock arriving is not in
+  // here — removals have no predictable arrival date, so guessing one would be
+  // inventing information.
+  const D7 = new Date(); D7.setHours(23,59,59,999); D7.setDate(D7.getDate()+7);
+  const inNext7 = d => { if(!d) return false; const t = new Date(d); return t>=new Date(new Date().setHours(0,0,0,0)) && t<=D7; };
+  const dueSoon = [];
+  {
+    const unlock = R.filter(r=>r.status==='mscdenied').map(r=>({r,w:mscWaitState(r)}))
+      .filter(x=>x.w && !x.w.ready && inNext7(x.w.eligibleOn));
+    if (unlock.length) dueSoon.push({k:'MSC waits ending', c:'var(--c-blue)', n:unlock.length, cog:sum(unlock.map(x=>x.r)),
+      note:`resubmittable from ${fmtDate(unlock.map(x=>x.w.eligibleOn).sort()[0])} — Sarah should go the day it opens`});
+
+    const sla = SETTINGS.mscResultDays||5;
+    const res = R.filter(r=>['mscsubmit','mscreview'].includes(r.status)).filter(r=>{const a=ageOf(r);return a!==null&&a<sla&&a+7>=sla;});
+    if (res.length) dueSoon.push({k:'MSC results due', c:'var(--c-amber)', n:res.length, cog:sum(res),
+      note:`Amazon answers within ${sla} days — these hit that mark this week`});
+
+    const co = R.filter(r=>r.status==='caseopen').filter(r=>{const a=ageOf(r);return a!==null&&a<maxCase&&a+7>=maxCase;});
+    if (co.length) dueSoon.push({k:'Cases to chase', c:'var(--c-cyan)', n:co.length, cog:sum(co),
+      note:`they pass the ${maxCase}-day quiet limit this week`});
+
+    const md = R.filter(r=>['escalated','mdsent'].includes(r.status)).filter(r=>{const a=ageOf(r);const m=SETTINGS.mdResponseMaxDays||14;return a!==null&&a<m&&a+7>=m;});
+    if (md.length) dueSoon.push({k:'MD deadlines', c:'var(--c-pink)', n:md.length, cog:sum(md),
+      note:`hit the ${SETTINGS.mdResponseMaxDays||14}-day mark this week — yours to push`});
+
+    const win = R.filter(r=>{const d=deadline60(r);return d!==null&&d>=0&&d<=7;});
+    if (win.length) dueSoon.push({k:'60-day windows closing', c:'var(--red)', n:win.length, cog:sum(win),
+      note:`file or lose it — nothing recovers a closed window`});
+
+    const pay = R.filter(r=>r.status==='reimbpending');
+    if (pay.length) dueSoon.push({k:'Money expected to land', c:'var(--c-green)', n:pay.length, cog:sum(pay),
+      note:`Amazon pays within ${SETTINGS.reimbVerifyDays||5} days of the case closing`});
+  }
+
+  // ── WHO IS ACTUALLY HOLDING THINGS UP ─────────────────────────────────────
+  // Walk every finished claim's status history and bank each gap against whoever
+  // owned the status it was sitting in. That answers "is Sarah slow" with the
+  // clock rather than a feeling — and splits an enforced wait out from real delay.
+  const HOLDER = {transit:'Amazon', arrived:'Sarah', checkdiscord:'Sarah', mscsubmit:'Amazon',
+    mscreview:'Amazon', mscdenied:'Wait', mscneedsdoc:'Sarah', mscapproved:'Sarah',
+    mscreduced:'Sarah', caseopen:'Amazon', reimbpending:'Sarah', escalated:'Jack', mdsent:'Jack'};
+  const journeys = [];
+  DB.filter(r=>r.status==='reimbursed' && r.dreim).forEach(r=>{
+    const tr = _logTransitions(r); if (tr.length < 2) return;
+    const t = {Sarah:0, Amazon:0, Wait:0, Jack:0}; let all = 0;
+    for (let i=0; i<tr.length-1; i++) {
+      const d = Math.round((tr[i+1].t - tr[i].t)/86400000);
+      if (d < 0 || d > 200) continue;               // imports / clock skew
+      const o = HOLDER[tr[i].to]; if (!o) continue;
+      t[o] += d; all += d;
+    }
+    if (all) journeys.push({when:r.dreim, all, ...t});
+  });
+  journeys.sort((a,b)=>a.when.localeCompare(b.when));
+  const jAvg = (arr,k) => arr.length ? +(arr.reduce((a,x)=>a+x[k],0)/arr.length).toFixed(1) : 0;
+  const jTot = journeys.reduce((a,x)=>a+x.all, 0);
+  const halfAt = Math.floor(journeys.length/2);
+  const early = journeys.slice(0, halfAt), late = journeys.slice(halfAt);
+  const HOLDROWS = [
+    {k:'Sarah', c:'var(--c-cyan)',  note:'checking in, submitting, chasing, closing'},
+    {k:'Amazon',c:'var(--text2)',   note:'MSC results and Seller Support replies'},
+    {k:'Wait',  c:'var(--c-blue)',  note:'the enforced 30-day wait after a rejection', label:'Enforced wait'},
+    {k:'Jack',  c:'var(--c-pink)',  note:'escalations sitting with you'},
+  ].map(h=>{
+    const tot = journeys.reduce((a,x)=>a+x[h.k], 0);
+    return {...h, label:h.label||h.k, avg:jAvg(journeys,h.k), pct: jTot?Math.round(tot/jTot*100):0,
+      wasAvg:jAvg(early,h.k), nowAvg:jAvg(late,h.k)};
+  }).filter(h=>h.avg || h.pct);
+  const sarahPct = (HOLDROWS.find(h=>h.k==='Sarah')||{pct:0}).pct;
+  const holdVerdict = !journeys.length ? ''
+    : sarahPct >= 40
+      ? `Sarah holds ${sarahPct}% of the clock — that is where the time is going.`
+      : `Sarah is not the hold-up — only ${sarahPct}% of the clock is hers, ${100-sarahPct}% is Amazon or a mandatory wait.`;
+
+  const netOpen = R.length - thenCount;
+  const weekVerdict = cohort.length === 0
+    ? `Nothing was on the board ${WK} days ago, so there is nothing to compare against yet.`
+    : `${shifted} of the ${cohort.length} claims open ${WK} days ago have moved on \u2014 ${done.length} finished and ${forward.length} pushed forward a stage. ${shiftedPct>=60?'That is the pile genuinely being worked.':shiftedPct>=35?'Steady, but a third of it is still sitting where it was.':'More than half of it is sitting exactly where it was.'}`;
 
   const verdict = yours === 0
     ? `Nothing is waiting on you. ${waiting.length} ${waiting.length===1?'claim is':'claims are'} with Amazon and ${locked.length} cannot be touched yet.`
@@ -5505,61 +6491,99 @@ function whereWeAreUpTo() {
 
   return `
     <div class="wwa-headline">
-      <div class="wwa-hl"><b style="color:${yours?'var(--c-green)':'var(--text3)'}">${yours}</b><span>NEED YOU TODAY</span></div>
-      <div class="wwa-hl"><b style="color:var(--c-cyan)">${waiting.length+chase.length}</b><span>WITH AMAZON</span></div>
-      <div class="wwa-hl"><b style="color:var(--text3)">${locked.length+notStart.length}</b><span>LOCKED OR NOT STARTED</span></div>
-      <div class="wwa-hl"><b style="color:var(--c-pink)">${jack.length}</b><span>WITH JACK</span></div>
-      <div class="wwa-say">${verdict}</div>
+      <div class="wwa-hl"><b style="color:${shiftedPct>=60?'var(--c-green)':shiftedPct>=35?'var(--c-cyan)':'var(--c-amber)'}">${shifted}<span class="of">of ${cohort.length}</span></b><span>MOVED ON IN ${WK}d</span></div>
+      <div class="wwa-hl"><b style="color:var(--c-green)">${fmtMoney(recWinAmt)}</b><span>RECOVERED IN ${WK}d \u00b7 CONFIRMED</span></div>
+      <div class="wwa-hl"><b style="color:${stuckOnYou.length?'var(--c-amber)':'var(--text3)'}">${stuckOnYou.length}</b><span>STUCK ON SARAH</span></div>
+      <div class="wwa-hl"><b style="color:var(--c-green)">${fmtMoney(soon.cog)}</b><span>DUE BACK IN 7d</span></div>
+      <div class="wwa-hl"><b style="color:${jack.length?'var(--c-pink)':'var(--text3)'}">${jack.length}</b><span>WAITING ON YOU</span></div>
     </div>
 
-    <div class="wwa-focus">
-      <div class="wwa-fh">
-        <div><div class="wwa-fh-t">Why are there ${R.length} in Reimbursements?</div>
-          <div class="wwa-fh-s">Because a claim stays open the whole time Amazon is handling it. Here is how far along they actually are.</div></div>
-        <div class="wwa-fh-r"><b>~${avgLeft} days</b><span>average left to clear</span></div>
-      </div>
-      <div class="wwa-stack">${bar}</div>
-      <div class="wwa-stages">${stageRows}</div>
-      <div class="wwa-answers">
-        ${line(`${b(biggest.n)} of the ${R.length} are at ${b(biggest.k.toLowerCase())} \u2014 that is where most of the pile sits.`, biggest.c)}
-        ${line(`${b(halfWay)} are past halfway (result in, case open or paying out). ${b(R.length-halfWay)} are still early.`,'var(--c-cyan)')}
-        ${line(`${b(fresh.length)} arrived here in the last 3 days, ${b(mid.length)} are 4\u201314 days old, ${b(old.length)} have been sitting over a fortnight.`, old.length>fresh.length?'var(--c-amber)':'var(--c-green)')}
-        ${line(`On current form the pile clears in roughly ${b(avgLeft+' days')} \u2014 most of that is Amazon's time, not yours.`,'var(--text3)')}
-      </div>
+    <div class="wwa-sec">
+      <div class="wwa-sech">Where everything is up to
+        <span class="wwa-wkpick">${[7,14,30].map(n=>`<button class="${n===WK?'on':''}" onclick="setCompareDays(${n})">${n}d</button>`).join('')}</span>
+        <em>${LIVE.length} live \u00b7 ${unitsOf(LIVE)} units \u00b7 ${money(LIVE)} \u2014 in the order a removal actually travels</em></div>
+      <table class="wwa-tbl w-own">
+        <tr><th>Step</th><th class="r">${WK}d ago</th><th class="r">Now</th><th class="r">Value</th><th>What that means</th></tr>
+        ${OWN.map(o=>`<tr>
+          <td><i style="background:${o.c}"></i>${o.k.replace(/^(\d+) · /,'<b class="stepn">$1</b>')}
+            <span class="ct ct-${o.who.toLowerCase()} hp-${o.health}">${o.who}${o.health==='ok'?'':' · '+HL[o.health]}</span></td>
+          <td class="r dim">${o.wasN||'—'}</td>
+          <td class="r b" style="color:${o.c}">${o.n||'—'}<span class="uu">${o.u&&o.u!==o.n?o.u+'u':''}</span></td>
+          <td class="r">${o.cog>0?fmtMoney(o.cog):'—'}</td>
+          <td class="note">${o.note}</td></tr>`).join('')}
+        <tr class="wwa-trtot"><td>Everything live</td>
+          <td class="r b dim">${wasLive.length}</td>
+          <td class="r b">${LIVE.length}<span class="uu">${unitsOf(LIVE)}u</span></td>
+          <td class="r b">${money(LIVE)}</td>
+          <td class="note">${ownSummary}</td></tr>
+      </table>
     </div>
 
-    <div class="wwa-grid">
-      <div class="wwa-col">
-        <div class="wwa-h">Active \u00b7 ${A.length}</div>
-        ${line(`${b(transit.length)} still in transit, worth ${b(money(transit))}. Nothing to do until the boxes land.`,'var(--c-blue)')}
-        ${arrived.length
-          ? line(`${b(arrived.length)} ${arrived.length===1?'has':'have'} arrived and ${arrived.length===1?'is':'are'} waiting to be checked in.`,'var(--c-amber)')
-          : line('Nothing sitting unchecked \u2014 everything that has arrived is checked in.','var(--c-green)')}
-        ${line(`These become claims as they land, so expect Reimbursements to grow before it shrinks.`,'var(--text3)')}
-      </div>
-      <div class="wwa-col">
-        <div class="wwa-h">Your list today</div>
-        ${line(`${b(closeNow.length)} ${closeNow.length===1?'is':'are'} one action from finished and closed.`, closeNow.length?'var(--c-green)':'var(--text3)')}
-        ${line(`${b(actNow.length)} need a single step \u2014 open a case, resubmit, attach an invoice or check a result.`,'var(--c-amber)')}
-        ${line(`${b(chase.length)} ${chase.length===1?'has':'have'} gone quiet past ${maxCase} days and ${chase.length===1?'wants':'want'} chasing.`, chase.length?'var(--c-cyan)':'var(--text3)')}
-        ${jack.length?line(`${b(jack.length)} are with Jack, worth ${b(money(jack))} \u2014 check Discord for his reaction.`,'var(--c-pink)'):''}
-      </div>
-      <div class="wwa-col">
-        <div class="wwa-h">Money &amp; risk</div>
-        ${line(`${b(money(R))} of stock cost is open across all ${R.length} claims.`,'var(--c-amber)')}
-        ${expired.length
-          ? line(`${b(expired.length)} ${expired.length===1?'claim has':'claims have'} passed the 60-day window \u2014 ${b(money(expired))} that can no longer be claimed.`,'var(--red)')
-          : line('No claim has run past its 60-day window.','var(--c-green)')}
-        ${line(`${b(H.filter(r=>r.status==='reimbursed').length)} reimbursed all time \u00b7 ${b(H.length)} closed and off the board.`,'var(--c-green)')}
-        ${line(`Recovered ${b(fmtMoney(H.reduce((a,r)=>a+Number(r.ramt||0),0)))} in total to date.`,'var(--c-green)')}
-      </div>
+
+    <div class="wwa-sec">
+      <div class="wwa-sech">What moved in the last ${WK} days<em>the ${cohort.length} claims that were open on ${fmtDate(then.toISOString().slice(0,10))} \u2014 new arrivals since are not counted</em></div>
+      <table class="wwa-tbl w-move">
+        <tr><th>What happened to them</th><th class="r">Claims</th><th class="r">Share</th><th class="r">Value</th><th>Note</th></tr>
+        <tr><td><i style="background:var(--c-green)"></i>Finished &amp; paid</td><td class="r b" style="color:var(--c-green)">${done.length}</td><td class="r dim">${pc(done.length,cohort.length)}</td><td class="r">${cohortCash>0?fmtMoney(cohortCash):'—'}</td><td>money in</td></tr>
+        <tr><td><i style="background:var(--c-cyan)"></i>Pushed forward</td><td class="r b" style="color:var(--c-cyan)">${forward.length}</td><td class="r dim">${pc(forward.length,cohort.length)}</td><td class="r">${forward.length?fmtMoney(cog(forward)):'—'}</td><td>moved at least one stage</td></tr>
+        ${back.length?`<tr><td><i style="background:var(--red)"></i>Slid back</td><td class="r b" style="color:var(--red)">${back.length}</td><td class="r dim">${pc(back.length,cohort.length)}</td><td class="r">${fmtMoney(cog(back))}</td><td>rejected or reopened</td></tr>`:''}
+        <tr><td><i style="background:var(--c-amber)"></i>Stuck — waiting on Sarah</td><td class="r b" style="color:${stuckOnYou.length?'var(--c-amber)':'var(--text3)'}">${stuckOnYou.length}</td><td class="r dim">${pc(stuckOnYou.length,cohort.length)}</td><td class="r">${stuckOnYou.length?fmtMoney(cog(stuckOnYou)):'—'}</td><td>${stuckOnYou.length?'nothing has been done to these yet':'nothing sitting on us'}</td></tr>
+        <tr><td><i style="background:var(--text3)"></i>Stuck — waiting on Amazon</td><td class="r b">${stuck.length-stuckOnYou.length}</td><td class="r dim">${pc(stuck.length-stuckOnYou.length,cohort.length)}</td><td class="r">${fmtMoney(cog(stuck)-cog(stuckOnYou))}</td><td>nothing to chase yet</td></tr>
+        <tr class="wwa-trtot"><td>Moved on in total</td><td class="r b" style="color:${shiftedPct>=60?'var(--c-green)':shiftedPct>=35?'var(--c-cyan)':'var(--c-amber)'}">${shifted}</td><td class="r b" style="color:${shiftedPct>=60?'var(--c-green)':shiftedPct>=35?'var(--c-cyan)':'var(--c-amber)'}">${shiftedPct}%</td><td class="r">${fmtMoney(cohortCash+cog(forward))}</td><td>finished or pushed a stage</td></tr>
+        <tr class="wwa-trtot"><td><i style="background:var(--c-green)"></i>Confirmed recovered</td>
+          <td class="r b" style="color:var(--c-green)">${recWin.length}</td>
+          <td class="r dim">${recPrevAmt>0?(recWinAmt>=recPrevAmt?'up on':'down on')+' last '+WK+'d':'\u2014'}</td>
+          <td class="r b" style="color:var(--c-green)">${fmtMoney(recWinAmt)}</td>
+          <td>banked in the last ${WK} days${recPrevAmt>0?` \u00b7 ${fmtMoney(recPrevAmt)} the ${WK}d before`:''}</td></tr>
+        <tr class="wwa-trnew"><td><i style="background:var(--c-purple)"></i>New in since then</td><td class="r b" style="color:var(--c-purple)">${cameIn.length}</td><td class="r dim">—</td><td class="r">${cameIn.length?fmtMoney(cameIn.reduce((a,r)=>a+cogVal(r)*qtyOf(r),0)):'—'}</td><td>intake, not backlog</td></tr>
+      </table>
+    </div>
+
+    ${journeys.length?`<div class="wwa-sec">
+      <div class="wwa-sech">Who is holding things up<em>${holdVerdict} \u00b7 measured across ${journeys.length} finished claims</em></div>
+      <table class="wwa-tbl w-hold">
+        <tr><th>Whose clock</th><th class="r">Days / claim</th><th class="r">Share</th><th class="r">Early on</th><th class="r">Lately</th><th>What that time is</th></tr>
+        ${HOLDROWS.map(h=>`<tr>
+          <td><i style="background:${h.c}"></i>${h.label}</td>
+          <td class="r b" style="color:${h.c}">${h.avg}</td>
+          <td class="r dim">${h.pct}%</td>
+          <td class="r dim">${h.wasAvg}</td>
+          <td class="r ${h.nowAvg>h.wasAvg?'up':h.nowAvg<h.wasAvg?'down':'flat'}">${h.nowAvg}</td>
+          <td class="note">${h.note}</td></tr>`).join('')}
+        <tr class="wwa-trtot"><td>Start to money</td>
+          <td class="r b">${jAvg(journeys,'all')}</td><td class="r dim">100%</td>
+          <td class="r dim">${jAvg(early,'all')}</td>
+          <td class="r ${jAvg(late,'all')>jAvg(early,'all')?'up':'down'}">${jAvg(late,'all')}</td>
+          <td class="note">${jAvg(late,'all')>jAvg(early,'all')
+            ? `slower than it was \u2014 and ${(()=>{const w=HOLDROWS.find(h=>h.k==='Wait');const s=HOLDROWS.find(h=>h.k==='Sarah');
+                const dW=w?w.nowAvg-w.wasAvg:0, dS=s?s.nowAvg-s.wasAvg:0;
+                return dW>dS?'nearly all of it is rejections going into the 30-day wait':'the extra is on our side';})()}`
+            : 'quicker than it was'}</td></tr>
+      </table>
+    </div>`:''}
+
+    <div class="wwa-sec">
+      <div class="wwa-sech">When the money comes back<em>${cycMed!==null?cycMed+' days typical, logged to paid':''}</em></div>
+      <table class="wwa-tbl w-due">
+        <tr><th>Due</th><th class="r">Claims</th><th class="r">Value</th><th>&nbsp;</th></tr>
+        ${due.map(bk=>`<tr><td><i style="background:${bk.c}"></i>${bk.k}</td><td class="r b">${bk.n}</td><td class="r b" style="color:${bk.c}">${fmtMoney(bk.cog)}</td><td></td></tr>`).join('')}
+        ${gone.length?`<tr><td><i style="background:var(--red)"></i>Past the window</td><td class="r b">${gone.length}</td><td class="r b" style="color:var(--red)">${fmtMoney(sum(gone))}</td><td>cannot be claimed</td></tr>`:''}
+      </table>
+    </div>
+
+    <div class="wwa-sec">
+      <div class="wwa-sech">Due in the next 7 days<em>${dueSoon.length?'dated things only — removals have no predictable arrival date, so stock landing is not in here':'nothing with a date on it falls due this week'}</em></div>
+      ${dueSoon.length?`<table class="wwa-tbl w-list">
+        <tr><th>What comes due</th><th class="r">Claims</th><th class="r">Value</th><th>What it means</th></tr>
+        ${dueSoon.map(x=>`<tr><td><i style="background:${x.c}"></i>${x.k}</td><td class="r b" style="color:${x.c}">${x.n}</td><td class="r">${x.cog>0?fmtMoney(x.cog):'—'}</td><td class="note">${x.note}</td></tr>`).join('')}
+      </table>`:''}
     </div>
 
     <div class="wwa-total">
-      <div><span>Open claims</span><b>${R.length}</b></div>
+      <div><span>Live removals</span><b>${LIVE.length}</b><em class="tsub">${R.length} of them are claims</em></div>
       <div><span>Needs you today</span><b style="color:var(--c-green)">${yours}</b></div>
       <div><span>Cost of goods at stake</span><b style="color:var(--c-amber)">${money(R)}</b></div>
-      <div><span>Recoverable today</span><b style="color:var(--c-green)">${money([...closeNow,...actNow,...chase])}</b></div>
+      <div><span>Amazon has agreed</span><b style="color:var(--c-green)">${money(agreed)}</b><em class="tsub">${agreed.length} claims \u2014 paid or approved</em></div>
       <div><span>Already lost to the window</span><b style="color:${expired.length?'var(--red)':'var(--text3)'}">${money(expired)}</b></div>
       <div><span>Typical time to clear</span><b>~${avgLeft} days</b></div>
     </div>`;
@@ -5719,8 +6743,10 @@ function renderOverview() {
               <span style="position:relative;width:9px;height:9px;border-radius:50%;background:${workloadColor}"></span>
             </span>
             <span style="font-size:11px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.09em">Today's Workload</span>
-            <button class="lnkbtn" style="margin-left:10px;color:var(--c-cyan);border-color:color-mix(in srgb,var(--c-cyan) 45%,transparent);font-size:11px"
-              onclick="event.stopPropagation();openWhereWeAre()" title="A calm read of where every claim actually stands">\u25c9 Where are we up to?</button>
+            <button class="wwa-btn" style="--wb:var(--c-cyan);margin-left:10px"
+              onclick="event.stopPropagation();openWhereWeAre()" title="A calm read of where every claim actually stands"><i></i>Where are we up to?</button>
+            <button class="wwa-btn" style="--wb:var(--c-purple)"
+              onclick="event.stopPropagation();openShiftLog()" title="Everything logged against a removal in the last 24 hours"><i></i>What has Sarah done?</button>
           </div>
           <div style="font-size:10px;color:${workloadColor};font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:${withAlpha(workloadColor,'22')};border:1px solid ${withAlpha(workloadColor,'88')};border-radius:6px;padding:3px 9px">${workloadLevel}</div>
         </div>
@@ -5936,9 +6962,22 @@ function renderOverview() {
   // ── SARAH'S ACTION LIST ───────────────────────────────────────────────
   const actions = [];
 
+  // Priority -2 — closed as reimbursed but the money was never recorded. Jack's
+  // rule: it gets filled in, or it goes back to waiting to confirm. Nothing else
+  // outranks this because a blank here quietly understates everything we recovered.
+  DB.filter(r=>r.status==='reimbursed' && (!r.dreim || !(Number(r.ramt)>0)))
+    .filter(r=>{ const t=r.status_changed_at?new Date(r.status_changed_at):null;
+                 return t && (Date.now()-t)/86400000 <= 30; })   // legacy rows are not Sarah's to chase
+    .forEach(r=>{
+      const miss = [!r.dreim?'the date it landed':null, !(Number(r.ramt)>0)?'the amount paid':null].filter(Boolean).join(' and ');
+      actions.push({r, dot:'ad-red', pri:-2,
+        label:`Marked reimbursed but missing ${miss}. Fill it in, or put it back to Reimbursement pending until the money actually lands.`,
+        meta:fmtDate(r.dreim||r.status_changed_at), urg:{t:'NO RECORD',c:'var(--red)'}});
+    });
+
   // Priority -1 — MSC APPROVED: open a case immediately (highest priority, money waiting)
   mscApprovedRecs.forEach(r=>{
-    const _amt = r.cog>0?fmtMoney(cogVal(r)*(r.qord||1)):'';
+    const _amt = r.cog>0?fmtMoney(cogVal(r)*qtyOf(r)):'';
     const _age = r.status_changed_at ? Math.floor((Date.now()-new Date(r.status_changed_at))/86400000) : null;
     const label = `Open a Seller Support case${_amt?` and claim ${_amt}`:''} — Amazon has already agreed it${r.status==='mscreduced'?' (reduced)':''}${_age>=2?`. This should have been done ${_age} days ago`:''}`;
     actions.push({r, dot:'ad-green', label, meta:fmtDate(r.checking_date||r.darr), pri:-1, urg:{t:'CLAIM NOW',c:'var(--green)'}});
@@ -5967,6 +7006,22 @@ function renderOverview() {
     } else {
       actions.push({r, dot:'ad-cyan', closeable:true, label:`Check Amazon paid this and close it — it has been pending ${days} days. If the money has landed, mark it reimbursed and it is finished.`, meta:fmtDate(r.reupdate||r.darr), pri:0, sortKey:-days, urg:{t:`${days}d`,c:'var(--cyan)'}});
     }
+  });
+
+  // In-transit claims: the MSC now goes in before the box lands, so a result can
+  // be due on an item that is nowhere near the Reimbursements page.
+  DB.filter(r=>ACTIVE_STATUSES.includes(r.status)).forEach(r=>{
+    const att = r.msc_attempts||[]; if(!att.length) return;
+    const last = att[att.length-1];
+    if (last.outcome!=='review' && last.outcome!=='pending') return;
+    const d = daysApart(last.date, today); if (d===null) return;
+    const sla = SETTINGS.mscResultDays||5;
+    if (d >= sla) actions.push({r, dot:'ad-amber', pri:3.7, sortKey:-d,
+      label:`Check this MSC result \u2014 it has been with Amazon ${d} days and they answer within ${sla}. The box has not landed yet, but the claim clock has been running.`,
+      meta:fmtDate(last.date), urg:{t:`${d}d`,c:'var(--amber)'}});
+    else actions.push({r, watch:true, dot:'ad-blue', pri:5, sortKey:-d,
+      label:`Nothing to do yet \u2014 MSC submitted ${fmtDate(last.date)}, Amazon has ${sla-d} day${sla-d!==1?'s':''} left to answer. Box still in transit.`,
+      meta:fmtDate(last.date), urg:{t:`day ${d}`,c:'var(--blue)'}});
   });
 
   // Priority 1 — Critical deadlines
@@ -6070,7 +7125,7 @@ function renderOverview() {
   };
   // Money at stake must use the per-unit COG x quantity, not the raw cog field —
   // the raw field ignores the SKU-derived cost and the unit count.
-  const cogSum = items => items.reduce((s,a)=>s+cogVal(a.r)*(a.r.qord||1),0);
+  const cogSum = items => items.reduce((s,a)=>s+cogVal(a.r)*qtyOf(a.r),0);
 
   // ── THE DAY, IN ORDER OF HOW CLOSE EACH CLAIM IS TO BEING FINISHED ──────────
   // Grouped by what Sarah does next, not by what each claim technically is. The
@@ -6085,12 +7140,16 @@ function renderOverview() {
     {pri:2, label:'One action moves it on',
      sub:'Blocked only by you — do these next',
      icon:GI.flame, color:'var(--amber)',
-     items:actions.filter(a=>[-1,1,2,3,4].includes(a.pri) || (a.pri===0 && !a.closeable)), collapsed:false, maxShow:8},
+     items:actions.filter(a=>[-2,-1,1,2,3,4].includes(a.pri) || (a.pri===0 && !a.closeable)), collapsed:false, maxShow:8},
 
     {pri:3, label:'Chase Amazon — case gone quiet',
      sub:`No reply past the ${SETTINGS.caseOpenMaxDays||5}-day limit. Snooze it if it is worth waiting on.`,
      icon:GI.clock, color:'var(--c-cyan)', items:actions.filter(a=>a.pri===3.6), collapsed:false, maxShow:6,
      action:{label:'View →', fn:"REIMB_FILTER='caseopen';setTimeout(()=>navTo('reimb'),0)"}},
+
+    {pri:3.7, label:'MSC result due — box still in transit',
+     sub:'The claim went in before the box shipped, so the answer is due before it lands',
+     icon:GI.clock, color:'var(--c-amber)', items:actions.filter(a=>a.pri===3.7), collapsed:false, maxShow:6},
 
     {pri:4, label:'Not started',
      sub:'Check Discord for photos, LPN and damage notes, then submit the MSC',
@@ -6145,11 +7204,11 @@ function renderOverview() {
                   ${urg?`<span style="flex-shrink:0;font-size:9.5px;font-weight:800;color:${urg.c};background:${withAlpha(urg.c,'1f')};border:1px solid ${withAlpha(urg.c,'55')};border-radius:5px;padding:1px 6px;text-transform:uppercase;letter-spacing:.03em">${urg.t}</span>`:''}
                   ${risk}
                 </div>
-                <div style="font-size:11px;color:var(--text2);line-height:1.4">${label}${cogVal(r)*(r.qord||1)>0?'':` <span style="color:var(--c-amber);font-weight:700">No cost of goods on this record \u2014 add it so we know what is at stake.</span>`}</div>
+                <div style="font-size:11px;color:var(--text2);line-height:1.4">${label}${cogVal(r)*qtyOf(r)>0?'':` <span style="color:var(--c-amber);font-weight:700">No cost of goods on this record \u2014 add it so we know what is at stake.</span>`}</div>
               </div>
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0">
-                ${(()=>{ const v = cogVal(r)*(r.qord||1);
-                   if(v>0) return `<span style="font-size:11px;font-weight:800;color:${g.color}" title="${(r.qord||1)>1?`${r.qord} units \u00d7 ${fmtMoney(cogVal(r))}`:'Cost of goods at risk'}">${fmtMoney(v)}${(r.qord||1)>1?` <span style="font-weight:600;color:var(--text3)">\u00d7${r.qord}</span>`:''}</span>`;
+                ${(()=>{ const v = cogVal(r)*qtyOf(r);
+                   if(v>0) return `<span style="font-size:11px;font-weight:800;color:${g.color}" title="${qtyOf(r)>1?`${r.qord} units \u00d7 ${fmtMoney(cogVal(r))}`:'Cost of goods at risk'}">${fmtMoney(v)}${qtyOf(r)>1?` <span style="font-weight:600;color:var(--text3)">\u00d7${r.qord}</span>`:''}</span>`;
                    return `<span style="font-size:10px;font-weight:700;color:var(--c-amber)" title="No cost of goods on this record, so we cannot tell what it is worth">No COG set</span>`;
                  })()}
                 ${extraBtn?`<button onclick="event.stopPropagation();${extraBtn.fn}" style="background:none;border:1px solid var(--border2);color:var(--text3);border-radius:6px;padding:3px 9px;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap" title="Hold this back and bring it round again later">\u23f1 ${extraBtn.label}</button>`:''}
@@ -7336,6 +8395,49 @@ function filterReimbCards() {
 }
 
 // AUDIT LOG PAGE --
+// ── WHAT ACTUALLY GOT DONE IN THE LAST 24 HOURS ──────────────────────────
+// Most of a shift on removals produces no money — it produces cases opened,
+// results logged and evidence attached. Without this, a productive day and an
+// idle one look identical from the outside.
+function renderShiftSummary(entries) {
+  const el = document.getElementById('audit-shift');
+  if (!el) return;
+  const hrs = SETTINGS.shiftHours || 24;
+  const since = Date.now() - hrs*3600*1000;
+  const recent = entries.filter(e => e.ts && new Date(e.ts) >= since);
+  if (!recent.length) {
+    el.innerHTML = `<div class="sh-empty">Nothing logged in the last ${hrs} hours.</div>`;
+    return;
+  }
+  const moves = recent.filter(e => !/^edit \u00b7/.test(e.change));
+  const edits = recent.filter(e =>  /^edit \u00b7/.test(e.change));
+  const to = t => moves.filter(m => new RegExp('→\\s*'+t+'\\b').test(m.change)).length;
+  const touched = new Set(recent.map(e=>e.r.id));
+  const money = [...touched].map(id=>DB.find(r=>r.id===id)).filter(Boolean)
+    .reduce((a,r)=>a+cogVal(r)*qtyOf(r), 0);
+  const times = recent.map(e=>new Date(e.ts)).sort((a,b)=>a-b);
+  const hhmm = d => String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const CARDS = [
+    {k:'Cases opened with Amazon',   n:to('caseopen'),     c:'var(--c-cyan)'},
+    {k:'MSC results logged',         n:to('mscapproved')+to('mscreduced')+to('mscdenied')+to('mscneedsdoc'), c:'var(--c-amber)'},
+    {k:'MSC submitted',              n:to('mscsubmit')+to('mscreview'), c:'var(--c-blue)'},
+    {k:'Checked in / started',       n:to('arrived')+to('checkdiscord'), c:'var(--c-purple)'},
+    {k:'Closed and paid',            n:to('reimbursed')+to('reimbpending'), c:'var(--c-green)'},
+    {k:'Escalated',                  n:to('escalated')+to('mdsent'), c:'var(--c-pink)'},
+    {k:'Details filled in',          n:edits.length, c:'var(--text2)', sub:'COG, evidence links, IDs'},
+  ].filter(x=>x.n);
+  el.innerHTML = `
+    <div class="sh-head">
+      <div><b>What got done in the last ${hrs} hours</b>
+        <span>${recent.length} logged action${recent.length!==1?'s':''} across ${touched.size} removal${touched.size!==1?'s':''} \u00b7 ${money>0?fmtMoney(money)+' of stock touched':'no COG on those yet'} \u00b7 ${hhmm(times[0])} to ${hhmm(times[times.length-1])}</span></div>
+      <div class="sh-tot"><b>${moves.length}</b><span>MOVED A STAGE</span></div>
+    </div>
+    <div class="sh-cards">
+      ${CARDS.map(c=>`<div class="sh-card" style="--c:${c.c}"><b>${c.n}</b><span>${c.k}</span>${c.sub?`<em>${c.sub}</em>`:''}</div>`).join('')}
+    </div>
+    ${edits.length?'':`<div class="sh-note">Only status changes are shown before today \u2014 filling in a COG or pasting an evidence link was not recorded until now, so older days look quieter than they were.</div>`}`;
+}
+
 function renderAuditLog() {
   const searchQ = (document.getElementById('audit-search')?.value || '').toLowerCase();
   const filterStatus = document.getElementById('audit-filter-status')?.value || '';
@@ -7380,6 +8482,8 @@ function renderAuditLog() {
   const summary = document.getElementById('audit-summary');
   if (summary) summary.textContent = `${filtered.length} change${filtered.length!==1?'s':''} across ${new Set(filtered.map(e=>e.r.id)).size} removals`;
 
+  renderShiftSummary(entries);
+
   const STATUS_COLOR = {
     reimbursed:'var(--c-green)', caseopen:'var(--c-cyan)', mscapproved:'var(--c-green)',
     mscdenied:'var(--red)', mscneedsdoc:'var(--c-purple)', mscreduced:'var(--c-amber)',
@@ -7389,6 +8493,10 @@ function renderAuditLog() {
   };
 
   function changeChip(change) {
+    // activity lines (edits, msc attempts) carry arrows in their text — they are
+    // not status moves and must not be dressed up as one
+    if (/^edit\s*\u00b7/.test(change)) return `<span class="au-editline">\u270e ${change.replace(/^edit\s*\u00b7\s*/,'')}</span>`;
+    if (/^msc\s*\u00b7/.test(change))  return `<span class="au-editline" style="color:var(--c-amber)">\u26a1 ${change.replace(/^msc\s*\u00b7\s*/,'')}</span>`;
     const arrowMatch = change.match(/^(.*?)\s*→\s*(.+)$/);
     if (arrowMatch) {
       const from = arrowMatch[1].trim();
