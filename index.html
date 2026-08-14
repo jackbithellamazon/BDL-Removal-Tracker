@@ -672,9 +672,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 
 .wwa-headline{padding:13px 28px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;
   position:sticky;top:73px;z-index:11;background:var(--bg2)}
-/* headline figures as proper tiles rather than floating numbers */
-.wwa-hl{display:flex;flex-direction:column;gap:3px;background:var(--bg3);
-  border:1px solid var(--border);border-radius:10px;padding:10px 16px;min-width:118px}
+/* headline figures as bright KPI tiles — each carries its own colour */
+.wwa-hl{display:flex;flex-direction:column;gap:3px;min-width:126px;padding:11px 16px 10px;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--tc,var(--border2)) 8%, var(--bg3)), var(--bg3));
+  border:1px solid color-mix(in srgb, var(--tc,var(--border2)) 26%, var(--border));
+  border-top:2px solid color-mix(in srgb, var(--tc,var(--border2)) 65%, transparent);
+  border-radius:11px}
+.wwa-hl b{color:var(--tc,var(--text))!important}
 .wwa-hl b{font-size:29px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
 .wwa-hl span{font-size:10.5px;color:var(--text3);font-weight:700;letter-spacing:.05em}
 .wwa-say{flex:1;min-width:300px;font-size:14px;color:var(--text);line-height:1.6;padding-left:28px;border-left:1px solid var(--border)}
@@ -750,41 +754,61 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 .wwa-rsnb em{font-style:normal;font-size:9.5px;color:var(--text3);font-weight:600}
 /* Condensed read: tables, no charts. Jack: "get rid of the waffle ... don't need
    no graphs or line charts — table showing how things have gone in and out is fine" */
-.wwa-sec{padding:16px 28px;border-bottom:1px solid var(--border)}
-.wwa-sech{font-size:13.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:9px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wwa-sec{padding:19px 28px;border-bottom:1px solid var(--border)}
+.wwa-sech{font-size:14px;font-weight:800;letter-spacing:-.01em;margin-bottom:11px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wwa-sech::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--blue);align-self:center;flex-shrink:0}
 .wwa-sech em{font-style:normal;font-size:11px;color:var(--text3);font-weight:600}
-.wwa-tbl{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.wwa-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;table-layout:fixed;
+  border:1px solid var(--border);border-radius:10px;overflow:hidden}
 .wwa-tbl col.n{width:88px}
 .w-move  td:first-child,.w-move  th:first-child{width:230px}
 .w-stage td:first-child,.w-stage th:first-child{width:210px}
-.w-due   td:first-child,.w-due   th:first-child{width:230px}
-.w-list  td:first-child,.w-list  th:first-child{width:230px}
-.wwa-tbl th:not(:first-child):not(:last-child),.wwa-tbl td:not(:first-child):not(:last-child){width:76px}
+.w-due   td:first-child,.w-due   th:first-child{width:200px}
+.w-list  td:first-child,.w-list  th:first-child{width:200px}
+.wwa-tbl th:not(:first-child):not(:last-child),.wwa-tbl td:not(:first-child):not(:last-child){width:86px}
 .wwa-tbl .sp{width:auto}
 /* the chip sits under the step name on every row, so heights are identical
    instead of some wrapping and some not */
-.wwa-tbl.w-own td:first-child,.wwa-tbl.w-own th:first-child{width:210px;white-space:nowrap}
-.wwa-tbl.w-own td:first-child .ct{display:block;width:fit-content;margin:5px 0 0 21px}
+.wwa-tbl.w-own td:first-child,.wwa-tbl.w-own th:first-child{width:240px;white-space:nowrap}
+/* coloured spine per row — same language as the History table rows */
+.wwa-tbl.w-own td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(--sc,transparent) 60%, transparent)}
+/* everything centres on the row's midline; chips sit on ONE line under the name */
+.wwa-tbl td{vertical-align:middle}
+.wwa-tbl.w-own td.val{color:var(--c-amber)}
+.wwa-tbl.w-own td:nth-child(2),.wwa-tbl.w-own th:nth-child(2){width:128px}
+.wwa-tbl.w-own td:nth-child(3),.wwa-tbl.w-own th:nth-child(3){width:96px}
+.wwa-tbl.w-own .chipline{display:block;margin:5px 0 0 30px}
+.wwa-tbl.w-own .chipline .hp{margin-left:5px;vertical-align:0}
 .wwa-tbl.w-big td:first-child,.wwa-tbl.w-big th:first-child{width:300px}
-.wwa-tbl.w-hold td:first-child,.wwa-tbl.w-hold th:first-child{width:170px}
+.wwa-tbl.w-hold td:first-child,.wwa-tbl.w-hold th:first-child{width:160px}
 .w-big td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .uu{display:block;font-size:9.5px;font-weight:600;color:var(--text3);margin-top:1px}
 .ct.hp-good{outline:1px solid color-mix(in srgb, var(--c-green) 40%, transparent)}
 .ct.hp-watch,.ct.hp-ready{outline:1px solid color-mix(in srgb, var(--c-amber) 45%, transparent)}
 .ct.hp-jack{outline:1px solid color-mix(in srgb, var(--c-pink) 45%, transparent)}
-.wwa-tbl td.note{color:var(--text3);font-weight:500;padding-left:18px}
+.wwa-tbl td.note{color:color-mix(in srgb, var(--text2) 80%, var(--text3));font-weight:500;padding-left:16px}
 .wwa-trbig td{padding-top:9px;padding-bottom:9px}
 .wwa-trbig td:first-child{font-weight:800}
 /* two classes so this beats the generic .wwa-tbl :not(:first-child) width rule */
 .wwa-tbl.w-own td:nth-child(2),.wwa-tbl.w-own th:nth-child(2){width:158px;white-space:nowrap}
-.stepn{display:inline-block;min-width:15px;margin-right:7px;font-size:9.5px;font-weight:800;color:var(--text3)}
+/* the step number is a coloured badge, so the row order reads at a glance */
+.stepn{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:7px;
+  font-size:10px;font-weight:800;color:var(--sc);background:color-mix(in srgb, var(--sc) 14%, transparent);
+  border:1px solid color-mix(in srgb, var(--sc) 32%, transparent);margin-right:9px;vertical-align:-5px}
+.stepnm{font-weight:700}
+.w-own td.now{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.w-own td.val{font-weight:700}
+.wwa-tbl.w-own tr:hover td{background:color-mix(in srgb, var(--bg3) 70%, transparent)}
 .ct{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
   border-radius:20px;padding:2px 9px;font-family:var(--font)}
 .ct::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
-.ct-sarah{color:var(--c-cyan);background:color-mix(in srgb, var(--c-cyan) 15%, transparent)}
-.ct-amazon{color:var(--text2);background:var(--bg5)}
-.ct-jack{color:var(--c-pink);background:color-mix(in srgb, var(--c-pink) 17%, transparent)}
+.ct-sarah{color:var(--c-cyan);background:color-mix(in srgb, var(--c-cyan) 13%, transparent)}
+.ct-amazon{color:var(--text3);background:var(--bg5)}
+.ct-jack{color:var(--c-pink);background:color-mix(in srgb, var(--c-pink) 15%, transparent)}
 .ct-nobody{color:var(--text3);background:var(--bg5)}
+.w-own .uu{display:block;font-size:9.5px;font-weight:600;color:var(--text3);margin-top:2px}
+.w-own .uu b{font-weight:800}
+.w-own .uu b.du{color:var(--c-amber)} .w-own .uu b.dd{color:var(--c-green)}
 /* --text3 on --bg5 measured 4.07:1 in light mode — just under the readable mark */
 body.light-mode .ct-amazon,body.light-mode .ct-nobody,body.light-mode .hp-ok{color:var(--text)}
 body.light-mode .ct-sarah{color:color-mix(in srgb, var(--c-cyan) 68%, #000)}
@@ -805,8 +829,13 @@ body.light-mode .hp-jack{color:color-mix(in srgb, var(--c-pink) 72%, #000)}
 body.light-mode .hp-ok{color:var(--text2)}
 .wwa-hl b .of{font-size:12px;font-weight:700;color:var(--text3);margin-left:6px;letter-spacing:0}
 .wwa-tbl th{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);
-  text-align:left;padding:0 10px 6px 0;border-bottom:1px solid var(--border)}
-.wwa-tbl td{padding:7px 10px 7px 0;border-bottom:1px solid var(--border);color:var(--text2)}
+  text-align:left;padding:8px 12px;background:var(--bg3);border-bottom:1px solid var(--border)}
+/* faint column dividers make the grid legible instead of leaving gaps that read
+   as dead space between a label and its number */
+.wwa-tbl td:not(:last-child),.wwa-tbl th:not(:last-child){border-right:1px solid color-mix(in srgb, var(--border) 55%, transparent)}
+.wwa-tbl td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+.wwa-tbl tr:nth-child(even) td{background:rgba(255,255,255,.017)}
+.wwa-tbl tr:hover td{background:color-mix(in srgb, var(--bg3) 80%, transparent)}
 .wwa-tbl tr:last-child td{border-bottom:none}
 .wwa-tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .wwa-tbl .b{font-weight:800;font-size:14px;color:var(--text)}
@@ -817,15 +846,21 @@ body.light-mode .hp-ok{color:var(--text2)}
 .wwa-tbl td i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
 .wwa-tbl td:first-child{color:var(--text);font-weight:600}
 .wwa-trtot td{border-top:1px solid var(--border2);color:var(--text3)}
+/* how removals leave the board — closed outcomes, visually set apart from live */
+.wwa-trexit td{background:color-mix(in srgb, var(--bg3) 55%, transparent);color:var(--text3)}
+.wwa-trexit td:first-child{box-shadow:none}
+.wwa-trexit .stepnm{font-weight:600;color:var(--text2)}
 .wwa-trnew td{color:var(--text3)}
 /* What Sarah has done — the shift log */
-.wwa-tbl.w-work td:first-child,.wwa-tbl.w-work th:first-child{width:250px}
+.wwa-tbl.w-work td:first-child,.wwa-tbl.w-work th:first-child{width:215px}
 .sl-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:9px;overflow:hidden}
 .sl-row{display:grid;grid-template-columns:56px 1fr 90px;gap:14px;align-items:center;
   padding:9px 15px;border-bottom:1px solid var(--border)}
 .sl-row:last-child{border-bottom:none}
 .sl-row:hover{background:var(--bg3)}
 .sl-time{font-size:11.5px;font-weight:800;color:var(--text3);font-variant-numeric:tabular-nums}
+.sl-day{font-size:10px;font-weight:700;color:var(--text3);opacity:.8}
+.sl-row:nth-child(even){background:rgba(255,255,255,.017)}
 .sl-main{min-width:0}
 .sl-name{font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sl-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
@@ -837,16 +872,32 @@ body.light-mode .hp-ok{color:var(--text2)}
   border:1px solid var(--border2);border-radius:20px;padding:2px 9px}
 .sl-val{text-align:right;font-size:12px;font-weight:800;color:var(--c-amber);font-variant-numeric:tabular-nums}
 /* the two Overview popup buttons — one shared style, never wrapping */
+/* Today's Workload card */
+.wl-risk{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:9px 13px;border-radius:10px;
+  background:color-mix(in srgb, var(--rc) 11%, transparent);border:1px solid color-mix(in srgb, var(--rc) 32%, transparent)}
+.wl-risk-v{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--rc);line-height:1;font-variant-numeric:tabular-nums}
+.wl-risk-t{font-size:10.5px;font-weight:700;color:var(--text2);line-height:1.3}
+.wl-risk-t em{display:block;font-style:normal;font-size:9.5px;font-weight:500;color:var(--text3);margin-top:1px}
+.wl-brk-h{font-size:9px;color:var(--text3);font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.wl-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start}
+.wl-chip{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-family:var(--font);
+  background:color-mix(in srgb, var(--cc) 12%, transparent);border:1px solid color-mix(in srgb, var(--cc) 34%, transparent);
+  border-radius:8px;padding:5px 10px;transition:background .12s,border-color .12s,transform .1s}
+.wl-chip:hover{background:color-mix(in srgb, var(--cc) 22%, transparent);border-color:var(--cc);transform:translateY(-1px)}
+.wl-chip b{font-size:13px;color:var(--cc);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.wl-chip span{font-size:10.5px;color:var(--text2);font-weight:600}
+.wl-chip.alarm{background:color-mix(in srgb, var(--cc) 22%, transparent);border-color:color-mix(in srgb, var(--cc) 70%, transparent)}
+.wl-clear{font-size:11px;color:var(--green);font-weight:600;padding:6px 0;display:flex;align-items:center;gap:6px}
 .wwa-btn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
-  font-family:var(--font);font-size:11px;font-weight:800;letter-spacing:.01em;cursor:pointer;
+  font-family:var(--font);font-size:10px;font-weight:800;letter-spacing:.01em;cursor:pointer;gap:6px;
   color:var(--wb,var(--c-cyan));background:color-mix(in srgb, var(--wb,var(--c-cyan)) 10%, transparent);
-  border:1px solid color-mix(in srgb, var(--wb,var(--c-cyan)) 40%, transparent);
-  border-radius:20px;padding:6px 14px;line-height:1;
+  border:1px solid color-mix(in srgb, var(--wb,var(--c-cyan)) 36%, transparent);
+  border-radius:20px;padding:4px 10px;line-height:1;
   transition:filter .12s,transform .1s,border-color .12s}
 .wwa-btn:hover{filter:brightness(1.2);transform:translateY(-1px);border-color:var(--wb,var(--c-cyan))}
 .wwa-btn:active{transform:translateY(0)}
-.wwa-btn i{width:7px;height:7px;border-radius:50%;background:var(--wb,var(--c-cyan));
-  box-shadow:0 0 7px color-mix(in srgb, var(--wb,var(--c-cyan)) 70%, transparent)}
+.wwa-btn i{width:5px;height:5px;border-radius:50%;background:var(--wb,var(--c-cyan));
+  box-shadow:0 0 6px color-mix(in srgb, var(--wb,var(--c-cyan)) 70%, transparent)}
 .au-editline{font-size:11px;font-weight:600;color:var(--text2)}
 
 /* shift summary on the Audit Log */
@@ -1412,10 +1463,6 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="nav-label">Audit Log</span>
       </button>
-            <button class="nav-item" id="nav-updates" onclick="navTo('updates')">
-        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"/><path d="M8 5.2v3.4M8 10.6v.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <span class="nav-label">Updates</span>
-      </button>
       <button class="nav-item" id="nav-settings" onclick="navTo('settings')">
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.3" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M14.5 8h-2M3.5 8h-2M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4M12.6 12.6l-1.4-1.4M4.8 4.8L3.4 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
         <span class="nav-label">Settings</span>
@@ -1925,11 +1972,6 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 
       <!-- SETTINGS PAGE -->
 
-      <!-- UPDATES / WHY THINGS CHANGED -->
-      <div id="page-updates" style="display:none">
-        <div id="updates-body"></div>
-      </div>
-
       <div id="page-settings" style="display:none">
         <div id="settings-body" style="max-width:900px"></div>
       </div>
@@ -2250,349 +2292,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.05 per shipped build (0.1 → 0.15 → 0.2 → 0.25 …).
-const APP_VERSION = '0.95';
-const CHANGELOG = [
-  { v:'0.95', date:'8 Aug 2026', title:'Everything since the last push', items:[
-    {t:'fix', title:'A change made in one place now shows everywhere at once',
-     pain:'Editing a COG or a case ID in the Details window wrote it to the database but left every other view showing the old number until the page was reloaded. So Active, Reimbursements and the Overview could each be showing a different figure for the same claim, and there was no way to tell which one was current.',
-     d:'Every edit now refreshes whatever is on screen and the sidebar counts, wherever it was made.',
-     impact:'One version of the truth. No more wondering whether what you are looking at is stale, and no reloading the page to make a change appear.'},
-    {t:'change', title:'\u201cWhere are we up to?\u201d \u2014 a one-click read of the whole board',
-     pain:'\u201c45 in Active\u201d and \u201c60 in Reimbursements\u201d tell you nothing on their own. 60 could be 60 claims that all need work today, or 59 about to pay out. Working out which meant opening the page and counting.',
-     d:'A button on Today\u2019s Workload opens a summary. It leads with the answer in one sentence, then answers the question the number really asks: what stage every claim is at, how many are past halfway, how many are fresh versus sitting, roughly how long the pile takes to clear, and a total across the bottom.',
-     impact:'You can look once and know where everything stands, instead of taking a count at face value.'},
-    {t:'change', title:'MSC history reads like the negotiation it is',
-     pain:'It was a stack of cramped lines using \u201csub\u201d and \u201crej\u201d, which nobody could read at a glance.',
-     d:'Each attempt is now a card showing the amount, the outcome, and full words \u2014 Submitted and Rejected \u2014 with the enforced wait drawn between them.',
-     impact:'You can see what has been tried, what it was worth and when the next attempt is allowed, without decoding anything.'},
-
-    {t:'fix', title:'The chase said \u201cno reply in 31 days\u201d, which the app cannot actually know',
-     pain:'It was counting days since the record was last touched and calling that \u201cno reply from Amazon\u201d. Amazon almost certainly did reply \u2014 nobody logged it. So the app was blaming Amazon for our own missing update, and the number was meaningless.',
-     d:'It now says what is true: nothing has been logged against this case for N days. Check it in Seller Central \u2014 if Amazon has replied, record the outcome; if not, chase it.',
-     impact:'The line tells you to go and look rather than asserting something nobody has checked. A case with a reply nobody logged gets found instead of sitting there.'},
-    {t:'change', title:'IDs are readable and the slashed zero is gone',
-     pain:'ASIN, FNSKU and SKU were set in a monospace font that falls back to a system one with a slash through the zero. These are the codes that get pasted into Seller Central and Discord all day, and a zero that might be an O is a real risk on a case.',
-     d:'They now use the normal app font at a larger size with even spacing, and the slashed-zero feature is switched off across the app.',
-     impact:'No squinting at a code before pasting it, and no chance of a zero being read as a letter.'},
-    {t:'change', title:'The MSC history has its own row on the card',
-     pain:'The attempt ladder sat beside the status, so a claim with four attempts made that row very tall while the other half stayed nearly empty \u2014 a large blank area on 57 of 60 cards.',
-     d:'MSC history is now its own labelled row across the full width, like Financials and Case data.',
-     impact:'Roughly two-thirds of the wasted space on the page is gone, and the attempt history is easier to read across than down.'},
-    {t:'change', title:'Snooze a quiet case from the card as well as the list',
-     d:'The \u201cGive it 3 more days\u201d button now also appears on the claim card, and once snoozed the card shows the date it comes back.',
-     impact:'You can decide to wait while you are already looking at the claim, instead of going back to the Overview to do it.'},
-    {t:'process', title:'Work is grouped by what you do next, not by what it technically is',
-     pain:'The list was grouped by category \u2014 \u201cMSC Approved\u201d, \u201cOverdue Re-updates\u201d, \u201cDiscord Check Required\u201d. Those describe a claim\u2019s state; they do not say whether it is your turn. Something one click from being finished sat under a heading that looked the same as 13 claims that cannot be touched for a month, so the order of the day had to be worked out by hand every morning.',
-     d:'Seven bands, in order: Close it today \u00b7 One action moves it on \u00b7 Chase Amazon \u00b7 Not started \u00b7 Waiting on Amazon \u00b7 Locked \u00b7 With Jack. The first two are the entire to-do list. Everything below is Amazon\u2019s turn, locked, or Jack\u2019s \u2014 and those three are folded away.',
-     impact:'Start at the top and work down. No deciding what matters first, and no scrolling past work you are not allowed to do yet.'},
-    {t:'change', title:'Claims inside a 30-day wait are now shown, not hidden',
-     pain:'A rejected claim vanished from the list entirely for a month. It looked like it had been dealt with, and the only way to know it still existed was to go looking on the Reimbursements page.',
-     d:'They sit in a folded Locked band saying exactly when each one unlocks and which attempt is next.',
-     impact:'Nothing disappears. You can see the whole pile without it getting in the way of today.'},
-    {t:'fix', title:'The money on each line was wrong or missing',
-     pain:'It read the stored cost field only, so anything relying on the SKU-derived cost or covering several units showed a date instead of a value. Claims worth real money looked worth nothing.',
-     d:'Every line now shows units \u00d7 per-unit COG, marked \u00d7N where it covers more than one unit. Where there is genuinely no cost on the record it says so and asks for it.',
-     impact:'The £86.40 Duravit and the 3-unit £95.13 Bosch were both showing no value at all. You can now sort your day by what is actually at stake.'},
-    {t:'process', title:'A case with no reply comes back after 5 days',
-     pain:'Amazon cases go stale fast \u2014 roughly three days of silence and the case is effectively dead \u2014 but nothing was watching them. Once a case was opened it left every list for good. Two sat 31 days with no reply and nobody knew until the whole board was counted by hand.',
-     d:'Cases with no reply now return to the action list after 5 days of silence as \u201cChase Amazon on this case\u201d. If it is genuinely worth waiting on, the \u201cGive it 3 more days\u201d button holds it back and brings it round again. Both numbers are in Settings.',
-     impact:'The last stage with no clock on it now has one. Nothing can go quiet permanently, and choosing to wait is a decision you record rather than something that just happens.'},
-    {t:'process', title:'An MD rejection now closes the claim properly',
-     pain:'When the MD came back with a no, the app had nowhere for it to go \u2014 it pushed the claim back to the open case, where it sat looking live even though it was finished. The money never showed as lost, so the numbers flattered us.',
-     d:'The MD reply screen now asks what Amazon decided, from the case log in Seller Central: reimbursed, rejected, or something else. Rejected records the refusal and moves it to History as a write-off.',
-     impact:'A refused claim leaves the board instead of cluttering it, and the loss lands in History where the net position is worked out.'},
-    {t:'process', title:'Jack reacts on Discord \u2014 that reaction is the signal',
-     pain:'Nobody had written down how Jack says he has emailed the MD. He reacts to the message on Discord rather than replying, so there is nothing to notice unless you go looking. The DJI sat 23 days showing \u201cwaiting on Jack\u201d when he had emailed the MD long before \u2014 and its 60-day claim window closed while it sat there.',
-     d:'The app now says this outright: check Discord for Jack\u2019s reaction, and if he has reacted, he has emailed the MD \u2014 mark it in the app. It appears on the escalation banner, on the claim card and in the action list.',
-     impact:'The step that was only in Jack\u2019s head is now written where you work. An escalation stops depending on someone remembering to look.'},
-    {t:'change', title:'Mark it from the Overview without opening the card',
-     pain:'The button was only on the claim card, so logging Jack\u2019s reaction meant finding the right claim among 60 first. Easy to intend to do and never get to.',
-     d:'The escalation banner on the Overview now carries the button when there is a single escalation, and tells you to check Discord when there are several.',
-     impact:'One click from the first screen you open, so it gets logged the moment you see the reaction.'},
-    {t:'process', title:'The MD\u2019s reply comes back through Seller Central',
-     pain:'Once escalated it was unclear where the answer would even appear, so nothing was being watched and the claim just aged.',
-     d:'After it is marked as emailed, the card says to watch the Amazon case in Seller Central for the MD\u2019s reply, then log the outcome.',
-     impact:'You know exactly where to look and what to do with the answer when it arrives.'},
-    {t:'process', title:'An open case now comes back if Amazon goes silent',
-     pain:'Every other stage had a clock on it \u2014 MSC review 5 days, the rejection wait 30, escalations 14 \u2014 but once you opened a Seller Support case it dropped out of every list and nothing ever brought it back. Two cases sat for 31 days with nobody chasing, and only turned up because the whole board was counted by hand.',
-     d:'Cases with no reply now reappear in the action list as \u201cChase Amazon on this case \u2014 no reply in 31 days\u201d. The limit is a setting (Settings \u2192 Chase an open case after, default 14 days), not something set per case.',
-     impact:'That was the last stage in the process where something could sit forever unnoticed. Every stage now has a clock, so nothing can go quiet permanently.'},
-    {t:'fix', title:'Reimbursement-pending and in-transit claims showed no status at all',
-     pain:'Two states rendered a completely blank status panel, so the card said nothing about where the claim was or what happens next \u2014 on the reimbursement-pending one, the state that is one action from being finished and closed.',
-     d:'Both now show how long they have been waiting, what the normal wait is, and the next step.',
-     impact:'The claims closest to being finished were the ones telling you least. They now say plainly when Amazon is late paying.'},
-    {t:'change', title:'ASIN, FNSKU and SKU are readable and copy on click',
-     pain:'The identifiers you paste into Seller Central and Discord all day were small grey text, and there was nothing to say they were clickable, so they were being retyped by hand \u2014 which is how a wrong ASIN ends up on a case.',
-     d:'Larger, full-strength text with a copy icon on each one. Click to copy, and it highlights on hover.',
-     impact:'No retyping an ASIN into a case, and no wondering whether it copied.'},
-    {t:'process', title:'Invoices are a Drive link now, not an upload',
-     pain:'The card offered to upload a file, which is not how we work \u2014 invoices live in Google Drive. So the field went unused and claims stalled at \u201cneeds document\u201d with the invoice sitting in Drive the whole time.',
-     d:'The invoice row now works exactly like Discord photos: paste the Google Drive link, press Open to view it, or press the download arrow to pull the file straight down from Drive.',
-     impact:'One paste and the claim is unblocked, from the same card, with no file handling and nothing to keep in two places.'},
-    {t:'change', title:'The action list tells you what to do, not what something is',
-     pain:'Items were described rather than assigned. \u201cMSC Approved \u2014 no case opened\u201d states a fact; it does not say who does what or that it is late. Things that had been sitting for over a week read the same as things logged this morning.',
-     d:'Every line now starts with the action and says how overdue it is \u2014 \u201cOpen a Seller Support case, Amazon has already agreed it. This should have been done 12 days ago.\u201d Items genuinely waiting on Amazon say so plainly instead of looking like work.',
-     impact:'You can work top to bottom without deciding what each line means first, and anything that slipped says so in its own text.'},
-    {t:'change', title:'Claim cards rebuilt so nothing is wasted space',
-     pain:'The card was two columns of different heights, so one side always ran out first and left a large blank area, and the fields were squeezed into half the width while the screen had room to spare.',
-     d:'Each part of a claim \u2014 status, money, case data, evidence \u2014 is now a labelled row across the full width, and the workflow steps sit beside the 60-day clock instead of below it.',
-     impact:'Cards are shorter with the same information on them, so more of the queue is visible at once and there is no dead space left to scroll past.'},
-    {t:'fix', title:'Claims that were already approved were being told to resubmit',
-     pain:'Worse than useless \u2014 actively dangerous. 7 claims where Amazon had already agreed the money were showing \u201cupdate MSC now\u201d. Resubmitting an approved claim puts the approval you already hold back on the table.',
-     d:'The 30-day clock looked backwards through the history for any rejection, so if a claim was rejected once and then approved on a later attempt, it still counted the old rejection and started a fresh countdown. 18 claims were affected and 7 of them were showing \u201cMSC UPDATE DUE \u2014 update MSC now\u201d on money Amazon had already agreed.',
-     impact:'Resubmitting an approved claim risks losing the approval you already had. Only the most recent attempt now decides whether a wait applies \u2014 and once a case is open, the money is pending, or it is with Jack, the app stops asking for MSC updates entirely.'},
-    {t:'fix', title:'It offered a resubmission into a window Amazon had already shut',
-     pain:'Time spent preparing and submitting a claim Amazon will not read, on the one item where the money is already gone and the only real options are escalation or writing it off.',
-     d:'A claim could finish its 30-day wait after the 60-day claim window had already closed. The card said the window was closed at the top and \u201cattempt #3 is due now\u201d on the right at the same time.',
-     impact:'Those now say plainly that no further attempt is possible and to escalate or write it off, so no time is spent submitting something Amazon will not look at.'},
-    {t:'fix', title:'Escalated claims looked like their MSC was never submitted',
-     pain:'The five claims sitting with Jack \u2014 \u00a3400.13 \u2014 all showed no MSC activity despite two or three logged attempts each. Anyone picking one up would have started the MSC process again from scratch.',
-     d:'Once a claim was escalated, the progress bar reset its MSC step to untouched even when two or three attempts had been made and logged.',
-     impact:'The 5 escalated claims now show the work already done on them, so nobody restarts an MSC that has already been through three rounds.'},
-    {t:'fix', title:'The \u201cdays to clear\u201d figures were made up',
-     pain:'Every forecast in the app was built on numbers nobody had measured \u2014 24 days to clear a not-started claim, 9 for an open case. If those are wrong, so is every total built on them, and the whole popup reads as authoritative while being guesswork.',
-     d:'The real time spent in each stage is now measured from the timestamped status history \u2014 337 recorded transitions. Where fewer than five claims have been through a stage the old estimate is kept rather than trusting a thin sample. Waiting to retry is also its own row now instead of being lumped in with Result in, because a 30-day wait is nothing like a claim with an answer sitting on it.',
-     impact:'The pipeline is much faster than the app was claiming: not started 24d \u2192 11d, MSC submitted 18d \u2192 9d, case open 9d \u2192 5d. Typical time to clear went from ~17 days to ~12, and that figure is now measured rather than invented.'},
-    {t:'change', title:'\u201cIs the process working?\u201d \u2014 what the last three months actually prove',
-     pain:'There was no way to tell whether any of this is working, or whether pushing a rejected claim again is worth the effort or just stubbornness.',
-     d:'Three measured readings from history: approval rate by attempt number, recovery rate month by month, and which removal reasons actually pay. Plus the typical time from logging a claim to the money landing.',
-     impact:'It settles the resubmission question with evidence \u2014 a first submission is approved 38% of the time and later attempts 51%, and \u00a34,324.81 of everything recovered came from claims that were rejected at least once. Recovery rate has gone 69% in June to 88% in July to 98% in August. Overstocked removals pay 1 time in 11, which is worth knowing before time goes into them.'},
-    {t:'change', title:'\u201cWhen does the money come back?\u201d \u2014 the board put on a calendar',
-     pain:'Knowing 75 claims are open does not tell you when any of it turns into money. The question that actually matters \u2014 how much is coming back and how soon \u2014 had no answer anywhere.',
-     d:'Every open claim is placed on the calendar by the stage it is at, and a claim inside a 30-day wait counts from the day that wait ends rather than today. That gives three buckets with money against each: within 7 days, 8 to 30 days, over a month, plus anything past the 60-day window shown separately as unrecoverable. Underneath it, what has actually landed each of the last four weeks \u2014 real reimbursements, not forecast \u2014 and whether the average claim is nearer to paying out than it was last week.',
-     impact:'Right now: \u00a3287.98 due back within a week across 11 claims, \u00a32,460.61 more inside a month, and the average claim is 3 days nearer to paying than it was 7 days ago. \u00a3319.56 landed this week against \u00a353.45 last.'},
-    {t:'fix', title:'Logging an MSC result left no trace \u2014 22 of yesterday\u2019s were invisible',
-     pain:'The biggest single chunk of a removals shift is reading MSC results off Amazon and recording them. The + MSC form saved the attempt but wrote nothing to the activity trail, and neither did the automatic status change that follows \u2014 so a day spent doing exactly that read as a day where almost nothing happened.',
-     d:'Saving an MSC result now writes a proper line: the status move where one happens, or an attempt line where the status was already right. The four reopen/restore buttons log too. And because every attempt already carries its own date, the ones logged before this fix are recovered retroactively \u2014 the shift view merges them in where the trail has nothing for that record.',
-     impact:'Yesterday went from 15 visible actions to 36 \u2014 the 22 MSC results Sarah logged were there all along. The audit page also now shows edits and attempts as their own entries instead of dressing them up as status moves.'},
-    {t:'fix', title:'A removal with minus one units was subtracting from every total',
-     pain:'One record stored a unit count of \u22121, so its value came off the board instead of adding to it. Every unit count, every cost-at-stake figure and every money total in the app was quietly out by that amount, and nothing looked wrong.',
-     d:'A unit count below one is always wrong, so it is now clamped to one wherever a value is worked out, and the units box on a claim will not accept anything less than one.',
-     impact:'Stock touched on the last shift went from \u00a31,038.79 to \u00a31,102.21 \u2014 the \u00a363 that record had been deducting. It is worth correcting the record itself; until then the app just refuses to count it as negative.'},
-    {t:'change', title:'A button that shows what has actually been done',
-     pain:'Asking "what has she been doing" had no answer short of reading the audit list line by line, and most of a removals shift produces no money the same day.',
-     d:'"What has Sarah done?" sits next to "Where are we up to?" on the Overview. It opens on the last 24 hours \u2014 switchable to 12h, 48h or 7 days \u2014 with actions logged, removals touched, stock worked, money that actually landed and the first and last time anything happened. Then what the work was, with a line on each saying why it counts as work, and every removal she touched with its times and what changed on it.',
-     impact:'Yesterday reads as 15 actions across 13 removals, \u00a31,102.21 of stock, 10:32 to 17:44 \u2014 of which 10 were Seller Support cases opened by hand. None of that produced money the same day, which is the point.'},
-    {t:'change', title:'You can now see what actually got done on a shift',
-     pain:'Most of a day on removals produces no money \u2014 it produces cases opened, results logged and evidence attached. From the outside a productive shift and an idle one looked identical, and there was no way to check without reading the whole audit list line by line.',
-     d:'The Audit Log opens with a summary of the last 24 hours: cases opened, MSC results logged, MSCs submitted, items checked in, claims closed and paid, escalations, and details filled in \u2014 with the number of removals touched, the stock value behind them and the first and last time anything was logged.',
-     impact:'For the shift just gone: 15 logged actions across 13 removals, \u00a31,038.79 of stock, 10:32 to 17:44 \u2014 10 cases opened with Amazon. That is a full day of work that produced no money yet by design, because a case has to be opened before Amazon pays anything.'},
-    {t:'fix', title:'Filling in a COG or pasting a link left no trace at all',
-     pain:'Only status changes were ever recorded. Everything else \u2014 entering costs, attaching Discord evidence, adding invoice links, logging reimbursement IDs \u2014 happened invisibly, so a shift spent on exactly the detail work the claims need looked like a shift where nothing happened.',
-     d:'Fourteen fields now write a dated line to the record\u2019s history when they change, showing what it was and what it became. They appear in the Audit Log alongside status changes and are counted separately in the shift summary. The trail is capped per record so it cannot grow without limit, and the week-on-week comparisons ignore these entries so they only ever read real status moves.',
-     impact:'From today the invisible half of the job is visible. Anything before today only has status changes, so older days will always look quieter than they actually were.'},
-    {t:'process', title:'Nothing can be marked reimbursed without the amount and the date',
-     pain:'44 records were closed as reimbursed with no date on them \u2014 \u00a32,169.89 that counts in the all-time total but is invisible to every week-by-week figure. \u201cRecovered this week\u201d and the time-to-money split are both computed off the ones that do have dates, so the app has been quietly understating what came back.',
-     d:'The Mark reimbursed form always stamped both; the status dropdown did not, which is where all 44 came from. Changing status straight to Reimbursed without an amount now stops and opens the proper form instead, and the date is stamped on the way through. Anything that does slip through and is under 30 days old goes to the very top of the action queue \u2014 above everything, including approved claims waiting on a case.',
-     impact:'It is fill it in or leave it at Reimbursement pending, which is the honest place for money that has not landed. The 44 historic ones are all older than 30 days and are deliberately left alone \u2014 they are not Sarah\u2019s to chase and the queue ignores them.'},
-    {t:'fix', title:'The app stuttered every few seconds \u2014 65 animations running non-stop',
-     pain:'A permanent stutter makes every page feel broken, and it was worst while reading the very popup meant to be a calm check on things.',
-     d:'The MSC ladder connectors had a flowing dashed line and the live attempt had a breathing outline. Both animated properties the browser has to repaint on the main thread, both ran forever \u2014 and because pages are hidden rather than destroyed, all 37 of them kept running even when you were on a different page. Both are now static; the dashed line and arrow are still there.',
-     impact:'Animated elements on screen at once went from 65 to 12, and the 12 left are the small alert dots that were always there. The stutter is gone.'},
-    {t:'change', title:'The popup cut back again \u2014 fewer rows, fewer columns, one section less',
-     pain:'It had grown to six sections and an eight-column table. Right idea, too much of it.',
-     d:'The step table lost the Units and Change columns (units now sit under the count where they differ) and merged the two "result is in, we need to act" states into one, since they are the same job. Steps with nothing in them are hidden rather than shown greyed. Whose court and how it reads are one chip instead of two. The "Where the money actually is" section has gone.',
-     impact:'Eight rows and five columns instead of ten and eight, and five sections instead of six.'},
-    {t:'change', title:'\u201cWho is holding things up\u201d \u2014 the clock split between us, Amazon and the waits',
-     pain:'When a claim takes longer there was no way to tell whether that is Sarah being slow, Amazon being slow, or a rule we cannot do anything about. Without that, a slower month looks like somebody\u2019s fault when usually it is not.',
-     d:'Every finished claim\u2019s history is walked and each gap banked against whoever owned the status it was sitting in. Days per claim, share of the clock, and early-on against lately for each of Sarah, Amazon and the enforced 30-day wait \u2014 with a verdict written out rather than left to interpretation.',
-     impact:'Across 101 finished claims: Sarah holds 17% of the clock at 1.5 days a claim and has got quicker, not slower (1.6 \u2192 1.4). Amazon is 40% and flat. The whole slowdown \u2014 6 days a claim to 11.3 \u2014 is rejections going into the 30-day wait, which went from 1 day a claim to 6.5.'},
-    {t:'change', title:'The key numbers stay on screen while you scroll the popup',
-     pain:'The five headline figures scrolled away immediately, so by the time you were reading the flow table you had lost what you were measuring it against.',
-     d:'The title bar and the number strip are pinned to the top of the popup. Both were tightened so they take less room while pinned.',
-     impact:'The numbers stay in view for the whole scroll.'},
-    {t:'fix', title:'\u201cRecoverable today\u201d was not money Amazon had agreed to',
-     pain:'It read as \u201cthis much is coming back\u201d when it was really \u201cthis much is attached to jobs on the list\u201d \u2014 including claims Amazon has never even seen. Two very different numbers under a label that promised the first one.',
-     d:'It was the value of everything actionable today: things to confirm, things needing a step, and cases to chase. It is now \u201cAmazon has agreed\u201d \u2014 approved, agreed-but-reduced, and already paid awaiting confirmation. Nothing else counts.',
-     impact:'\u00a31,182.09 became \u00a3316.92 across 14 claims. The smaller number is the one you can actually rely on.'},
-    {t:'change', title:'The popup now follows the route a removal actually travels',
-     pain:'Grouping by whose turn it is answered one question but lost the shape of the process \u2014 you could not see where a claim had got to, only who was holding it.',
-     d:'One table, ten numbered steps in real order: in transit \u2192 arrived \u2192 checked in \u2192 MSC with Amazon \u2192 rejected and in the wait \u2192 blocked on an invoice \u2192 agreed, open a case \u2192 case with Amazon \u2192 escalated \u2192 paid, confirm and close. Each step carries whose court it is in and how that reads, and empty steps stay visible and greyed so the flow is never broken. It now covers everything live, not just claims, so in-transit stock is on the same picture.',
-     impact:'The steps add up to the live total exactly, so nothing hides between them \u2014 and where a claim has got to and whether anyone needs to act are answered on the same line.'},
-    {t:'change', title:'Where we are up to \u2014 written for Jack reading it, not for the person doing the work',
-     pain:'It was written as a to-do list addressed to whoever opened it, which is wrong twice over: the admin is entirely Sarah\u2019s, and the person opening this is Jack. So a big pile at "ready to confirm" read as a problem when it is the opposite \u2014 it is Sarah\u2019s output.',
-     d:'Every row now says whose court the ball is in and, separately, how that reads: ready to confirm is GOOD, action needed should be KEPT LOW, not started and waiting on Amazon are NORMAL, a wait that has ended says ACT NOW, and anything with Jack says ON YOU. Counts show removal lines and units side by side, since 75 lines is 137 units. A "Due in the next 7 days" section replaced the old to-do list: MSC waits ending, results due, cases about to go quiet, MD deadlines, windows closing and money expected to land. Stock arriving is deliberately not in it \u2014 removals have no predictable arrival date, so any number there would be invented.',
-     impact:'The popup answers what it is actually asked: what the situation is, whether it is healthy, and what lands next week. The only line that is genuinely yours is the 5 escalations.'},
-    {t:'change', title:'Where we are up to \u2014 four tables, and the comparison put back',
-     pain:'It had grown into charts, bar graphs and paragraphs of commentary, and the one thing being asked of it \u2014 how does this compare to a week ago \u2014 had to be worked out by reading. A popup you have to read is a popup you stop opening.',
-     d:'No charts, no commentary. The board is grouped by who it is sitting with rather than by pipeline stage name \u2014 confirm the reimbursement, on us, not started, waiting on Amazon, locked in a 30-day wait, with Jack \u2014 because whose turn it is was the actual question, not what the paperwork stage is called. "What moved" takes the claims that were open on the comparison date and splits them by what happened: finished and paid, pushed forward, slid back, stuck on us, stuck on Amazon \u2014 with a share of the total against each. "Then and now" puts every stage side by side, the count then, the count now and the change, down to open claims and cost of goods on the board. The table columns are fixed so the numbers sit next to their labels instead of across a gap.',
-     impact:'The first table now says whose turn it is: 17 sitting on us, 13 with Amazon, 36 not started, 4 locked, 5 with Jack \u2014 each against where it was a week ago, with a plain line saying what exactly is needed. Then what moved, including money actually banked: \u00a3476.55 confirmed in the last 7 days against \u00a353.45 the week before, straight off the reimbursed records.'},
-    {t:'change', title:'\u201cDid last week\u2019s claims actually move?\u201d \u2014 new arrivals kept out of it',
-     pain:'Mixing new stock into the comparison made a good week look like a bad one. 45 claims becoming 75 reads as falling behind, when in fact 23 of the original 45 were cleared or pushed on and the other 30 were boxes that had only just landed. Judging the work by the size of the pile punishes a busy intake week.',
-     d:'The comparison now follows one group only: exactly the claims that were already open on the date you are comparing against. Finished and paid, pushed forward a stage, not budged, and slid back \u2014 with the money recovered from that group. Anything logged after that date is stated separately and explicitly does not count against it.',
-     impact:'It answers the actual question \u2014 is the pile being worked \u2014 rather than how much stock arrived. Last 7 days: 51% of the pile moved on, \u00a3313.60 recovered, and 7 of the 22 that did not budge are waiting on us rather than Amazon. Over 30 days it is 68%.'},
-    {t:'change', title:'\u201cWhere are we up to\u201d now shows the movement, not just the position',
-     pain:'A snapshot cannot tell you whether you are winning. 75 open claims is either fine or alarming depending entirely on whether it was 45 or 95 last week, and there was no way to know which.',
-     d:'Every status change has been written to the record\u2019s history with a timestamp since May \u2014 513 of them \u2014 so last week\u2019s board can be rebuilt exactly rather than estimated. The popup now opens with a Since last week band: open claims and COG then vs now, how many came in, how many finished, how many moved a stage, and how many have not budged. Each stage row carries its own change. The window switches between 7, 14 and 30 days.',
-     impact:'It works on the history already recorded, so the comparison was there the first time you opened it \u2014 nothing had to be collected for a week first. Right now: 45 \u2192 75 claims, 38 in against 8 finished, and 22 have not moved a stage in a week \u2014 7 of those are waiting on us, not Amazon.'},
-    {t:'fix', title:'The eligibility date and the MSC rejection date were the same field',
-     pain:'The rejection date is what the 30-day wait counts from. Anything that quietly moves it moves the date a claim comes back into the queue \u2014 or stops it coming back at all.',
-     d:'Both were stored in dmsc_checked. Logging a rejection overwrote whatever the intake form had put there, and editing it back as an "eligibility date" would have shifted the wait. The intake form no longer writes to it and there is no second place to edit it: dmsc_checked is the MSC rejection date and nothing else.',
-     impact:'The 30-day clock can now only be set from the one place that should set it \u2014 logging the rejection.'},
-    {t:'change', title:'Section 3 of Log new removal is just: submit the MSC',
-     pain:'It had grown into four fields asking about eligibility, an eligibility date, a submission date and reimbursement \u2014 which is not how MSC works. You open the tool, you submit the cost, and either it takes it or it does not.',
-     d:'It is now "Submit the MSC now" with an Open MSC tool button that goes straight to the Amazon cost management page, the date you submitted it, and whether Amazon took it. The submitted date is required unless Amazon will not accept a cost on that item.',
-     impact:'One trip to Amazon, done from a button on the form, and the claim is live from the day the removal is logged.'},
-    {t:'process', title:'Logging an MSC now means filling it in properly',
-     pain:'A half-logged attempt is worse than none. No amount means the claim shows no value on any page and never appears in what we are owed. No rejection date means the 30-day clock has nothing to count from, so that claim never comes back into the queue \u2014 it just goes quiet, and quiet claims are the ones that expire.',
-     d:'The + MSC form now refuses to save without the pieces that make the attempt mean something: the date submitted, the COG claimed, the rejection date on anything denied or not accepted, and the amount agreed on a reduced approval. Each one says why it is needed rather than just refusing. The Log-new-removal form does the same \u2014 an MSC submitted date requires a COG.',
-     impact:'Every logged attempt now carries a value and, where it was refused, a date the wait runs from. Nothing can be entered in a state where it quietly drops out of the process.'},
-    {t:'process', title:'The MSC now goes in when the removal is logged, not after check-in',
-     pain:'Waiting for the box to physically arrive before submitting threw away weeks. If Amazon rejects it a 30-day wait starts \u2014 starting that clock two weeks late means finishing two weeks late, and on a claim near the 60-day window it can mean not finishing at all.',
-     d:'The Log-new-removal form now takes an MSC submitted date and logs it as attempt 1 there and then. The claim runs on its own clock from that point, whether or not the stock has landed: Active rows carry an MSC chip (MSC in 3d / MSC result due (10d) / MSC wait 21d), and a result that is due on an item still in transit gets its own group in the action queue instead of being buried. Checking the box in is now a separate job from working the claim.',
-     impact:'Every day between logging a removal and it turning up is a day the claim can be moving. On a rejection, the 30-day wait is already running by the time the box arrives.'},
-    {t:'change', title:'The eligibility check can be filled in from the Details popup',
-     pain:'If it was skipped at intake, the only way to fix it was to go back to Seller Central and look the item up again \u2014 days or weeks later, for something somebody had already checked once.',
-     d:'The eligibility answer and its date are editable on the Details popup, above MSC Submissions. Record it once and it stays recorded.',
-     impact:'Nobody has to re-check an item that has already been checked.'},
-    {t:'change', title:'N/A and Other outcomes start collapsed in History',
-     pain:'Thirteen not-claimable rows opened by default above the sections that actually carry money.',
-     d:'"N/A \u2014 not claimable" and "Other outcomes" now start folded, like Sent back as New and Used already did. One click opens them.',
-     impact:'History opens on the money.'},
-    {t:'fix', title:'The MSC eligibility check was required, saved, then shown nowhere',
-     pain:'A brand new removal shows "No MSC submissions logged yet" straight after you were forced to fill in an MSC status \u2014 which reads like the app lost what you typed. Worse, one claim in the system had already been marked ineligible by Amazon and nothing anywhere said so, so it sat in the pipeline waiting to be worked.',
-     d:'They are two different things that were both called MSC Status. The one on the Log-new-removal form is the eligibility look-up \u2014 will Amazon entertain a claim on this item at all \u2014 done before the removal is logged. "MSC Submissions" in the Details popup is the claims you have actually put in, which on a new removal is correctly none. The intake fields are now called "MSC eligibility checked on" and "Is it MSC eligible?", and the answer is shown on the Details popup above the submissions. An item marked ineligible now says so as its next step: escalate or write it off, do not submit.',
-     impact:'Nothing was ever lost \u2014 but a required field that then vanishes reads as a bug, and an ineligible claim quietly sitting in the queue is wasted VA time.'},
-    {t:'fix', title:'Two places were still telling us to knock 20% off',
-     pain:'The whole point of removing the 20% nudge was that we stopped talking ourselves down. Leaving the instruction in the note box and the submissions header meant it was still being read as house policy.',
-     d:'The suggestion was pulled out of the logic in v0.8, but two pieces of text survived: the placeholder in the MSC note box ("Will reduce COG by 20% on resubmission") and the MSC Submissions helper line ("COG reduced ~20% on resubmission"). Both now say the figure is your call.',
-     impact:'There is no longer anywhere in the app that suggests resubmitting for less.'},
-    {t:'fix', title:'34 claims were shown as having no Discord evidence when they did',
-     pain:'\u201cDiscord evidence \u2717\u201d on a claim that has a perfectly good link on it sends the VA back to Discord to find something already there. It also held claims out of \u201cready to submit\u201d that were ready.',
-     d:'The check only accepted links on discord.com. Most saved links use discordapp.com \u2014 Discord\u2019s older domain, which its own app still hands out \u2014 so they were read as no link at all. It now accepts discord.com, discordapp.com and the canary/ptb builds.',
-     impact:'44 of the 60 open claims now correctly show their evidence as attached, up from 10.'},
-    {t:'change', title:'\u201cDo this next\u201d is now numbered steps with the buttons built in',
-     pain:'A paragraph of instructions means reading the whole thing to find the one action inside it, then going and finding the page it names. On sixty claims a day that is the difference between working the list and wading through it.',
-     d:'Every claim card and the Details popup now show the same numbered list \u2014 1, 2, 3 \u2014 and each step carries the button that performs it: the exact Amazon reimbursements report filtered to that ID, the MSC tool, the Seller Support case, + MSC, + Case, Mark reimbursed. Step 1 is highlighted as the one to do now. Where a claim is genuinely waiting, it says so instead of listing work. A \u201cStill needed\u201d line names only what is blocking the step you are on.',
-     impact:'The instruction and the action are the same thing now, so nothing has to be looked up or navigated to by hand. The card and the popup are generated from one place, so they cannot say different things.'},
-    {t:'change', title:'The ladder now shows what each resubmission cost us',
-     pain:'The claim walking itself down is the single most expensive habit in this process, and nothing on screen ever said so. Four attempts each showing their own figure looks like four attempts \u2014 not like \u00a32.48 quietly given away.',
-     d:'Every step between two attempts carries what the value did (\u2212\u00a31.00, \u2212\u00a30.90) and the header totals it: "\u00a32.00 lower than attempt 1 \u00b7 6%". Hovering an attempt shows how long Amazon took to answer it, what Amazon agreed if anything, and the total across the units.',
-     impact:'You can see in one glance whether a claim has been talked down and by how much, without adding up four figures yourself. 22 of the open claims are currently worth less than they were first submitted for.'},
-    {t:'fix', title:'The attempt history invented waits that never happened',
-     pain:'Reading a claim\u2019s history is how you work out what has already been tried. Three identical "30-day wait until 28/06/2026" labels on a claim that was actually resubmitted the same day is a made-up history \u2014 and it hides the real one.',
-     d:'The gap between two MSC attempts was always labelled "30-day wait until [date]", regardless of what actually happened. It printed the same wait on every gap even where the next attempt went in the same day. It now measures the real elapsed time between the rejection and the next submission and says exactly that \u2014 "Same day", "20 days later" \u2014 and only shows a wait where one is genuinely still running.',
-     impact:'The ladder now tells you what actually happened on that claim instead of a rule it assumed was followed. 37 gaps across the open claims were labelled wrongly.'},
-    {t:'fix', title:'\u201cNext MSC update\u201d showed nothing on 11 claims',
-     pain:'A dash reads as \u201cnothing scheduled\u201d. 11 claims had a date the system could work out and showed a blank instead, so they looked dormant when they were on a clock.',
-     d:'The field only read a stored date. Where that was blank it showed a dash, even though the 30-day rule could work the date out from the rejection.',
-     impact:'It now falls back to the worked-out date and labels it as derived, so the next date is never a blank.'},
-    {t:'fix', title:'Thousands of colour tints were rendering as nothing',
-     pain:'The whole point of colour-coding is triage at a glance. 2,253 backgrounds were invisible, so urgent and routine items looked identical and everything had to be read word by word.',
-     d:'Coloured backgrounds are built by adding a transparency value onto a colour. That only works if the colour is written out in full \u2014 where it came from a theme setting instead, the whole instruction became invalid and the browser silently threw it away. 2,253 backgrounds across every page were affected: status chips, alert banners, the workload panel, progress meters and the urgency tiles.',
-     impact:'The colour coding you use to triage at a glance is now all actually visible. Anything that looked flat or plain grey when it should have been red, amber or green was this \u2014 not you misreading it.'},
-    {t:'fix', title:'Light mode was close to unreadable',
-     pain:'A theme switch is in the sidebar, one click away. Anyone who pressed it got grey text on white at contrast levels below any readable standard, and no obvious way to tell what had gone wrong.',
-     d:'Secondary text and every status colour were tuned for the dark theme and never adjusted for the light one, so grey-on-white and bright amber-on-white were far below a readable contrast level. 5,527 pieces of text on the page failed a standard readability check.',
-     impact:'Down to 337, and none of them are in the unreadable range any more. If you prefer working in light mode you can now actually use it \u2014 and every status keeps its own distinct colour in both themes.'},
-    {t:'process', title:'The app no longer pushes you toward a lower claim',
-     pain:'Every rejection quietly cost us money. The app suggested 20% less and put that number in the box, so the reduced figure was what got submitted unless someone overrode it. Across repeated rejections a claim walked itself down \u2014 the Nikon went \u00a3795.96 \u2192 \u00a3789.95 \u2192 \u00a3777.99 without anyone deciding to accept less.',
-     d:'After a rejection it used to suggest — and pre-fill — 20% less than the last figure, so the reduced amount became the default you submitted. That has been removed everywhere: the form now defaults to the full claim value (units \u00d7 per-unit COG) and simply tells you what was tried before.',
-     impact:'We were quietly talking ourselves out of money we are owed. Jack would rather wait longer and recover more than rush and accept less, so the figure is now your decision with the history in front of you — not a number the app picked.'},
-    {t:'process', title:'The 30-day wait after a rejection is tracked for you',
-     pain:'The wait was remembered, not tracked. A rejected claim went quiet for a month and only came back if somebody happened to look. The Nikon sat resubmittable for 28 days \u2014 \u00a3795.96 doing nothing because no date was in front of anyone.',
-     d:'Amazon will not accept an updated MSC until 30 days after a rejection. Enter the rejection date and everything else is worked out: a live countdown ("MSC WAIT — 27 days remaining"), the exact date you can update it, and the task appearing in your queue on the day it becomes eligible.',
-     impact:'You never have to remember or diarise a wait again. The wait is a single system setting, not something set per case, so it cannot be got wrong — and nothing can quietly sit past its date without showing up.'},
-    {t:'change', title:'Every MSC attempt is kept, not overwritten',
-     pain:'Only the latest figure survived, so nobody could see what had already been tried. Deciding a new amount meant guessing, and there was no way to tell a claim on its first attempt from one that had been pushed three times and was going nowhere.',
-     d:'Each claim shows a full ladder: the original figure, every attempt with its value, submitted and rejected dates, the 30-day wait between each one, and the next eligible date at the bottom.',
-     impact:'You can see the whole negotiation at a glance instead of guessing what was already tried. It also makes it obvious when a claim has been pushed several times and is going nowhere.'},
-    {t:'fix', title:'An eligible MSC update could hide if its date was blank',
-     pain:'The queue trusted one field. If that field was ever blank \u2014 older records, a cleared date, an import \u2014 the claim never appeared again, no matter how long it had been ready. It could sit past the 60-day window without ever being seen.',
-     d:'The queue relied only on the stored re-update date. If that was ever blank or wrong, the claim would never surface, no matter how long it had been eligible.',
-     impact:'The queue now falls back to working the date out from the rejection itself, so an update cannot go missing because of one empty field.'},
-    {t:'change', title:'The rejection wait no longer reads as a deadline',
-     pain:'It was labelled a window that EXPIRED, so a claim that was ready to resubmit looked like one already lost. Anything showing EXPIRED got skipped \u2014 which is exactly what happened to the biggest single claim we have.',
-     d:'It was labelled a "30-Day Appeal Window" that counted down and then said EXPIRED — which looks like the chance has gone. It is the opposite: it is a wait, and when it ends you gain the ability to update.',
-     impact:'One claim was showing EXPIRED when it was actually ready to be resubmitted 28 days ago. Nothing is lost when the wait ends — that is when you act.'},
-    {t:'change', title:'LPN moved off the Active table',
-     pain:'A column that has never held a value in 277 records still had to be read past on every row, and the field was nowhere near the Discord photo where the LPN actually comes from.',
-     d:'The LPN only exists once stock is checked in and photographed in Discord, so the column on Active was empty on every record we have ever had. It now lives in the Details window where you fill it in.',
-     impact:'One less always-blank column to scan past, and the field is now where you are actually working when you have the photo open.'},
-    {t:'change', title:'The log-removal form fits on one screen',
-     pain:'The Log removal button sat below the fold, so the required MSC checks at the bottom were easy to scroll past \u2014 and those checks are what decide whether a claim is possible at all.',
-     d:'It was a narrow single column that ran well past the bottom of the screen, so the Log removal button needed scrolling to reach.',
-     impact:'The whole form and the save button are visible at once, so logging a removal is quicker and you cannot miss a required field hiding below the fold.'},
-    {t:'fix', title:'The Overview showed two different "to do" numbers',
-     pain:'You cannot plan a day around a number you do not trust. One said 22, the other 41, and neither was right \u2014 so the workload figure got ignored entirely.',
-     d:'The big number at the top said 22 while the Action Queue underneath said 41. Two separate bugs: the queue counted claims that are only being watched ("MSC in review — day 2 of 5") as work to do now, and the top number double-counted anything sitting in two categories at once while ignoring escalated items and claims inside the last 7 days of the 60-day window.',
-     impact:'Both numbers now count the same thing — one row of work per removal. Anything only waiting is shown separately, e.g. "26 to action, 12 watching", so you never start the day on a number that is wrong in either direction.'},
-    {t:'fix', title:'Losses were written back to front',
-     pain:'\u00a3-501.48 does not read as a loss at a glance. The one figure that says whether removals are making or costing money was the hardest one on the page to read correctly.',
-     d:'A negative figure printed as \u00a3-501.48 instead of -\u00a3501.48. It showed on Net profit / loss, the History net position and every shortfall figure.',
-     impact:'A loss now reads correctly at a glance instead of looking like an odd positive number.'},
-  ]},
-  { v:'0.3', date:'4 Aug 2026', title:'Bug sweep', items:[
-    {t:'fix', title:'Changing the case Type threw an error',
-     d:'The Type dropdown on the case/MSC attempt form called a function that had never been written, so it failed silently every time.',
-     impact:'The form now changes with the type you pick, so it is clear when a Case ID is actually required and when it is not needed.'},
-    {t:'fix', title:'"Already reimbursed" was not being saved',
-     d:'The flag was stripped before saving, so ticking it when logging a removal had no effect once the page reloaded.',
-     impact:'The one thing that stops us claiming twice for the same stock now actually sticks.'},
-  ]},
-  { v:'0.25', date:'4 Aug 2026', title:'MD escalation process', items:[
-    {t:'process', title:'Escalations now have two separate states',
-     d:'"Escalated to Jack" means he still has to review and email the MD. Once he has, and tells you on Discord, you mark it and it moves to "Awaiting MD response". Jack does not touch the app — you keep it up to date.',
-     impact:'Before, both states looked identical, so something waiting on Jack and something waiting on Amazon were impossible to tell apart. Now you can see who owes the next move.'},
-    {t:'process', title:'14-day limit on escalations',
-     d:'Every escalation shows its age with a countdown bar and turns red once it passes 14 days.',
-     impact:'Nothing can sit with Jack indefinitely — 3 of the 5 current escalations were already over 14 days and nobody knew.'},
-    {t:'process', title:'Recording the MD reply',
-     d:'When the MD replies, one button asks the only question that matters — has it been reimbursed? Yes goes into the normal reimbursement flow; No records the decision and hands it back to you on the open case.',
-     impact:'Two clicks instead of working out which status to set, and the answer is written into the case history so the decision is never lost.'},
-    {t:'change', title:'Claim cards show what is still missing',
-     d:'A readiness checklist on each claim tracks Discord evidence, COG and case ID. Each step of the process bar says whether it is done, current or pending, and the side panel shows the COG at risk.',
-     impact:'You can tell in a second whether a claim is ready to open, instead of starting one and finding out halfway through that the evidence is not there.'},
-    {t:'change', title:'Fields confirm when they save',
-     d:'Editing COG, reimbursed, units, reimbursement ID or the Discord link now shows a brief "Saved" tick.',
-     impact:'Changes were completely silent before, so there was no way to tell a save from a mistyped click.'},
-  ]},
-  { v:'0.2', date:'4 Aug 2026', title:'Logging & History usability', items:[
-    {t:'change', title:'Log-removal form rebuilt in 3 steps',
-     d:'The removal, the product, then the checks that protect the claim — with the required checks highlighted.',
-     impact:'The checks that decide whether a claim is even possible are now impossible to skip past.'},
-    {t:'change', title:'History columns sort',
-     d:'Click any column heading to sort by it, click again to reverse. Sorts by what the column shows, within each outcome section.',
-     impact:'Finding the biggest COG, the oldest item or the worst shortfall is now one click instead of reading down the whole table.'},
-  ]},
-  { v:'0.15', date:'4 Aug 2026', title:'Process tightening', items:[
-    {t:'process', title:'MSC must be checked before logging a removal',
-     d:'MSC Checked Date and MSC Status are now required. The 60-day claim clock starts on Amazon\u2019s removal date, so if MSC is checked late and the item turns out ineligible, the time is already gone.',
-     impact:'84% of closed removals end up needing a claim, so checking first is almost always worth the 30 seconds — and it stops us discovering an item was never claimable after the window has shut.'},
-    {t:'process', title:'Say if Amazon already reimbursed it',
-     d:'Asked when logging a removal. Occasionally Amazon pays out before the stock comes back.',
-     impact:'Claiming twice for the same unit risks the account, and this is the only point where we can catch it.'},
-    {t:'change', title:'Reason is now a dropdown',
-     d:'It was free text, which split the same reason across different spellings and left most records with nothing at all.',
-     impact:'72 records had no reason and "Amz Initiated" and "Amazon Initiated" counted separately, so the reason data could not be trusted. Now it can be used to spot which suppliers or products keep coming back.'},
-    {t:'change', title:'"Date Amazon removed"',
-     d:'Renamed from "Date removed" so it is clear it is the date shown in Seller Central, not the day you are typing.',
-     impact:'Typing today\u2019s date makes the deadline look further away than it really is — that alone can cost a claim.'},
-  ]},
-  { v:'0.1', date:'4 Aug 2026', title:'Claim accuracy & speed', items:[
-    {t:'fix', title:'Claims never recorded how many units they covered',
-     d:'COG is per unit, so a claim for 3 damaged units is 3 \u00d7 the unit COG. Nothing stored the unit count, so past claims cannot be checked. Logging an MSC submission now asks for it and works the amount out.',
-     impact:'Affected every multi-unit claim we have ever made. From now on the amount is calculated rather than typed, so it cannot be under-claimed by accident.'},
-    {t:'fix', title:'Shortfall was comparing one unit against the whole payout',
-     d:'On a multi-unit claim the app compared a single unit\u2019s COG against the full reimbursement, so recovery looked better than it was. Now uses total COG.',
-     impact:'15 open multi-unit claims looked healthier than they were, which meant claims worth appealing were being left alone.'},
-    {t:'fix', title:'RET SKUs were silently blank',
-     d:'The generator demanded an exact 4-digit date segment, so any SKU with a 5\u20136 digit date produced nothing at all. Quantity is also now _01_Ret.',
-     impact:'Went from 18 to 25 rows generating a RET SKU — 7 removals that could not be relabelled now can.'},
-    {t:'fix', title:'Search missed products',
-     d:'Active search only looked at the visible text, and long product names are cut short on screen, so anything later in the name was unfindable.',
-     impact:'"lavarion" returned nothing despite 3 matching rows — you could search for something that was right there and conclude it did not exist.'},
-    {t:'fix', title:'Sent-back items vanished from monthly views',
-     d:'They only had a removal date — often a previous month — so they disappeared from "this month" entirely. History now dates each item by when it was actually finished.',
-     impact:'The monthly figures were understating how much work had been completed, because finished items were being counted in the wrong month or not at all.'},
-    {t:'process', title:'One case per box, not per removal',
-     d:'If a box of 8 arrives with 2 damaged, check those 2 in as a claim. They become their own Reimbursements card and the other 6 stay Active for the next box.',
-     impact:'You no longer have to wait for a whole removal to arrive before claiming, so the 60-day clock is not burned waiting on boxes that are still in transit.'},
-    {t:'change', title:'Faster check-in and a clearer queue',
-     d:'Single-unit removals apply an outcome in one tap, and the action queue sits above the pipeline tiles.',
-     impact:'Most removals are single-unit, so this removes a step from the majority of check-ins, and the day\u2019s work is visible without scrolling.'},
-  ]},
-];
+const APP_VERSION = '1.0';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -3204,7 +2904,7 @@ function navToCard(id) {
 
 function navTo(page) {
   CURRENT_PAGE = page;
-  const pages = ['overview','active','reimb','case','hist','caselog','pdf','auditlog','updates','settings'];
+  const pages = ['overview','active','reimb','case','hist','caselog','pdf','auditlog','settings'];
   pages.forEach(p => {
     // Overview is a flex column so its sections can be re-ordered (queue before tiles)
     document.getElementById(`page-${p}`).style.display = p===page ? (p==='overview'?'flex':'block') : 'none';
@@ -3219,7 +2919,6 @@ function navTo(page) {
     caselog:['Case Log','Every generated case message -- review and improve'],
     pdf:['PDF Builder','Bundle Discord photos into one PDF for Seller Central'],
     auditlog:['Audit Log','Every status change across all removals — full history'],
-    updates:['Updates','What changed in the tracker, and why'],
     settings:['Settings','Deadlines, timings, data and appearance']
   };
   const t = titles[page];
@@ -3237,7 +2936,6 @@ function renderPage(page) {
   if (page==='caselog')  renderCaseLog();
   if (page==='pdf')      loadPdfDropdown();
   if (page==='auditlog') renderAuditLog();
-  if (page==='updates')  renderUpdates();
   if (page==='settings') renderSettings();
   updateBadges();
 }
@@ -5768,6 +5466,14 @@ function renderDetailMsc(id) {
 
 
 function openAddCase(rid) {
+  // The MSC is meant to go in before the removal is even added. If nothing is on
+  // record, say so before a case is raised — it may genuinely be accepted already
+  // and just not logged, so this asks rather than blocks.
+  const _r = DB.find(x=>x.id===rid);
+  if (_r && !(_r.msc_attempts||[]).length) {
+    const go = confirm('No MSC is recorded against this claim.\n\nThe MSC should be submitted before a case is opened — it may already be accepted in Amazon and just not logged here.\n\nCheck the MSC tool first. Carry on and open the case anyway?');
+    if (!go) { openAddMsc(rid); return; }
+  }
   document.getElementById('addcase-rid').value = rid;
   document.getElementById('ac-date').value = new Date().toISOString().split('T')[0];
   document.getElementById('ac-caseid').value='';
@@ -6054,8 +5760,11 @@ function shiftWindowActions(hrs) {
     if (isNaN(t) || t < since) return;
     const body = m[2].trim();
     const isEdit = /^edit\s*\u00b7/.test(body);
+    // Jack does the check-ins himself; every other action in the app is Sarah's.
+    // Check-in entries are the ones carrying a CHECKIN_MAP label in brackets.
+    const byJack = /\((Sent back as New|Sent back as Used|Claim reimbursement|N\/A \u2014 not claimable|Already reimbursed)/.test(body);
     const mv = body.match(/^(\S*)\s*\u2192\s*(\S+)/);
-    out.push({ r, t, isEdit,
+    out.push({ r, t, isEdit, byJack,
       to: (!isEdit && mv && ALL_STATUSES.includes(mv[2])) ? mv[2] : null,
       from: (!isEdit && mv) ? (mv[1]||'') : '',
       text: isEdit ? body.replace(/^edit\s*\u00b7\s*/,'') : body });
@@ -6071,7 +5780,7 @@ function shiftWindowActions(hrs) {
       if (!a.date) return;
       const t = new Date(a.date + 'T12:00:00');
       if (isNaN(t) || t < since || t > new Date()) return;
-      out.push({ r, t, isEdit:false, to:null,
+      out.push({ r, t, isEdit:false, to:null, dateOnly:true,
         text:`msc \u00b7 attempt #${a.num||i+1} \u2014 ${a.outcome||'logged'}${a.cog?' '+fmtMoney(a.cog):''}` });
     });
   });
@@ -6098,13 +5807,20 @@ function shiftLogHtml() {
     <div class="wwa-sec"><div class="wwa-sech">Nothing logged<span class="wwa-wkpick">${pick}</span></div>
     <div class="sh-empty">No action has been recorded against any removal in the last ${hrs} hours.</div></div>`;
 
-  const moves = acts.filter(a=>a.to), edits = acts.filter(a=>a.isEdit);
-  const mscLogs = acts.filter(a=>!a.to && !a.isEdit && /^msc \u00b7/.test(a.text));
+  const jackActs  = acts.filter(a=>a.byJack);
+  const sarahActs = acts.filter(a=>!a.byJack);
+  const moves = sarahActs.filter(a=>a.to), edits = sarahActs.filter(a=>a.isEdit);
+  const mscLogs = sarahActs.filter(a=>!a.to && !a.isEdit && /^msc \u00b7/.test(a.text));
   const touched = [...new Set(acts.map(a=>a.r.id))].map(id=>DB.find(r=>r.id===id)).filter(Boolean);
   const stock = touched.reduce((a,r)=>a+cogVal(r)*qtyOf(r),0);
   const hhmm = d => String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-  const times = acts.map(a=>a.t).sort((a,b)=>a-b);
+  // Recovered attempts only carry a DATE — pretending they happened at 12:00
+  // made the trail look invented. They show their day instead, and the
+  // active-between range is computed only from precisely-timed entries.
+  const timed = acts.filter(a=>!a.dateOnly).map(a=>a.t).sort((a,b)=>a-b);
+  const times = timed.length ? timed : acts.map(a=>a.t).sort((a,b)=>a-b);
   const nTo = (...ss) => moves.filter(m=>ss.includes(m.to)).length;
+  const jTo = (...ss) => jackActs.filter(m=>ss.includes(m.to)).length;
 
   const WORK = [
     {k:'Cases opened with Amazon', n:nTo('caseopen'),   c:'var(--c-cyan)',   w:'each one had to be written and raised by hand'},
@@ -6114,6 +5830,11 @@ function shiftLogHtml() {
     {k:'Closed and paid',          n:nTo('reimbursed','reimbpending'), c:'var(--c-green)', w:'money confirmed and taken off the board'},
     {k:'Escalated',                n:nTo('escalated','mdsent'), c:'var(--c-pink)', w:'passed to you'},
     {k:'Details filled in',        n:edits.length, c:'var(--text2)', w:'COGs, evidence links, IDs — invisible before 14 Aug'},
+  ].filter(x=>x.n);
+  const JACKWORK = [
+    {k:'Passed to Sarah to claim',      n:jTo('checkdiscord'), c:'var(--c-purple)', w:'checked in, damaged, photos posted to Discord'},
+    {k:'Sent back as New or Used',      n:jTo('sentnew','sentused'), c:'var(--c-cyan)', w:'stock was fine — never became a claim'},
+    {k:'Not claimable / already paid',  n:jTo('na','alreadyreimbursed','sentout'), c:'var(--text2)', w:'nothing to claim on these'},
   ].filter(x=>x.n);
 
   // money that actually landed inside the window
@@ -6133,20 +5854,32 @@ function shiftLogHtml() {
 
   return `
     <div class="wwa-headline">
-      <div class="wwa-hl"><b style="color:var(--c-cyan)">${acts.length}</b><span>ACTIONS LOGGED</span></div>
-      <div class="wwa-hl"><b>${touched.length}</b><span>REMOVALS TOUCHED</span></div>
-      <div class="wwa-hl"><b style="color:var(--c-amber)">${fmtMoney(stock)}</b><span>OF STOCK WORKED</span></div>
-      <div class="wwa-hl"><b style="color:${paidAmt?'var(--c-green)':'var(--text3)'}">${fmtMoney(paidAmt)}</b><span>ACTUALLY LANDED</span></div>
-      <div class="wwa-hl"><b>${hhmm(times[0])}<span class="of">to ${hhmm(times[times.length-1])}</span></b><span>ACTIVE BETWEEN</span></div>
+      <div class="wwa-hl" style="--tc:var(--c-cyan)"><b>${sarahActs.length}</b><span>SARAH \u00b7 ACTIONS</span></div>
+      <div class="wwa-hl" style="--tc:var(--c-blue)"><b>${jackActs.length}</b><span>YOU \u00b7 CHECK-INS</span></div>
+      <div class="wwa-hl" style="--tc:var(--c-purple)"><b>${touched.length}</b><span>REMOVALS TOUCHED</span></div>
+      <div class="wwa-hl" style="--tc:var(--c-amber)"><b>${fmtMoney(stock)}</b><span>OF STOCK WORKED</span></div>
+      <div class="wwa-hl" style="--tc:${paidAmt?'var(--c-green)':'var(--text3)'}"><b>${fmtMoney(paidAmt)}</b><span>ACTUALLY LANDED</span></div>
+      <div class="wwa-hl" style="--tc:var(--c-blue)"><b>${(()=>{ if(!timed.length) return '\u2014';
+        const a=times[0], z=times[times.length-1];
+        const sameDay = a.toDateString()===z.toDateString();
+        const dayOf = d => d.toDateString()===new Date().toDateString() ? 'today'
+          : d.toDateString()===new Date(Date.now()-86400000).toDateString() ? 'yesterday'
+          : `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+        return sameDay ? `${hhmm(a)}<span class="of">to ${hhmm(z)}</span>`
+                       : `${hhmm(z)}<span class="of">back to ${hhmm(a)} ${dayOf(a)}</span>`; })()}</b>
+        <span>${timed.length&&times[0].toDateString()!==times[times.length-1].toDateString()?'MOST RECENT FIRST':'ACTIVE BETWEEN'}</span></div>
     </div>
 
     <div class="wwa-sec">
       <div class="wwa-sech">What the work was<span class="wwa-wkpick">${pick}</span>
-        <em>${moves.length} stage move${moves.length!==1?'s':''}${edits.length?` and ${edits.length} detail${edits.length!==1?'s':''} filled in`:''} \u2014 most of it does not turn into money the same day</em></div>
+        <em>${moves.length} stage move${moves.length!==1?'s':''}${edits.length?` and ${edits.length} detail${edits.length!==1?'s':''} filled in`:''} by Sarah${jackActs.length?`, plus ${jackActs.length} check-in${jackActs.length!==1?'s':''} by you`:''} \u2014 most of it does not turn into money the same day</em></div>
       <table class="wwa-tbl w-work">
         <tr><th>What got done</th><th class="r">Count</th><th>Why that is work</th></tr>
         ${WORK.map(w=>`<tr><td><i style="background:${w.c}"></i>${w.k}</td>
           <td class="r b" style="color:${w.c}">${w.n}</td><td class="note">${w.w}</td></tr>`).join('')}
+        ${JACKWORK.length?`<tr class="wwa-trtot"><td colspan="3" style="color:var(--text3);font-size:11px">Your own check-ins \u2014 not Sarah's work</td></tr>
+        ${JACKWORK.map(w=>`<tr class="wwa-trexit"><td><i style="background:${w.c}"></i>${w.k}</td>
+          <td class="r b" style="color:${w.c}">${w.n}</td><td class="note">${w.w}</td></tr>`).join('')}`:''}
       </table>
     </div>
 
@@ -6154,7 +5887,9 @@ function shiftLogHtml() {
       <div class="wwa-sech">Every removal she touched<em>${recs.length} in the last ${hrs} hours, most recent first</em></div>
       <div class="sl-list">
         ${recs.map(x=>`<div class="sl-row">
-          <div class="sl-time">${hhmm(x.list[0].t)}</div>
+          <div class="sl-time">${x.list.every(e=>e.dateOnly)
+            ? `<span class="sl-day">${String(x.list[0].t.getDate()).padStart(2,'0')}/${String(x.list[0].t.getMonth()+1).padStart(2,'0')}</span>`
+            : hhmm(x.list.find(e=>!e.dateOnly).t)}</div>
           <div class="sl-main">
             <div class="sl-name" title="${x.r.name.replace(/"/g,'&quot;')}">${x.r.name.length>62?x.r.name.slice(0,62)+'\u2026':x.r.name}</div>
             <div class="sl-acts">${x.list.slice().reverse().map(chip).join('')}</div>
@@ -6340,15 +6075,14 @@ function whereWeAreUpTo() {
   // REIMB_STATUSES to the money. Each step also says whose court it is in, because
   // the stage alone never answered whether anything needs doing.
   const OWNMAP = [
-    {k:'1 · In transit',      c:'var(--c-blue)',   st:['transit'],                    who:'Amazon', health:'ok'},
-    {k:'2 · Arrived',         c:'var(--c-amber)',  st:['arrived'],                    who:'Sarah',  health:'watch'},
-    {k:'3 · Checked in',      c:'var(--c-purple)', st:['checkdiscord'],               who:'Sarah',  health:'ok'},
-    {k:'4 · MSC submitted',   c:'var(--c-cyan)',   st:['mscsubmit','mscreview'],      who:'Amazon', health:'ok'},
-    {k:'5 · In the wait',     c:'var(--c-blue)',   st:['mscdenied'],                  who:'Nobody', health:'ok'},
-    {k:'6 · Result in',       c:'var(--c-amber)',  st:['mscapproved','mscreduced','mscneedsdoc'], who:'Sarah', health:'watch'},
-    {k:'7 · Case open',       c:'var(--c-cyan)',   st:['caseopen'],                   who:'Amazon', health:'ok'},
-    {k:'8 · Escalated',       c:'var(--c-pink)',   st:['escalated','mdsent'],         who:'Jack',   health:'jack'},
-    {k:'9 · Paid, to confirm',c:'var(--c-green)',  st:['reimbpending'],               who:'Sarah',  health:'good'},
+    {k:'1 · In transit to BDL',            c:'var(--c-blue)',   st:['transit','arrived'],     who:'Amazon', health:'ok'},
+    {k:'2 · With Sarah from Discord',      c:'var(--c-purple)', st:['checkdiscord'],          who:'Sarah',  health:'ok'},
+    {k:'3 · MSC with Amazon',              c:'var(--c-cyan)',   st:['mscsubmit','mscreview'], who:'Amazon', health:'ok'},
+    {k:'4 · Rejected — 30-day wait',       c:'var(--c-blue)',   st:['mscdenied'],             who:'Nobody', health:'ok'},
+    {k:'5 · Agreed — open a case',         c:'var(--c-amber)',  st:['mscapproved','mscreduced','mscneedsdoc'], who:'Sarah', health:'ok'},
+    {k:'6 · Case open with Amazon',        c:'var(--c-cyan)',   st:['caseopen'],              who:'Amazon', health:'ok'},
+    {k:'7 · Escalated to MD',              c:'var(--c-pink)',   st:['escalated','mdsent'],    who:'Jack',   health:'jack'},
+    {k:'8 · Paid — confirm reimbursement', c:'var(--c-green)',  st:['reimbpending'],          who:'Sarah',  health:'ok'},
   ];
   const ageOf = r => r.status_changed_at ? Math.floor((Date.now()-new Date(r.status_changed_at))/86400000) : null;
   const readyNow = R.filter(r=>r.status==='mscdenied' && mscWaitState(r)?.ready);
@@ -6357,24 +6091,25 @@ function whereWeAreUpTo() {
   const LIVE = DB.filter(r=>!HIST_STATUSES.includes(r.status));
   const unitsOf = l => l.reduce((a,r)=>a+qtyOf(r.r||r), 0);
   const NOTES = {
-    '1 · In transit':    ()=>'Amazon has sent it — nothing to do until it lands at BDL',
-    '2 · Arrived':       ()=>'landed — needs checking in before any claim can start',
-    '3 · Checked in':    ()=>'everything you send to Discord lands here first, waiting on the MSC',
-    '4 · MSC submitted': ()=>{const sla=SETTINGS.mscResultDays||5;
+    '1 · In transit to BDL':      ()=>'Amazon has sent it — nothing happens until you check it in and post to Discord',
+    '2 · With Sarah from Discord':()=>{const noMsc=R.filter(r=>r.status==='checkdiscord'&&!(r.msc_attempts||[]).length).length;
+      return noMsc?`${noMsc} with no MSC recorded yet — Sarah checks whether one is already in, or submits it`
+                 :'MSC already submitted — Sarah is working these from your Discord photos';},
+    '3 · MSC with Amazon':        ()=>{const sla=SETTINGS.mscResultDays||5;
       const late=R.filter(r=>['mscsubmit','mscreview'].includes(r.status)&&ageOf(r)!==null&&ageOf(r)>=sla).length;
-      return late?`${late} past the ${sla}-day answer time — read the result`:`with Amazon, they answer within ${sla} days`;},
-    '5 · In the wait':   ()=>{const w=R.filter(r=>r.status==='mscdenied').map(r=>mscWaitState(r)).filter(x=>x&&!x.ready).map(x=>x.eligibleOn).sort();
-      return readyNow.length?`${readyNow.length} off the wait and resubmittable now${w.length?` · next ${fmtDate(w[0])}`:''}`
-        : (w.length?`rejected — nothing can be touched until ${fmtDate(w[0])}`:'enter the rejection date to start the clock');},
-    '6 · Result in':     ()=>{const bits=[];
+      return late?`${late} past the ${sla}-day answer time — read the result`:`Amazon answers within ${sla} days`;},
+    '4 · Rejected — 30-day wait': ()=>{const w=R.filter(r=>r.status==='mscdenied').map(r=>mscWaitState(r)).filter(x=>x&&!x.ready).map(x=>x.eligibleOn).sort();
+      return readyNow.length?`${readyNow.length} finished the wait — update the MSC and resubmit${w.length?` · next unlocks ${fmtDate(w[0])}`:''}`
+        : (w.length?`Amazon will not take an updated MSC until ${fmtDate(w[0])} — normal, nothing wrong`:'enter the rejection date to start the clock');},
+    '5 · Agreed — open a case':   ()=>{const bits=[];
       const noCase=R.filter(r=>['mscapproved','mscreduced'].includes(r.status));
-      if(noCase.length) bits.push(`${noCase.length} agreed, need${noCase.length===1?'s':''} a case opening`);
+      if(noCase.length) bits.push(`${noCase.length} agreed by Amazon — Sarah opens the case`);
       const doc=R.filter(r=>r.status==='mscneedsdoc');
       if(doc.length) bits.push(`${doc.length} blocked on an invoice`);
-      return bits.join(' · ')||'nothing waiting on us here';},
-    '7 · Case open':     ()=>chase.length?`${chase.length} gone quiet past ${maxCase}d — chase ${chase.length===1?'it':'them'}`:'with Amazon, all inside the normal reply time',
-    '8 · Escalated':     ()=>'waiting on you to email the MD, then react on Discord',
-    '9 · Paid, to confirm':()=>'Amazon has paid or agreed — Sarah checks it landed and closes it',
+      return bits.join(' · ')||'nothing waiting here';},
+    '6 · Case open with Amazon':  ()=>chase.length?`${chase.length} gone quiet past ${maxCase} days — chase them`:'all inside the normal reply time',
+    '7 · Escalated to MD':        ()=>'Sarah escalates when she cannot move it \u2014 now waiting on you to email the MD, then react on Discord',
+    '8 · Paid — confirm reimbursement':()=>'Amazon has paid or agreed — Sarah confirms it landed and closes it',
   };
   const OWN = OWNMAP.map(o=>{
     const items = LIVE.filter(r=>o.st.includes(r.status));
@@ -6382,9 +6117,7 @@ function whereWeAreUpTo() {
     let health = o.health;
     if (o.health==='watch' && !items.length) health='good';
     if (o.who==='Jack'     && !items.length) health='good';
-    if (o.k==='5 · In the wait' && readyNow.length) health='ready';
-    if (o.k==='4 · MSC submitted' && items.some(r=>ageOf(r)!==null&&ageOf(r)>=(SETTINGS.mscResultDays||5))) health='watch';
-    if (o.k==='7 · Case open' && chase.length) health='watch';
+    if (o.k==='4 · Rejected — 30-day wait' && readyNow.length) health='ready';
     return {...o, n:items.length, u:unitsOf(items), wasN, d:items.length-wasN,
       cog:sum(items), note:NOTES[o.k](), health};
   }).filter(o=>o.n || o.wasN);   // an empty step tells you nothing — drop it
@@ -6480,6 +6213,12 @@ function whereWeAreUpTo() {
       ? `Sarah holds ${sarahPct}% of the clock — that is where the time is going.`
       : `Sarah is not the hold-up — only ${sarahPct}% of the clock is hers, ${100-sarahPct}% is Amazon or a mandatory wait.`;
 
+  // Not every removal becomes a claim. You check it in, and if the stock is fine
+  // or there is nothing to claim it leaves here — 33 of 34 were checked in first
+  // and none of them ever had a case opened.
+  const exitNoClaim = DB.filter(r=>['na','sentnew','sentused','sentout','writeoff','alreadyreimbursed'].includes(r.status));
+  const exitPaid    = DB.filter(r=>r.status==='reimbursed');
+
   const netOpen = R.length - thenCount;
   const weekVerdict = cohort.length === 0
     ? `Nothing was on the board ${WK} days ago, so there is nothing to compare against yet.`
@@ -6491,29 +6230,40 @@ function whereWeAreUpTo() {
 
   return `
     <div class="wwa-headline">
-      <div class="wwa-hl"><b style="color:${shiftedPct>=60?'var(--c-green)':shiftedPct>=35?'var(--c-cyan)':'var(--c-amber)'}">${shifted}<span class="of">of ${cohort.length}</span></b><span>MOVED ON IN ${WK}d</span></div>
-      <div class="wwa-hl"><b style="color:var(--c-green)">${fmtMoney(recWinAmt)}</b><span>RECOVERED IN ${WK}d \u00b7 CONFIRMED</span></div>
-      <div class="wwa-hl"><b style="color:${stuckOnYou.length?'var(--c-amber)':'var(--text3)'}">${stuckOnYou.length}</b><span>STUCK ON SARAH</span></div>
-      <div class="wwa-hl"><b style="color:var(--c-green)">${fmtMoney(soon.cog)}</b><span>DUE BACK IN 7d</span></div>
-      <div class="wwa-hl"><b style="color:${jack.length?'var(--c-pink)':'var(--text3)'}">${jack.length}</b><span>WAITING ON YOU</span></div>
+      <div class="wwa-hl" style="--tc:${shiftedPct>=60?'var(--c-green)':shiftedPct>=35?'var(--c-cyan)':'var(--c-amber)'}"><b>${shifted}<span class="of">of ${cohort.length}</span></b><span>MOVED ON IN ${WK}d</span></div>
+      <div class="wwa-hl" style="--tc:var(--c-green)"><b>${fmtMoney(recWinAmt)}</b><span>RECOVERED IN ${WK}d \u00b7 CONFIRMED</span></div>
+      <div class="wwa-hl" style="--tc:${stuckOnYou.length?'var(--c-amber)':'var(--text3)'}"><b>${stuckOnYou.length}</b><span>STUCK ON SARAH</span></div>
+      <div class="wwa-hl" style="--tc:var(--c-green)"><b>${fmtMoney(soon.cog)}</b><span>DUE BACK IN 7d</span></div>
+      <div class="wwa-hl" style="--tc:${jack.length?'var(--c-pink)':'var(--text3)'}"><b>${jack.length}</b><span>WAITING ON YOU</span></div>
     </div>
 
     <div class="wwa-sec">
       <div class="wwa-sech">Where everything is up to
         <span class="wwa-wkpick">${[7,14,30].map(n=>`<button class="${n===WK?'on':''}" onclick="setCompareDays(${n})">${n}d</button>`).join('')}</span>
-        <em>${LIVE.length} live \u00b7 ${unitsOf(LIVE)} units \u00b7 ${money(LIVE)} \u2014 in the order a removal actually travels</em></div>
+        <em>${LIVE.length} live \u00b7 ${unitsOf(LIVE)} units \u00b7 ${money(LIVE)} \u2014 in the order a removal actually travels, then how they finish</em></div>
       <table class="wwa-tbl w-own">
-        <tr><th>Step</th><th class="r">${WK}d ago</th><th class="r">Now</th><th class="r">Value</th><th>What that means</th></tr>
-        ${OWN.map(o=>`<tr>
-          <td><i style="background:${o.c}"></i>${o.k.replace(/^(\d+) · /,'<b class="stepn">$1</b>')}
-            <span class="ct ct-${o.who.toLowerCase()} hp-${o.health}">${o.who}${o.health==='ok'?'':' · '+HL[o.health]}</span></td>
-          <td class="r dim">${o.wasN||'—'}</td>
-          <td class="r b" style="color:${o.c}">${o.n||'—'}<span class="uu">${o.u&&o.u!==o.n?o.u+'u':''}</span></td>
-          <td class="r">${o.cog>0?fmtMoney(o.cog):'—'}</td>
-          <td class="note">${o.note}</td></tr>`).join('')}
+        <tr><th>Step</th><th class="r">Now</th><th class="r">Value</th><th>What that means</th></tr>
+        ${OWN.map(o=>{const d=o.n-(o.wasN||0);return `<tr>
+          <td style="--sc:${o.c}"><span class="stepn" style="--sc:${o.c}">${(o.k.match(/^\d+/)||[''])[0]}</span><span class="stepnm">${o.k.replace(/^\d+ · /,'')}</span>
+            <span class="chipline"><span class="ct ct-${o.who.toLowerCase()}">${o.who}</span>${o.health==='ready'?`<span class="hp hp-ready">act now</span>`:''}${o.health==='jack'?`<span class="hp hp-jack">on you</span>`:''}</span></td>
+          <td class="r now" style="color:${o.c}">${o.n||'—'}
+            <span class="uu">${o.u&&o.u!==o.n?o.u+' units · ':''}was ${o.wasN||0} <b class="${d>0?'du':d<0?'dd':''}">${d>0?'+'+d:d<0?d:''}</b></span></td>
+          <td class="r val">${o.cog>0?fmtMoney(o.cog):'—'}</td>
+          <td class="note">${o.note}</td></tr>`;}).join('')}
+        <tr class="wwa-trexit"><td><span class="stepn" style="--sc:var(--text3)">\u2192</span><span class="stepnm">Never became a claim</span>
+            <span class="chipline"><span class="ct ct-nobody">Closed</span></span></td>
+          <td class="r now" style="color:var(--text3)">${exitNoClaim.length}
+            <span class="uu">${unitsOf(exitNoClaim)} units · all time</span></td>
+          <td class="r val">${money(exitNoClaim)}</td>
+          <td class="note">you called it at check-in \u2014 stock fine or nothing to claim, so it never went to Sarah</td></tr>
+        <tr class="wwa-trexit"><td><span class="stepn" style="--sc:var(--c-green)">\u2713</span><span class="stepnm">Reimbursed and closed</span>
+            <span class="chipline"><span class="ct ct-nobody">Closed</span></span></td>
+          <td class="r now" style="color:var(--c-green)">${exitPaid.length}
+            <span class="uu">${unitsOf(exitPaid)} units · all time</span></td>
+          <td class="r val">${fmtMoney(exitPaid.reduce((a,r)=>a+Number(r.ramt||0),0))}</td>
+          <td class="note">money recovered and off the board</td></tr>
         <tr class="wwa-trtot"><td>Everything live</td>
-          <td class="r b dim">${wasLive.length}</td>
-          <td class="r b">${LIVE.length}<span class="uu">${unitsOf(LIVE)}u</span></td>
+          <td class="r now">${LIVE.length}<span class="uu">${unitsOf(LIVE)} units \u00b7 was ${wasLive.length}</span></td>
           <td class="r b">${money(LIVE)}</td>
           <td class="note">${ownSummary}</td></tr>
       </table>
@@ -6532,7 +6282,7 @@ function whereWeAreUpTo() {
         <tr class="wwa-trtot"><td>Moved on in total</td><td class="r b" style="color:${shiftedPct>=60?'var(--c-green)':shiftedPct>=35?'var(--c-cyan)':'var(--c-amber)'}">${shifted}</td><td class="r b" style="color:${shiftedPct>=60?'var(--c-green)':shiftedPct>=35?'var(--c-cyan)':'var(--c-amber)'}">${shiftedPct}%</td><td class="r">${fmtMoney(cohortCash+cog(forward))}</td><td>finished or pushed a stage</td></tr>
         <tr class="wwa-trtot"><td><i style="background:var(--c-green)"></i>Confirmed recovered</td>
           <td class="r b" style="color:var(--c-green)">${recWin.length}</td>
-          <td class="r dim">${recPrevAmt>0?(recWinAmt>=recPrevAmt?'up on':'down on')+' last '+WK+'d':'\u2014'}</td>
+          <td class="r dim">${recPrevAmt>0?(recWinAmt>=recPrevAmt?'up':'down'):'\u2014'}</td>
           <td class="r b" style="color:var(--c-green)">${fmtMoney(recWinAmt)}</td>
           <td>banked in the last ${WK} days${recPrevAmt>0?` \u00b7 ${fmtMoney(recPrevAmt)} the ${WK}d before`:''}</td></tr>
         <tr class="wwa-trnew"><td><i style="background:var(--c-purple)"></i>New in since then</td><td class="r b" style="color:var(--c-purple)">${cameIn.length}</td><td class="r dim">—</td><td class="r">${cameIn.length?fmtMoney(cameIn.reduce((a,r)=>a+cogVal(r)*qtyOf(r),0)):'—'}</td><td>intake, not backlog</td></tr>
@@ -6743,7 +6493,7 @@ function renderOverview() {
               <span style="position:relative;width:9px;height:9px;border-radius:50%;background:${workloadColor}"></span>
             </span>
             <span style="font-size:11px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.09em">Today's Workload</span>
-            <button class="wwa-btn" style="--wb:var(--c-cyan);margin-left:10px"
+            <button class="wwa-btn" style="--wb:var(--c-cyan);margin-left:12px"
               onclick="event.stopPropagation();openWhereWeAre()" title="A calm read of where every claim actually stands"><i></i>Where are we up to?</button>
             <button class="wwa-btn" style="--wb:var(--c-purple)"
               onclick="event.stopPropagation();openShiftLog()" title="Everything logged against a removal in the last 24 hours"><i></i>What has Sarah done?</button>
@@ -6761,25 +6511,18 @@ function renderOverview() {
         </div>
 
         <!-- MONEY-AT-RISK BAR — the reason this matters -->
-        <div style="display:flex;align-items:center;gap:8px;background:var(--red-bg);border:1px solid var(--red-dim);border-radius:9px;padding:8px 11px;margin-bottom:12px">
-          <svg viewBox="0 0 16 16" fill="none" style="width:14px;height:14px;color:var(--red);flex-shrink:0"><path d="M8 1l7 13H1L8 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6v3.5M8 11.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <div style="flex:1;line-height:1.15">
-            <span style="font-size:9.5px;color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.06em">Recoverable COG in queue</span>
-            <div style="font-size:9.5px;color:var(--text3);margin-top:1px">Unactioned money exposed to loss</div>
-          </div>
-          <span style="font-size:17px;font-weight:800;color:var(--red);letter-spacing:-.02em">${fmtMoney(actionCogAtRisk)}</span>
+        <div class="wl-risk" style="--rc:${actionCogAtRisk>0?'var(--red)':'var(--c-green)'}">
+          <span class="wl-risk-v">${fmtMoney(actionCogAtRisk)}</span>
+          <span class="wl-risk-t">sitting in the queue<em>money on claims nobody has actioned</em></span>
         </div>
 
         <!-- BREAKDOWN CHIPS (interactive drill-down) -->
-        <div style="font-size:9.5px;color:var(--text2);font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px">Breakdown — tap any to filter</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start">
+        <div class="wl-brk-h">Tap any to filter</div>
+        <div class="wl-chips">
           ${workloadBreakdown.length ? workloadBreakdown.map(b=>`
-            <span onclick="${b.fn}" title="${b.alarm?'Needs attention now':'Tap to filter'}" style="display:inline-flex;align-items:center;gap:6px;background:${withAlpha(b.col,b.alarm?'2e':'1a')};border:1px solid ${withAlpha(b.col,b.alarm?'aa':'55')};border-radius:8px;padding:5px 10px;cursor:pointer;transition:all .12s"
-              onmouseover="this.style.background='${withAlpha(b.col,'33')}';this.style.transform='translateY(-1px)';this.style.borderColor='${b.col}'"
-              onmouseout="this.style.background='${withAlpha(b.col,'1a')}';this.style.transform='';this.style.borderColor='${withAlpha(b.col,'55')}'">
-              <span style="font-size:13px;color:${b.col};font-weight:800;line-height:1">${b.val}</span>
-              <span style="font-size:10.5px;color:var(--text2);font-weight:600">${b.label}</span>
-            </span>`).join('') : `<div style="font-size:11px;color:var(--green);font-weight:600;padding:6px 0;display:flex;align-items:center;gap:6px"><svg viewBox="0 0 16 16" fill="none" style="width:14px;height:14px"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 8l2 2 4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Queue clear — nothing needs action</div>`}
+            <button class="wl-chip${b.alarm?' alarm':''}" onclick="${b.fn}" style="--cc:${b.col}" title="${b.alarm?'Needs attention now':'Tap to filter'}">
+              <b>${b.val}</b><span>${b.label}</span></button>`).join('')
+            : `<div class="wl-clear"><svg viewBox="0 0 16 16" fill="none" style="width:14px;height:14px"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 8l2 2 4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Queue clear — nothing needs action</div>`}
         </div>
 
         <!-- BOTTOM MINI STATS -->
@@ -8678,16 +8421,6 @@ function mdResponseOutcome(kind){
   if(typeof showToast==='function') showToast('\u21a9 Back with Sarah \u2014 MD decision recorded');
 }
 
-// UPDATES PAGE — the "why did this change" reference for Sarah.
-// A new version routes her here and she must acknowledge at the bottom.
-const PROCESS_NOTES = [
-  ['1','Check MSC before you log a removal','The 60-day claim clock starts on the date Amazon removed the item — not the day you log it. If MSC is checked late and the item turns out ineligible, the time has already gone.'],
-  ['2','Take the date from Seller Central','Use the removal date Amazon shows. Typing today\u2019s date makes the deadline look further away than it really is.'],
-  ['3','Check the box, then check in what is in it','A box of 8 with 2 damaged: check in 6 to their outcome and 2 as a claim. The claim becomes its own card, the rest stay Active for the next box.'],
-  ['4','Say how many units a claim covers','COG is per unit. A claim for 3 damaged units is 3 \u00d7 the unit COG — the app works it out once you enter the count.'],
-  ['5','Escalations: Jack emails, you log it','Jack reviews and emails the MD, then confirms on Discord. You mark it as sent in the app and watch the Case Log for the reply. Nothing should sit with Jack for more than 14 days.'],
-  ['6','Never claim twice','If Amazon already reimbursed before the stock came back, mark it when logging so we do not claim again.'],
-];
 
 const UP_TYPES = {
   fix:     {label:'Bug fixed',   col:'var(--red)',   ico:'\u2715'},
@@ -8695,80 +8428,6 @@ const UP_TYPES = {
   change:  {label:'Changed',     col:'var(--blue)',  ico:'\u21bb'},
 };
 
-function updatesUnread(){
-  let seen=null; try{ seen=localStorage.getItem('bdl_seen_version'); }catch(e){}
-  return seen !== APP_VERSION;
-}
-
-function renderUpdates(){
-  const el=document.getElementById('updates-body'); if(!el) return;
-  const unread=updatesUnread();
-  const rel=CHANGELOG.map((r,i)=>`
-    <div class="up-rel">
-      <div class="up-rel-head">
-        <span class="up-ver">v${r.v}</span>
-        <span class="up-rel-title">${r.title}</span>
-        ${i===0?'<span class="up-latest">Latest</span>':''}
-        <span class="up-date">${r.date}</span>
-      </div>
-      ${r.items.map(it=>{
-        const ty=UP_TYPES[it.t]||UP_TYPES.change;
-        return `<div class="up-item" style="--ty:${ty.col}">
-          <div class="up-item-head">
-            <span class="up-tag" style="background:color-mix(in srgb,${ty.col} 16%,transparent);color:${ty.col};border-color:color-mix(in srgb,${ty.col} 45%,transparent)">${ty.ico} ${ty.label}</span>
-            <span class="up-item-t">${it.title}</span>
-          </div>
-          <div class="up-item-d">${it.d}</div>
-          ${it.pain?`<div class="up-pain">${it.pain}</div>`:''}
-          ${it.impact?`<div class="up-impact">${it.impact}</div>`:''}
-        </div>`;
-      }).join('')}
-    </div>`).join('');
-
-  el.innerHTML = `
-    <div class="up-wrap">
-      ${unread?`<div class="up-alert"><span class="up-alert-ico">!</span><div><b>There are updates you haven\u2019t read.</b><div>Read through, then confirm at the bottom. It won\u2019t show again until the next update.</div></div></div>`:''}
-      <div class="up-hero">
-        <div class="up-hero-t">Why the tracker keeps changing</div>
-        <div class="up-hero-d">Everything here is either a process change that protects a claim, or a bug that was costing us money. Nothing cosmetic.</div>
-      </div>
-
-      <div class="up-sect">The process — in order</div>
-      <div class="up-steps up-steps-2col">
-        ${PROCESS_NOTES.map(([n,t,d])=>`<div class="up-step"><span class="up-step-n">${n}</span><div><div class="up-step-t">${t}</div><div class="up-step-d">${d}</div></div></div>`).join('')}
-      </div>
-
-      <div class="up-sect">What changed</div>
-      ${rel}
-
-      <div class="up-ack" id="up-ack">
-        ${unread
-          ? `<div><b>Read everything above?</b><div class="up-ack-d">Confirm so we know the new process is understood.</div></div>
-             <button class="btn btn-primary" onclick="acknowledgeUpdates()">\u2713 I\u2019ve read this</button>`
-          : `<div class="up-ack-done">\u2713 You\u2019re up to date with v${APP_VERSION}</div>`}
-      </div>
-    </div>`;
-}
-
-function acknowledgeUpdates(){
-  try{ localStorage.setItem('bdl_seen_version', APP_VERSION); }catch(e){}
-  renderUpdates(); updateUpdatesBadge();
-  if(typeof showToast==='function') showToast('\u2713 Thanks — marked as read');
-}
-
-function updateUpdatesBadge(){
-  const nav=document.getElementById('nav-updates'); if(!nav) return;
-  let dot=nav.querySelector('.up-navdot');
-  if(updatesUnread()){
-    if(!dot){ dot=document.createElement('span'); dot.className='nav-alert-dot up-navdot'; nav.appendChild(dot); }
-  } else if(dot) dot.remove();
-}
-
-// On a new version, take her straight to Updates rather than a dismissible popup.
-function maybeShowWhatsNew(){
-  updateUpdatesBadge();
-  if(updatesUnread()) navTo('updates');
-}
 
 // INIT --
 (async () => {
@@ -8826,7 +8485,6 @@ function maybeShowWhatsNew(){
   const vEl=document.getElementById('app-version');
   if(vEl) vEl.textContent = 'v'+APP_VERSION;
   navTo('overview');
-  maybeShowWhatsNew();
 })();
 </script>
 </body>
