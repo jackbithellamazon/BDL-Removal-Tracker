@@ -1396,6 +1396,68 @@ body.light-mode .hp-ok{color:var(--text2)}
 .dp-in:focus{border-color:#5865f2}
 .um-list{display:flex;flex-direction:column;gap:5px;margin:0 0 10px}
 .um-hidden{font-size:10px;color:var(--text3);padding:3px 10px}
+.rc-stepn.rc-stepdone{background:var(--c-green);color:#04130b}
+.rc-stepli.is-done .rc-stept{color:var(--c-green)}
+/* Case Generator decisions ledger */
+.cgd{background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:12px}
+.cgd-hd{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.cgd-row{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:11.5px;color:var(--text2)}
+.cgd-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;position:relative;top:0px}
+.cgd-dot.green{background:var(--c-green)}
+.cgd-dot.amber{background:var(--c-amber)}
+.cgd-dot.grey{background:var(--text3)}
+.cgd-t{flex:1;min-width:0;line-height:1.45}
+.cgd-src{display:block;font-size:10px;font-style:italic;color:var(--text3);margin-top:1px}
+.cgd-undo{flex-shrink:0;background:none;border:1px solid var(--border2);color:var(--text3);border-radius:5px;
+  padding:1px 8px;font-size:10px;font-weight:600;cursor:pointer;font-family:var(--font)}
+.cgd-undo:hover{color:var(--text);border-color:var(--text3)}
+.cg-needs-you{outline:1.5px solid var(--c-amber);outline-offset:1px}
+/* Case Generator — issue chips. Seven full-width checkbox rows were 350px of
+   list to carry seven booleans; a chip wall carries the same in ~70px and the
+   ticked state is readable at a glance. */
+.cg-chips{display:flex;flex-wrap:wrap;gap:7px}
+.cg-chip{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
+  background:var(--bg4);border:1px solid var(--border2);border-radius:20px;padding:6px 13px;
+  font-size:11.5px;font-weight:600;color:var(--text2);transition:all .12s}
+.cg-chip:hover{border-color:var(--text3)}
+.cg-chip input{position:absolute;opacity:0;pointer-events:none}
+.cg-chip:has(input:checked){background:color-mix(in srgb,var(--c-green) 13%,transparent);
+  border-color:var(--c-green);color:var(--c-green)}
+.cg-chip:has(input:checked) span::before{content:'✓ ';font-weight:800}
+.cg-chip em{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--c-green);background:color-mix(in srgb,var(--c-green) 13%,transparent);
+  border-radius:10px;padding:1px 7px}
+#page-case .cg-card{max-width:1620px;margin:0 auto;padding:16px 18px}
+/* Two columns: the form on the left, the EMAIL always on screen on the right.
+   One column of everything meant the message lived below the fold and the page
+   floated in dead margins — the email is the product, it stays visible. */
+.cg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,44%);gap:14px;align-items:start}
+.cg-right{position:sticky;top:10px}
+@media(max-width:1150px){.cg-grid{grid-template-columns:1fr}.cg-right{position:static}}
+#cg-msg{max-height:calc(100vh - 300px);margin-top:8px}
+.cg-emptymsg{border:1px dashed var(--border2);border-radius:var(--radius);padding:26px 18px;
+  text-align:center;font-size:12px;color:var(--text3)}
+/* For Sarah panel */
+.cgs{border-radius:var(--radius);padding:10px 12px;margin-bottom:10px;border:1px solid}
+.cgs.need{background:color-mix(in srgb,var(--c-amber) 8%,transparent);border-color:color-mix(in srgb,var(--c-amber) 32%,transparent)}
+.cgs.ok{background:color-mix(in srgb,var(--c-green) 8%,transparent);border-color:color-mix(in srgb,var(--c-green) 30%,transparent)}
+.cgs-hd{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.cgs.need .cgs-hd{color:var(--c-amber)}
+.cgs.ok .cgs-hd{color:var(--c-green)}
+.cgs-row{display:block;width:100%;text-align:left;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:7px;padding:6px 10px;margin-top:5px;font-size:11.5px;font-weight:600;color:var(--text);
+  cursor:pointer;font-family:var(--font);transition:border-color .12s}
+.cgs-row:hover{border-color:var(--c-amber)}
+.cgs-ok{font-size:11.5px;color:var(--text2);line-height:1.5}
+.cgs-link{color:#7c86f7;font-weight:700;text-decoration:none}
+.cgs-link:hover{text-decoration:underline}
+/* provenance */
+#page-case input.cg-auto{border-color:color-mix(in srgb,var(--c-green) 40%,transparent);
+  box-shadow:inset 2px 0 0 color-mix(in srgb,var(--c-green) 55%,transparent)}
+#page-case input.cg-needs-you{border-color:color-mix(in srgb,var(--c-amber) 55%,transparent);
+  box-shadow:inset 2px 0 0 var(--c-amber)}
+#page-case .field{margin-bottom:0}
+#cg-msg,.case-out{border-left:3px solid var(--c-blue)}
 .es-err{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--red);
   background:color-mix(in srgb,var(--red) 12%,transparent);
   border:1px solid color-mix(in srgb,var(--red) 34%,transparent);border-radius:7px;padding:4px 10px}
@@ -1869,12 +1931,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="nav-label">Audit Log</span>
       </button>
-      <button class="nav-item" id="nav-discord" onclick="navTo('reimb');UNMATCHED_OPEN=true;setTimeout(renderReimb,0)" title="The Discord evidence bot — green means it is checking in on schedule. The badge counts messages waiting to be linked to a claim.">
-        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M13.2 3.2a12 12 0 0 0-2.6-.8l-.3.6a10 10 0 0 0-4.6 0l-.3-.6c-.9.2-1.8.4-2.6.8C1.3 5.6.9 8 1.1 10.3c1 .8 2.1 1.3 3.2 1.6l.6-.9a6 6 0 0 1-1-.5l.2-.2a7.3 7.3 0 0 0 7.8 0l.2.2c-.3.2-.7.4-1 .5l.6.9c1.1-.3 2.2-.8 3.2-1.6.3-2.7-.5-5-1.7-7.1ZM5.7 8.9c-.6 0-1.1-.6-1.1-1.2s.5-1.2 1.1-1.2 1.2.6 1.1 1.2c0 .6-.5 1.2-1.1 1.2Zm4.6 0c-.6 0-1.1-.6-1.1-1.2s.5-1.2 1.1-1.2 1.2.6 1.1 1.2c0 .6-.5 1.2-1.1 1.2Z" fill="currentColor"/></svg>
-        <span class="nav-label">Discord</span>
-        <span class="nav-dot-bot" id="nav-discord-dot" title="Bot status"></span>
-        <span class="nav-badge" id="nav-discord-badge" style="display:none">0</span>
-      </button>
+      
       <button class="nav-item" id="nav-settings" onclick="navTo('settings')">
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.3" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M14.5 8h-2M3.5 8h-2M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4M12.6 12.6l-1.4-1.4M4.8 4.8L3.4 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
         <span class="nav-label">Settings</span>
@@ -1884,6 +1941,20 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
     <div id="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode" style="margin:0 8px 6px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);padding:8px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .15s;user-select:none">
       <span id="theme-icon" style="font-size:13px;flex-shrink:0">🌙</span>
       <span id="theme-label" style="font-size:11px;font-weight:600;color:var(--text2);white-space:nowrap" class="nav-label">Dark mode</span>
+    </div>
+    <!-- DISCORD BOT — a status light, so it lives with the other status lights
+         at the bottom rather than in the middle of the workflow list. Clicking it
+         re-reads the queue and the heartbeat straight away instead of waiting for
+         the 30-second tick. It cannot make the BOT run — that is Railway's cron,
+         and the button to force it is "Run now" on the Cron Runs page. -->
+    <div id="discord-bar" onclick="discordCheckNow()" title="Click to check for new evidence now"
+      style="margin:0 8px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);padding:10px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .15s">
+      <span id="nav-discord-dot" class="nav-dot-bot" style="flex-shrink:0"></span>
+      <div style="flex:1;min-width:0;overflow:hidden">
+        <div style="font-size:11px;font-weight:600;color:var(--text2);white-space:nowrap">Discord bot</div>
+        <div id="discord-bar-sub" style="font-size:10px;color:var(--text3);margin-top:1px;white-space:nowrap">checking\u2026</div>
+      </div>
+      <span id="nav-discord-badge" class="nav-badge" style="display:none"></span>
     </div>
     <!-- SYNC STATUS -->
     <div id="sync-bar" style="margin:0 8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);padding:10px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .15s" onclick="manualSync()" title="Click to sync now">
@@ -2124,15 +2195,17 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
             <select id="cg-removal" onchange="onCgRemovalChange()"><option value="">Choose removal...</option></select>
           </div>
 
-          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:14px">
-            <div style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Item details — auto-filled, edit if needed</div>
+          <div class="cg-grid">
+          <div class="cg-left">
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:10px">
+            <div style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Item details — <span style="color:var(--c-green)">green came from the record</span> · <span style="color:var(--c-amber)">amber is Sarah's to add</span></div>
             <div class="fg g3">
               <div class="field"><label>Product name</label><input id="cg-name" placeholder="Product name"></div>
               <div class="field"><label>ASIN</label><input id="cg-asin" placeholder="B0XXXXXXXX"></div>
               <div class="field"><label>FNSKU</label><input id="cg-fnsku" placeholder="X002XXXXXX"></div>
             </div>
             <div class="fg g4" style="margin-top:10px">
-              <div class="field"><label>Removal Order ID</label><input id="cg-oid" placeholder="2603261DDA"></div>
+              <div class="field"><label>Removal Order ID</label><input id="cg-oid" onblur="cgSaveBack('oid',this)" placeholder="2603261DDA"></div>
               <div class="field"><label>Shipment ID</label><input id="cg-shipid" onblur="cgSaveBack('shipid',this)" placeholder="146183407971552"></div>
               <div class="field"><label>Tracking number</label><input id="cg-tracking" onblur="cgSaveBack('tracking',this)" placeholder="QD363275631GB"></div>
               <div class="field"><label>COG £ (inc VAT)</label><input id="cg-cog" type="number" step="0.01" placeholder="0.00"></div>
@@ -2141,94 +2214,35 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
               <div class="field"><label>LPN last 4 <span style="color:var(--amber);font-size:10px">(from your photo — leave blank if no LPN)</span></label><input id="cg-lpn4" onblur="cgSaveBack('lpn',this)" placeholder="e.g. 2825" maxlength="10"></div>
               <div class="field"><label>Quantity ordered</label><input id="cg-qty" type="number" value="1" min="1"></div>
               <div class="field"><label>How many actually arrived? <span style="color:var(--text3);font-size:10px">(writes the sentence for you)</span></label>
-                <input id="cg-arrived" type="number" min="0" placeholder="e.g. 2" oninput="cgQtyLine()"></div>
-              <div class="field"><label>Tracking URL (Royal Mail / Evri etc)</label><input id="cg-trackurl" placeholder="https://track.royalmail.com/..."></div>
+                <input id="cg-arrived" type="number" min="0" placeholder="e.g. 2"></div>
             </div>
           </div>
 
-          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:14px">
-            <div style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px">Issue(s) — tick all that apply, paste your Discord notes below each</div><div id="cg-inferred" class="cgi"></div>
-            <div id="cg-issues-list">
-
-              <div class="issue-block" style="margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
-                <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;background:var(--bg4)">
-                  <input type="checkbox" id="ci-missing" style="width:16px;height:16px;accent-color:var(--blue);flex-shrink:0" onchange="toggleIssueBox('ci-missing')">
-                  <span style="font-size:12px;font-weight:500">📭 Missing item / arrived empty</span><span class="cg-most">most cases</span>
-                </label>
-                <div id="ci-missing-box" style="display:none;padding:10px 12px;border-top:1px solid var(--border)">
-                  <textarea id="ci-missing-txt" placeholder='Paste your Discord notes — e.g. "empty box, missing USB receiver, all 3 items missing..."' style="width:100%;min-height:70px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px;color:var(--text);font-family:var(--font);font-size:12px;resize:vertical;outline:none;line-height:1.5"></textarea>
-                </div>
-              </div>
-
-              <div class="issue-block" style="margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
-                <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;background:var(--bg4)">
-                  <input type="checkbox" id="ci-damaged" style="width:16px;height:16px;accent-color:var(--blue);flex-shrink:0" onchange="toggleIssueBox('ci-damaged')">
-                  <span style="font-size:12px;font-weight:500">📦 Damaged / unsellable</span>
-                </label>
-                <div id="ci-damaged-box" style="display:none;padding:10px 12px;border-top:1px solid var(--border)">
-                  <textarea id="ci-damaged-txt" placeholder='Paste your Discord message about the damage — e.g. "missing top of it and straw and packing, only returned the holder..."' style="width:100%;min-height:70px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px;color:var(--text);font-family:var(--font);font-size:12px;resize:vertical;outline:none;line-height:1.5"></textarea>
-                </div>
-              </div>
-
-              <div class="issue-block" style="margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
-                <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;background:var(--bg4)">
-                  <input type="checkbox" id="ci-wrong" style="width:16px;height:16px;accent-color:var(--blue);flex-shrink:0" onchange="toggleIssueBox('ci-wrong')">
-                  <span style="font-size:12px;font-weight:500">🔄 Wrong item returned (Switcharoo)</span>
-                </label>
-                <div id="ci-wrong-box" style="display:none;padding:10px 12px;border-top:1px solid var(--border)">
-                  <textarea id="ci-wrong-txt" placeholder='Paste your Discord notes — e.g. "Switcharoo — not Belkin, some cheap Chinese knockoff..."' style="width:100%;min-height:70px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px;color:var(--text);font-family:var(--font);font-size:12px;resize:vertical;outline:none;line-height:1.5"></textarea>
-                </div>
-              </div>
-
-              <div class="issue-block" style="margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
-                <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;background:var(--bg4)">
-                  <input type="checkbox" id="ci-notarrived" style="width:16px;height:16px;accent-color:var(--blue);flex-shrink:0" onchange="toggleIssueBox('ci-notarrived')">
-                  <span style="font-size:12px;font-weight:500">🚚 Dispatched but never arrived</span>
-                </label>
-                <div id="ci-notarrived-box" style="display:none;padding:10px 12px;border-top:1px solid var(--border)">
-                  <textarea id="ci-notarrived-txt" placeholder='Paste tracking status or Discord notes — e.g. "dispatched 13th March, never arrived, last tracking movement was..."' style="width:100%;min-height:70px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px;color:var(--text);font-family:var(--font);font-size:12px;resize:vertical;outline:none;line-height:1.5"></textarea>
-                </div>
-              </div>
-
-              <div class="issue-block" style="margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
-                <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;background:var(--bg4)">
-                  <input type="checkbox" id="ci-nolpn" style="width:16px;height:16px;accent-color:var(--blue);flex-shrink:0" onchange="toggleIssueBox('ci-nolpn')">
-                  <span style="font-size:12px;font-weight:500">🏷 No LPN on product</span>
-                </label>
-                <div id="ci-nolpn-box" style="display:none;padding:10px 12px;border-top:1px solid var(--border)">
-                  <textarea id="ci-nolpn-txt" placeholder="Any notes about missing LPN..." style="width:100%;min-height:50px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px;color:var(--text);font-family:var(--font);font-size:12px;resize:vertical;outline:none;line-height:1.5"></textarea>
-                </div>
-              </div>
-
-              <div class="issue-block" style="margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
-                <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;background:var(--bg4)">
-                  <input type="checkbox" id="ci-notrack" style="width:16px;height:16px;accent-color:var(--blue);flex-shrink:0" onchange="toggleIssueBox('ci-notrack')">
-                  <span style="font-size:12px;font-weight:500">📄 No tracking slip</span>
-                </label>
-                <div id="ci-notrack-box" style="display:none;padding:10px 12px;border-top:1px solid var(--border)">
-                  <textarea id="ci-notrack-txt" placeholder="Any notes about missing tracking slip..." style="width:100%;min-height:50px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px;color:var(--text);font-family:var(--font);font-size:12px;resize:vertical;outline:none;line-height:1.5"></textarea>
-                </div>
-              </div>
-
-              <div class="issue-block" style="margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
-                <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;background:var(--bg4)">
-                  <input type="checkbox" id="ci-partialarr" style="width:16px;height:16px;accent-color:var(--blue);flex-shrink:0" onchange="toggleIssueBox('ci-partialarr')">
-                  <span style="font-size:12px;font-weight:500">📦 Partial arrival (some units missing)</span>
-                </label>
-                <div id="ci-partialarr-box" style="display:none;padding:10px 12px;border-top:1px solid var(--border)">
-                  <textarea id="ci-partialarr-txt" placeholder='e.g. "ordered 3, only 1 arrived. Missing item 2 slips..."' style="width:100%;min-height:70px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px;color:var(--text);font-family:var(--font);font-size:12px;resize:vertical;outline:none;line-height:1.5"></textarea>
-                </div>
-              </div>
-
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:0">
+            <div style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px">Issues — ticked from Jack's message automatically. Tap any to change it.</div><div id="cg-decisions"></div>
+            <div id="cg-issues-list" class="cg-chips">
+              <label class="cg-chip"><input type="checkbox" id="ci-missing"><span>📭 Missing / arrived empty</span><em>most cases</em></label>
+              <label class="cg-chip"><input type="checkbox" id="ci-damaged"><span>📦 Damaged / unsellable</span></label>
+              <label class="cg-chip"><input type="checkbox" id="ci-wrong"><span>🔄 Wrong item returned</span></label>
+              <label class="cg-chip"><input type="checkbox" id="ci-notarrived"><span>🚚 Never arrived</span></label>
+              <label class="cg-chip"><input type="checkbox" id="ci-nolpn"><span>🏷 No LPN</span></label>
+              <label class="cg-chip"><input type="checkbox" id="ci-notrack"><span>📄 No tracking slip</span></label>
+              <label class="cg-chip"><input type="checkbox" id="ci-partialarr"><span>📦 Partial arrival</span></label>
+            </div>
+            <div id="cg-quote-wrap" style="margin-top:12px">
+              <label style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:5px">What we found at check-in — Jack's words, quoted in the message exactly as written. Edit if needed.</label>
+              <textarea id="cg-quote" placeholder="Jack's Discord wording lands here by itself — codes, LPN/slip notes and chat are lifted out first." style="width:100%;min-height:64px;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:8px 10px;color:var(--text);font-family:var(--font);font-size:12px;resize:vertical;outline:none;line-height:1.55"></textarea>
             </div>
           </div>
 
-          <div style="font-size:11px;color:var(--text3);text-align:center;padding:6px 0">The message below updates as you tick and type — nothing to generate.</div>
-
-          <div id="cg-qty-out" class="cg-qtyout"></div>
+          </div><!-- /cg-left -->
+          <div class="cg-right">
+          <div id="cg-sarah"></div>
           <div id="cg-prior"></div>
           <div id="cg-mscwarn"></div>
-          <div id="cg-out" style="display:none;margin-top:16px">
+          <div id="cg-empty" class="cg-emptymsg">Pick a claim on the left — the Amazon message writes itself here as the form fills.</div>
+          <div id="cg-out" style="display:none">
+            <div id="cg-noid" style="display:none;margin-bottom:8px;padding:8px 12px;border-radius:8px;font-size:11.5px;color:var(--c-amber);background:color-mix(in srgb,var(--c-amber) 10%,transparent);border:1px solid color-mix(in srgb,var(--c-amber) 30%,transparent)">No Removal Order ID on this claim — Amazon cannot locate it. Add it in Item details above; it saves back to the claim.</div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;flex-wrap:wrap">
               <span style="font-size:13px;font-weight:600">Copy and paste this into Amazon → new case</span>
               <div style="display:flex;gap:6px">
@@ -2238,6 +2252,8 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
             </div>
             <div class="case-out" id="cg-msg"></div>
           </div>
+          </div><!-- /cg-right -->
+          </div><!-- /cg-grid -->
         </div>
       </div>
 
@@ -2733,7 +2749,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '4.1';
+const APP_VERSION = '4.7';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -2892,9 +2908,16 @@ function startSyncPolling() {
     if (SYNC_STATE === 'pending') return;
     // Don't poll if user typed anything in the last 10 seconds
     if (Date.now() - LAST_USER_INPUT < 10000) return;
-    // Don't poll if any input/textarea/select is focused
+    // Don't poll while a DATA field is focused — a re-render would eat the value
+    // being typed. But the two SEARCH boxes are where the cursor naturally
+    // rests, and blocking on those froze the app completely: Jack sat watching
+    // a claim the bot had already updated and only a hard refresh showed it,
+    // because his cursor was in the search box the whole time. Search value and
+    // focus are put back after the render, so nothing is lost.
     const active = document.activeElement;
-    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT')) return;
+    const isSearch = active && (active.id === 'search-reimb' || active.id === 'search-active');
+    if (!isSearch && active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT')) return;
+    const refocus = isSearch ? active.id : null;
     await pullFromSupabase();
     // These two used to run ONCE, in the boot sequence. So the queue froze at
     // whatever it said when the page was opened — the bot could park a message
@@ -2906,6 +2929,10 @@ function startSyncPolling() {
     await pollBotStatus();
     await pollUnmatched();
     if (CURRENT_PAGE === 'reimb') renderReimb();
+    if (refocus) {
+      const el = document.getElementById(refocus);
+      if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} }
+    }
   }, 30000);
 }
 
@@ -3644,7 +3671,25 @@ async function pollBotStatus() {
 }
 // The sidebar dot mirrors the heartbeat and the badge counts parked messages —
 // a dead bot or waiting evidence is visible from any page, not just Reimbursements.
+async function discordCheckNow() {
+  const sub = document.getElementById('discord-bar-sub');
+  if (sub) sub.textContent = 'checking\u2026';
+  await pollBotStatus();
+  await pollUnmatched();
+  if (CURRENT_PAGE === 'reimb') renderReimb();
+  flashSaved('Checked \u2014 ' + (UNMATCHED_EVIDENCE.length
+    ? UNMATCHED_EVIDENCE.length + ' waiting to be placed'
+    : 'nothing waiting'));
+}
 function updateDiscordSidebar() {
+  const sub = document.getElementById('discord-bar-sub');
+  if (sub) {
+    const b = botState();
+    const n = UNMATCHED_EVIDENCE.length;
+    sub.textContent = UNMATCHED_ERROR ? 'cannot read the queue'
+      : n ? `${n} waiting to be placed`
+      : b ? `last check ${b.ago}` : 'no check-in yet';
+  }
   const dot = document.getElementById('nav-discord-dot');
   const badge = document.getElementById('nav-discord-badge');
   if (dot) {
@@ -5556,8 +5601,15 @@ function claimSteps(r) {
       break;
 
     case 'checkdiscord': {
-      S.push({t:"Open Discord #removals for Jack's photos, LPN and damage notes.",
-              go: r.discord_photos_link ? {l:'Open Discord ↗', c:`openDiscordWithLink('${r.discord_photos_link}')`} : null});
+      // Once the bot has attached the message there is nothing to go and fetch —
+      // the card was still saying "Open Discord for Jack's photos" next to the
+      // very evidence it had already pulled in, which reads as a job not done.
+      if (liveEvidenceLinks(r).length) {
+        S.push({t:'Evidence is in \u2014 the photos and Jack\u2019s wording arrived from Discord automatically. Read them below.', done:true});
+      } else {
+        S.push({t:"Open Discord #removals for Jack's photos, LPN and damage notes.",
+                go: r.discord_photos_link ? {l:'Open Discord ↗', c:`openDiscordWithLink('${r.discord_photos_link}')`} : null});
+      }
       // Only ask for a cost that isn't already known — most SKUs carry it.
       if (!(cogVal(r) > 0)) {
         S.push({t:'Enter the cost of goods below. Without it we cannot tell what this claim is worth.'});
@@ -5682,7 +5734,12 @@ function renderSteps(r, opts) {
     const go = st.go ? (st.go.h
       ? `<a class="rc-stepgo" href="${st.go.h}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${st.go.l}</a>`
       : `<button class="rc-stepgo" onclick="event.stopPropagation();${st.go.c}">${st.go.l}</button>`) : '';
-    return `<li class="rc-stepli${one?' solo':''}">${one?'':`<span class="rc-stepn">${i+1}</span>`}<span class="rc-stept">${st.t}</span>${go}</li>`;
+    // A done step gets a green tick instead of a number — a finished job must
+    // not read as an instruction still owed.
+    const marker = st.done
+      ? `<span class="rc-stepn rc-stepdone">\u2713</span>`
+      : (one ? '' : `<span class="rc-stepn">${i+1}</span>`);
+    return `<li class="rc-stepli${one?' solo':''}${st.done?' is-done':''}">${marker}<span class="rc-stept">${st.t}</span>${go}</li>`;
   }).join('');
   const blocked = o.blocked ? `<div class="rc-blocked"><b>Still needed:</b> ${o.blocked}</div>` : '';
   return `<ol class="rc-steplist${o.waiting?' is-waiting':''}${opts&&opts.big?' big':''}">${li}</ol>${blocked}`;
@@ -9600,36 +9657,7 @@ function deleteCaseLogEntry(idx) {
 }
 
 // CASE GENERATOR --
-function toggleIssueBox(id) {
-  const cb = document.getElementById(id);
-  const box = document.getElementById(id+'-box');
-  if(cb && box) {
-    box.style.display = cb.checked ? 'block' : 'none';
-    const txt = document.getElementById(id+'-txt');
-    if(txt && cb.checked && !txt.value.trim()) {
-      if(id === 'ci-nolpn') txt.value = 'No LPN on product';
-      if(id === 'ci-notrack') txt.value = 'No tracking slip';
-      // Whatever Jack wrote in Discord is already the description of the fault.
-      // Rewriting it for the case is the third time the same words get typed.
-      if(!txt.value.trim()){
-        const rid = (document.getElementById('cg-removal')||{}).value;
-        const rec = DB.find(x=>x.id===rid);
-        const note = rec ? evidenceNote(rec) : '';
-        if(note){
-          txt.value = note;
-          txt.dataset.fromDiscord = '1';
-          const lbl = document.getElementById(id+'-box');
-          if(lbl && !lbl.querySelector('.cg-fromdiscord')){
-            const tag = document.createElement('div');
-            tag.className = 'cg-fromdiscord';
-            tag.textContent = 'Filled from the Discord message — edit before sending';
-            lbl.appendChild(tag);
-          }
-        }
-      }
-    }
-  }
-}
+function toggleIssueBox(id) { /* boxes retired — the quote block carries the wording */ }
 
 function loadCaseDropdown() {
   const sel = document.getElementById('cg-removal');
@@ -9644,7 +9672,9 @@ function loadCaseDropdown() {
   sel.innerHTML = `<option value="">Choose removal...</option>`
     + (due.length?`<optgroup label="Needs a case — MSC agreed (${due.length})">${due.map(opt).join('')}</optgroup>`:'')
     + `<optgroup label="Everything else">${rest.map(opt).join('')}</optgroup>`;
-  if(cur) { sel.value=cur; onCgRemovalChange(); }
+  // Restore the selection WITHOUT resetting the form — re-running the reset here
+  // wiped Sarah's ticks and edits every time she flipped to another page and back.
+  if(cur) sel.value = cur;
 
   // The queue, as one-click chips. Click one and the whole form fills itself.
   const box = document.getElementById('cg-needs');
@@ -9666,7 +9696,7 @@ function cgSaveBack(field, el) {
   if (!r || !v || String(r[field] || '') === v) return;
   r[field] = v;
   if (SUPABASE_READY && window.sbClient) updateInSupabase(r.id, { [field]: v });
-  logActivity(r, `${field === 'lpn' ? 'LPN' : field === 'shipid' ? 'shipment ID' : 'tracking'} saved from the case generator`);
+  logActivity(r, `${field === 'lpn' ? 'LPN' : field === 'shipid' ? 'shipment ID' : field === 'oid' ? 'removal order ID' : 'tracking'} saved from the case generator`);
   flashSaved('Saved to the removal');
 }
 
@@ -9678,99 +9708,202 @@ function cgSaveBack(field, el) {
 
 // Jack's own wording almost always names the fault. Ticking the box from it
 // means she confirms rather than decides — and "Missing item" is 75% of cases.
-const CG_KEYWORDS = [
-  { id:'ci-missing',    re:/\bmissing\b|empty box|arrived empty|nothing inside|no item|not returned|only .*arrived/i },
-  { id:'ci-damaged',    re:/\bdamag|broken|smashed|cracked|unsellable|taped up/i },
-  { id:'ci-wrong',      re:/wrong item|switcharoo|different item|not the same item/i },
-  { id:'ci-nolpn',      re:/no lpn|without lpn|lpn missing|no fnsku/i },
-  { id:'ci-notrack',    re:/no tracking slip|without a slip|no slip/i },
-  { id:'ci-partialarr', re:/partial|some units|only \d+ of|accessories (only|arrived)/i },
-  { id:'ci-notarrived', re:/never arrived|didn'?t arrive|not arrived|nothing was delivered/i },
-];
-// ── Reading Jack's message properly ─────────────────────────────────────────
-// The note plus the record answer most of the form. Tested against the actual
-// phrasing in 207 logged cases: "Out of 9 only 3 arrived", "2 on slip, 1 is
-// missing", "Only top with straw arrived", "Empty box", "No lpns / But 2
-// tracking slips". Everything inferred is shown back as chips, so she can see
-// what was worked out and fix it in one look rather than re-reading Discord.
-function cgInfer(note, rec) {
-  const t = String(note || '');
+// ── Reading Jack's message properly: LINE BY LINE ───────────────────────────
+// The old reader ran regexes over the whole blob, which meant "LPN attached"
+// was ignored, "This is a test" went to Amazon inside a parenthesis, and his
+// first word was sometimes deleted by a tidy-up regex. This one classifies each
+// LINE: evidence-meta (LPN / tracking slip states), bare counts, claim counts,
+// chatter, or substance. Substance is quoted VERBATIM — the only permitted
+// transformation of Jack's words is dropping a whole line, never editing one.
+// Every decision is recorded so Sarah sees it and can undo it.
+// ── Usage tracking — Jack's two-week workflow audit ─────────────────────────
+// Product analytics, not surveillance: WHAT gets used, in what order, and what
+// gets opened and abandoned — so automation is built from measurements instead
+// of guesses. Rows buffer in localStorage immediately and sync to Supabase when
+// the removals_usage_log table exists; until then nothing errors, nothing is
+// lost (up to the local cap), and the app behaves identically.
+const USAGE_KEY = 'rmv_usage_v1';
+const USAGE_DEV = (() => { try {
+  let d = localStorage.getItem('rmv_device');
+  if (!d) { d = 'dev-' + Math.random().toString(36).slice(2,10); localStorage.setItem('rmv_device', d); }
+  return d; } catch(e){ return 'dev-unknown'; } })();
+let USAGE_PEND = [];
+function track(ev, meta) {
+  try {
+    const row = { ts: new Date().toISOString(), dev: USAGE_DEV, ev: String(ev), meta: meta || null };
+    USAGE_PEND.push(row);
+    const buf = JSON.parse(localStorage.getItem(USAGE_KEY) || '[]');
+    buf.push(row); while (buf.length > 5000) buf.shift();
+    localStorage.setItem(USAGE_KEY, JSON.stringify(buf));
+  } catch(e) { /* tracking must never break the app */ }
+}
+async function flushUsage() {
+  if (!USAGE_PEND.length || !window.sbClient) return;
+  const batch = USAGE_PEND.splice(0, USAGE_PEND.length);
+  try {
+    const { error } = await window.sbClient.from('removals_usage_log').insert(batch);
+    if (error) USAGE_PEND.unshift(...batch);   // table not there yet — keep for later
+  } catch(e) { USAGE_PEND.unshift(...batch); }
+}
+setInterval(flushUsage, 45000);
+// Wrap the actions worth counting. Wrapping beats editing twelve functions, and
+// a wrapper that fails leaves the original untouched.
+setTimeout(() => { try {
+  const wrap = (name, ev, metaFn) => {
+    const fn = window[name]; if (typeof fn !== 'function' || fn.__tracked) return;
+    const w = function(){ try { track(ev, metaFn ? metaFn(arguments) : null); } catch(e){}
+      return fn.apply(this, arguments); };
+    w.__tracked = true; window[name] = w;
+  };
+  wrap('navTo',              'page_view',       a => ({ p: a[0] }));
+  wrap('changeStatus',       'status_change',   a => ({ to: a[1] }));
+  wrap('markReimbursed',     'reimb_open',      a => ({ id: a[0] }));
+  wrap('openAddMsc',         'msc_open',        a => ({ id: a[0] }));
+  wrap('openAddCase',        'case_open',       a => ({ id: a[0] }));
+  wrap('openDiscordWithLink','evidence_opened', null);
+  wrap('dismissUnmatched',   'queue_dismiss',   null);
+  wrap('assignUnmatched',    'queue_link_open', null);
+  wrap('linkUnmatchedTo',    'queue_link_click',null);
+  wrap('openDetail',         'claim_detail',    a => ({ id: a[0] }));
+  wrap('openWhereWeAre',     'wwa_open',        null);
+  wrap('openShiftLog',       'shift_open',      null);
+  const _updO = window.upd;
+  if (typeof _updO === 'function' && !_updO.__tracked) {
+    window.upd = function(id, field){ try { if (['cog','ramt','reimbid','reupdate'].includes(field)) track('field_edit', { field }); } catch(e){}
+      return _updO.apply(this, arguments); };
+    window.upd.__tracked = true;
+  }
+} catch(e){} }, 1200);
+
+let CG_X = null;            // last extraction, read by genCaseMsg
+let CG_DECISIONS = [];      // ledger rows {dot,text,src,undo:{type,...}}
+function cgExtract(note, rec) {
   const qty = rec ? qtyOf(rec) : 1;
-  const out = { issues: [], arrived: null, facts: [] };
+  const out = { quote:[], issues:[], decisions:[], lpnPresent:null, slipPresent:null,
+                ordered:null, arrived:null, claimQty:null };
+  const dec = (dot,text,src,undo) => out.decisions.push({dot,text,src,undo:undo||null});
+  const lines = String(note||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const negLpn  = /\bno\s+lpn/i, negSlip = /\b(?:but\s+)?no\s+(?:tracking\s+)?slip/i;
+  const metaOnly = /^(?:lpn'?s?|tracking|slips?|labels?|photos?|attached|arrived|included|present|and|but|no|with|\+|&|,|\s)+$/i;
 
-  // How many actually came back?
-  let m;
-  if ((m = t.match(/out of (?:the )?(\d+)[^\d]{0,20}?(?:only )?(\d+) arrived/i)))       out.arrived = +m[2];
-  else if ((m = t.match(/(\d+) on (?:the )?slip[^\d]{0,24}?(?:only )?(\d+)/i)))          out.arrived = +m[2];
-  else if ((m = t.match(/only (\d+) (?:unit[s]? )?(?:arrived|returned|came)/i)))         out.arrived = +m[1];
-  else if ((m = t.match(/(\d+) arrived/i)) && +m[1] <= qty)                              out.arrived = +m[1];
-  else if (/empty (?:box|packet|bag)|nothing (?:inside|arrived|in the box)|arrived empty|no item arrived|completely empty/i.test(t)) out.arrived = 0;
-  // A one-unit removal where the item is missing means nothing usable arrived.
-  else if (qty === 1 && /\bmissing\b(?!\s+(?:lid|top|straw|cable|wire|charger|remote|accessor|instruction|filter|battery|bulb|part))/i.test(t)) out.arrived = 0;
+  for (const l of lines) {
+    // Jack's convention: a line wrapped in ( brackets ) is a note for SARAH.
+    // It stays on the claim and shows in the ledger — it never goes to Amazon.
+    if (/^\(.*\)$/.test(l)) {
+      dec('amber', 'Note for Sarah — kept out of the Amazon message', l, {type:'restore', line:l});
+      continue;
+    }
+    // "LPN WE 43628 5297" — the digits are ON the label he photographed, so the
+    // last 4 go straight into the LPN field instead of being retyped from the photo.
+    let lm;
+    if ((lm = l.match(/\blpn\b[^\n]*?(\d[\d\s-]{2,})\s*$/i))) {
+      const digits = lm[1].replace(/\D/g,'');
+      if (digits.length >= 4) { out.lpnDigits = digits.slice(-4); out.lpnPresent = true;
+        dec('green', `LPN ends ${out.lpnDigits} — filled from the message`, l); continue; }
+    }
+    // the evidence code itself — never part of the wording
+    const cp = codePattern();
+    if (cp.test(l) && l.replace(codePattern('ig'),'').trim()==='') {
+      dec('grey', `Evidence code ${l} — kept out of the wording`, l); continue;
+    }
+    // pure evidence-meta line: sets LPN / tracking-slip state, leaves the quote
+    if (metaOnly.test(l) && /lpn|slip/i.test(l)) {
+      if (/\blpn/i.test(l))  out.lpnPresent  = !negLpn.test(l);
+      if (/slip/i.test(l))   out.slipPresent = !negSlip.test(l);
+      continue;   // ledger rows for these are written by the caller, which knows the field states
+    }
+    // bare counts — numbers with no product words attached
+    let m;
+    if ((m = l.match(/^(\d+)\s+on\s+(?:the\s+)?slip$/i)))            { out.ordered = +m[1]; dec('green', `${m[1]} on the tracking slip — quantity set`, l); continue; }
+    if ((m = l.match(/^(\d+)\s+arrived(?:\s+back)?$/i)))             { out.arrived = +m[1]; dec('green', `${m[1]} arrived — count set`, l); continue; }
+    if ((m = l.match(/^only\s+(\d+)\s+(?:unit[s]?\s+)?(?:arrived|returned|came)(?:\s+back)?$/i))) { out.arrived = +m[1]; dec('green', `only ${m[1]} arrived — count set`, l); continue; }
+    if ((m = l.match(/out of (?:the )?(\d+)[^\d]{0,20}?(?:only )?(\d+) arrived/i))) { out.ordered=+m[1]; out.arrived=+m[2]; dec('green', `${m[2]} of ${m[1]} arrived — counts set`, l); continue; }
+    if ((m = l.match(/^(\d+)\s+arrived\s+(?:open|damaged|broken|crushed|smashed)$/i))) { out.damagedCount = +m[1];
+      dec('green', `${m[1]} arrived damaged — the claim covers those ${m[1]}`, l); out.quote.push(l); continue; }
+    if ((m = l.match(/^claiming for\s+(\d+)$/i)))                    { out.claimQty = +m[1]; dec('green', `claiming for ${m[1]} — request written for ${m[1]} unit${+m[1]!==1?'s':''}`, l); continue; }
+    if (/^(?:so\s+)?(?:full\s+)?reimburse?ment\s+(?:needed|please|required)\.?$/i.test(l)) { dec('grey', 'Full reimbursement — the Request section already asks for it', l); continue; }
+    // chatter never goes to Amazon
+    if (/accidentall|pressed\s+sent|sent as new|wrong (?:button|option)|this is a test|just a test|checking the bot|^testing\b|^test$/i.test(l)) {
+      dec('amber', 'Kept out of the message — reads as chat, not evidence', l, {type:'restore', line:l}); continue;
+    }
+    out.quote.push(l);        // substance — Jack's words, untouched
+  }
 
-  const add = (id, why) => { if (!out.issues.some(x=>x.id===id)) out.issues.push({id, why}); };
-
-  if (/\bmissing\b|empty box|arrived empty|nothing inside|no item|not returned|only .*arrived|wasn'?t in/i.test(t)) add('ci-missing','item or contents missing');
-  if (/\bdamag|broken|smashed|cracked|taped (?:up|together)|unsellable/i.test(t))        add('ci-damaged','damage described');
-  if (/wrong item|switcharoo|different item|completely wrong/i.test(t))                  add('ci-wrong','wrong item described');
-  if (/no lpns?\b|without (?:an? )?lpn|lpn missing/i.test(t))                            add('ci-nolpn','no LPN mentioned');
-  if (/no tracking slip|no slip|without a slip/i.test(t))                                add('ci-notrack','no tracking slip mentioned');
-  if (/never arrived|didn'?t arrive|nothing was delivered/i.test(t))                     add('ci-notarrived','never arrived');
-  // Units missing from a multi-unit removal is a partial, not an empty box.
-  if (out.arrived !== null && out.arrived > 0 && out.arrived < qty)                      add('ci-partialarr', `${out.arrived} of ${qty} arrived`);
-  if (/only (?:the )?(?:top|lid|straw|accessor|charger|remote|head|screws|instructions)/i.test(t)) add('ci-partialarr','only parts arrived');
-
-  // The chips she sees.
-  if (out.arrived !== null) out.facts.push(out.arrived === 0
-    ? (qty === 1 ? 'nothing usable arrived (1 unit removal)' : `0 of ${qty} arrived`)
-    : `${out.arrived} of ${qty} arrived`);
-  out.issues.forEach(x => out.facts.push(x.why));
-  out.facts = [...new Set(out.facts)];   // "3 of 9 arrived" can arrive twice
+  const t = out.quote.join('\n');
+  // arrived for the whole message, from substance the line pass could not carry
+  if (out.arrived === null) {
+    // Explicit emptiness — the box itself came back with nothing usable in it.
+    if (/empty (?:box|packet|bag)|nothing (?:inside|arrived|in the box)|arrived empty|no item arrived|completely empty|\bno \w+ (?:in it|inside|in the box)\b/i.test(t)) out.arrived = 0;
+    // A one-unit removal where the item is missing AND nothing is described as
+    // having arrived. If parts DID come back ("instructions came with it and the
+    // body but no shaver") this stays null and the message says "incomplete"
+    // instead of "the product was not inside" — the old builder called every one
+    // of these an empty box, which overclaims to Amazon.
+    else if (qty === 1
+      && /\bmissing\b(?!\s+(?:lid|top|straw|cable|wire|charger|remote|accessor|instruction|filter|battery|bulb|part))/i.test(t)
+      && !(/\b(?:arrived|came|got the|received)\b/i.test(t) && !/never arrived|didn'?t arrive/i.test(t))) out.arrived = 0;
+  }
+  const add = (id, why, src) => { if (!out.issues.some(x=>x.id===id)) out.issues.push({id, why, src}); };
+  if (/\bmissing\b|empty box|arrived empty|nothing inside|no item\b|not returned|wasn'?t in/i.test(t)) add('ci-missing','item or contents missing', (t.match(/^.*(?:missing|empty|no item).*$/im)||[''])[0]);
+  if (/\bdamag|broken|smashed|cracked|seal was broken|taped (?:up|together)|unsellable|arrived open/i.test(t)) add('ci-damaged','damage described', (t.match(/^.*(?:damag|broken|seal|open).*$/im)||[''])[0]);
+  if (/wrong item|switcharoo|different item|completely wrong/i.test(t)) add('ci-wrong','wrong item described','');
+  if (/never arrived|didn'?t arrive|nothing was delivered/i.test(t)) add('ci-notarrived','never arrived','');
+  if (out.lpnPresent === false)  add('ci-nolpn','no LPN with the return','');
+  if (out.slipPresent === false) add('ci-notrack','no tracking slip','');
+  if (out.arrived !== null && out.arrived > 0 && (out.ordered||qty) > out.arrived) add('ci-partialarr', `${out.arrived} of ${out.ordered||qty} arrived`,'');
+  if (/only (?:the )?(?:top|lid|straw|accessor|charger|remote|head|screws|instructions|cups?|lids?|spatula)/i.test(t)) add('ci-partialarr','only parts arrived','');
   return out;
 }
-
-function cgAutoTick(note) {
-  const hits = [];
-  if (!note) return hits;
-  CG_KEYWORDS.forEach(k => {
-    if (!k.re.test(note)) return;
-    const cb = document.getElementById(k.id);
-    if (cb && !cb.checked) {
-      cb.checked = true;
-      toggleIssueBox(k.id);
-      hits.push(k.id);
-    }
-  });
-  return hits;
+// The app fills everything it can; this panel names what it CANNOT — the only
+// jobs left that are genuinely Sarah's. Each row focuses the field it names.
+function cgSarahPanel() {
+  const box = document.getElementById('cg-sarah'); if (!box) return;
+  const rid = (document.getElementById('cg-removal')||{}).value;
+  if (!rid) { box.innerHTML=''; return; }
+  const need = [];
+  const oid = (document.getElementById('cg-oid')||{value:''}).value.trim();
+  const shipid = (document.getElementById('cg-shipid')||{value:''}).value.trim();
+  if (!oid && !shipid) need.push({t:'Removal Order ID — Amazon cannot find the claim without it', f:'cg-oid'});
+  const lp = document.getElementById('cg-lpn4');
+  if (CG_X && CG_X.lpnPresent === true && lp && !lp.disabled && !lp.value.trim())
+    need.push({t:'LPN last 4 — Jack says it is with the return, read it off the photo', f:'cg-lpn4'});
+  const qty = parseInt((document.getElementById('cg-qty')||{}).value)||1;
+  const arr = (document.getElementById('cg-arrived')||{value:''}).value;
+  if (qty > 1 && arr === '') need.push({t:'How many arrived — the maths sentence writes itself from this', f:'cg-arrived'});
+  const anyIssue = ['ci-damaged','ci-missing','ci-wrong','ci-notarrived','ci-nolpn','ci-notrack','ci-partialarr']
+    .some(id => (document.getElementById(id)||{}).checked);
+  if (!anyIssue) need.push({t:'Pick the issue — nothing could be read from the message', f:'cg-issues-list'});
+  const rec = DB.find(x => x.id == rid);
+  const ev  = rec ? liveEvidenceLinks(rec) : [];
+  const photoStep = ev.length
+    ? ` Then attach Jack\u2019s photos to the Amazon case \u2014 <a class="cgs-link" href="#" onclick="event.preventDefault();openDiscordWithLink('${esc(ev[0].url)}')">open the Discord post \u2197</a> and save them from there.`
+    : '';
+  box.innerHTML = need.length
+    ? `<div class="cgs need"><div class="cgs-hd">For Sarah — ${need.length} thing${need.length!==1?'s':''} the app cannot fill</div>
+        ${need.map(x=>`<button class="cgs-row" onclick="const e=document.getElementById('${x.f}');if(e){e.scrollIntoView({block:'center'});if(e.focus)e.focus();}">${esc(x.t)}</button>`).join('')}</div>`
+    : `<div class="cgs ok"><div class="cgs-hd">Nothing left to add</div>
+        <div class="cgs-ok">Read the message once, press Copy, then paste the Amazon case ID when it comes back.${photoStep}</div></div>`;
 }
-
-// 30 of her entries were shaped "Out of 3, 2 arrived. 1 missing" — and the app
-// already knows how many were ordered, so the maths should not be hers to do.
-function cgQtyLine() {
-  const ordered = parseInt(document.getElementById('cg-qty').value) || 0;
-  const arrived = parseInt(document.getElementById('cg-arrived').value);
-  const box = document.getElementById('cg-qty-out');
-  if (!box) return;
-  if (!ordered || isNaN(arrived) || arrived < 0 || arrived > ordered) { box.innerHTML = ''; return; }
-  const missing = ordered - arrived;
-  const line = missing === 0
-    ? `All ${ordered} unit${ordered!==1?'s':''} arrived.`
-    : `Out of ${ordered} unit${ordered!==1?'s':''} removed, only ${arrived} arrived back — ${missing} ${missing===1?'is':'are'} missing.`;
-  box.innerHTML = `<span class="cg-qtytxt">${line}</span>
-    <button class="btn btn-sm btn-green" onclick="cgUseQtyLine(this)">Use this wording</button>`;
-  box.dataset.line = line;
+function renderCgDecisions() {
+  const box = document.getElementById('cg-decisions'); if (!box) return;
+  if (!CG_DECISIONS.length) { box.innerHTML=''; return; }
+  box.innerHTML = `<div class="cgd">
+    <div class="cgd-hd">Decided from the Discord message — every line below can be undone.</div>
+    ${CG_DECISIONS.map((d,i)=>`<div class="cgd-row">
+      <span class="cgd-dot ${d.dot}"></span>
+      <span class="cgd-t">${esc(d.text)}${d.src?`<span class="cgd-src">from: “${esc(String(d.src).slice(0,60))}”</span>`:''}</span>
+      ${d.undo?`<button class="cgd-undo" onclick="cgUndoDecision(${i})">Undo</button>`:''}
+    </div>`).join('')}
+  </div>`;
 }
-function cgUseQtyLine(btn) {
-  const line = document.getElementById('cg-qty-out').dataset.line || '';
-  const target = document.getElementById('ci-missing').checked ? 'ci-missing'
-               : document.getElementById('ci-partialarr').checked ? 'ci-partialarr' : 'ci-missing';
-  const cb = document.getElementById(target);
-  if (cb && !cb.checked) { cb.checked = true; toggleIssueBox(target); }
-  const txt = document.getElementById(target + '-txt');
-  if (txt) { txt.value = (txt.value.trim() ? txt.value.trim() + '\n' : '') + line; txt.focus(); }
-  if (btn) { const o = btn.textContent; btn.textContent = '✓ Added'; setTimeout(()=>btn.textContent=o, 1200); }
+function cgUndoDecision(i) {
+  const d = CG_DECISIONS[i]; if (!d || !d.undo) return;
+  const u = d.undo;
+  if (u.type==='tick')    { const cb=document.getElementById(u.id); if(cb) cb.checked=false; }
+  if (u.type==='restore') { const q=document.getElementById('cg-quote'); if(q) q.value=(q.value.trim()?q.value.trim()+'\n':'')+u.line; }
+  if (u.type==='arrived') { const a=document.getElementById('cg-arrived'); if(a) a.value=''; }
+  CG_DECISIONS.splice(i,1); renderCgDecisions(); cgLive();
 }
-
 // 21 removals were cased more than once — one of them seven times — with nothing
 // on screen to say so.
 function cgPriorCases(r) {
@@ -9807,32 +9940,31 @@ function onCgRemovalChange() {
   const rid = document.getElementById('cg-removal').value;
   if(!rid) return;
   const r = DB.find(x=>x.id==rid); if(!r) return;
+  track('cg_open', { rid });
   document.getElementById('cg-name').value     = r.name||'';
   document.getElementById('cg-asin').value     = r.asin||'';
   document.getElementById('cg-fnsku').value    = r.fnsku||'';
   document.getElementById('cg-oid').value      = r.oid||'';
   document.getElementById('cg-shipid').value   = r.shipid||'';
   document.getElementById('cg-tracking').value = r.tracking||'';
-  document.getElementById('cg-cog').value      = r.cog||'';
+  // cogVal, not the raw field — the SKU carries the cost on most records.
+  document.getElementById('cg-cog').value      = cogVal(r)||'';
   document.getElementById('cg-lpn4').value     = r.lpn||'';
-  document.getElementById('cg-qty').value      = r.qord||1;
-  document.getElementById('cg-trackurl').value = '';
+  document.getElementById('cg-qty').value      = qtyOf(r);
   document.getElementById('cg-out').style.display = 'none';
   const arrivedEl = document.getElementById('cg-arrived');
-  if (arrivedEl) { arrivedEl.value = ''; cgQtyLine(); }
+  if (arrivedEl) arrivedEl.value = '';
+  const quoteEl = document.getElementById('cg-quote');
+  if (quoteEl) quoteEl.value = '';
   cgPriorCases(r);
   cgMscWarning(r);
-  // Clear ALL checkboxes AND their textarea notes
   ['ci-damaged','ci-missing','ci-wrong','ci-notarrived','ci-nolpn','ci-notrack','ci-partialarr'].forEach(id=>{
     const cb=document.getElementById(id); if(cb) cb.checked=false;
-    const box=document.getElementById(id+'-box'); if(box) box.style.display='none';
-    const txt=document.getElementById(id+'-txt'); if(txt) txt.value=''; // CLEAR the textarea!
   });
+  CG_DECISIONS = []; CG_X = null;
 
-  // Now fill from what is already known, so she confirms instead of typing.
-  // Priority: Jack's Discord wording on THIS claim, else the last case raised on
-  // the same ASIN (46 ASINs have been through more than once).
-  const note = (r.rmv_evidence_note || '').trim();
+  // Jack's Discord wording on THIS claim, else the last case on the same ASIN.
+  const note = evidenceNote(r);
   let source = note ? 'discord' : '';
   let text = note;
   if (!text) {
@@ -9841,42 +9973,58 @@ function onCgRemovalChange() {
       return rec && rec.asin === r.asin && rec.id !== r.id;
     });
     const last = sameAsin[sameAsin.length - 1];
-    const prev = last && (last.issues||[]).map(i => i && i.txt).filter(Boolean)[0];
+    // New entries carry the quote; the issue-textarea text only exists on old ones.
+    const prev = last && (last.quote || (last.issues||[]).map(i => i && i.txt).filter(Boolean)[0]);
     if (prev) { text = prev; source = 'asin'; }
   }
-  const inferBox = document.getElementById('cg-inferred');
-  if (inferBox) inferBox.innerHTML = '';
   if (text) {
-    const inf = cgInfer(text, r);
-    // Tick everything found, not just the first hit — his messages routinely
-    // carry two or three facts at once ("missing item / no LPN / 2 slips").
-    const ids = inf.issues.length ? inf.issues.map(x=>x.id) : ['ci-missing'];
-    ids.forEach(id => { const cb = document.getElementById(id);
-      if (cb && !cb.checked) { cb.checked = true; toggleIssueBox(id); } });
-    // His wording goes on the primary issue; secondaries keep their standard text.
-    const txt = document.getElementById(ids[0] + '-txt');
-    if (txt && !txt.value.trim()) {
-      txt.value = text;
-      const box = document.getElementById(ids[0] + '-box');
-      if (box && !box.querySelector('.cg-fromdiscord')) {
-        const tag = document.createElement('div');
-        tag.className = 'cg-fromdiscord';
-        tag.textContent = source === 'discord'
-          ? 'Filled from your Discord message — edit before sending'
-          : 'Filled from the last case on this ASIN — check it still applies';
-        box.appendChild(tag);
-      }
+    const x = cgExtract(text, r);
+    CG_X = x; CG_DECISIONS = x.decisions.slice();
+
+    // Issues: tick what was read; if nothing was read, tick NOTHING — a message
+    // the reader cannot understand must never default to "empty box, full
+    // reimbursement". Sarah picks by hand instead.
+    if (x.issues.length) {
+      x.issues.forEach(is => { const cb = document.getElementById(is.id);
+        if (cb && !cb.checked) { cb.checked = true;
+          CG_DECISIONS.push({dot:'green', text:`Ticked ${({'ci-missing':'Missing item / arrived empty','ci-damaged':'Damaged / unsellable','ci-wrong':'Wrong item returned','ci-notarrived':'Never arrived','ci-nolpn':'No LPN on product','ci-notrack':'No tracking slip','ci-partialarr':'Partial arrival'})[is.id]||is.id} — ${is.why}`,
+            src: is.src||'', undo:{type:'tick', id:is.id}}); } });
+    } else {
+      CG_DECISIONS.push({dot:'amber', text:'Could not read an issue from the message — pick one above', src:'', undo:null});
     }
-    // The arithmetic is done for her, and shown.
-    if (inf.arrived !== null) {
-      const a = document.getElementById('cg-arrived');
-      if (a && !a.value) { a.value = inf.arrived; cgQtyLine(); }
+    // LPN / tracking-slip states, lifted out of the wording
+    if (x.lpnDigits) {
+      const lp = document.getElementById('cg-lpn4');
+      if (lp && !lp.value.trim()) lp.value = x.lpnDigits;
     }
-    if (inferBox && inf.facts.length) inferBox.innerHTML =
-      `<span class="cgi-lbl">Read from the message:</span>` +
-      inf.facts.map(f=>`<span class="cgi-chip">${f}</span>`).join('');
+    if (x.lpnPresent === true && !(x.lpnDigits)) {
+      const lp = document.getElementById('cg-lpn4');
+      if (lp && !lp.value.trim()) { lp.classList.add('cg-needs-you');
+        CG_DECISIONS.push({dot:'amber', text:'LPN is with the return — type the last 4 digits from the photo', src:'LPN attached', undo:null}); }
+      else CG_DECISIONS.push({dot:'green', text:'LPN is with the return — kept out of the wording', src:'LPN attached', undo:null});
+    }
+    if (x.lpnPresent === false)  CG_DECISIONS.push({dot:'green', text:'No LPN — box ticked, “LPN: Not present on returned unit” added to the message', src:"No LPN's", undo:{type:'tick', id:'ci-nolpn'}});
+    if (x.slipPresent === true)  CG_DECISIONS.push({dot:'green', text:'Tracking slip is with the return — kept out of the wording', src:'Tracking slip attached', undo:null});
+    if (x.slipPresent === false) CG_DECISIONS.push({dot:'green', text:'No tracking slip — box ticked, line added to the message', src:'no tracking slip', undo:{type:'tick', id:'ci-notrack'}});
+    // counts
+    if (x.ordered !== null) { const q = document.getElementById('cg-qty'); if (q) q.value = x.ordered; }
+    if (x.arrived !== null) { const a = document.getElementById('cg-arrived');
+      if (a && !a.value) { a.value = x.arrived;
+        if (!CG_DECISIONS.some(d=>/count set|arrived/i.test(d.text))) CG_DECISIONS.push({dot:'green', text:`${x.arrived} of ${x.ordered||qtyOf(r)} arrived — quantity sentence written`, src:'', undo:{type:'arrived'}}); } }
+    // the wording itself
+    if (quoteEl) quoteEl.value = x.quote.join('\n');
     setTimeout(cgLive, 50);
   }
+  renderCgDecisions();
+  cgSarahPanel();
+  cgProvenance();
+}
+
+// Green edge = the app filled it from the record; amber = Sarah's to add.
+function cgProvenance() {
+  [['cg-name'],['cg-asin'],['cg-fnsku'],['cg-oid'],['cg-shipid'],['cg-tracking'],['cg-cog'],['cg-lpn4'],['cg-qty']]
+    .forEach(([id]) => { const e = document.getElementById(id); if (!e) return;
+      e.classList.toggle('cg-auto', !!e.value.trim() && !e.classList.contains('cg-needs-you')); });
 }
 
 function genCaseMsg() {
@@ -9888,14 +10036,11 @@ function genCaseMsg() {
   const oid      = document.getElementById('cg-oid').value.trim();
   const tracking = document.getElementById('cg-tracking').value.trim();
   const lpn4     = document.getElementById('cg-lpn4').value.trim();
+  const quote    = (document.getElementById('cg-quote')||{value:''}).value.trim();
 
   const issues = [];
-  const addIssue = (id, label) => {
-    const cb = document.getElementById(id);
-    if(!cb?.checked) return;
-    const txt = document.getElementById(id+'-txt')?.value.trim()||'';
-    issues.push({id, label, txt});
-  };
+  const addIssue = (id, label) => { const cb = document.getElementById(id);
+    if (cb && cb.checked) issues.push({id, label, txt:''}); };
   addIssue('ci-missing',    'Missing item / arrived empty');
   addIssue('ci-damaged',    'Damaged / unsellable');
   addIssue('ci-wrong',      'Wrong item returned (Switcharoo)');
@@ -9903,120 +10048,107 @@ function genCaseMsg() {
   addIssue('ci-nolpn',      'No LPN on product');
   addIssue('ci-notrack',    'No tracking slip');
   addIssue('ci-partialarr', 'Partial arrival');
-
   if(!issues.length){document.getElementById('cg-out').style.display='none';return;}
 
-  // CLASSIFY ISSUE TYPE INTELLIGENTLY
-  const hasMissing = issues.some(i=>i.id==='ci-missing');
-  const hasDamaged = issues.some(i=>i.id==='ci-damaged');
-  const hasWrong = issues.some(i=>i.id==='ci-wrong');
-  const hasNotArrived = issues.some(i=>i.id==='ci-notarrived');
-  const hasPartial = issues.some(i=>i.id==='ci-partialarr');
-  const hasNoLpn = issues.some(i=>i.id==='ci-nolpn');
-  const hasNoTrack = issues.some(i=>i.id==='ci-notrack');
+  const has = id => issues.some(i=>i.id===id);
+  const primary = has('ci-missing') ? 'missing' : has('ci-damaged') ? 'damaged'
+                : has('ci-wrong') ? 'wrong' : has('ci-notarrived') ? 'notarrived'
+                : has('ci-partialarr') ? 'partial' : 'other';
 
-  const primaryIssue = hasMissing ? 'missing' : hasDamaged ? 'damaged' : hasWrong ? 'wrong' : hasNotArrived ? 'notarrived' : hasPartial ? 'partial' : 'other';
+  // The MSC agreement is the strongest card in the email and it was never
+  // played: Amazon has already agreed a number, so the case cites it — value,
+  // date, and reduced-or-full — instead of asking cold.
+  const _rid = (document.getElementById('cg-removal')||{}).value;
+  const _rec = DB.find(x => x.id == _rid);
+  const _att = (_rec && _rec.msc_attempts) || [];
+  const _ok  = [..._att].reverse().find(a => a.outcome === 'approved' || a.outcome === 'approved-reduced');
+  const ordered  = parseInt(document.getElementById('cg-qty').value) || 1;
+  const arrRaw   = (document.getElementById('cg-arrived')||{}).value;
+  const arrived  = arrRaw === '' ? null : parseInt(arrRaw);
+  const claimQty = CG_X && (CG_X.claimQty || CG_X.damagedCount) || null;
 
-  // AI ANALYSIS - Extract what's missing from notes
-  const allNotes = issues.map(i=>i.txt).join(' ').toLowerCase();
-  const isBundle = name.toLowerCase().includes('bundle') || name.toLowerCase().includes('kit') || name.toLowerCase().includes('set') || name.match(/\d+\s*x\s*\w+/i);
-  const isMissingComponents = allNotes.includes('missing') && (allNotes.includes('tube') || allNotes.includes('cable') || allNotes.includes('fan') || allNotes.includes('scraper') || allNotes.includes('sandpaper') || allNotes.includes('receiver') || allNotes.includes('charger') || allNotes.includes('component'));
-  
-  let msg = `Hi,\n\nI am writing regarding Removal Order ID: ${oid||'[Missing]'}, which has been received with an issue affecting the returned unit.\n\n`;
-  
-  // HEADER - Auto-formatted product details
+  // ── Intro. NEVER a placeholder: no removal ID falls back to the shipment ID,
+  // and with neither the message still previews but Copy is gated — "[Missing]"
+  // went to Amazon in a real message once, which is once too many.
+  let msg = 'Hi,\n\n';
+  if (oid)         msg += `I am writing regarding Removal Order ID ${oid}, which has been received back with an issue.\n\n`;
+  else if (shipid) msg += `I am writing regarding the return from shipment ${shipid}, which has been received back with an issue.\n\n`;
+  else             msg += `I am writing regarding a removal that has been received back with an issue.\n\n`;
+
+  // ── Header: a line with nothing after the colon is never printed.
   msg += `Product: ${name}\n`;
   msg += `ASIN: ${asin}\n`;
-  msg += `FNSKU: ${fnsku}\n`;
-  msg += `Removal Order ID: ${oid||''}\n`;
-  if(shipid) msg += `Shipment ID: ${shipid}\n`;
-  if(lpn4) msg += `LPN (last 4 digits): ${lpn4}\n`;
-  else if(hasNoLpn) msg += `LPN: Not present on returned unit\n`;
-  if(tracking) msg += `Tracking number: ${tracking}\n`;
-  if(hasNoTrack) msg += `Tracking slip: Not included with the return\n`;
-  
-  msg += `\nIssue Details\n`;
+  if (fnsku)    msg += `FNSKU: ${fnsku}\n`;
+  if (oid)      msg += `Removal Order ID: ${oid}\n`;
+  if (shipid)   msg += `Shipment ID: ${shipid}\n`;
+  if (lpn4)     msg += `LPN (last 4 digits): ${lpn4}\n`;
+  else if (has('ci-nolpn'))  msg += `LPN: Not present on returned unit\n`;
+  if (tracking) msg += `Tracking number: ${tracking}\n`;
+  if (has('ci-notrack'))     msg += `Tracking slip: Not included with the return\n`;
 
-  const primaryNote = issues.find(i => {
-    if(primaryIssue==='missing') return i.id==='ci-missing';
-    if(primaryIssue==='damaged') return i.id==='ci-damaged';
-    if(primaryIssue==='wrong') return i.id==='ci-wrong';
-    if(primaryIssue==='notarrived') return i.id==='ci-notarrived';
-    if(primaryIssue==='partial') return i.id==='ci-partialarr';
-    return false;
-  });
+  // ── Jack's words, quoted whole — never spliced into template prose, never
+  // spell-fixed, never trimmed. The extractor already lifted out codes, LPN and
+  // slip notes, counts and chat, so what is left is the fault in his words.
+  if (quote) msg += `\nWhat we found at check-in:\n"${quote}"\n`;
 
-  let note = primaryNote?.txt||'';
-
-  // SPELL-FIX
-  const spellFix = {
-    'sadnapper': 'sandpaper', 'sadnaper': 'sandpaper', 'sadnapp': 'sandpaper',
-    'bottel': 'bottle', 'pacakaing': 'packaging', 'componet': 'component',
-    'damged': 'damaged', 'reciever': 'receiver', 'transmiter': 'transmitter',
-    'chargar': 'charger', 'recived': 'received', 'inclued': 'included',
-    'returnd': 'returned', 'conditio': 'condition', 'missin': 'missing',
-    'poliiifilla': 'polyfilla', 'polyiflla': 'polyfilla', 'scrapper': 'scraper'
-  };
-  
-  for(const [wrong, correct] of Object.entries(spellFix)) {
-    const regex = new RegExp(`\\b${wrong}\\b`, 'gi');
-    note = note.replace(regex, correct);
+  // ── The typed lead-in is chosen by the FACTS and never claims more than they
+  // support. The old builder sent every non-component claim as "returned as an
+  // empty box" — including damaged units that had arrived fine.
+  msg += `\nIssue\n`;
+  if (primary === 'missing') {
+    if (arrived === 0) {
+      msg += `The return arrived, but the product itself was not inside. This is not the condition in which the item was sent to Amazon, and the unit cannot be relisted or recovered.`;
+    } else if (arrived !== null && arrived > 0) {
+      msg += `The unit came back incomplete — key components are missing, as described above. This is not the condition in which it was sent to Amazon, and it cannot be relisted.`;
+    } else {
+      msg += `The unit was not returned complete, as described above. This is not the condition in which it was sent to Amazon, and it cannot be relisted.`;
+    }
+  } else if (primary === 'damaged') {
+    if (ordered > 1 && claimQty) {
+      msg += `All ${ordered} units on the removal arrived back. ${claimQty} of them arrived damaged and are unsellable as returned, as described above. This claim covers those ${claimQty} units. This is not the condition in which they were sent to Amazon, and they cannot be relisted.`;
+    } else {
+      msg += `The unit arrived back damaged and unsellable, as described above. This is not the condition in which it was sent to Amazon, and it cannot be relisted.`;
+    }
+  } else if (primary === 'partial') {
+    msg += `Only part of this removal arrived back, as described above. The units that did not arrive are unaccounted for while under Amazon's control.`;
+  } else if (primary === 'wrong') {
+    msg += `The returned unit is not the same product as originally fulfilled, as described above. As the returned item cannot be verified as matching the original inventory, it is unsellable and cannot be relisted.`;
+  } else if (primary === 'notarrived') {
+    msg += `The removal was dispatched to our facility but never arrived, as described above. This represents inventory that is missing and unaccounted for while under Amazon's control.`;
+  } else {
+    msg += `The unit was not returned in the condition in which it was sent to Amazon, as described above, and cannot be relisted.`;
   }
 
-  // SMART DEDUPLICATION
-  note = note.replace(/^missing\s+/gi, '').replace(/^item\s+/gi, '').trim();
-  note = note.replace(/\b(\w+)\s+\1\b/gi, '$1');
-  note = note.replace(/  +/g, ' ').trim();
-
-  // BUILD ISSUE PARAGRAPH INTELLIGENTLY
-  if(primaryIssue === 'missing' || primaryIssue === 'damaged' || primaryIssue === 'partial') {
-    if(isMissingComponents) {
-      // Bundle/kit missing specific parts
-      msg += `The returned unit includes outer packaging only, with ${note || 'multiple key components missing'}.\n`;
-      msg += `This is an incomplete return and the item has not been returned in the same condition as originally fulfilled.\n`;
-      if(isBundle) {
-        msg += `As this is a bundled product and key components are missing, the unit is unsellable and cannot be relisted.`;
-      } else {
-        msg += `As key components are missing, the unit is unsellable and cannot be relisted.`;
-      }
-    } else {
-      // Full item missing or empty box
-      msg += `The returned item contains only the outer packaging, with the product itself missing${note ? ' (' + note + ')' : ''}. The unit has been returned as an empty box.\n`;
-      msg += `This is not the condition in which the item was originally sent to Amazon and does not meet the requirement of being returned in the same condition as fulfilled.\n`;
-      msg += `As a result, the item is unsellable and cannot be relisted or recovered.`;
-    }
-  } else if(primaryIssue === 'wrong') {
-    msg += `The returned unit is not the same product as originally fulfilled. ${note || 'A different item was sent back'}.\n`;
-    msg += `This does not meet the requirement of being returned in the same condition as fulfilled.\n`;
-    msg += `As the returned item cannot be verified as matching the original inventory, it is unsellable and cannot be relisted.`;
-  } else if(primaryIssue === 'notarrived') {
-    msg += `The removal was dispatched to our facility but never arrived. ${note || 'The shipment tracking shows no receipt at the destination'}.\n`;
-    msg += `This represents inventory that is missing and unaccounted for, creating lost inventory while under Amazon's control.`;
+  // The arithmetic is never Sarah's to do — the sentence goes in by itself.
+  // One-unit claims carry the fact in the lead-in, so no extra line there.
+  if (ordered > 1 && arrived !== null && arrived >= 0 && arrived < ordered) {
+    msg += `\n\nOut of ${ordered} units removed, only ${arrived} arrived back — ${ordered-arrived} ${ordered-arrived===1?'unit is':'units are'} missing.`;
   }
 
   msg += `\n\nRequest\n\n`;
-  
-  if(primaryIssue === 'missing' || primaryIssue === 'damaged' || primaryIssue === 'partial') {
-    msg += `As the returned unit is ${isMissingComponents ? 'incomplete and does not contain all original components' : 'missing or effectively empty'}, I request full reimbursement for this item.`;
-  } else if(primaryIssue === 'wrong') {
-    msg += `As the returned item does not match the original inventory and cannot be verified or resold, I request full reimbursement for this unit.`;
-  } else if(primaryIssue === 'notarrived') {
-    msg += `As the inventory was lost during transit under Amazon's control, I request full reimbursement for this removal.`;
+  if (_ok && _ok.cog) {
+    msg += `The reimbursement value of ${fmtMoney(_ok.cog)} per unit has already been agreed${_ok.date ? ` on ${fmtDate(_ok.date)}` : ''} via the Manage Your Product Cost tool${_ok.outcome==='approved-reduced' ? ' (reduced figure accepted)' : ''}.\n`;
   }
-
-  // If the arrived-count is known (typed or inferred), the standard quantity
-  // sentence goes in by itself — the maths is never hers to do.
-  const _ord = parseInt(document.getElementById('cg-qty').value) || 0;
-  const _arr = parseInt((document.getElementById('cg-arrived')||{}).value);
-  if (_ord > 1 && !isNaN(_arr) && _arr >= 0 && _arr < _ord) {
-    msg += `\n\nOut of ${_ord} units removed, only ${_arr} arrived back — ${_ord-_arr} ${_ord-_arr===1?'unit is':'units are'} missing.`;
+  if (claimQty) {
+    msg += `I request reimbursement for the ${claimQty} affected unit${claimQty!==1?'s':''}.`;
+  } else if (primary === 'wrong') {
+    msg += `As the returned item does not match the original inventory and cannot be verified or resold, I request full reimbursement for this unit.`;
+  } else if (primary === 'notarrived') {
+    msg += `As the inventory was lost during transit under Amazon's control, I request full reimbursement for this removal.`;
+  } else {
+    msg += `As the unit${ordered>1?'s were':' was'} not returned in a sellable condition, I request full reimbursement.`;
   }
 
   msg += `\n\nPhotos have been attached clearly showing the condition of the returned item.\n\nThank you for your assistance.`;
 
+  // no removal ID and no shipment ID → preview stands, Copy is gated
+  const warnEl = document.getElementById('cg-noid');
+  const gate = !oid && !shipid;
+  if (warnEl) warnEl.style.display = gate ? '' : 'none';
+
   document.getElementById('cg-msg').textContent = msg;
   document.getElementById('cg-out').style.display = 'block';
-  CG_CURRENT = { name, oid: oid||'', issues, message: msg };
+  CG_CURRENT = { name, oid: oid||'', shipid: shipid||'', gate, issues, quote, message: msg };
 }
 
 // What the Copy button logs — set fresh on every rebuild.
@@ -10025,6 +10157,11 @@ let CG_CURRENT = null;
 // Rebuilds the preview silently as she works. Same builder, no alerts: if the
 // form is not ready yet it simply keeps the preview hidden.
 function cgLive() {
+  cgSarahPanel(); cgProvenance();
+  const emptyEl = document.getElementById('cg-empty');
+  if (emptyEl) emptyEl.style.display = (document.getElementById('cg-removal')||{}).value ? 'none' : '';
+  const lp = document.getElementById('cg-lpn4'), nl = document.getElementById('ci-nolpn');
+  if (lp && nl) { lp.disabled = nl.checked; if (nl.checked) lp.classList.remove('cg-needs-you'); }
   const name = (document.getElementById('cg-name')||{value:''}).value.trim();
   const asin = (document.getElementById('cg-asin')||{value:''}).value.trim();
   if (!name || !asin) return;
@@ -10045,6 +10182,12 @@ setTimeout(() => {
 }, 800);
 
 function copyCase() {
+  if (CG_CURRENT && CG_CURRENT.gate) {
+    appDialog('This claim has no Removal Order ID and no Shipment ID — Amazon cannot locate the removal without one.\n\nAdd the Removal Order ID above (it saves back to the claim), then copy.',
+      { tone:'need', title:'Add the removal ID first' });
+    return;
+  }
+  track('cg_copy', { oid: CG_CURRENT && CG_CURRENT.oid });
   navigator.clipboard.writeText(document.getElementById('cg-msg').textContent).then(()=>{
     const b = document.querySelector('#page-case .btn-blue');
     const o = b.textContent; b.textContent='✓ Copied!';
@@ -10056,7 +10199,8 @@ function copyCase() {
       if (!dupe) {
         CASE_LOG.push({ id: Date.now(), ts: new Date().toISOString(),
           removalName: CG_CURRENT.name, removalOid: CG_CURRENT.oid,
-          issues: CG_CURRENT.issues, message: CG_CURRENT.message });
+          issues: CG_CURRENT.issues, quote: CG_CURRENT.quote || '',
+          message: CG_CURRENT.message });
         saveCaseLog(); updateBadges();
       }
     }
@@ -10085,7 +10229,9 @@ function askForCaseId(r) {
   });
   const msg = document.querySelector('.dlg-msg');
   if (msg) msg.insertAdjacentHTML('afterend',
-    `<input id="cg-caseid-in" class="dlg-pick" placeholder="e.g. 12974722172" autocomplete="off">`);
+    `<input id="cg-caseid-in" class="dlg-pick" placeholder="e.g. 12974722172" autocomplete="off">
+     <a href="https://sellercentral.amazon.co.uk/help/center?redirectSource=HelpHub" target="_blank" rel="noopener"
+        class="lnkbtn" style="display:inline-block;margin:8px 22px 0;font-size:11px">Open Amazon → new case ↗</a>`);
   setTimeout(() => { const el = document.getElementById('cg-caseid-in'); if (el) el.focus(); }, 60);
 }
 
