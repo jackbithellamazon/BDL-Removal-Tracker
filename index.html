@@ -67,9 +67,48 @@ body.light-mode{
    this switches that feature off rather than relying on the font choice alone. */
 body,input,textarea,select,button{font-feature-settings:"zero" 0}
 body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13px;min-height:100vh;line-height:1.5}
-::-webkit-scrollbar{width:5px;height:5px}
+/* 5px was too thin to catch with a mouse. The horizontal table scrollbars were
+   already 13px with a padded thumb — this brings the main one in line with them.
+   The min-height stops the thumb shrinking to a sliver on long lists like the
+   197-row History, which is exactly where grabbing it matters most. */
+::-webkit-scrollbar{width:13px;height:13px}
 ::-webkit-scrollbar-track{background:var(--bg2)}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:7px;border:3px solid var(--bg2);min-height:44px}
+::-webkit-scrollbar-thumb:hover{background:var(--border2)}
+::-webkit-scrollbar-thumb:active{background:var(--text3)}
+::-webkit-scrollbar-corner{background:var(--bg2)}
+
+
+/* ---- In-app dialog -------------------------------------------------------
+   alert() is drawn by the operating system, not the page: grey chrome, the
+   browser's font, a "This page says" header, and no relation to anything
+   around it. Every alert() in the app now routes through this instead. */
+.dlg-back{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb, var(--bg) 62%, transparent);backdrop-filter:blur(3px);
+  padding:24px;animation:dlgFade .14s ease-out}
+.dlg{width:100%;max-width:430px;background:var(--bg2);border:1px solid var(--border2);
+  border-radius:14px;box-shadow:var(--shadow-lift);overflow:hidden;
+  animation:dlgIn .17s cubic-bezier(.2,.9,.3,1)}
+.dlg-accent{height:3px;background:var(--dc, var(--c-amber))}
+.dlg-body{padding:20px 22px 6px;display:flex;gap:14px;align-items:flex-start}
+.dlg-ico{width:32px;height:32px;flex-shrink:0;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:var(--dc, var(--c-amber));
+  background:color-mix(in srgb, var(--dc, var(--c-amber)) 15%, transparent);
+  border:1px solid color-mix(in srgb, var(--dc, var(--c-amber)) 34%, transparent)}
+.dlg-h{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:5px;letter-spacing:-.01em}
+.dlg-msg{font-size:12.5px;line-height:1.62;color:var(--text2);white-space:pre-wrap}
+.dlg-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px 18px}
+.dlg-ok{padding:7px 20px;border-radius:8px;border:1px solid color-mix(in srgb, var(--dc, var(--c-amber)) 45%, transparent);
+  background:color-mix(in srgb, var(--dc, var(--c-amber)) 16%, transparent);color:var(--dc, var(--c-amber));
+  font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;transition:filter .12s,transform .1s}
+.dlg-ok:hover{filter:brightness(1.22);transform:translateY(-1px)}
+.dlg-ok:focus-visible{outline:2px solid var(--dc, var(--c-amber));outline-offset:2px}
+.dlg-cancel{padding:7px 16px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);
+  color:var(--text2);font-size:12px;font-weight:600;font-family:var(--font);cursor:pointer}
+.dlg-cancel:hover{color:var(--text);border-color:var(--text3)}
+@keyframes dlgFade{from{opacity:0}to{opacity:1}}
+@keyframes dlgIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.dlg-back,.dlg{animation:none}}
 
 /* Layout */
 .shell{display:flex;height:100vh;overflow:hidden}
@@ -154,6 +193,13 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13
 /* Table */
 .tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
 .tbl-scroll{overflow-x:auto}
+/* Freeze the Active header. The table is 14 columns wide and runs to 17 rows, so
+   scrolling down loses the column names entirely. Sticky only works against a box
+   that actually scrolls, so the wrapper gets a height of its own \u2014 the same
+   approach the History table already uses. */
+#page-active .tbl-scroll{max-height:calc(100vh - 290px)}
+#page-active .tbl-scroll thead th{position:sticky;top:0;z-index:5;background:var(--bg2);
+  box-shadow:inset 0 -1px 0 var(--border2)}
 table{width:100%;border-collapse:collapse;font-size:12px}
 thead tr{background:var(--bg3)}
 th{padding:12px 12px;text-align:left;font-weight:700;color:var(--blue);font-size:12px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--blue-dim);cursor:pointer;transition:all .15s}
@@ -512,6 +558,12 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .am-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px 14px;padding:0 24px}
 .am-grid-4{grid-template-columns:repeat(4,1fr)}
 .am-grid-5{grid-template-columns:repeat(5,1fr)}
+/* SKUs run to ~28 characters and were being cut off mid-string. Product names are
+   short in practice, so the name shares its row and the SKU gets the width. */
+.am-grid-prod{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,.85fr) minmax(0,1.6fr) 78px minmax(0,.9fr)}
+.am-span-prod{grid-column:auto}
+.am-grid-prod input{min-width:0}
+@media(max-width:1100px){.am-grid-prod{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* The save button must never be the thing that scrolls off. */
 .am-foot{position:sticky;bottom:0;z-index:5;background:var(--bg2);border-top:1px solid var(--border)}
 @media(max-width:1120px){.am-modal{max-width:720px}
@@ -522,6 +574,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .am-lbl-note{color:var(--text3);font-weight:400;font-size:10px}
 .am-hint{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.35}
 .am-hint-warn{color:var(--amber)}
+.am-hint-ok{color:var(--green);font-weight:600}
 .am-foot{display:flex;align-items:center;gap:9px;padding:18px 24px 20px;margin-top:6px;border-top:1px solid var(--border);flex-wrap:wrap}
 .am-foot-note{margin-left:auto;font-size:11px;color:var(--text3)}
 .am-foot-note b{color:var(--red)}
@@ -639,6 +692,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightnes
 .h-kpi.clickable{cursor:pointer;transition:border-color .12s,background .12s}
 .h-kpi.clickable:hover{border-color:var(--border2);background:var(--bg3)}
 /* active sub-filter chip in the summary */
+.h-per{display:block;font-size:9.5px;font-weight:600;color:var(--text3);margin-top:2px;font-variant-numeric:tabular-nums}
 .h-subfilter{margin-left:10px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-dim);border-radius:20px;padding:2px 4px 2px 10px;vertical-align:middle}
 /* text link-buttons: real click target + hover feedback (was 12px tall, padding:0) */
 /* keyboard focus — there was no visible focus indicator anywhere before */
@@ -854,12 +908,17 @@ body.light-mode .hp-ok{color:var(--text2)}
 /* What Sarah has done — the shift log */
 .wwa-tbl.w-work td:first-child,.wwa-tbl.w-work th:first-child{width:215px}
 .sl-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:9px;overflow:hidden}
-.sl-row{display:grid;grid-template-columns:56px 1fr 90px;gap:14px;align-items:center;
-  padding:9px 15px;border-bottom:1px solid var(--border)}
+.sl-row{display:grid;grid-template-columns:64px 1fr 104px;gap:14px;align-items:flex-start;
+  padding:11px 15px;border-bottom:1px solid var(--border)}
 .sl-row:last-child{border-bottom:none}
 .sl-row:hover{background:var(--bg3)}
 .sl-time{font-size:11.5px;font-weight:800;color:var(--text3);font-variant-numeric:tabular-nums}
-.sl-day{font-size:10px;font-weight:700;color:var(--text3);opacity:.8}
+.sl-day{font-size:11px;font-weight:800;color:var(--text3)}
+.sl-sub{display:block;font-size:9px;font-weight:600;color:var(--text3);opacity:.75;margin-top:1px}
+.sl-sub2{display:block;font-size:9.5px;font-weight:700;color:var(--c-green);margin-top:2px}
+.sl-meta{font-size:9.5px;color:var(--text3);font-weight:600;margin-top:2px}
+.sl-meta b{color:var(--text2);font-weight:800}
+.sl-edit{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sl-row:nth-child(even){background:rgba(255,255,255,.017)}
 .sl-main{min-width:0}
 .sl-name{font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1105,6 +1164,91 @@ body.light-mode .hp-ok{color:var(--text2)}
 .rc-lad-val{font-size:11px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
 .rc-lad-oc{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .rc-lad-sub{flex:1 1 130px;min-width:0;font-size:9.5px;color:var(--text2);font-family:var(--font);font-variant-numeric:tabular-nums;line-height:1.45}
+.dlg-pick{width:100%;margin:10px 22px 0;max-width:calc(100% - 44px);background:var(--bg3);
+  border:1px solid var(--border2);border-radius:7px;padding:7px 9px;color:var(--text);
+  font-size:12px;font-family:var(--font);outline:none}
+.dlg-quote{margin:8px 22px 0;padding:8px 10px;background:var(--bg3);border-radius:7px;
+  border-left:2px solid var(--c-purple);font-size:11px;color:var(--text2);white-space:pre-wrap;line-height:1.5}
+.bot-hb{display:flex;align-items:center;gap:9px;border-radius:9px;padding:6px 12px;margin-bottom:8px;
+  font-size:11px;font-weight:700;border:1px solid transparent}
+.bot-hb .bot-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.bot-hb.ok{color:var(--c-green);background:color-mix(in srgb,var(--c-green) 9%,transparent);
+  border-color:color-mix(in srgb,var(--c-green) 26%,transparent)}
+.bot-hb.ok .bot-dot{background:var(--c-green)}
+.bot-hb.warn{color:var(--c-amber);background:color-mix(in srgb,var(--c-amber) 10%,transparent);
+  border-color:color-mix(in srgb,var(--c-amber) 30%,transparent)}
+.bot-hb.warn .bot-dot{background:var(--c-amber)}
+.bot-hb.dead{color:var(--red);background:color-mix(in srgb,var(--red) 11%,transparent);
+  border-color:color-mix(in srgb,var(--red) 34%,transparent)}
+.bot-hb.dead .bot-dot{background:var(--red);animation:pulse 2s infinite}
+.bot-note{font-weight:500;opacity:.7;font-size:10px}
+.bot-err{font-weight:500;opacity:.8;font-family:var(--mono);font-size:10px}
+.dp-wrap{background:var(--bg2);border:1px solid var(--border2);border-radius:11px;padding:12px 14px;margin-bottom:12px}
+.dp-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.dp-title{font-size:12.5px;font-weight:800;color:var(--text)}
+.dp-sub{font-size:11px;color:var(--text3)}
+.dp-row{display:flex;gap:8px;align-items:flex-start}
+.dp-in{flex:1;min-height:52px;resize:vertical;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:8px;padding:8px 10px;color:var(--text);font-size:11.5px;font-family:var(--font);
+  line-height:1.5;outline:none}
+.dp-in:focus{border-color:#5865f2}
+.um-bar{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--c-amber) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-amber) 34%,transparent);border-radius:9px;
+  padding:8px 12px;margin-bottom:10px;font-size:11.5px;color:var(--c-amber);font-weight:700}
+.um-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.um-item{display:flex;align-items:center;gap:9px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:8px;padding:6px 10px}
+.um-txt{flex:1;min-width:0;font-size:11px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evc{display:inline-flex;flex-direction:column;line-height:1.25;cursor:pointer;padding:3px 9px;border-radius:7px;
+  font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+  border:1px solid transparent;transition:filter .12s}
+.evc:hover{filter:brightness(1.25)}
+.evc.awaiting{color:var(--c-amber);background:color-mix(in srgb,var(--c-amber) 13%,transparent);
+  border-color:color-mix(in srgb,var(--c-amber) 36%,transparent)}
+.evc.received{color:var(--c-green);background:color-mix(in srgb,var(--c-green) 13%,transparent);
+  border-color:color-mix(in srgb,var(--c-green) 36%,transparent)}
+.evc-st{font-family:var(--font);font-size:9px;font-weight:600;opacity:.85;letter-spacing:.02em}
+.evc-big{font-size:13px;padding:5px 12px}
+.rc-doc-ev{align-items:flex-start}
+.cg-fromdiscord{font-size:10px;color:var(--c-purple);margin-top:4px;font-weight:600}
+.ev-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ev-row{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:7px;padding:4px 6px 4px 9px}
+.ev-dot{width:6px;height:6px;border-radius:50%;background:#5865f2;flex-shrink:0}
+.ev-url{flex:1;min-width:0;font-family:var(--mono);font-size:10.5px;color:var(--text2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev-go{background:#5865f2;border:1px solid #5865f2;color:#fff;border-radius:6px;padding:3px 9px;
+  font-size:10.5px;font-weight:700;cursor:pointer;font-family:var(--font);flex-shrink:0}
+.ev-how{font-size:9.5px;color:var(--text3);white-space:nowrap;font-style:italic}
+.ev-move{background:none;border:1px solid var(--border2);color:var(--text3);border-radius:6px;padding:2px 8px;font-size:10px;font-weight:600;cursor:pointer;font-family:var(--font);flex-shrink:0}
+.ev-move:hover{color:var(--c-amber);border-color:var(--c-amber)}
+.ev-x{background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;line-height:1;
+  padding:0 3px;flex-shrink:0}
+.ev-x:hover{color:var(--red)}
+.ev-add{display:flex;align-items:center;gap:8px}
+.ev-in{flex:1;min-width:0}
+.ev-note{width:100%;min-height:46px;resize:vertical;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:7px;padding:6px 9px;color:var(--text);font-size:11px;font-family:var(--font);
+  line-height:1.5;outline:none}
+.ev-note:focus{border-color:var(--c-purple)}
+.ev-warn{font-size:10px;color:var(--c-amber);background:color-mix(in srgb,var(--c-amber) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-amber) 30%,transparent);border-radius:6px;padding:5px 8px}
+.rc-f-hist{grid-column:1/-1;padding-top:0}
+.asin-hist{margin-top:5px;font-size:10.5px;line-height:1.5;color:var(--text3)}
+.asin-hist.none{font-style:italic;opacity:.75}
+.asin-hist.is-warn{padding:6px 9px;border-radius:7px;
+  background:color-mix(in srgb, var(--c-amber) 11%, transparent);
+  border:1px solid color-mix(in srgb, var(--c-amber) 32%, transparent)}
+.asin-hist-warn{color:var(--c-amber);font-weight:700;font-size:11px;margin-bottom:2px}
+.asin-hist-sub b{color:var(--text2);font-weight:800}
+.asin-hist-n{color:var(--text3);opacity:.8;margin-left:4px}
+.rc-prior{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 10px;border-radius:8px;
+  background:color-mix(in srgb, var(--c-purple) 9%, transparent);
+  border:1px solid color-mix(in srgb, var(--c-purple) 26%, transparent)}
+.rc-prior-tag{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-purple);
+  background:color-mix(in srgb, var(--c-purple) 16%, transparent);border-radius:4px;padding:2px 6px;white-space:nowrap}
+.rc-prior-txt{font-size:11px;color:var(--text2);line-height:1.45}
+.rc-prior-txt b{color:var(--text);font-weight:800}
 .rc-lad-head{font-size:9.5px;color:var(--text2);font-weight:600;margin-top:1px}
 /* ladder and the readiness checklist share the row rather than stacking */
 .rc-ladsec .rc-lad-wrap{flex:1 1 430px;min-width:0}
@@ -1144,7 +1288,7 @@ body.light-mode .hp-ok{color:var(--text2)}
 .h-tot b{font-size:12.5px;font-weight:800;margin-left:6px;font-family:var(--mono);letter-spacing:-.01em}
 .h-tscroll{overflow-x:auto}
 /* visible bottom scroller for wide tables */
-.h-tscroll::-webkit-scrollbar,.tbl-scroll::-webkit-scrollbar{height:11px}
+.h-tscroll::-webkit-scrollbar,.tbl-scroll::-webkit-scrollbar{height:13px}
 .h-tscroll::-webkit-scrollbar-thumb,.tbl-scroll::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:6px;border:2px solid var(--bg2)}
 .h-tscroll::-webkit-scrollbar-thumb:hover,.tbl-scroll::-webkit-scrollbar-thumb:hover{background:var(--border2)}
 .h-tscroll::-webkit-scrollbar-track,.tbl-scroll::-webkit-scrollbar-track{background:var(--bg2)}
@@ -1649,7 +1793,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
           </a>
         </div>
         <div style="padding:14px 0;border-bottom:1px solid var(--border)">
-          <input type="text" id="search-active" autocomplete="off" spellcheck="false" placeholder="Search by product name, ASIN, or Removal ID..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);font-size:14px" onkeyup="filterActiveTable()">
+          <input type="text" id="search-active" autocomplete="off" spellcheck="false" placeholder="Search product, ASIN, FNSKU, SKU, Removal ID, Reimbursement ID, case ID or notes&hellip;" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);font-size:14px" onkeyup="filterActiveTable()">
         </div>
         <div class="filter-row" id="filter-row"></div>
         <div class="tbl-wrap">
@@ -1690,13 +1834,14 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
           </a>
         </div>
         <div style="padding:14px 0;border-bottom:1px solid var(--border)">
-          <input type="text" id="search-reimb" autocomplete="off" spellcheck="false" placeholder="Search by product name, ASIN, or Removal ID..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);font-size:14px" onkeyup="filterReimbCards()">
+          <input type="text" id="search-reimb" autocomplete="off" spellcheck="false" placeholder="Search product, ASIN, FNSKU, SKU, Removal ID, Reimbursement ID, case ID or notes&hellip;" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);font-size:14px" onkeyup="filterReimbCards()">
         </div>
         <div class="filter-row" id="reimb-filter-row"></div>
         <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)">
           <span style="font-size:10px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.06em;flex-shrink:0">Sort:</span>
           <div id="reimb-sort-row" style="display:flex;gap:6px;flex-wrap:wrap"></div>
         </div>
+        <div id="discord-paste"></div>
         <div id="reimb-cards"></div>
       </div>
 
@@ -1837,6 +1982,8 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
               <input type="text" id="search-hist" autocomplete="off" spellcheck="false" placeholder="Search product, ASIN, SKU, Removal ID or Reimb ID…" oninput="renderHist()">
             </div>
             <div style="font-size:11.5px;color:var(--text2);font-weight:600;white-space:nowrap" id="hist-summary"></div>
+            <button class="btn btn-sm btn-green" id="hist-export-btn" onclick="exportHistCSV()"
+              title="Download exactly what is on screen as a spreadsheet — one row per removal, carrying the reimbursement ID so it can be matched against your master reimbursement file">⬇ Export</button>
           </div>
           <div class="h-controls-row">
             <div class="filter-row" style="margin-bottom:0;gap:6px" id="hist-filter-row"></div>
@@ -1887,7 +2034,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
           <div id="caselog-stats" class="cl-stats"></div>
           <button class="btn btn-sm" onclick="expandAllCaseLog(true)">Expand all</button>
           <button class="btn btn-sm" onclick="expandAllCaseLog(false)">Collapse</button>
-          <button class="btn btn-sm btn-red" onclick="if(confirm('Clear all case log entries?')){CASE_LOG=[];saveCaseLog();renderCaseLog()}">Clear log</button>
+          <button class="btn btn-sm btn-red" onclick="appConfirm('Every entry in the case log will be removed. This cannot be undone.',()=>{CASE_LOG=[];saveCaseLog();renderCaseLog();},{title:'Clear the whole case log?',ok:'Clear it'})">Clear log</button>
         </div>
         <div id="caselog-body"></div>
       </div>
@@ -2020,15 +2167,15 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
       </div>
 
   <div class="am-sect"><span class="am-sect-n">2</span> The product</div>
-  <div class="am-grid am-grid-5">
-    <div class="field am-req am-span"><label>Product name</label><input id="a-name" placeholder="e.g. Belkin BoostCharge Pro"></div>
+  <div class="am-grid am-grid-prod">
+    <div class="field am-req am-span-prod"><label>Product name</label><input id="a-name" placeholder="e.g. Belkin BoostCharge Pro"></div>
     <div class="field am-req"><label>ASIN</label><input id="a-asin" placeholder="B0CTJCHX2F"></div>
     <div class="field"><label>FNSKU</label><input id="a-fnsku" placeholder="X002II5IBB"></div>
-    <div class="field"><label>SKU</label><input id="a-sku" placeholder="e.g. BLKN-BOOST-PRO"></div>
-    <div class="field"><label>Quantity</label><input id="a-qord" type="number" value="1" min="1"></div>
+    <div class="field"><label>SKU</label><input id="a-sku" placeholder="e.g. BLKN-BOOST-PRO" oninput="onAddSkuInput()"></div>
+    <div class="field"><label>Quantity</label><input id="a-qord" type="number" value="1" min="1" title="Leave at 1 unless you know it covers more"></div>
     <div class="field"><label>COG &pound; per unit <span class="am-lbl-note">inc VAT</span></label>
-      <input id="a-cog" type="number" step="0.01" placeholder="e.g. 29.99" title="Cost price per unit — claims are units × this">
-      <div class="am-hint">Required once you enter an MSC submitted date below</div>
+      <input id="a-cog" type="number" step="0.01" placeholder="e.g. 29.99" oninput="onAddCogTyped()" title="Cost price per unit — claims are units × this. Filled from the SKU where the SKU carries it; type over it to override.">
+      <div class="am-hint" id="a-cog-hint">Filled from the SKU automatically &mdash; type over it to override</div>
     </div>
   </div>
 
@@ -2040,9 +2187,18 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
       <input id="a-msc_submitted" type="date" title="The date you submitted the cost to Amazon in the MSC tool" onchange="document.getElementById('a-cog').closest('.field').classList.toggle('am-req', !!this.value)">
       <div class="am-hint am-hint-warn">Open the MSC tool, submit it, then put the date here</div>
     </div>
-    <div class="field am-req"><label>Could you submit it?</label>
-      <select id="a-msc_check_status"><option value="">Choose&hellip;</option><option value="eligible">Yes &mdash; submitted</option><option value="ineligible">No &mdash; Amazon says not eligible</option><option value="review">Not sure &mdash; under review</option></select>
-      <div class="am-hint">Some items Amazon will not accept a cost on at all</div>
+    <div class="field am-req"><label>What does Amazon say?</label>
+      <select id="a-msc_check_status" onchange="onAddMscStatusChange()" title="Copy the Update Status straight off the MSC tool">
+        <option value="review" selected>Under review &mdash; waiting on Amazon</option>
+        <option value="approved">Approved</option>
+        <option value="denied">Denied</option>
+        <option value="needsdoc">Documentation required</option>
+      </select>
+      <div class="am-hint" id="a-msc-status-hint">Amazon answers in about a minute &mdash; don&rsquo;t sit and wait, log it and check back later</div>
+    </div>
+    <div class="field am-req" id="a-denied-field" style="display:none"><label>Denied on</label>
+      <input id="a-msc_denied_on" type="date" title="The date Amazon denied it — the 30-day wait counts from this date, not from today">
+      <div class="am-hint am-hint-warn">The 30-day wait runs from this date</div>
     </div>
     <div class="field am-req"><label>Already reimbursed by Amazon?</label>
       <select id="a-already-reimb">
@@ -2134,7 +2290,8 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
   </div>
   <div class="fg g3" style="margin-top:10px">
     <div class="field"><label>Units claiming</label><input type="number" id="am-units" min="1" step="1" value="1" oninput="recalcMscClaim()" title="How many damaged units this claim covers"></div>
-    <div class="field"><label>COG Submitted £ <span id="am-cog-hint" style="color:var(--text3);font-size:10px;font-weight:400"></span></label><input type="number" id="am-cog" step="0.01" placeholder="e.g. 91.91"></div>
+    <div class="field"><label>COG Submitted £ <span id="am-cog-hint" style="color:var(--text3);font-size:10px;font-weight:400"></span></label><input type="number" id="am-cog" step="0.01" placeholder="e.g. 91.91" oninput="renderAsinHist()">
+      <div id="am-asin-hist"></div></div>
     <div class="field"><label>Outcome</label>
       <select id="am-outcome" onchange="onMscOutcomeChange()">
         <option value="pending">Pending / Submitted</option>
@@ -2148,6 +2305,14 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
   </div>
   <div id="am-denial-section" style="display:none;margin-top:10px">
     <div class="fg g2">
+      <div class="field"><label>Why did Amazon deny it?</label>
+        <select id="am-denial-reason" onchange="onMscDenialReasonChange()">
+          <option value="policy">Submitted value falls outside policy guidelines</option>
+          <option value="attempts">Number of attempts exceeded</option>
+          <option value="other">Something else</option>
+        </select>
+        <div style="font-size:10px;color:var(--text3);margin-top:4px" id="am-denial-reason-hint"></div>
+      </div>
       <div class="field"><label>Denial Date</label><input type="date" id="am-denial-date" onchange="onMscDenialDateChange()"></div>
       <div class="field"><label>Next Submit Date <span style="color:var(--green);font-size:10px">(auto +30d)</span></label><input type="date" id="am-next-date"></div>
     </div>
@@ -2292,7 +2457,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.05 per shipped build (0.1 → 0.15 → 0.2 → 0.25 …).
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.3';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -2424,6 +2589,13 @@ async function pullFromSupabase() {
       }
       return freshRecord;
     });
+
+    // The SKU already carries the cost of one unit. Reading it only where a
+    // display happened to call cogVal() left the figure showing in one place and
+    // blank in the next — the card said "COG at risk £149.99" while the Cost of
+    // goods box next to it sat empty. Filling it in once here means every page,
+    // input, total and export agrees, because they are all reading the same field.
+    fillCogFromSku();
 
     setSyncState('ok');
     // Only re-render if no modal is currently open
@@ -2713,6 +2885,11 @@ function mscWaitState(r) {
   // Only the LATEST attempt matters. If it was approved / reduced / still in review,
   // the claim has moved past the rejection and there is no wait to serve.
   if (last.outcome !== 'denied' && last.outcome !== 'error') return null;
+  // A denial for "value falls outside policy guidelines" does NOT lock the item.
+  // Amazon allows another go immediately \u2014 only "Number of attempts exceeded"
+  // starts the 30-day wait. Treating every denial as a lock parked claims that
+  // could have been resubmitted the same minute.
+  if (last.denial_reason && last.denial_reason !== 'attempts') return null;
   const lastRejected = last;
 
   // Prefer the explicit rejection date; fall back to the attempt date.
@@ -2842,7 +3019,7 @@ function shortVal(v) {
   const t = String(v == null ? '' : v).trim();
   if (!t) return 'blank';
   if (/^https?:/i.test(t)) return 'link';
-  return t.length > 24 ? t.slice(0,24)+'\u2026' : t;
+  return t.length > 60 ? t.slice(0,60)+'\u2026' : t;
 }
 
 function upd(id, key, val) {
@@ -3050,7 +3227,7 @@ function renderActive() {
     const spine = isOld ? 'var(--red)' : stc;
     // Full searchable text — the visible product name is truncated to 30 chars, so
     // searching the rendered DOM text missed matches later in long names (e.g. "Lavarion").
-    const searchBlob = [r.name, r.asin, r.fnsku, r.sku, r.oid, r.reason, r.lpn, SL[r.status], r.mscnotes]
+    const searchBlob = [r.name, r.asin, r.fnsku, r.sku, r.oid, r.reason, r.lpn, SL[r.status], r.mscnotes, r.rmv_code]
       .filter(Boolean).join(' ').toLowerCase().replace(/"/g,'&quot;');
     return `<tr class="ar-row${isOld?' ar-old':''}" data-search="${searchBlob}">
     <td style="box-shadow:inset 3px 0 0 ${spine}">${formatDate(r.dsub, isOld)}</td>
@@ -3143,6 +3320,81 @@ let REIMB_SORT = 'risk'; // risk=oldest checkin first, newest=newest first, cog=
 
 function setReimbSort(s) { REIMB_SORT = s; renderReimb(); }
 
+// ── Is the Discord bot still alive? ──────────────────────────────────────────
+// The bot's real failure mode is not a crash, it is a QUIET death: links simply
+// stop appearing and nobody notices for a week, by which time a month of claims
+// have no evidence. It stamps removals_bot_status every minute; this reads that
+// stamp so a dead bot is obvious within the hour instead of at the next audit.
+//
+// Deliberately invisible until the bot has run at least once, so it is not a
+// permanent amber warning on a setup that was never switched on.
+let BOT_STATUS = null;
+async function pollBotStatus() {
+  if (!window.sbClient) return;
+  try {
+    const { data, error } = await window.sbClient
+      .from('removals_bot_status').select('*').eq('id', 'discord').limit(1);
+    if (error) return;                       // table missing / not set up yet — stay silent
+    BOT_STATUS = (data && data[0]) || null;
+  } catch (e) { /* never let this break the page */ }
+}
+function botStatusHtml() {
+  if (!BOT_STATUS || !BOT_STATUS.last_seen) return '';
+  const seen = new Date(BOT_STATUS.last_seen);
+  if (isNaN(seen)) return '';
+  const mins = Math.floor((Date.now() - seen) / 60000);
+  // It stamps every 15 minutes, so anything under ~20 is a healthy bot plus
+  // normal jitter. Over an hour and a half means it has missed several in a row,
+  // which is a real outage rather than a slow tick.
+  const state = mins <= 20 ? 'ok' : mins <= 90 ? 'warn' : 'dead';
+  const ago = mins < 1 ? 'just now'
+            : mins < 60 ? `${mins} min ago`
+            : mins < 1440 ? `${Math.floor(mins/60)} hr ago`
+            : `${Math.floor(mins/1440)} day${Math.floor(mins/1440)!==1?'s':''} ago`;
+  const err = (BOT_STATUS.last_error || '').trim();
+  // Deliberately about the BOT's own health, never about message volume — Jack
+  // does not post every day, and "quiet" read as "you have not posted lately".
+  const label = state === 'ok'   ? `Discord bot connected · checked in ${ago}`
+              : state === 'warn' ? `Discord bot has not checked in for ${ago.replace(/ ago$/,'')}`
+              : `Discord bot offline for ${ago.replace(/ ago$/,'')} — new posts are not being attached`;
+  return `<div class="bot-hb ${state}" title="${err ? 'Last error: ' + err.replace(/"/g,'&quot;') : 'Heartbeat from the Discord evidence bot'}">
+      <span class="bot-dot"></span><span>${label}</span>
+      ${state==='ok'?`<span class="bot-note">listening for new posts</span>`:''}
+      ${err ? `<span class="bot-err">${err.slice(0,60)}</span>` : ''}
+    </div>`;
+}
+
+function discordPasteHtml() {
+  const um = UNMATCHED_EVIDENCE.length;
+  const hb = botStatusHtml();
+  const bar = um ? `<div class="um-bar">
+      <span>\u26a0</span>
+      <span style="flex:1">${um} Discord message${um!==1?'s':''} could not be matched to a claim</span>
+      <button class="btn btn-sm" onclick="toggleUnmatched()">${UNMATCHED_OPEN?'Hide':'Show them'}</button>
+    </div>` : '';
+  const list = (um && UNMATCHED_OPEN) ? `<div class="um-list">${UNMATCHED_EVIDENCE.map((x,i)=>`
+      <div class="um-item">
+        <span class="ev-dot"></span>
+        <span class="um-txt" title="${String(x.note||'').replace(/"/g,'&quot;')}">${(x.note||'(no wording)').split('\n')[0].slice(0,72)}</span>
+        ${x.code?`<span class="rc-tag" style="background:var(--bg5);color:var(--text2)">${x.code} \u2014 no such claim</span>`:''}
+        <button class="ev-go" onclick="openDiscordWithLink('${x.url}')">Open \u2197</button>
+        <button class="btn btn-sm btn-green" onclick="assignUnmatched(${i})">Link to a claim</button>
+      </div>`).join('')}</div>` : '';
+  return `${hb}${bar}${list}
+    <div class="dp-wrap">
+      <div class="dp-head">
+        <span class="dp-title" style="color:#7c86f7">\u25c8 Paste from Discord</span>
+        <span class="dp-sub">Paste the message and its link \u2014 the A-123 code finds its own claim</span>
+      </div>
+      <div class="dp-row">
+        <textarea class="dp-in" id="dp-input" placeholder="A-123&#10;Shaver is missing. Box arrived fine but there was no shaver inside.&#10;https://discord.com/channels/..."></textarea>
+        <button class="btn btn-green" onclick="applyDiscordPaste()" style="align-self:stretch">Attach</button>
+      </div>
+    </div>`;
+}
+let UNMATCHED_OPEN = false;
+function toggleUnmatched(){ UNMATCHED_OPEN = !UNMATCHED_OPEN; renderReimb(); }
+
 function renderReimb() {
   const searchEl = document.getElementById('search-reimb');
   const currentSearch = searchEl ? searchEl.value : '';
@@ -3200,6 +3452,9 @@ function renderReimb() {
   if (REIMB_FILTER==='all') rows = applySort(reimb);
   else if (REIMB_FILTER==='overdue') rows = applySort(reimb.filter(r=>r.reupdate&&r.reupdate<today));
   else rows = applySort(reimb.filter(r=>r.status===REIMB_FILTER));
+
+  // Draw the paste box whatever the filter shows — it is not tied to the list.
+  document.getElementById('discord-paste').innerHTML = discordPasteHtml();
 
   if(!rows.length){
     document.getElementById('reimb-cards').innerHTML=`<div style="text-align:center;padding:60px;font-size:12px;color:var(--text3)">No removals in this filter</div>`;
@@ -3447,6 +3702,106 @@ function reimbPanelSplit(r, col) {
   return { ladder: html.slice(0, i), tail: html.slice(i) };
 }
 
+// ── What the same ASIN got last time ─────────────────────────────────────────
+// 46 ASINs have been through more than once, and 43 open records have a sibling
+// Amazon has already settled. That history is the only benchmark there is for
+// whether the figure on the table now is fair — and it was sitting in the
+// database, invisible at the moment somebody had to decide.
+function sameAsinHistory(r) {
+  if (!r || !r.asin) return null;
+  const prior = DB.filter(x =>
+    x.id !== r.id && x.asin === r.asin &&
+    (Number(x.ramt || 0) > 0 || (x.msc_attempts || []).some(a => a.outcome === 'approved' || a.outcome === 'approved-reduced'))
+  );
+  if (!prior.length) return null;
+
+  // Newest settled first — what happened most recently is the useful comparison.
+  const dateOf = x => x.dreim || (x.msc_attempts || []).map(a => a.date).filter(Boolean).sort().pop() || x.dsub || '';
+  prior.sort((a, b) => String(dateOf(b)).localeCompare(String(dateOf(a))));
+
+  const best = prior[0];
+  const okAttempt = (best.msc_attempts || []).filter(a => a.outcome === 'approved' || a.outcome === 'approved-reduced').pop();
+  return {
+    when:     dateOf(best),
+    approved: okAttempt ? Number(okAttempt.approved_amt || okAttempt.cog || 0) : 0,
+    paid:     Number(best.ramt || 0),
+    attempts: (best.msc_attempts || []).length,
+    count:    prior.length
+  };
+}
+function sameAsinHistoryHtml(r) {
+  const h = sameAsinHistory(r);
+  if (!h) return '';
+  const bits = [];
+  if (h.approved > 0) bits.push(`MSC approved at <b>${fmtMoney(h.approved)}</b>`);
+  if (h.paid > 0)     bits.push(`Amazon paid <b>${fmtMoney(h.paid)}</b>`);
+  if (!bits.length) return '';
+  const extra = h.count > 1 ? ` · ${h.count} previous claims on this ASIN` : '';
+  return `<div class="rc-prior" title="Taken from an earlier removal of the same ASIN — a guide, not a rule">
+    <span class="rc-prior-tag">Last time</span>
+    <span class="rc-prior-txt">${bits.join(' · ')}${h.when ? ` · ${fmtDate(h.when)}` : ''}${extra}</span>
+  </div>`;
+}
+
+// ── Discord evidence: a list, not one box ────────────────────────────────────
+// One message routinely covers two rows (a box of 2 claimed together) and one
+// item sometimes takes several messages (too many images for one post). Neither
+// fits in a single text field.
+//
+// Nothing is migrated. The 118 stored single links are READ as list item #1 and
+// only written back when somebody actually edits that record, and the old
+// discord_photos_link is always kept equal to link #1 — so hasDiscordLink, the
+// readiness list, the "Still needed" blocker and the Open button all carry on
+// reading the field they always have.
+function evidenceLinks(r) {
+  const arr = r && r.rmv_discord_links;
+  const list = Array.isArray(arr) ? arr : (typeof arr === 'string' ? (()=>{ try { return JSON.parse(arr||'[]'); } catch(e) { return []; } })() : []);
+  if (list.length) return list.filter(x => x && x.url);
+  const legacy = (r && r.discord_photos_link || '').trim();
+  return legacy ? [{ url: legacy, at: '' }] : [];
+}
+// True once the columns exist. Until the SQL is run the app would look like it
+// saved and quietly drop it, so this drives a visible warning instead.
+function evidenceColumnsReady() {
+  return !SCHEMA_COLS || (SCHEMA_COLS.has('rmv_discord_links') && SCHEMA_COLS.has('rmv_evidence_note'));
+}
+function saveEvidenceLinks(id, list) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  const clean = list.filter(x => x && String(x.url||'').trim());
+  r.rmv_discord_links = clean;
+  r.discord_photos_link = clean.length ? clean[0].url : '';   // keep every old check working
+  if (SUPABASE_READY && window.sbClient) {
+    updateInSupabase(id, { rmv_discord_links: clean, discord_photos_link: r.discord_photos_link });
+  }
+  renderReimb();
+}
+function addEvidenceLink(id, inputEl) {
+  const url = String(inputEl && inputEl.value || '').trim();
+  if (!url) return;
+  if (!hasDiscordLink(url)) {
+    appDialog('That is not a Discord message link.\n\nRight-click the message in Discord → Copy Message Link, then paste it here.');
+    return;
+  }
+  if (!/\/channels\/\d+\/\d+\/\d+/.test(url)) {
+    appDialog('That link points at a channel rather than a message, so it will not find the photos again.\n\nUse Copy Message Link on the message itself.');
+    return;
+  }
+  const r = DB.find(x => x.id === id); if (!r) return;
+  const list = evidenceLinks(r).slice();
+  if (list.some(x => x.url === url)) { inputEl.value = ''; return; }
+  list.push({ url, at: new Date().toISOString() });
+  inputEl.value = '';
+  saveEvidenceLinks(id, list);
+  flashSaved('Evidence link added');
+}
+function removeEvidenceLink(id, idx) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  const list = evidenceLinks(r).slice();
+  list.splice(idx, 1);
+  saveEvidenceLinks(id, list);
+}
+function evidenceNote(r) { return (r && r.rmv_evidence_note || '').trim(); }
+
 function buildReimbCard(r, today) {
   const sc = STATE_CONFIG[r.status] || STATE_CONFIG.checkdiscord;
   const cog = Number(r.cog||0);
@@ -3454,6 +3809,14 @@ function buildReimbCard(r, today) {
   const shortfall = cog - ramt;
   const col = sc.color;
   const cardCls = 'rc rc-'+r.status;
+  // Search used to scrape card.textContent, which never includes <input> values \u2014
+  // so a case ID typed into its box was on screen and unfindable. Everything
+  // searchable is collected from the record itself instead.
+  const cardSearch = [
+    r.name, r.asin, r.fnsku, r.sku, r.oid, r.reimbid, r.lpn,
+    (r.cases||[]).map(c=>c && c.id).join(' '),
+    SL[r.status]||r.status, r.reason, r.mscnotes, r.damage, r.unit_note, r.rmv_evidence_note, r.rmv_code
+  ].filter(Boolean).join(' ').toLowerCase().replace(/"/g,'');
 
   // Step dots — TRUE workflow order (matches real life):
   // 1. Check Discord  2. MSC (submit→review)  3. Result  4. Case / Claim  5. Reimbursed
@@ -3556,6 +3919,7 @@ function buildReimbCard(r, today) {
 
   const reasonTag = r.reason && r.reason!=='unknown' ? `<span class="rc-tag" style="background:var(--bg5);color:var(--text2)">${REASON_LABELS[r.reason]||r.reason}</span>` : '';
   const statusTag = `<span class="rc-tag" style="background:${withAlpha(col,'28')};color:${col};border:1px solid ${withAlpha(col,'55')}">${sc.label}</span>`;
+  const codeTag = evidenceCodeChip(r);
 
   // Alert banner — with 5-day urgency overlay
   const statusChangedAt = r.status_changed_at ? new Date(r.status_changed_at) : null;
@@ -3752,7 +4116,7 @@ function buildReimbCard(r, today) {
   const statusOpts = MSC_STATUS_LIST.map(s=>`<option value="${s.v}"${r.status===s.v?' selected':''}>${s.l}</option>`).join('');
 
   return `
-  <div class="${cardCls}" data-id="${r.id}">
+  <div class="${cardCls}" data-id="${r.id}" data-search="${cardSearch}">
     <div data-product="${r.name}" data-asin="${r.asin}" data-removid="${r.oid}"></div>
     ${alertHtml}
     <div class="rc-header">
@@ -3766,7 +4130,7 @@ function buildReimbCard(r, today) {
           <a href="https://sellercentral.amazon.co.uk/inventory-reimbursement/cost-management" target="_blank" style="font-size:9.5px;font-weight:700;color:var(--amber);background:var(--amber-bg);border:1px solid color-mix(in srgb, var(--amber) 27%, transparent);border-radius:4px;padding:1px 7px;text-decoration:none;margin-left:4px;transition:all .12s" onmouseover="this.style.borderColor='var(--amber)'" onmouseout="this.style.borderColor='color-mix(in srgb, var(--amber) 27%, transparent)'">MSC ↗</a>
         </div>
       </div>
-      <div class="rc-tags">${qtyOf(r)>1?`<span class="rc-tag" style="background:var(--cyan-bg);color:var(--cyan);border:1px solid var(--cyan-dim)" title="This claim covers ${r.qord} units">×${r.qord} units</span>`:''}${reasonTag}<span style="position:relative;display:inline-block"><span class="rc-tag rc-statustag" style="background:${withAlpha(col,'1f')};color:${col};border:1px solid ${withAlpha(col,'55')}" onclick="event.stopPropagation();toggleStatusPop('${r.id}')" title="Click to change status"><span class="rc-tag-dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>${sc.label}<span class="rc-pop-chev">▾</span></span>${reimbStatusPopover(r)}</span></div>
+      <div class="rc-tags">${codeTag}${qtyOf(r)>1?`<span class="rc-tag" style="background:var(--cyan-bg);color:var(--cyan);border:1px solid var(--cyan-dim)" title="This claim covers ${r.qord} units">×${r.qord} units</span>`:''}${reasonTag}<span style="position:relative;display:inline-block"><span class="rc-tag rc-statustag" style="background:${withAlpha(col,'1f')};color:${col};border:1px solid ${withAlpha(col,'55')}" onclick="event.stopPropagation();toggleStatusPop('${r.id}')" title="Click to change status"><span class="rc-tag-dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>${sc.label}<span class="rc-pop-chev">▾</span></span>${reimbStatusPopover(r)}</span></div>
     </div>
     <div class="rc-topbars">
       <div class="rc-progress">
@@ -3796,7 +4160,7 @@ function buildReimbCard(r, today) {
 
       ${_panel.ladder.trim() ? `<div class="rc-sec" style="--sec:var(--c-blue)">
         <div class="rc-sec-rail"><span class="rc-sec-eye">MSC</span><span class="rc-sec-nm">Attempt history</span></div>
-        <div class="rc-sec-main rc-ladsec">${_panel.ladder}</div>
+        <div class="rc-sec-main rc-ladsec">${_panel.ladder}${sameAsinHistoryHtml(r)}</div>
       </div>` : ''}
 
       <div class="rc-sec" style="--sec:var(--c-amber)">
@@ -3808,6 +4172,7 @@ function buildReimbCard(r, today) {
           <label class="rc-f"><span class="rc-f-l">Cost of goods${rcUnits>1?' · per unit':''}</span>
             <span class="rc-f-v">${cogDisplay}
               <input class="inl-input rc-f-in" type="number" step="0.01" value="${cog||''}" placeholder="0.00" onchange="upd('${r.id}','cog',+this.value);flashSaved(this);renderReimb()"></span></label>
+          <div class="rc-f rc-f-hist">${mscAsinHintHtml(r, cog)}</div>
           ${rcUnits>1&&cog>0?`<div class="rc-f"><span class="rc-f-l">Total COG</span>
             <span class="rc-f-v"><span style="color:var(--c-amber);font-weight:800">${fmtMoney(cogTotal)}</span><span style="color:var(--text3);font-size:10.5px">${rcUnits} × ${fmtMoney(cog)}</span></span></div>`:''}
           <label class="rc-f"><span class="rc-f-l">Reimbursed</span>
@@ -3821,6 +4186,8 @@ function buildReimbCard(r, today) {
       <div class="rc-sec" style="--sec:var(--c-cyan)">
         <div class="rc-sec-rail"><span class="rc-sec-eye">Case data</span><span class="rc-sec-nm">Claim tracking</span></div>
         <div class="rc-sec-main">
+          <div class="rc-f"><span class="rc-f-l">Removed by Amazon</span>
+            <span class="rc-f-v rc-f-calc" style="font-variant-numeric:tabular-nums" title="The removal date from Seller Central \u2014 the 60-day claim window runs from here">${r.dsub ? fmtDate(r.dsub) : '<span style=\"color:var(--text3)\">--</span>'}</span></div>
           <div class="rc-f"><span class="rc-f-l">Checked in</span>
             <span class="rc-f-v rc-f-calc" style="font-variant-numeric:tabular-nums">${fmtDate(r.checking_date||r.darr||r.dsub)}</span></div>
           <div class="rc-f"><span class="rc-f-l">Next MSC update</span>
@@ -3840,11 +4207,35 @@ function buildReimbCard(r, today) {
       <div class="rc-sec" style="--sec:var(--c-purple)">
         <div class="rc-sec-rail"><span class="rc-sec-eye">Documents</span><span class="rc-sec-nm">Evidence</span></div>
         <div class="rc-sec-main rc-docgrid">
-          <div class="rc-doc">
+          <div class="rc-doc rc-doc-ev">
             <div class="rc-doc-ico" style="background:color-mix(in srgb,#5865f2 18%,transparent);color:#7c86f7">◈</div>
             <div class="rc-doc-txt"><b>Discord photos</b><span>Photos, LPN and damage notes</span></div>
-            <input class="inl-input rc-doc-in" type="text" value="${r.discord_photos_link||''}" placeholder="Paste Discord message link" onchange="upd('${r.id}','discord_photos_link',this.value);flashSaved(this);renderReimb()" title="Right-click the message in Discord → Copy Message Link → paste here">
-            ${r.discord_photos_link?`<button class="rc-doc-go" style="background:#5865f2;border-color:#5865f2;color:#fff" onclick="event.stopPropagation();openDiscordWithLink('${r.discord_photos_link}')">Open ↗</button>`:`<span class="rc-doc-tag" style="color:var(--c-amber)">Required</span>`}
+            <div class="ev-wrap">
+              ${(() => {
+                const links = evidenceLinks(r);
+                const rows = links.map((l, i) => `
+                  <div class="ev-row">
+                    <span class="ev-dot"></span>
+                    <span class="ev-url" title="${String(l.url).replace(/"/g,'&quot;')}">${String(l.url).replace(/^https?:\/\//,'').slice(0,58)}${String(l.url).length>65?'…':''}</span>
+                    <span class="ev-how">${l.how==='auto'?'matched automatically':(l.how==='manual'?'linked by hand':'')}</span>
+                    <button class="ev-go" onclick="event.stopPropagation();openDiscordWithLink('${l.url}')">Open ↗</button>
+                    <button class="ev-move" title="Wrong claim? Send it back to unmatched so it can be linked to the right one" onclick="event.stopPropagation();moveEvidence('${r.id}',${i})">Move</button>
+                    <button class="ev-x" title="Remove this link" onclick="event.stopPropagation();removeEvidenceLink('${r.id}',${i})">×</button>
+                  </div>`).join('');
+                const adder = `<div class="ev-add">
+                    <input class="inl-input ev-in" type="text" placeholder="${links.length?'Paste another message link':'Paste Discord message link'}"
+                      onkeydown="if(event.key==='Enter'){event.preventDefault();addEvidenceLink('${r.id}',this)}"
+                      onblur="addEvidenceLink('${r.id}',this)"
+                      title="Right-click the message in Discord → Copy Message Link → paste here">
+                    ${links.length?'':`<span class="rc-doc-tag" style="color:var(--c-amber)">Required</span>`}
+                  </div>`;
+                return rows + adder;
+              })()}
+              <textarea class="ev-note" placeholder="Paste what you wrote in Discord — optional"
+                onchange="upd('${r.id}','rmv_evidence_note',this.value);flashSaved(this)"
+                title="Your Discord wording. Feeds the Case Generator so nobody rewrites it for Amazon.">${(r.rmv_evidence_note||'').replace(/</g,'&lt;')}</textarea>
+              ${evidenceColumnsReady() ? '' : `<div class="ev-warn">⚠ Not saving yet — the two evidence columns are missing from Supabase. Links and text will vanish on refresh until the SQL is run.</div>`}
+            </div>
           </div>
           <div class="rc-doc">
             <div class="rc-doc-ico" style="background:color-mix(in srgb,var(--c-purple) 18%,transparent);color:var(--c-purple)">▤</div>
@@ -3897,7 +4288,8 @@ function markReimbursed(id) {
   document.getElementById('markreimb-asin').textContent = r.asin||'--';
   document.getElementById('markreimb-fnsku').textContent = r.fnsku||'--';
   document.getElementById('markreimb-sku').textContent = r.sku||'--';
-  document.getElementById('markreimb-cog').value = r.cog||'';
+  // Fall back to the SKU rather than making her look up a cost the app can read.
+  document.getElementById('markreimb-cog').value = cogVal(r) || '';
   document.getElementById('markreimb-ramt').value = r.ramt||'';
   document.getElementById('markreimb-overlay').classList.remove('h');
 }
@@ -4026,6 +4418,7 @@ let HIST_QUALITY = 'all';       // all | below | above  (table sub-filter from i
 let HIST_REASON  = 'all';       // all | <reason label> (table sub-filter from insight cards)
 let HIST_MONTH   = '';          // 'YYYY-MM' when a specific month is picked from the dropdown
 let HIST_COL     = null;        // {key,dir} when a column header is used to sort          // 'YYYY-MM' when a specific month is picked from the dropdown
+let HIST_VIEW    = [];          // the rows currently on screen — what Export writes out
 
 function setHistFilter(f){ HIST_FILTER=f; HIST_MONTH=''; HIST_QUALITY='all'; HIST_REASON='all'; renderHist(); }
 function setHistMonth(v){
@@ -4120,10 +4513,16 @@ function histSectionMeta(key){
   return {key:'other', title:'Other outcomes', color:'var(--text3)'};
 }
 function histUnitNote(r){
-  if(r.unit_note) return r.unit_note;
+  // A split record inherits its parent's whole status_log, so scraping the log
+  // could show "4 of 19 units" on a row that is actually a single unit. Only
+  // trust a note whose leading number matches this record's own quantity.
+  const q = qtyOf(r);
+  const ok = t => { const m = String(t||'').match(/^(\d+) of (\d+) units$/); return m && +m[1] === q ? t : ''; };
+  if (r.unit_note && ok(r.unit_note)) return r.unit_note;
+  if (r.orig_qty && r.orig_qty > q) return `${q} of ${r.orig_qty} units`;
   const logs = r.status_log||[];
-  for(let i=logs.length-1;i>=0;i--){ const m=String(logs[i]).match(/(\d+ of \d+ units)/); if(m) return m[1]; }
-  return '';
+  for(let i=logs.length-1;i>=0;i--){ const m=String(logs[i]).match(/(\d+ of \d+ units)/); if(m && ok(m[1])) return m[1]; }
+  return q>1 ? `${q} units` : '';
 }
 function histIdCell(val){
   return val ? `<span class="h-mono copy" onclick="event.stopPropagation();copyText('${val}')" title="${val} — click to copy">${val}</span>`
@@ -4131,14 +4530,19 @@ function histIdCell(val){
 }
 function histRow(r, showOutcome, showMoney){
   const o = histOutcome(r.status);
-  const cog = cogVal(r);
+  const per = cogVal(r);                 // cost of ONE unit
+  const qty = qtyOf(r);
+  const cog = per * qty;                 // what the line actually cost us
   const isReimb = r.status==='reimbursed';
   const net = isReimb ? Number(r.ramt||0) - cog : null;
   const netHtml = net===null
     ? `<span class="h-num" style="color:var(--text3)">—</span>`
     : `<span class="h-num" style="color:${net>0?'var(--green)':net<0?'var(--red)':'var(--text3)'}">${net>=0?'+':'−'}${fmtMoney(Math.abs(net))}</span>`;
-  const cogHtml = cog>0 ? `<span class="h-num">${fmtMoney(cog)}</span>` : `<span class="h-num" style="color:var(--text3);font-weight:500">—</span>`;
-  const ramtHtml = Number(r.ramt)>0 ? `<span class="h-num" style="color:var(--green)">${fmtMoney(r.ramt)}</span>` : `<span class="h-num" style="color:var(--text3)">—</span>`;
+  const perLine = (tot, unit, col) => qty>1
+    ? `<span class="h-num" style="color:${col}">${fmtMoney(tot)}</span><span class="h-per">${fmtMoney(unit)} each · ${qty} units</span>`
+    : `<span class="h-num" style="color:${col}">${fmtMoney(tot)}</span>`;
+  const cogHtml = cog>0 ? perLine(cog, per, 'var(--text)') : `<span class="h-num" style="color:var(--text3);font-weight:500">—</span>`;
+  const ramtHtml = Number(r.ramt)>0 ? perLine(Number(r.ramt), Number(r.ramt)/qty, 'var(--green)') : `<span class="h-num" style="color:var(--text3)">—</span>`;
   // Second date column: reimbursement date when the section has money, otherwise
   // the date the item was actually closed (sent back / marked N/A).
   const d2 = showMoney ? r.dreim : histClosedDate(r);
@@ -4166,9 +4570,9 @@ function toggleHistSection(key){
 function histSection(meta, rows, showOutcome){
   const key = meta.key || meta.title;
   const collapsed = !!HIST_COLLAPSE[key];
-  const cog  = rows.reduce((s,r)=>s+cogVal(r),0);
+  const cog  = rows.reduce((s,r)=>s+cogVal(r)*qtyOf(r),0);
   const ramt = rows.reduce((s,r)=>s+Number(r.ramt||0),0);
-  const cogReimb = rows.filter(r=>r.status==='reimbursed').reduce((s,r)=>s+cogVal(r),0);
+  const cogReimb = rows.filter(r=>r.status==='reimbursed').reduce((s,r)=>s+cogVal(r)*qtyOf(r),0);
   const net = ramt - cogReimb;
   const hasReimb = rows.some(r=>r.status==='reimbursed');
   // Money columns only make sense where something was actually paid — otherwise
@@ -4365,10 +4769,14 @@ function renderHist() {
     return [r.name,r.asin,r.sku,r.fnsku,r.oid,r.reimbid].join(' ').toLowerCase().includes(q);
   });
 
+  // Whatever survived period + outcome + search is exactly what the Export
+  // button writes out, so the spreadsheet always matches what is on screen.
+  HIST_VIEW = items;
+
   // KPIs (over the period+outcome+search set)
   const reimbItems = items.filter(r=>r.status==='reimbursed');
   const totReimb = reimbItems.reduce((s,r)=>s+Number(r.ramt||0),0);
-  const totCogR  = reimbItems.reduce((s,r)=>s+cogVal(r),0);
+  const totCogR  = reimbItems.reduce((s,r)=>s+cogVal(r)*qtyOf(r),0);
   const net = totReimb - totCogR;
   const netCol = net>0?'var(--green)':net<0?'var(--red)':'var(--text3)';
   const newC  = items.filter(r=>r.status==='sentnew').length;
@@ -4394,6 +4802,12 @@ function renderHist() {
   renderHistInsights(items);
 
   document.getElementById('hist-summary').textContent = `${items.length} removal${items.length!==1?'s':''} in view`;
+  const expBtn = document.getElementById('hist-export-btn');
+  if(expBtn){
+    expBtn.textContent = items.length ? `⬇ Export ${items.length}` : '⬇ Export';
+    expBtn.disabled = !items.length;
+    expBtn.style.opacity = items.length ? '' : '.45';
+  }
 
   // Outcome filter chips (counts within the current period, ignoring outcome filter itself)
   const oc = k=>inPeriodSet.filter(r=>histOutcome(r.status).key===k).length;
@@ -4538,12 +4952,6 @@ function claimSteps(r) {
 
   const wait = () => { out.waiting = true; return out; };
 
-  // Amazon said no at the eligibility check, so a submission will not be accepted.
-  if (r.msc_check_status === 'ineligible' && !HIST_STATUSES.includes(r.status)) {
-    S.push({t:'Amazon will not accept a cost on this item, so an MSC submission is not possible.'});
-    S.push({t:'Escalate it to Jack or write it off \u2014 do not spend time submitting.'});
-    return wait();
-  }
 
   // An overdue re-update outranks whatever the status says.
   if (r.reupdate && r.reupdate < today && !HIST_STATUSES.includes(r.status)) {
@@ -4584,12 +4992,22 @@ function claimSteps(r) {
       S.push({t:'Record how many units arrived and what condition they are in. The claim cannot start until that is done.'});
       break;
 
-    case 'checkdiscord':
+    case 'checkdiscord': {
       S.push({t:"Open Discord #removals for Jack's photos, LPN and damage notes.",
               go: r.discord_photos_link ? {l:'Open Discord ↗', c:`openDiscordWithLink('${r.discord_photos_link}')`} : null});
-      S.push({t:'Enter the cost of goods below. Without it we cannot tell what this claim is worth.'});
-      S.push({t:'Submit the MSC in Seller Central, then log the attempt here.', go:{l:'MSC tool ↗', h:SC_MSC}});
+      // Only ask for a cost that isn't already known — most SKUs carry it.
+      if (!(cogVal(r) > 0)) {
+        S.push({t:'Enter the cost of goods below. Without it we cannot tell what this claim is worth.'});
+      }
+      // Since the MSC goes in when the removal is logged, most records arriving
+      // here already have an attempt. Telling her to submit one again would have
+      // her duplicate it — what is actually owed is reading the result.
+      const _att = (r.msc_attempts || []).length;
+      S.push(_att
+        ? {t:`MSC attempt ${_att} is already in — open the MSC tool, read the result, then log it here.`, go:{l:'MSC tool ↗', h:SC_MSC}}
+        : {t:'Submit the MSC in Seller Central, then log the attempt here.', go:{l:'MSC tool ↗', h:SC_MSC}});
       break;
+    }
 
     case 'mscsubmit':
     case 'mscreview': {
@@ -5035,8 +5453,85 @@ function onAddReasonChange(){
   if(sel.value==='__other') other.focus();
 }
 
+// The SKU already carries the cost of one unit inc VAT, so nobody should be
+// typing it in again. It is filled in as the SKU is entered and stays editable —
+// a typed figure is treated as an override and is never overwritten afterwards.
+function onAddSkuInput(){
+  const skuEl = document.getElementById('a-sku');
+  const cogEl = document.getElementById('a-cog');
+  const hint  = document.getElementById('a-cog-hint');
+  if(!skuEl || !cogEl || !hint) return;
+  const derived = cogFromSku(skuEl.value.trim());
+  if(cogEl.dataset.manual === '1'){
+    // They typed their own figure, so it stands — but the SKU has changed, so the
+    // figure being overridden has too. Saying the old one would be a lie.
+    hint.className = 'am-hint am-hint-warn';
+    hint.innerHTML = derived != null
+      ? `Overriding the SKU, which says ${fmtMoney(derived)}`
+      : 'Typed in by hand';
+    return;
+  }
+  if(derived != null){
+    cogEl.value = derived;
+    cogEl.dataset.auto = '1';
+    hint.className = 'am-hint am-hint-ok';
+    hint.innerHTML = `&check; ${fmtMoney(derived)} read from the SKU &mdash; type over it to override`;
+  } else {
+    if(cogEl.dataset.auto === '1'){ cogEl.value = ''; delete cogEl.dataset.auto; }
+    hint.className = 'am-hint';
+    hint.innerHTML = skuEl.value.trim()
+      ? 'This SKU does not carry a cost &mdash; type it in'
+      : 'Filled from the SKU automatically &mdash; type over it to override';
+  }
+}
+function onAddCogTyped(){
+  const cogEl = document.getElementById('a-cog');
+  const hint  = document.getElementById('a-cog-hint');
+  if(!cogEl || !hint) return;
+  const derived = cogFromSku((document.getElementById('a-sku')||{}).value || '');
+  const typed   = parseFloat(cogEl.value);
+  if(derived != null && Math.abs(typed - derived) < 0.005){   // typed back to the SKU figure
+    delete cogEl.dataset.manual; cogEl.dataset.auto = '1';
+    hint.className = 'am-hint am-hint-ok';
+    hint.innerHTML = `&check; ${fmtMoney(derived)} read from the SKU &mdash; type over it to override`;
+    return;
+  }
+  cogEl.dataset.manual = '1'; delete cogEl.dataset.auto;
+  hint.className = 'am-hint am-hint-warn';
+  hint.innerHTML = derived != null
+    ? `Overriding the SKU, which says ${fmtMoney(derived)}`
+    : 'Typed in by hand';
+}
+
+// Amazon's denial date drives the 30-day wait, so it is only asked for when it
+// is actually needed rather than sitting on the form as one more thing to skip.
+function onAddMscStatusChange(){
+  const sel = document.getElementById('a-msc_check_status');
+  const fld = document.getElementById('a-denied-field');
+  const hint = document.getElementById('a-msc-status-hint');
+  if(!sel || !fld) return;
+  const denied = sel.value === 'denied';
+  fld.style.display = denied ? '' : 'none';
+  if(denied && !document.getElementById('a-msc_denied_on').value){
+    document.getElementById('a-msc_denied_on').value = document.getElementById('a-msc_submitted').value || '';
+  }
+  if(hint){
+    hint.className = 'am-hint' + (denied ? ' am-hint-warn' : '');
+    hint.innerHTML = {
+      review:   'Amazon answers in about a minute \u2014 don\u2019t sit and wait, log it and check back later',
+      approved: 'Approved already \u2014 a Seller Support case can be opened as soon as it lands',
+      denied:   'A denial starts a 30-day wait before it can be resubmitted',
+      needsdoc: 'Amazon wants proof of value \u2014 the supplier invoice goes on the claim later'
+    }[sel.value] || 'Copy the Update Status straight off the MSC tool';
+  }
+}
+
 function openAdd() {
   document.getElementById('a-dsub').value = new Date().toISOString().split('T')[0];
+  const cogEl = document.getElementById('a-cog');
+  if(cogEl){ delete cogEl.dataset.manual; delete cogEl.dataset.auto; }
+  const hint = document.getElementById('a-cog-hint');
+  if(hint){ hint.className = 'am-hint'; hint.innerHTML = 'Filled from the SKU automatically &mdash; type over it to override'; }
   document.getElementById('add-overlay').classList.remove('h');
 }
 function saveAdd() {
@@ -5054,10 +5549,17 @@ function saveAdd() {
   if (!reason) { alert('Reason for removal is required'); return; }
   // The MSC goes in at this point, not after check-in — the 60-day window and any
   // rejection wait both run from here, so a submission put off is time thrown away.
-  if (!mscStatus) { alert('Answer "Could you submit it?" — use the Open MSC tool button, then say what happened'); return; }
-  if (mscStatus !== 'ineligible' && !mscSubmitted) {
-    alert('MSC submitted on is required \u2014 open the MSC tool, submit the cost, then put the date here. If Amazon will not take one, choose "No — Amazon says not eligible".');
+  if (!mscStatus) { alert('Answer "What does Amazon say?" — copy the Update Status off the MSC tool'); return; }
+  if (!mscSubmitted) {
+    alert('MSC submitted on is required \u2014 open the MSC tool, submit the cost, then put the date here.');
     document.getElementById('a-msc_submitted').focus(); return;
+  }
+  // A denial carries Amazon's own date, because the 30-day wait counts from the day
+  // they denied it \u2014 not from the day the removal happened to get logged.
+  const mscDeniedOn = document.getElementById('a-msc_denied_on').value;
+  if (mscStatus === 'denied' && !mscDeniedOn) {
+    alert('Denied on is required \u2014 the 30-day wait counts from the date Amazon denied it.');
+    document.getElementById('a-msc_denied_on').focus(); return;
   }
   // A submission with no figure leaves an attempt reading "No amount" and the claim
   // showing no value on any page.
@@ -5085,9 +5587,14 @@ function saveAdd() {
     // Attempt 1 is logged here rather than after check-in. The 60-day window and,
     // if Amazon rejects it, the 30-day wait both run from the submission date — so
     // waiting for the box to arrive before submitting throws that time away.
+    // The outcome is whatever Amazon actually says, not a hardcoded 'review'.
+    // Hardcoding it is what let a record claim no submission was possible while
+    // showing attempt 1 sitting in review directly underneath.
     msc_attempts: mscSubmitted
       ? [{ num:1, date:mscSubmitted, cog:parseFloat(document.getElementById('a-cog').value)||0,
-           outcome:'review', note:'Submitted at the point the removal was logged' }]
+           outcome: mscStatus,
+           ...(mscStatus === 'denied' ? { denial_date: mscDeniedOn } : {}),
+           note:'Submitted at the point the removal was logged' }]
       : [],
     status_log: [
       new Date().toISOString().split('T')[0] + ' ' + new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) + ' — Added to system'
@@ -5096,11 +5603,12 @@ function saveAdd() {
   
   DB.unshift(newRemoval);
   ['a-name','a-asin','a-fnsku','a-sku','a-oid','a-reason','a-reason-other','a-cog','a-msc_submitted'].forEach(id=>{const e=document.getElementById(id); if(e) e.value='';});
-  document.getElementById('a-msc_check_status').value='';
+  document.getElementById('a-msc_check_status').value='review';
+  document.getElementById('a-msc_denied_on').value='';
+  document.getElementById('a-denied-field').style.display='none';
   document.getElementById('a-already-reimb').value='no';
   document.getElementById('a-reason-other').style.display='none';
   document.getElementById('a-qord').value='1';
-  document.getElementById('a-msc_check_status').value='';
   document.getElementById('a-cog').closest('.field').classList.remove('am-req');
   closeModal('add-overlay');
   renderPage(CURRENT_PAGE);
@@ -5117,20 +5625,28 @@ function saveAdd() {
 // so an item Amazon had already declared ineligible looked like any other claim.
 function mscEligibilityLine(r) {
   const v = r.msc_check_status || '';
+  // These mirror Amazon's own Update Status values so nothing has to be translated
+  // in her head. "Not eligible" is gone \u2014 every SKU in the MSC tool carries a
+  // status, and that invented option is what let a claim say no submission was
+  // possible while an attempt sat in review underneath it.
   const M = {
-    eligible:   {c:'var(--c-green)', t:'<b>Submitted</b> \u2014 Amazon accepted a cost on this item.'},
-    ineligible: {c:'var(--red)',     t:'<b>Amazon will not take a cost on this item.</b> No MSC submission is possible \u2014 escalate to Jack or write it off rather than spending time on it.'},
-    review:     {c:'var(--c-blue)',  t:'<b>Under review</b> \u2014 confirm the outcome in the MSC tool.'},
+    review:    {c:'var(--c-blue)',  t:'<b>Under review</b> \u2014 Amazon usually answers within a minute or two. Check back rather than waiting on it.'},
+    approved:  {c:'var(--c-green)', t:'<b>Approved</b> \u2014 Amazon accepted the cost. Open a Seller Support case to claim it.'},
+    denied:    {c:'var(--red)',     t:'<b>Denied</b> \u2014 Amazon rejected the figure. A 30-day wait runs before it can go in again.'},
+    needsdoc:  {c:'var(--c-amber)', t:'<b>Documentation required</b> \u2014 Amazon wants proof of value. Attach the supplier invoice and resubmit.'},
+    eligible:  {c:'var(--c-green)', t:'<b>Submitted</b> \u2014 logged under the old wording, before the statuses matched Amazon\u2019s.'},
   };
-  const m = M[v] || {c:'var(--c-amber)', t:'<b>Not recorded.</b> Open the MSC tool, see whether it takes a cost on this item, and set it here \u2014 then nobody has to look it up again.'};
+  const m = M[v] || {c:'var(--c-amber)', t:'<b>Not recorded.</b> Open the MSC tool and copy the Update Status across \u2014 then nobody has to look it up again.'};
   return `<div class="msc-elig" style="--ec:${m.c}">
     <div class="msc-elig-row">
-      <span class="msc-elig-lbl">MSC accepted?</span>
-      <select class="msc-elig-in" onchange="upd('${r.id}','msc_check_status',this.value);flashSaved(this);openDetail('${r.id}')" title="Does Amazon accept an MSC on this item at all?">
+      <span class="msc-elig-lbl">What Amazon says</span>
+      <select class="msc-elig-in" onchange="upd('${r.id}','msc_check_status',this.value);flashSaved(this);openDetail('${r.id}')" title="The Update Status shown against this SKU in the MSC tool">
         <option value=""${!v?' selected':''}>Not recorded</option>
-        <option value="eligible"${v==='eligible'?' selected':''}>Yes \u2014 submitted</option>
-        <option value="ineligible"${v==='ineligible'?' selected':''}>No \u2014 not eligible</option>
         <option value="review"${v==='review'?' selected':''}>Under review</option>
+        <option value="approved"${v==='approved'?' selected':''}>Approved</option>
+        <option value="denied"${v==='denied'?' selected':''}>Denied</option>
+        <option value="needsdoc"${v==='needsdoc'?' selected':''}>Documentation required</option>
+        ${v==='eligible'?'<option value="eligible" selected>Submitted (old wording)</option>':''}
       </select>
       <a class="msc-elig-go" href="https://sellercentral.amazon.co.uk/inventory-reimbursement/cost-management" target="_blank" rel="noopener">Open MSC tool \u2197</a>
     </div>
@@ -5203,6 +5719,64 @@ function openDiscordWithLink(webLink) {
 // MSC ATTEMPTS --
 // COG is per unit, so a claim is units × per-unit COG. Recalculates as you type
 // the unit count, but the amount stays editable for odd cases.
+// ── What Amazon has accepted before on this ASIN ─────────────────────────────
+// 38 ASINs have both an approval and a denial behind them, and the boundary is
+// usually tight — the Garmin Approach S12 went through at £100 and was refused
+// eight times at £105. That is eight submissions that never had a chance, each
+// one burning an attempt toward the "attempts exceeded" lock. All of it was
+// already in msc_attempts and invisible at the moment somebody picks a figure.
+function mscAsinStats(r) {
+  if (!r || !r.asin) return null;
+  const ok = [], no = [];
+  DB.forEach(x => {
+    if (x.asin !== r.asin || x.id === r.id) return;
+    (x.msc_attempts || []).forEach(a => {
+      const v = Number(a.approved_amt || a.cog || 0);
+      if (!(v > 0)) return;
+      if (a.outcome === 'approved' || a.outcome === 'approved-reduced') ok.push(v);
+      else if (a.outcome === 'denied' || a.outcome === 'error') no.push(v);
+    });
+  });
+  if (!ok.length && !no.length) return null;
+  return {
+    acceptedUpTo: ok.length ? Math.max(...ok) : null,
+    rejectedFrom: no.length ? Math.min(...no) : null,
+    okCount: ok.length,
+    noCount: no.length,
+    // how many past refusals sit at or below the figure being typed
+    refusalsAtOrAbove: v => no.filter(x => x <= v).length
+  };
+}
+// One line under the cost box. Amber only when the figure being typed has
+// already been refused on this ASIN — otherwise it just states the history.
+function mscAsinHintHtml(r, typed) {
+  const st = mscAsinStats(r);
+  if (!st) return `<div class="asin-hist none">No past MSC history on this ASIN</div>`;
+  const v = Number(typed || 0);
+  const warn = st.rejectedFrom != null && v > 0 && v >= st.rejectedFrom;
+  const lines = [];
+  if (warn) {
+    const n = st.refusalsAtOrAbove(v);
+    lines.push(`<div class="asin-hist-warn">⚠ ${fmtMoney(v)} has been rejected ${n} time${n!==1?'s':''} on this ASIN</div>`);
+  }
+  const bits = [];
+  if (st.acceptedUpTo != null) bits.push(`Has been accepted up to <b>${fmtMoney(st.acceptedUpTo)}</b>`);
+  if (st.rejectedFrom != null) bits.push(`rejected from <b>${fmtMoney(st.rejectedFrom)}</b>`);
+  if (!st.acceptedUpTo) bits.push(`never approved on this ASIN`);
+  lines.push(`<div class="asin-hist-sub">${bits.join(' · ')} <span class="asin-hist-n">${st.okCount} accepted / ${st.noCount} rejected</span></div>`);
+  return `<div class="asin-hist${warn?' is-warn':''}">${lines.join('')}</div>`;
+}
+
+// Redrawn as she types, so the warning appears on the figure actually being sent.
+function renderAsinHist() {
+  const box = document.getElementById('am-asin-hist');
+  if (!box) return;
+  const rid = (document.getElementById('addmsc-rid')||{}).value;
+  const r = DB.find(x => x.id === rid);
+  if (!r) { box.innerHTML = ''; return; }
+  box.innerHTML = mscAsinHintHtml(r, parseFloat((document.getElementById('am-cog')||{}).value));
+}
+
 function recalcMscClaim() {
   const rid = document.getElementById('addmsc-rid').value;
   const r = DB.find(x=>x.id===rid); if(!r) return;
@@ -5215,6 +5789,7 @@ function recalcMscClaim() {
   } else if (hint) {
     hint.textContent = 'no per-unit COG on record';
   }
+  renderAsinHist();
 }
 
 function openAddMsc(rid) {
@@ -5262,6 +5837,7 @@ function openAddMsc(rid) {
     }
   }
 
+  renderAsinHist();   // draw the ASIN history for the figure already prefilled
   document.getElementById('addmsc-overlay').classList.remove('h');
 }
 
@@ -5287,6 +5863,25 @@ function onMscDenialDateChange() {
     nextDate.setDate(nextDate.getDate() + (SETTINGS.mscWaitDays||30));
     document.getElementById('am-next-date').value = nextDate.toISOString().split('T')[0];
   }
+}
+
+// Which denial it is decides whether the claim is parked or can go straight back
+// in, so the reason is asked for rather than assumed.
+function onMscDenialReasonChange(){
+  const sel = document.getElementById('am-denial-reason');
+  const hint = document.getElementById('am-denial-reason-hint');
+  const nextWrap = document.getElementById('am-next-date');
+  if(!sel || !hint) return;
+  const locked = sel.value === 'attempts';
+  hint.style.color = locked ? 'var(--amber)' : 'var(--c-green)';
+  hint.textContent = locked
+    ? `Attempts are used up \u2014 a ${SETTINGS.mscWaitDays||30}-day wait starts from the denial date.`
+    : sel.value === 'policy'
+      ? 'You can resubmit straight away with a different figure \u2014 no wait.'
+      : 'Treated as resubmittable now unless you say otherwise.';
+  if(nextWrap) nextWrap.closest('.field').style.opacity = locked ? '1' : '.45';
+  const box = document.querySelector('#am-denial-section [style*="30-day wait"]');
+  if(box) box.style.display = locked ? '' : 'none';
 }
 
 function saveMscAttempt() {
@@ -5315,6 +5910,8 @@ function saveMscAttempt() {
   }
 
   const unitsVal = parseInt(document.getElementById('am-units').value)||1;
+
+  const denialReason = document.getElementById('am-denial-reason') ? document.getElementById('am-denial-reason').value : '';
 
   const attempt = {
     num:     parseInt(document.getElementById('am-attempt').value)||r.msc_attempts.length+1,
@@ -5606,11 +6203,19 @@ function fmtMoney(n) {
 // Derive COG (buy cost) from the SKU. SKU format:
 // [Channel]_[BuyCost]_[DATE-4digits]_[SellPrice]_[Source]_[Qty]
 // parts[1] = the buy cost = COG. Returns a number, or null if the SKU can't be parsed.
+// The cost is always the second segment, and it is always the cost of ONE unit,
+// inc VAT — which is exactly what COG should hold. Everything after it varies:
+// the date runs to 4 or 5 digits or is missing entirely, the source segment is
+// sometimes absent, and some SKUs end _Ret. None of that changes where the cost
+// lives, so nothing beyond segment 2 is inspected.
+//
+// The match is deliberately a full numeric one rather than parseFloat, which
+// would read "18V" as 18 and invent a cost out of a voltage.
 function cogFromSku(sku) {
   if (!sku) return null;
-  const parts = sku.split('_');
-  if (parts.length < 6) return null;
-  if (!/^\d{4}$/.test(parts[2])) return null; // confirm date segment → valid format
+  const parts = String(sku).split('_');
+  if (parts.length < 2) return null;              // legacy SKUs (3I-950A-E48W) carry no cost
+  if (!/^\d+(\.\d+)?$/.test(parts[1])) return null;
   const buy = parseFloat(parts[1]);
   return (isFinite(buy) && buy > 0) ? buy : null;
 }
@@ -5620,6 +6225,18 @@ function cogFromSku(sku) {
 function qtyOf(r) {
   const n = Math.round(Number((r && r.qord) || 1));
   return (!isFinite(n) || n < 1) ? 1 : n;
+}
+// Run once after every load. A cost already typed in always wins — this only
+// fills the blanks, and only where the SKU actually carries a figure.
+function fillCogFromSku() {
+  let filled = 0;
+  DB.forEach(r => {
+    if (Number(r.cog || 0) > 0) return;
+    const v = cogFromSku(r.sku);
+    if (v != null) { r.cog = v; filled++; }
+  });
+  if (filled) console.log(`✓ COG read from the SKU on ${filled} record${filled!==1?'s':''}`);
+  return filled;
 }
 function cogVal(r) {
   const stored = Number(r.cog || 0);
@@ -5846,11 +6463,12 @@ function shiftLogHtml() {
   acts.forEach(a=>{ (byRec[a.r.id] = byRec[a.r.id] || {r:a.r, list:[]}).list.push(a); });
   const recs = Object.values(byRec).sort((a,b)=>b.list[0].t - a.list[0].t);
 
+  const esc = t => String(t).replace(/"/g,'&quot;');
   const chip = a => a.to
-    ? `<span class="sl-chip" style="--c:${(STATE_CONFIG[a.to]||{}).color||'var(--text3)'}">${(SL[a.to]||a.to)}</span>`
+    ? `<span class="sl-chip" style="--c:${(STATE_CONFIG[a.to]||{}).color||'var(--text3)'}" title="moved to ${esc(SL[a.to]||a.to)} at ${hhmm(a.t)}">${(SL[a.to]||a.to)}</span>`
     : /^msc \u00b7/.test(a.text)
-      ? `<span class="sl-chip" style="--c:var(--c-amber)">${a.text.replace(/^msc \u00b7 /,'')}</span>`
-      : `<span class="sl-edit">${a.text}</span>`;
+      ? `<span class="sl-chip" style="--c:var(--c-amber)" title="${esc(a.text)}">${a.text.replace(/^msc \u00b7 /,'')}</span>`
+      : `<span class="sl-edit" title="${esc(a.text)}${a.dateOnly?'':' \u2014 '+hhmm(a.t)}">${a.text}</span>`;
 
   return `
     <div class="wwa-headline">
@@ -5887,14 +6505,29 @@ function shiftLogHtml() {
       <div class="wwa-sech">Every removal she touched<em>${recs.length} in the last ${hrs} hours, most recent first</em></div>
       <div class="sl-list">
         ${recs.map(x=>`<div class="sl-row">
-          <div class="sl-time">${x.list.every(e=>e.dateOnly)
-            ? `<span class="sl-day">${String(x.list[0].t.getDate()).padStart(2,'0')}/${String(x.list[0].t.getMonth()+1).padStart(2,'0')}</span>`
-            : hhmm(x.list.find(e=>!e.dateOnly).t)}</div>
+          <div class="sl-time">${(()=>{
+            const t0 = x.list[0].t;
+            const today = new Date().toDateString();
+            const yday  = new Date(Date.now()-86400000).toDateString();
+            const dd = `${String(t0.getDate()).padStart(2,'0')}/${String(t0.getMonth()+1).padStart(2,'0')}`;
+            const timed = x.list.find(e=>!e.dateOnly);
+            if (!timed) return `<span class="sl-day">${dd}</span><span class="sl-sub">date only</span>`;
+            const day = timed.t.toDateString()===today ? '' : timed.t.toDateString()===yday ? 'yesterday' : dd;
+            return `${hhmm(timed.t)}${day?`<span class="sl-sub">${day}</span>`:''}`;
+          })()}</div>
           <div class="sl-main">
             <div class="sl-name" title="${x.r.name.replace(/"/g,'&quot;')}">${x.r.name.length>62?x.r.name.slice(0,62)+'\u2026':x.r.name}</div>
+            <div class="sl-meta">${[
+              `<b>${(STATE_CONFIG[x.r.status]||{}).label||x.r.status}</b> now`,
+              x.r.reason ? x.r.reason : null,
+              qtyOf(x.r)>1 ? `${qtyOf(x.r)} units` : null,
+              x.r.asin || null,
+              x.list.length>1 ? `${x.list.length} actions` : null,
+            ].filter(Boolean).join(' \u00b7 ')}</div>
             <div class="sl-acts">${x.list.slice().reverse().map(chip).join('')}</div>
           </div>
-          <div class="sl-val">${cogVal(x.r)>0?fmtMoney(cogVal(x.r)*qtyOf(x.r)):'—'}</div>
+          <div class="sl-val">${cogVal(x.r)>0?fmtMoney(cogVal(x.r)*qtyOf(x.r)):'\u2014'}${
+            Number(x.r.ramt)>0?`<span class="sl-sub2">${fmtMoney(x.r.ramt)} back</span>`:''}</div>
         </div>`).join('')}
       </div>
     </div>`;
@@ -7368,6 +8001,128 @@ function openCheckin(id) {
   document.getElementById('checkin-overlay').classList.remove('h');
 }
 
+// ── Evidence codes ───────────────────────────────────────────────────────────
+// Generated the moment "Claim reimbursement" is chosen, because that is the
+// moment Jack is stood at the unit about to photograph it. The code is what
+// joins his phone to Sarah's queue: he types A-123 into the Discord post, and
+// the message finds its own claim instead of somebody matching it by eye
+// against two near-identical Dove records.
+//
+// It belongs to the claim for good — it survives a split, so 15 units and the
+// remaining 5 each carry their own.
+function nextEvidenceCode() {
+  let max = 0;
+  DB.forEach(r => {
+    const m = /^A-(\d+)$/.exec(String(r.rmv_code || '').trim());
+    if (m) max = Math.max(max, +m[1]);
+  });
+  return 'A-' + (max + 1);
+}
+function evidenceState(r) {
+  if (!r || !r.rmv_code) return null;
+  return evidenceLinks(r).length ? 'received' : 'awaiting';
+}
+function evidenceCodeChip(r, opts) {
+  if (!r || !r.rmv_code) return '';
+  const st = evidenceState(r);
+  const big = opts && opts.big;
+  const n = evidenceLinks(r).length;
+  return `<span class="evc ${st}${big?' evc-big':''}" title="Evidence code — put this in the Discord message. Click to copy."
+     onclick="event.stopPropagation();copyText('${r.rmv_code}');flashSaved('${r.rmv_code} copied')">
+     <b>${r.rmv_code}</b><span class="evc-st">${st==='received'?`✓ ${n} message${n!==1?'s':''}`:'awaiting evidence'}</span></span>`;
+}
+
+// ── Paste from Discord ───────────────────────────────────────────────────────
+// The same routing a bot would do, driven by a paste for now. Whatever is
+// pasted gets scanned for an A-123 and a message permalink; if the code finds a
+// claim the link and the wording attach themselves, and if it doesn't the
+// message lands in the unmatched list rather than disappearing.
+//
+// When the bot exists it writes into exactly these fields, so nothing here is
+// throwaway — it just stops being a paste.
+let UNMATCHED_EVIDENCE = [];   // in-memory until the bot and its column exist
+
+function parseDiscordPaste(text) {
+  const t = String(text || '');
+  const code = (t.match(/\bA-\d+\b/i) || [null])[0];
+  const url  = (t.match(/https?:\/\/(?:canary\.|ptb\.)?discord(?:app)?\.com\/channels\/[^\s]+/i) || [null])[0];
+  // The wording is everything that is not the code and not the link.
+  const note = t.replace(/\bA-\d+\b/ig, '').replace(/https?:\/\/\S+/g, '').trim()
+                .split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+  return { code: code ? code.toUpperCase() : null, url, note };
+}
+function applyDiscordPaste() {
+  const box = document.getElementById('dp-input');
+  const raw = box ? box.value : '';
+  if (!raw.trim()) { appDialog('Paste the Discord message first — the wording and the message link.'); return; }
+  const p = parseDiscordPaste(raw);
+  if (!p.url) { appDialog('No Discord message link in that paste.\n\nRight-click the message in Discord → Copy Message Link, and include it.'); return; }
+
+  const target = p.code ? DB.find(r => String(r.rmv_code || '').toUpperCase() === p.code) : null;
+  if (!target) {
+    UNMATCHED_EVIDENCE.push({ url: p.url, note: p.note, code: p.code, at: new Date().toISOString() });
+    box.value = '';
+    renderReimb();
+    appDialog(p.code
+      ? `No claim is using ${p.code}, so the message is waiting in "Unmatched evidence" for you to place it.`
+      : 'No A-123 code in that message, so it is waiting in "Unmatched evidence" for you to place it.');
+    return;
+  }
+  attachEvidenceToClaim(target.id, p.url, p.note, 'auto');
+  box.value = '';
+  flashSaved(`Attached to ${target.rmv_code}`);
+}
+function attachEvidenceToClaim(id, url, note, how) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  const list = evidenceLinks(r).slice();
+  const dupe = list.some(x => x.url === url);
+  if (dupe) { appDialog('That message is already attached to this claim.'); return; }
+  // Never overwrite: a second message is additional evidence, and it is flagged.
+  const wasAlready = list.length > 0;
+  list.push({ url, at: new Date().toISOString(), how: how || 'manual' });
+  saveEvidenceLinks(id, list);
+  if (note) {
+    const prev = (r.rmv_evidence_note || '').trim();
+    r.rmv_evidence_note = prev ? prev + '\n\n' + note : note;
+    if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { rmv_evidence_note: r.rmv_evidence_note });
+  }
+  logActivity(r, `evidence ${how === 'auto' ? 'matched automatically' : 'linked by hand'}${wasAlready ? ' (additional message)' : ''}`);
+  if (wasAlready) appDialog(`Another Discord message has been added to ${r.rmv_code}.\n\nThe original evidence is untouched — both are on the claim.`);
+  renderReimb();
+}
+function assignUnmatched(idx) {
+  const item = UNMATCHED_EVIDENCE[idx]; if (!item) return;
+  const claims = DB.filter(r => r.rmv_code).sort((a,b) => String(b.rmv_code).localeCompare(String(a.rmv_code)));
+  if (!claims.length) { appDialog('No claims with an evidence code yet.'); return; }
+  const opts = claims.slice(0, 60).map(r =>
+    `<option value="${r.id}">${r.rmv_code} — ${(r.name||'').slice(0,52)}</option>`).join('');
+  appDialog('Choose the claim this message belongs to.', {
+    tone: 'ask', title: 'Link this evidence', ok: 'Link it', cancel: 'Cancel',
+    onClose: yes => {
+      if (!yes) return;
+      const sel = document.getElementById('unmatched-pick');
+      if (!sel) return;
+      attachEvidenceToClaim(sel.value, item.url, item.note, 'manual');
+      UNMATCHED_EVIDENCE.splice(idx, 1);
+      renderReimb();
+    }
+  });
+  const msg = document.querySelector('.dlg-msg');
+  if (msg) msg.insertAdjacentHTML('afterend',
+    `<select id="unmatched-pick" class="dlg-pick">${opts}</select>
+     <div class="dlg-quote">${(item.note||'(no wording)').slice(0,180).replace(/</g,'&lt;')}</div>`);
+}
+function moveEvidence(id, idx) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  const link = evidenceLinks(r)[idx]; if (!link) return;
+  // Unlinking puts it back in the unmatched list rather than losing it.
+  UNMATCHED_EVIDENCE.push({ url: link.url, note: (r.rmv_evidence_note||''), code: null, at: new Date().toISOString() });
+  removeEvidenceLink(id, idx);
+  logActivity(r, 'evidence unlinked and returned to unmatched');
+  renderReimb();
+  flashSaved('Moved to unmatched — link it to the right claim');
+}
+
 function chooseCheckinOutcome(type) {
   const rid = document.getElementById('checkin-rid').value;
   const r = DB.find(x=>x.id===rid);
@@ -7417,6 +8172,8 @@ function applyCheckinOutcome() {
   const logMsg = `${timestamp} | → ${m.status} (${m.label}${note?' — '+note:''})`;
 
   const applyTo = (rec) => {
+    // Only claims get a code — a send-back has no evidence to gather.
+    if (CHECKIN_TYPE === 'claim' && !rec.rmv_code) rec.rmv_code = nextEvidenceCode();
     rec.status = m.status;
     rec.status_changed_at = timestamp;
     rec.checking_date = today;
@@ -7662,10 +8419,11 @@ function copyCaseLogEntry(idx, btn) {
 }
 
 function deleteCaseLogEntry(idx) {
-  if(!confirm('Delete this case log entry?')) return;
-  CASE_LOG.splice(idx,1);
-  saveCaseLog();
-  renderCaseLog();
+  appConfirm('This entry will be removed from the case log.', () => {
+    CASE_LOG.splice(idx,1);
+    saveCaseLog();
+    renderCaseLog();
+  }, {title:'Delete this entry?', ok:'Delete it'});
 }
 
 // CASE GENERATOR --
@@ -7678,6 +8436,24 @@ function toggleIssueBox(id) {
     if(txt && cb.checked && !txt.value.trim()) {
       if(id === 'ci-nolpn') txt.value = 'No LPN on product';
       if(id === 'ci-notrack') txt.value = 'No tracking slip';
+      // Whatever Jack wrote in Discord is already the description of the fault.
+      // Rewriting it for the case is the third time the same words get typed.
+      if(!txt.value.trim()){
+        const rid = (document.getElementById('cg-removal')||{}).value;
+        const rec = DB.find(x=>x.id===rid);
+        const note = rec ? evidenceNote(rec) : '';
+        if(note){
+          txt.value = note;
+          txt.dataset.fromDiscord = '1';
+          const lbl = document.getElementById(id+'-box');
+          if(lbl && !lbl.querySelector('.cg-fromdiscord')){
+            const tag = document.createElement('div');
+            tag.className = 'cg-fromdiscord';
+            tag.textContent = 'Filled from the Discord message — edit before sending';
+            lbl.appendChild(tag);
+          }
+        }
+      }
     }
   }
 }
@@ -8127,14 +8903,19 @@ function filterActiveTable() {
 }
 
 function filterReimbCards() {
-  const query = document.getElementById('search-reimb').value.toLowerCase();
+  const query = document.getElementById('search-reimb').value.toLowerCase().trim();
   const cards = document.querySelectorAll('#reimb-cards > div');
-  
+  let shown = 0;
   cards.forEach(card => {
-    const text = card.textContent.toLowerCase();
-    const match = text.includes(query);
+    // data-search carries the record's own fields, including the ones rendered
+    // into inputs. textContent stays as a fallback for anything without it.
+    const hay = card.getAttribute('data-search') || card.textContent.toLowerCase();
+    const match = !query || hay.includes(query);
     card.style.display = match ? '' : 'none';
+    if (match) shown++;
   });
+  const note = document.getElementById('reimb-search-note');
+  if (note) note.textContent = query ? `${shown} of ${cards.length} shown` : '';
 }
 
 // AUDIT LOG PAGE --
@@ -8303,15 +9084,197 @@ function setSetting(key, raw, isNum){
   if(CURRENT_PAGE==='active') renderActive();   // refresh deadline meters
 }
 function resetSettings(){
-  if(!confirm('Reset all settings to their defaults?')) return;
-  SETTINGS = {...SETTINGS_DEFAULTS}; saveSettings(); renderSettings(); flashSaved('Settings reset');
-  if(CURRENT_PAGE==='active') renderActive();
+  appConfirm('Every setting goes back to how it shipped. Your removals data is not touched.', () => {
+    SETTINGS = {...SETTINGS_DEFAULTS}; saveSettings(); renderSettings(); flashSaved('Settings reset');
+    if(CURRENT_PAGE==='active') renderActive();
+  }, {title:'Reset all settings?', ok:'Reset them', tone:'ask'});
 }
+
+// ── In-app dialog ────────────────────────────────────────────────────────────
+// window.alert is replaced rather than the 15 call sites being rewritten, so
+// anything added later is styled too without anyone having to remember.
+// The native one blocks; this does not. Every existing call is
+// `alert(...); return;` or the bad() helper, so nothing relied on blocking —
+// but bad() focuses its field straight after, so the field it focused is
+// remembered and handed back when the dialog closes.
+// Styled stand-in for confirm(). The native one is the same OS box alert() was,
+// and these are the destructive actions \u2014 the ones most worth showing clearly.
+function appConfirm(msg, onYes, opts) {
+  opts = opts || {};
+  appDialog(msg, {
+    tone: opts.tone || 'stop',
+    title: opts.title || 'Are you sure?',
+    ok: opts.ok || 'Yes, do it',
+    cancel: opts.cancel || 'Cancel',
+    onClose: yes => { if (yes && typeof onYes === 'function') onYes(); }
+  });
+}
+
+function appDialog(msg, opts) {
+  opts = opts || {};
+  const tone = opts.tone || (/\brequired\b|\bneeds\b|fill in/i.test(msg) ? 'need' : 'warn');
+  const T = {
+    need: {c:'var(--c-amber)', ico:'!',        h:'One more thing'},
+    warn: {c:'var(--c-amber)', ico:'!',        h:'Hold on'},
+    stop: {c:'var(--red)',     ico:'✕',   h:'Cannot do that'},
+    ask:  {c:'var(--c-blue)',  ico:'?',        h:'Are you sure?'}
+  }[tone] || {c:'var(--c-amber)', ico:'!', h:'Hold on'};
+
+  document.querySelectorAll('.dlg-back').forEach(n => n.remove());
+
+  const back = document.createElement('div');
+  back.className = 'dlg-back';
+  back.style.setProperty('--dc', T.c);
+  back.innerHTML = `
+    <div class="dlg" role="alertdialog" aria-modal="true">
+      <div class="dlg-accent"></div>
+      <div class="dlg-body">
+        <div class="dlg-ico">${T.ico}</div>
+        <div style="flex:1;min-width:0">
+          <div class="dlg-h">${opts.title || T.h}</div>
+          <div class="dlg-msg"></div>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        ${opts.cancel ? `<button class="dlg-cancel">${opts.cancel}</button>` : ''}
+        <button class="dlg-ok">${opts.ok || 'Got it'}</button>
+      </div>
+    </div>`;
+  // textContent, not innerHTML — a product name with a < in it must not become markup.
+  back.querySelector('.dlg-msg').textContent = msg;
+  document.body.appendChild(back);
+
+  const ok = back.querySelector('.dlg-ok');
+  const cancelBtn = back.querySelector('.dlg-cancel');
+  let restore = null;
+  const close = (result) => {
+    if (!back.isConnected) return;
+    back.remove();
+    document.removeEventListener('keydown', onKey, true);
+    if (restore && restore.isConnected && typeof restore.focus === 'function') restore.focus();
+    if (opts.onClose) opts.onClose(result);
+  };
+  function onKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); close(false); }
+    else if (e.key === 'Enter') { e.preventDefault(); close(true); }
+  }
+  ok.addEventListener('click', () => close(true));
+  if (cancelBtn) cancelBtn.addEventListener('click', () => close(false));
+  back.addEventListener('mousedown', e => { if (e.target === back) close(false); });
+  document.addEventListener('keydown', onKey, true);
+
+  // By the time this runs, bad() has already focused its field — keep a handle on
+  // it so closing the dialog puts the cursor back where the fix needs making.
+  setTimeout(() => {
+    const a = document.activeElement;
+    if (a && a !== document.body && !back.contains(a)) restore = a;
+    ok.focus();
+  }, 0);
+  return back;
+}
+window.alert = function(msg) { appDialog(String(msg)); };
+
 function downloadJSON(filename, obj){
   const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob); const a=document.createElement('a');
   a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+// ---------- History export ----------
+// Writes out exactly the rows currently on screen, one line per removal.
+// The point of it is reconciliation against the master reimbursement file, so:
+//   · money is plain numbers with no currency symbol and no thousands separator,
+//     which means it sums the moment it lands in a spreadsheet
+//   · the reimbursement ID is the join key and is never blank without saying so
+//   · COG is given per unit AND per line, because a line can cover several units
+//     and the two figures are the ones most often confused
+function csvCell(v){
+  const s = (v===null || v===undefined) ? '' : String(v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+}
+function csvNum(v){
+  const n = Number(v);
+  return isFinite(n) && n !== 0 ? n.toFixed(2) : (n === 0 ? '0.00' : '');
+}
+function histPeriodLabel(){
+  if(HIST_FILTER==='pickmonth' && HIST_MONTH){
+    const [y,m] = HIST_MONTH.split('-');
+    return new Date(+y,+m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  }
+  if(HIST_FILTER==='month')     return new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  if(HIST_FILTER==='lastmonth'){ const d=new Date(); d.setMonth(d.getMonth()-1); return d.toLocaleDateString('en-GB',{month:'long',year:'numeric'}); }
+  if(HIST_FILTER==='30')        return 'last 30 days';
+  if(HIST_FILTER==='60')        return 'last 60 days';
+  if(HIST_FILTER==='custom'){
+    const f=document.getElementById('hist-from')?.value, t=document.getElementById('hist-to')?.value;
+    return (f||'start') + ' to ' + (t||'today');
+  }
+  return 'all time';
+}
+function exportHistCSV(){
+  const rows = (HIST_VIEW||[]).slice();
+  if(!rows.length){ flashSaved('Nothing on screen to export'); return; }
+
+  const COLS = [
+    'Outcome date','Removal date','Outcome','Product','ASIN','FNSKU','SKU',
+    'Removal ID','Reimbursement ID','Units','COG per unit','COG total',
+    'Reimbursed','Net P/L','Recovery %','Reason','Notes'
+  ];
+
+  const line = r => {
+    const per   = cogVal(r);
+    const units = qtyOf(r);
+    const cog   = +(per * units).toFixed(2);
+    const ramt  = Number(r.ramt || 0);
+    const isR   = r.status === 'reimbursed';
+    const net   = isR ? +(ramt - cog).toFixed(2) : null;
+    const rec   = (isR && cog > 0) ? (ramt / cog * 100).toFixed(1) : '';
+    const notes = [r.unit_note, r.damage, r.mscnotes].filter(Boolean).join(' · ');
+    return [
+      histBasisDate(r) || '',
+      r.dsub || '',
+      histOutcome(r.status).label,
+      r.name || '',
+      r.asin || '',
+      r.fnsku || '',
+      r.sku || '',
+      r.oid || '',
+      r.reimbid || '',
+      units,
+      csvNum(per),
+      csvNum(cog),
+      isR ? csvNum(ramt) : '',
+      net === null ? '' : net.toFixed(2),
+      rec,
+      REASON_LABELS[r.reason] || r.reason || '',
+      notes
+    ].map(csvCell).join(',');
+  };
+
+  // A totals line at the bottom, so the sheet can be sanity-checked against the
+  // on-screen figures without re-deriving them.
+  const reimb = rows.filter(r=>r.status==='reimbursed');
+  const totRamt = reimb.reduce((s,r)=>s+Number(r.ramt||0),0);
+  const totCog  = reimb.reduce((s,r)=>s+cogVal(r)*qtyOf(r),0);
+  const totals = [
+    '','','TOTAL — reimbursed only','' + reimb.length + ' of ' + rows.length + ' rows',
+    '','','','','',
+    reimb.reduce((s,r)=>s+qtyOf(r),0),
+    '', totCog.toFixed(2), totRamt.toFixed(2), (totRamt-totCog).toFixed(2),
+    totCog>0 ? (totRamt/totCog*100).toFixed(1) : '', '', ''
+  ].map(csvCell).join(',');
+
+  const body = [COLS.join(','), ...histColSort(rows).map(line), totals].join('\r\n');
+  // The BOM is what makes Excel read it as UTF-8 — without it £ and — come out mangled.
+  const blob = new Blob(['﻿' + body], {type:'text/csv;charset=utf-8;'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  const slug = histPeriodLabel().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  a.href = url;
+  a.download = 'removals-history-' + slug + '-' + new Date().toISOString().split('T')[0] + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  flashSaved(rows.length + ' row' + (rows.length!==1?'s':'') + ' exported');
 }
 function exportRemovals(){ downloadJSON('removals-backup-'+new Date().toISOString().split('T')[0]+'.json', DB); flashSaved('Removals exported'); }
 function exportCaseLog(){ downloadJSON('case-log-'+new Date().toISOString().split('T')[0]+'.json', CASE_LOG); flashSaved('Case log exported'); }
@@ -8354,7 +9317,7 @@ function renderSettings(){
       </div>
       <div class="set-row">
         <div><div class="set-rowt">Clear case log</div><div class="set-rows">Removes every generated case message. Your removals and their data are not touched.</div></div>
-        <button class="btn btn-sm btn-red" onclick="if(confirm('Clear all case log entries?')){CASE_LOG=[];saveCaseLog();flashSaved('Case log cleared');renderSettings();}">Clear log</button>
+        <button class="btn btn-sm btn-red" onclick="appConfirm('Every entry in the case log will be removed. This cannot be undone.',()=>{CASE_LOG=[];saveCaseLog();flashSaved('Case log cleared');renderSettings();},{title:'Clear the whole case log?',ok:'Clear it'})">Clear log</button>
       </div>
     </div>`;
 }
@@ -8457,6 +9420,8 @@ const UP_TYPES = {
           status_log: typeof r.status_log === 'string' ? JSON.parse(r.status_log || '[]') : (r.status_log || [])
         }));
         console.log(`✓ Loaded ${DB.length} removals from Supabase`);
+        fillCogFromSku();   // same reason as in pullFromSupabase — one source of truth
+        pollBotStatus();    // heartbeat, so a dead bot shows up on the Reimbursements page
         setSyncState('ok');
         startSyncPolling();
       }
