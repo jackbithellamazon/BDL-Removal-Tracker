@@ -1325,9 +1325,14 @@ body.light-mode .hp-ok{color:var(--text2)}
   border-left:3px solid #5865f2}
 .evc2-eg-line{font-size:12px;color:var(--text2);line-height:1.5}
 .evc2-eg-code{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--text);margin-bottom:2px}
-.evc2-eg-photos{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:10px;color:var(--text3);font-weight:600}
-.evc2-eg-photos span{width:16px;height:16px;border-radius:3px;background:var(--bg5);
-  border:1px solid var(--border2);margin-right:1px}
+.evc2-eg-photos{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:10.5px;color:var(--text3);font-weight:600}
+.evc2-eg-photos span{width:24px;height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;background:color-mix(in srgb,var(--c-blue) 8%,var(--bg5));
+  border:1px solid color-mix(in srgb,var(--c-blue) 25%,var(--border2));margin-right:1px}
+/* This popup's footer only: the copy action leads, Close follows — everywhere
+   else in the app keeps Cancel-then-OK. */
+.evc2-dlg .dlg-foot{flex-direction:row-reverse;justify-content:flex-start}
+.evc2-dlg .dlg-ok{--dc:var(--c-blue);padding:8px 24px;font-size:12.5px}
 .evc2-foot{font-size:11.5px;color:var(--text2);line-height:1.55;margin-top:12px}
 .evc2-foot b{color:var(--text)}
 .dlg.evc2-dlg{max-width:470px;position:relative}
@@ -2572,26 +2577,30 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 <!-- LOG MSC ATTEMPT MODAL -->
 <div class="overlay h" id="addmsc-overlay" onclick="closeBg(event,'addmsc-overlay')">
 <div class="modal" style="max-width:520px">
-  <div class="modal-title" id="addmsc-title">Log MSC Submission</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px">
+    <div class="modal-title" id="addmsc-title" style="margin-bottom:0">Log MSC Submission</div>
+    <a class="am-msc-btn" href="https://sellercentral.amazon.co.uk/inventory-reimbursement/cost-management" target="_blank" rel="noopener">Open MSC tool &#8599;</a>
+  </div>
+  <div style="font-size:11px;color:var(--text3);margin-bottom:12px">Same three steps as logging a removal: open the tool, submit the cost, put the date and Amazon&rsquo;s answer here.</div>
   <input type="hidden" id="addmsc-rid">
   <input type="hidden" id="addmsc-idx">
   <div id="am-full-cog-display"></div>
   <div class="fg g2">
-    <div class="field"><label>Date Submitted</label><input type="date" id="am-date"></div>
-    <div class="field"><label>Attempt #</label><input type="number" id="am-attempt" min="1" max="10" value="1" style="width:80px"></div>
+    <div class="field"><label>MSC submitted on</label><input type="date" id="am-date">
+      <div class="am-hint am-hint-warn">Open the MSC tool, submit it, then put the date here</div></div>
+    <div class="field"><label>Attempt # <span style="color:var(--text3);font-size:10px;font-weight:400">(counted for you)</span></label><input type="number" id="am-attempt" min="1" max="10" value="1" readonly style="width:80px;opacity:.6;pointer-events:none"></div>
   </div>
   <div class="fg g3" style="margin-top:10px">
     <div class="field"><label>Units claiming</label><input type="number" id="am-units" min="1" step="1" value="1" oninput="recalcMscClaim()" title="How many damaged units this claim covers"></div>
     <div class="field"><label>COG Submitted £ <span id="am-cog-hint" style="color:var(--text3);font-size:10px;font-weight:400"></span></label><input type="number" id="am-cog" step="0.01" placeholder="e.g. 91.91" oninput="renderAsinHist()">
       <div id="am-asin-hist"></div></div>
-    <div class="field"><label>Outcome</label>
-      <select id="am-outcome" onchange="onMscOutcomeChange()">
-        <option value="pending">Pending / Submitted</option>
-        <option value="approved">Approved ✓</option>
-        <option value="approved-reduced">Approved (reduced amount)</option>
-        <option value="denied">Denied ✗</option>
-        <option value="review">Under review</option>
-        <option value="error">Error / Too many attempts</option>
+    <div class="field"><label>What does Amazon say?</label>
+      <select id="am-outcome" onchange="onMscOutcomeChange()" title="Copy the Update Status straight off the MSC tool">
+        <option value="pending">Under review &mdash; waiting on Amazon</option>
+        <option value="approved">Approved</option>
+        <option value="approved-reduced">Approved &mdash; reduced figure</option>
+        <option value="denied">Denied</option>
+        <option value="error">Not accepted &mdash; attempts used up</option>
       </select>
     </div>
   </div>
@@ -2749,7 +2758,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '4.7';
+const APP_VERSION = '5.0';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -4940,8 +4949,9 @@ function confirmReimbursed() {
   closeModal('markreimb-overlay');
   renderReimb();
   renderHist();
-  updateBadges();
   renderActive();
+  renderPage(CURRENT_PAGE);   // the Overview was the one page this never redrew
+  updateBadges();
 }
 
 function moveRimbBack() {
@@ -5521,8 +5531,11 @@ function changeStatus(id, val, page) {
       updateInSupabase(id, updates);
     }
   }
-  if (page==='active') renderActive();
-  if (page==='reimb') renderReimb();
+  // Redraw what is actually on screen. This knew only Active and Reimbursements,
+  // so a status changed in the detail modal opened over the Overview or History
+  // updated nothing the eye could see — the same fault as the MD button.
+  renderPage(CURRENT_PAGE);
+  if (page && page !== CURRENT_PAGE) { if (page==='active') renderActive(); if (page==='reimb') renderReimb(); }
   updateBadges();
 }
 
@@ -6436,9 +6449,7 @@ function openAddMsc(rid) {
   const _per = cogVal(r), _hint = document.getElementById('am-cog-hint');
   document.getElementById('am-cog').value = _per>0 ? (_per*lastUnits).toFixed(2) : (r.cog||'');
   if (_hint) {
-    _hint.textContent = _per>0
-      ? `= ${lastUnits} \u00d7 ${fmtMoney(_per)}` + (lastDenied?.cog ? ` \u00b7 last tried ${fmtMoney(lastDenied.cog)}` : '')
-      : (lastDenied?.cog ? `last tried ${fmtMoney(lastDenied.cog)}` : '');
+    _hint.textContent = _per>0 ? `= ${lastUnits} \u00d7 ${fmtMoney(_per)}` : '';
   }
   document.getElementById('am-outcome').value = 'pending';
   document.getElementById('am-denial-date').value = '';
@@ -6449,17 +6460,22 @@ function openAddMsc(rid) {
   document.getElementById('am-approved-section').style.display = 'none';
 
   // Show full COG context
+  // One context strip, no contradictions: the product, the full COG, and what
+  // happened last time — the old version showed "last tried £34.99" and "No past
+  // MSC history" at once, plus a "suggested 20% reduction" caption that broke the
+  // never-nudge-a-lower-COG rule.
   const fullCogEl = document.getElementById('am-full-cog-display');
   if (fullCogEl) {
-    if (r.cog) {
-      fullCogEl.innerHTML = `<div style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between">
-        <span style="font-size:11px;color:var(--text3)">Full COG on record</span>
-        <span style="font-size:14px;font-weight:800;color:var(--amber)">${fmtMoney(r.cog)}</span>
-      </div>
-      ${lastDenied?`<div style="font-size:11px;color:var(--text3);margin-bottom:8px">💡 Previous attempt: ${fmtMoney(lastDenied.cog)} — suggested 20% reduction pre-filled</div>`:''}`;
-    } else {
-      fullCogEl.innerHTML = `<div style="font-size:11px;color:var(--red);margin-bottom:8px">⚠ No COG on record — add COG to the removal first for accurate submissions</div>`;
-    }
+    const lastAtt = attempts[attempts.length-1];
+    const lastBit = lastAtt
+      ? `Attempt #${nextNum} \u00b7 last tried ${fmtMoney(lastAtt.cog||0)} \u2014 ${({'pending':'under review','review':'under review','approved':'approved','approved-reduced':'approved reduced','denied':'denied','error':'not accepted'})[lastAtt.outcome]||lastAtt.outcome}${lastAtt.denial_date?` on ${fmtDate(lastAtt.denial_date)}`:''}`
+      : 'First submission on this claim';
+    fullCogEl.innerHTML = r.cog
+      ? `<div style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <span style="font-size:11px;color:var(--text3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.name||'')}<br><span style="color:var(--text2)">${lastBit}</span></span>
+          <span style="font-size:14px;font-weight:800;color:var(--amber);flex-shrink:0" title="Full COG on record — the figure to claim">${fmtMoney(r.cog)}</span>
+        </div>`
+      : `<div style="font-size:11px;color:var(--red);margin-bottom:8px">\u26a0 No COG on record \u2014 add COG to the removal first, it is the amount being claimed</div>`;
   }
 
   renderAsinHist();   // draw the ASIN history for the figure already prefilled
@@ -6525,7 +6541,7 @@ function saveMscAttempt() {
   // "No amount", the 30-day clock has nothing to count from, and somebody has to
   // go back to Seller Central to find what was already in front of them.
   const bad = (msg, id) => { alert(msg); const e=document.getElementById(id); if(e){e.focus(); e.style.borderColor='var(--red)'; setTimeout(()=>e.style.borderColor='',2500);} };
-  if (!subDate) { bad('Date Submitted is required \u2014 the 60-day window and any wait are both counted from it.', 'am-date'); return; }
+  if (!subDate) { bad('MSC submitted on is required \u2014 the 60-day window and any wait are both counted from it.', 'am-date'); return; }
   if (!(cogVal > 0)) { bad('COG Submitted is required \u2014 it is the amount being claimed. Without it the claim shows no value anywhere.', 'am-cog'); return; }
   if ((outcome==='denied' || outcome==='error') && !denialDate) {
     bad('Rejection date is required on a denied or not-accepted attempt \u2014 the ' + (SETTINGS.mscWaitDays||30) + '-day wait is worked out from it, and without it this claim will never come back into the queue.', 'am-denial-date'); return;
@@ -9365,7 +9381,7 @@ function showEvidenceCode(rec) {
     <div class="evc2-eg">
       <div class="evc2-eg-line evc2-eg-code">${bare}</div>
       <div class="evc2-eg-line">${example.replace(/</g,'&lt;')}</div>
-      <div class="evc2-eg-photos"><span></span><span></span><span></span>photos attached</div>
+      <div class="evc2-eg-photos"><span>📷</span><span>📷</span><span>🏷</span>your photos — item + LPN label</div>
     </div>
     <div class="evc2-foot">Photograph the item <b>and the LPN label</b>. The bot finds the code, attaches
       your photos and your wording to this claim, and flips it to Evidence received — within the hour.</div>`;
@@ -10938,8 +10954,10 @@ function markMdSent(id){
   if(SUPABASE_READY && window.sbClient){
     updateInSupabase(id, {status:'mdsent', status_changed_at:ts, status_log:r.status_log});
   }
-  renderReimb(); updateBadges();
-  if(typeof showToast==='function') showToast('\u2709 Logged \u2014 now waiting on the MD response');
+  // Re-render the page the button was pressed on — this fired from the Overview
+  // escalation strip too, where redrawing Reimbursements changed nothing on screen.
+  renderPage(CURRENT_PAGE); updateBadges();
+  if(typeof showToast==='function') showToast('\u2709 Logged \u2014 moved to Awaiting MD response');
 }
 
 function openMdResponse(id){
@@ -10974,7 +10992,7 @@ function mdResponseOutcome(kind){
       updateInSupabase(id,{status:'writeoff', status_changed_at:ts, status_log:r.status_log, mscnotes:r.mscnotes});
     }
     closeModal('mdresp-overlay');
-    renderReimb(); updateBadges();
+    renderPage(CURRENT_PAGE); updateBadges();
     if(typeof showToast==='function') showToast('\u2715 Rejected \u2014 moved to History as a write-off');
     return;
   }
@@ -10984,7 +11002,7 @@ function mdResponseOutcome(kind){
     updateInSupabase(id,{status:'caseopen', status_changed_at:ts, status_log:r.status_log, mscnotes:r.mscnotes});
   }
   closeModal('mdresp-overlay');
-  renderReimb(); updateBadges();
+  renderPage(CURRENT_PAGE); updateBadges();
   if(typeof showToast==='function') showToast('\u21a9 Back with Sarah \u2014 MD decision recorded');
 }
 
