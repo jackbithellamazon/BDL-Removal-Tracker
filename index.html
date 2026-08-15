@@ -995,9 +995,9 @@ body.light-mode .hp-ok{color:var(--text2)}
 .wl-brk-h{font-size:9px;color:var(--text3);font-weight:800;text-transform:uppercase;letter-spacing:.08em;
   align-self:center;margin-right:2px;white-space:nowrap}
 .wl-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1;align-content:flex-start}
-.wl-chip{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-family:var(--font);
+.wl-chip{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-family:var(--font);
   background:color-mix(in srgb, var(--cc) 12%, transparent);border:1px solid color-mix(in srgb, var(--cc) 34%, transparent);
-  border-radius:8px;padding:5px 10px;transition:background .12s,border-color .12s,transform .1s}
+  border-radius:7px;padding:3px 8px;transition:background .12s,border-color .12s,transform .1s}
 .wl-chip:hover{background:color-mix(in srgb, var(--cc) 22%, transparent);border-color:var(--cc);transform:translateY(-1px)}
 .wl-chip b{font-size:13px;color:var(--cc);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .wl-chip span{font-size:10.5px;color:var(--text2);font-weight:600}
@@ -1251,8 +1251,8 @@ body.light-mode .hp-ok{color:var(--text2)}
   border-left:2px solid var(--c-purple);font-size:11px;color:var(--text2);white-space:pre-wrap;line-height:1.5}
 /* One strip: bot health left, queue right. Each half carries its own colour so
    a full queue does not make a healthy bot look broken. */
-.es-strip{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:4px 5px 4px 4px;
-  background:var(--bg2);border:1px solid var(--border);border-radius:10px;min-height:32px}
+.es-strip{display:flex;align-items:center;gap:10px;margin-bottom:7px;padding:3px 5px 3px 4px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:9px;min-height:28px}
 .es-sp{flex:1}
 .es-bot{display:inline-flex;align-items:center;gap:8px;border-radius:7px;padding:4px 11px;
   font-size:11px;font-weight:700;border:1px solid transparent}
@@ -1300,20 +1300,25 @@ body.light-mode .hp-ok{color:var(--text2)}
   text-transform:uppercase;letter-spacing:.05em}
 /* Evidence code dialog */
 .evc2-code{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  margin:2px 0 8px;padding:16px 16px 18px;border-radius:12px;
-  background:color-mix(in srgb,var(--c-green) 11%,transparent);
-  border:1.5px dashed color-mix(in srgb,var(--c-green) 45%,transparent);transition:filter .12s}
-.evc2-code:hover{filter:brightness(1.18)}
-.evc2-c{font-family:var(--mono);font-size:38px;font-weight:800;letter-spacing:.06em;color:var(--c-green);
-  line-height:1}
-.evc2-copy{position:absolute;right:12px;bottom:8px;font-size:9px;font-weight:800;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--c-green);opacity:.7}
+  margin:2px 0 9px;padding:18px 16px 20px;border-radius:13px;
+  background:radial-gradient(120% 140% at 50% 0%, color-mix(in srgb,var(--c-green) 20%,transparent), color-mix(in srgb,var(--c-green) 8%,transparent));
+  border:1.5px solid color-mix(in srgb,var(--c-green) 42%,transparent);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c-green) 22%,transparent);
+  transition:transform .1s, box-shadow .15s, border-color .15s}
+.evc2-code:hover{transform:translateY(-1px);border-color:var(--c-green);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c-green) 30%,transparent), 0 6px 18px color-mix(in srgb,var(--c-green) 18%,transparent)}
+.evc2-code:active{transform:translateY(0)}
+.evc2-c{font-family:var(--mono);font-size:40px;font-weight:800;letter-spacing:.07em;color:var(--c-green);
+  line-height:1;text-shadow:0 0 22px color-mix(in srgb,var(--c-green) 45%,transparent)}
+.evc2-copy{position:absolute;right:13px;bottom:9px;font-size:9px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--c-green);opacity:.75}
 .evc2-alt{text-align:center;font-size:12px;color:var(--text2);margin-bottom:10px}
 .evc2-alt b{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--c-green);
   background:color-mix(in srgb,var(--c-green) 13%,transparent);
   border:1px solid color-mix(in srgb,var(--c-green) 34%,transparent);border-radius:6px;padding:1px 8px;margin-right:3px}
-.evc2-item{text-align:center;font-size:11.5px;color:var(--text3);margin-bottom:12px;
-  padding-bottom:10px;border-bottom:1px solid var(--border)}
+.evc2-item{text-align:center;font-size:11.5px;color:var(--text2);margin-bottom:13px;
+  padding-bottom:11px;border-bottom:1px solid var(--border)}
+.evc2-item span{color:var(--text3)}
 .evc2-eg-h{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:7px}
 .evc2-eg-h b{color:#7c86f7;font-size:11px}
 .evc2-eg{background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:10px 12px;
@@ -1325,21 +1330,25 @@ body.light-mode .hp-ok{color:var(--text2)}
   border:1px solid var(--border2);margin-right:1px}
 .evc2-foot{font-size:11.5px;color:var(--text2);line-height:1.55;margin-top:12px}
 .evc2-foot b{color:var(--text)}
-.dlg.evc2-dlg{max-width:500px}
+.dlg.evc2-dlg{max-width:470px;position:relative}
+.evc2-x{position:absolute;top:9px;right:10px;z-index:3;width:26px;height:26px;border-radius:7px;
+  background:var(--bg4);border:1px solid var(--border2);color:var(--text3);font-size:12px;
+  cursor:pointer;font-family:var(--font);line-height:1;transition:all .12s}
+.evc2-x:hover{color:var(--text);border-color:var(--text3);background:var(--bg5)}
 .evc2-dlg .dlg-ico{display:none}
 .evc2-dlg .dlg-body{padding:18px 22px 6px;gap:0}
 .evc2-dlg .dlg-msg{white-space:normal}
 /* Escalated to Jack / MD — Jack's own section, out of Sarah's action queue */
 .jk-sec{margin-top:12px;background:linear-gradient(100deg,var(--pink-bg),var(--bg2) 60%);
   border:1px solid var(--pink);border-radius:12px;overflow:hidden}
-.jk-head{display:flex;align-items:center;gap:11px;padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--pink) 30%,transparent)}
+.jk-head{display:flex;align-items:center;gap:10px;padding:7px 13px;border-bottom:1px solid color-mix(in srgb,var(--pink) 30%,transparent)}
 .jk-ico{width:30px;height:30px;border-radius:8px;background:var(--pink-bg);border:1.5px solid var(--pink);
   color:var(--pink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .jk-ttl{flex:1;min-width:0;font-size:11.5px;font-weight:800;color:var(--pink);text-transform:uppercase;letter-spacing:.05em}
 .jk-sub{display:block;font-size:11px;font-weight:500;color:var(--text2);text-transform:none;letter-spacing:0;margin-top:2px}
 .jk-view{color:var(--pink);border-color:color-mix(in srgb,var(--pink) 42%,transparent);font-size:10.5px;white-space:nowrap}
 .jk-list{display:flex;flex-direction:column}
-.jk-row{display:flex;align-items:center;gap:11px;padding:9px 14px;cursor:pointer;transition:background .12s;
+.jk-row{display:flex;align-items:center;gap:10px;padding:6px 13px;cursor:pointer;transition:background .12s;
   border-bottom:1px solid color-mix(in srgb,var(--pink) 15%,transparent)}
 .jk-row:last-child{border-bottom:none}
 .jk-row:hover{background:color-mix(in srgb,var(--pink) 8%,transparent)}
@@ -1350,7 +1359,7 @@ body.light-mode .hp-ok{color:var(--text2)}
 .jk-kind.md{color:var(--c-purple-alt);background:color-mix(in srgb,var(--c-purple-alt) 15%,transparent);
   border:1px solid color-mix(in srgb,var(--c-purple-alt) 38%,transparent)}
 .jk-nm{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--text);overflow:hidden}
-.jk-meta{display:block;font-size:10px;font-weight:500;color:var(--text3);margin-top:2px}
+.jk-meta{display:block;font-size:9.5px;font-weight:500;color:var(--text3);margin-top:1px}
 .jk-late{flex-shrink:0;font-size:9.5px;font-weight:800;color:var(--red);
   background:color-mix(in srgb,var(--red) 14%,transparent);
   border:1px solid color-mix(in srgb,var(--red) 38%,transparent);border-radius:5px;padding:2px 7px}
@@ -1386,8 +1395,12 @@ body.light-mode .hp-ok{color:var(--text2)}
   line-height:1.5;outline:none}
 .dp-in:focus{border-color:#5865f2}
 .um-list{display:flex;flex-direction:column;gap:5px;margin:0 0 10px}
-.um-item{display:flex;align-items:center;gap:9px;background:var(--bg3);border:1px solid var(--border2);
-  border-radius:8px;padding:6px 8px 6px 10px}
+.um-hidden{font-size:10px;color:var(--text3);padding:3px 10px}
+.es-err{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--red);
+  background:color-mix(in srgb,var(--red) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--red) 34%,transparent);border-radius:7px;padding:4px 10px}
+.um-item{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:8px;padding:4px 8px 4px 10px}
 .um-txt{flex:1;min-width:0;font-size:11px;color:var(--text2);overflow:hidden}
 .um-meta{display:block;font-size:9.5px;color:var(--text3);margin-top:1px}
 /* Why it is sitting here, said once, in place of a dot that meant nothing. */
@@ -1851,15 +1864,16 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="10" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 5h6M5 8h6M5 11h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <span class="nav-label">PDF Builder</span>
       </button>
+      
+      <button class="nav-item" id="nav-auditlog" onclick="navTo('auditlog')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nav-label">Audit Log</span>
+      </button>
       <button class="nav-item" id="nav-discord" onclick="navTo('reimb');UNMATCHED_OPEN=true;setTimeout(renderReimb,0)" title="The Discord evidence bot — green means it is checking in on schedule. The badge counts messages waiting to be linked to a claim.">
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M13.2 3.2a12 12 0 0 0-2.6-.8l-.3.6a10 10 0 0 0-4.6 0l-.3-.6c-.9.2-1.8.4-2.6.8C1.3 5.6.9 8 1.1 10.3c1 .8 2.1 1.3 3.2 1.6l.6-.9a6 6 0 0 1-1-.5l.2-.2a7.3 7.3 0 0 0 7.8 0l.2.2c-.3.2-.7.4-1 .5l.6.9c1.1-.3 2.2-.8 3.2-1.6.3-2.7-.5-5-1.7-7.1ZM5.7 8.9c-.6 0-1.1-.6-1.1-1.2s.5-1.2 1.1-1.2 1.2.6 1.1 1.2c0 .6-.5 1.2-1.1 1.2Zm4.6 0c-.6 0-1.1-.6-1.1-1.2s.5-1.2 1.1-1.2 1.2.6 1.1 1.2c0 .6-.5 1.2-1.1 1.2Z" fill="currentColor"/></svg>
         <span class="nav-label">Discord</span>
         <span class="nav-dot-bot" id="nav-discord-dot" title="Bot status"></span>
         <span class="nav-badge" id="nav-discord-badge" style="display:none">0</span>
-      </button>
-      <button class="nav-item" id="nav-auditlog" onclick="navTo('auditlog')">
-        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="nav-label">Audit Log</span>
       </button>
       <button class="nav-item" id="nav-settings" onclick="navTo('settings')">
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.3" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M14.5 8h-2M3.5 8h-2M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4M12.6 12.6l-1.4-1.4M4.8 4.8L3.4 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
@@ -2719,7 +2733,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '3.8';
+const APP_VERSION = '4.1';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -2882,6 +2896,16 @@ function startSyncPolling() {
     const active = document.activeElement;
     if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT')) return;
     await pullFromSupabase();
+    // These two used to run ONCE, in the boot sequence. So the queue froze at
+    // whatever it said when the page was opened — the bot could park a message
+    // every hour all day and Sarah would never see it without a reload — and
+    // BOT_STATUS.last_seen froze too, while botState() kept recomputing its age
+    // against the clock. On a tab left open the strip went amber at 3h15 and
+    // then "offline for 9 hours" on a bot that was running perfectly. Exactly
+    // the cry-wolf failure the thresholds were written to avoid.
+    await pollBotStatus();
+    await pollUnmatched();
+    if (CURRENT_PAGE === 'reimb') renderReimb();
   }, 30000);
 }
 
@@ -3672,11 +3696,16 @@ function discordPasteHtml() {
       ${b ? `<span class="es-bot ${b.state}" title="${b.err ? 'Last error: ' + b.err.replace(/"/g,'&quot;') : `Checks the channel roughly every ${BOT_EVERY_MIN} minutes`}">
         <span class="bot-dot"></span>${b.label}${b.err ? `<span class="bot-err">${b.err.slice(0,50)}</span>` : ''}</span>` : ''}
       <span class="es-sp"></span>
+      ${UNMATCHED_ERROR ? `<span class="es-err" title="${esc(UNMATCHED_ERROR)}">⚠ Cannot read the queue — it may not be empty</span>` : ''}
       ${um ? `<button class="es-um" onclick="toggleUnmatched()" title="Messages posted with no code, or a code no claim is using">
         <span class="es-um-n">${um}</span>${um!==1?'messages need placing':'message needs placing'}
         <span class="es-um-go">${UNMATCHED_OPEN?'Hide':'Sort them \u2192'}</span></button>` : ''}
     </div>` : '';
-  const list = (um && UNMATCHED_OPEN) ? `<div class="um-list">${UNMATCHED_EVIDENCE.map((x,i)=>umItemHtml(x,i)).join('')}</div>` : '';
+  // Rows older than the cutover are hidden on purpose, but hiding the fact that
+  // they exist made 9 of 11 rows permanently unreachable with nothing to say so.
+  const hidden = Math.max(0, UNMATCHED_TOTAL - um);
+  const list = (um && UNMATCHED_OPEN) ? `<div class="um-list">${UNMATCHED_EVIDENCE.map(x=>umItemHtml(x)).join('')}
+      ${hidden ? `<div class="um-hidden">${hidden} older message${hidden!==1?'s':''} from before ${fmtDate(EVIDENCE_START)} not shown — they pre-date this process.</div>` : ''}</div>` : '';
   return `${strip}${list}
     <div class="dp-toggle"><button class="lnkbtn dp-open" onclick="DP_OPEN=!DP_OPEN;renderReimb()">
       ${DP_OPEN?'\u2715 Close':'\u25c8 Paste a Discord message by hand'}</button>
@@ -8128,11 +8157,11 @@ function renderOverview() {
       const gcog = cogSum(g.items);
 
       return `<div style="border-bottom:1px solid var(--border)">
-        <div style="padding:10px 15px;background:${isExpanded?`linear-gradient(100deg,${withAlpha(g.color,'14')},var(--bg3) 60%)`:'var(--bg3)'};display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .12s"
+        <div style="padding:7px 14px;background:${isExpanded?`linear-gradient(100deg,${withAlpha(g.color,'14')},var(--bg3) 60%)`:'var(--bg3)'};display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .12s"
           onclick="toggleActionGroup(${gi})" onmouseover="if(!${isExpanded})this.style.background='var(--bg4)'" onmouseout="if(!${isExpanded})this.style.background='var(--bg3)'">
           <div style="display:flex;align-items:center;gap:9px;min-width:0">
-            <span style="display:inline-flex;width:22px;height:22px;border-radius:6px;background:${withAlpha(g.color,'1f')};border:1px solid ${withAlpha(g.color,'44')};color:${g.color};align-items:center;justify-content:center;flex-shrink:0">${g.icon}</span>
-            <span style="min-width:0"><span style="font-size:12px;font-weight:800;color:${g.color};letter-spacing:.01em;display:block">${g.label}</span>${g.sub?`<span style="font-size:10.5px;color:var(--text3);font-weight:500;display:block;margin-top:1px">${g.sub}</span>`:''}</span>
+            <span style="display:inline-flex;width:19px;height:19px;border-radius:5px;background:${withAlpha(g.color,'1f')};border:1px solid ${withAlpha(g.color,'44')};color:${g.color};align-items:center;justify-content:center;flex-shrink:0">${g.icon}</span>
+            <span style="min-width:0"><span style="font-size:12px;font-weight:800;color:${g.color};letter-spacing:.01em;display:block">${g.label}</span>${g.sub?`<span style="font-size:10px;color:var(--text3);font-weight:500;display:block;margin-top:0">${g.sub}</span>`:''}</span>
             <span style="font-size:10px;background:${withAlpha(g.color,'26')};color:${g.color};border-radius:20px;padding:1px 8px;font-weight:800;flex-shrink:0">${g.items.length}</span>
             ${gcog>0?`<span style="font-size:10px;color:var(--text3);font-weight:700;flex-shrink:0">${fmtMoney(gcog)} COG</span>`:''}
           </div>
@@ -8144,18 +8173,18 @@ function renderOverview() {
         ${isExpanded ? `
           ${displayItems.map(({r,label,meta,urg,extraBtn})=>{
             const risk = claimRiskBadge(r);
-            return `<div style="padding:11px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .12s;border-left:2px solid transparent"
+            return `<div style="padding:7px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .12s;border-left:2px solid transparent"
               onmouseover="this.style.background='var(--bg3)';this.style.borderLeftColor='${g.color}'" onmouseout="this.style.background='';this.style.borderLeftColor='transparent'"
               onclick="openDetail('${r.id}')">
               <div style="flex:1;min-width:0">
-                <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:1px;flex-wrap:wrap">
                   <span style="font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px">${r.name.length>55?r.name.slice(0,55)+'…':r.name}</span>
                   ${urg?`<span style="flex-shrink:0;font-size:9.5px;font-weight:800;color:${urg.c};background:${withAlpha(urg.c,'1f')};border:1px solid ${withAlpha(urg.c,'55')};border-radius:5px;padding:1px 6px;text-transform:uppercase;letter-spacing:.03em">${urg.t}</span>`:''}
                   ${risk}
                 </div>
-                <div style="font-size:11px;color:var(--text2);line-height:1.4">${label}${cogVal(r)*qtyOf(r)>0?'':` <span style="color:var(--c-amber);font-weight:700">No cost of goods on this record \u2014 add it so we know what is at stake.</span>`}</div>
+                <div style="font-size:10.5px;color:var(--text2);line-height:1.35">${label}${cogVal(r)*qtyOf(r)>0?'':` <span style="color:var(--c-amber);font-weight:700">No cost of goods on this record \u2014 add it so we know what is at stake.</span>`}</div>
               </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0">
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0">
                 ${(()=>{ const v = cogVal(r)*qtyOf(r);
                    if(v>0) return `<span style="font-size:11px;font-weight:800;color:${g.color}" title="${qtyOf(r)>1?`${r.qord} units \u00d7 ${fmtMoney(cogVal(r))}`:'Cost of goods at risk'}">${fmtMoney(v)}${qtyOf(r)>1?` <span style="font-weight:600;color:var(--text3)">\u00d7${r.qord}</span>`:''}</span>`;
                    return `<span style="font-size:10px;font-weight:700;color:var(--c-amber)" title="No cost of goods on this record, so we cannot tell what it is worth">No COG set</span>`;
@@ -8768,6 +8797,8 @@ function evidenceCodeChip(r, opts) {
 // When the bot exists it writes into exactly these fields, so nothing here is
 // throwaway — it just stops being a paste.
 let UNMATCHED_EVIDENCE = [];
+let UNMATCHED_ERROR = null;      // set when the queue could not be read at all
+let UNMATCHED_TOTAL = 0;         // rows in the table, before the date filter
 // The Discord evidence process began on this date. The bot's first run looked
 // back 25 messages and caught 9 posts from the week before, which are nothing to
 // do with the new workflow. They stay in the table — they are simply not shown.
@@ -8781,10 +8812,15 @@ const EVIDENCE_START = '2026-08-15';
 async function pollUnmatched() {
   if (!window.sbClient) return;
   try {
-    const { data, error } = await window.sbClient
+    const { data, error, count } = await window.sbClient
       .from('removals_unmatched_evidence')
-      .select('*').order('posted_at', { ascending: false }).limit(50);
-    if (error) return;                      // table not there yet — stay quiet
+      .select('*', { count: 'exact' }).order('posted_at', { ascending: false }).limit(50);
+    // An empty queue and a queue that could not be read looked identical: no
+    // strip, no badge, no error. The whole point of this feature is that nothing
+    // goes quiet, so a failure has to say so.
+    if (error) { UNMATCHED_ERROR = error.message || 'could not be read'; updateDiscordSidebar(); return; }
+    UNMATCHED_ERROR = null;
+    UNMATCHED_TOTAL = typeof count === 'number' ? count : (data||[]).length;
     UNMATCHED_EVIDENCE = (data || [])
       .filter(r => String(r.posted_at || r.created_at || '').slice(0,10) >= EVIDENCE_START)
       .map(r => ({
@@ -8832,8 +8868,13 @@ function umWords(s) {
 // fired. Claims still missing their photos come first, because that is what a
 // stray message nearly always belongs to.
 function umCandidates() {
+  // liveEvidenceLinks, not evidenceLinks: a claim whose only message was deleted
+  // in Discord is WAITING for evidence, and its own card already says so. Using
+  // the raw list filed it under "already has evidence", so the app refused to
+  // suggest the very claim a re-post belonged to and buried it at the bottom of
+  // the picker — while contradicting itself on the card.
   const live = DB.filter(r => REIMB_STATUSES.includes(r.status));
-  return { waiting: live.filter(r => !evidenceLinks(r).length), all: live };
+  return { waiting: live.filter(r => !liveEvidenceLinks(r).length), all: live };
 }
 function guessClaimForUnmatched(item) {
   const t = String(item && item.note || '').trim();
@@ -8874,7 +8915,19 @@ function guessClaimForUnmatched(item) {
   return { r: best.r, why: `“${best.hits.slice(0,2).join('”, “')}” matches the product name` };
 }
 
-function umItemHtml(x, i) {
+// Discord text is somebody's typing, not markup. "box arrived <3 units short"
+// used to swallow the rest of the row and take the buttons with it.
+function esc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+// Rows are addressed by the message URL, never by their position in the array.
+// The queue refreshes on a timer now, so an index captured when the row was
+// drawn can point at a different message by the time it is clicked — which
+// would link the wrong photos to a claim.
+function umIndexOf(url) { return UNMATCHED_EVIDENCE.findIndex(x => x && x.url === url); }
+function umItemHtml(x) {
   const g = guessClaimForUnmatched(x);
   const already = sharedWith(x.url, null);
   const why = already.length ? `already on ${already.join(', ')}`
@@ -8883,19 +8936,21 @@ function umItemHtml(x, i) {
   const meta = [x.by, x.files ? `${x.files} image${x.files!==1?'s':''}` : null,
                 x.at ? fmtDate(String(x.at).slice(0,10)) : null].filter(Boolean).join(' · ');
   const line = (x.note || '(no wording — photos only)').split('\n').map(s=>s.trim()).filter(Boolean)[0] || '(no wording — photos only)';
+  const u = esc(x.url);
   return `<div class="um-item">
-      <span class="um-why ${already.length?'ok':(x.code?'bad':'')}">${why}</span>
-      <span class="um-txt" title="${String(x.note||'').replace(/"/g,'&quot;')}">${line.slice(0,72)}
-        <span class="um-meta">${meta}</span></span>
-      ${g ? `<button class="um-sug" onclick="linkUnmatchedTo(${i},'${g.r.id}')"
-        title="Suggested because ${g.why}. Click to attach it to this claim.">↳ ${(g.r.name||'').slice(0,30)}</button>` : ''}
-      <button class="ev-go" onclick="openDiscordWithLink('${x.url}')">Open ↗</button>
-      <button class="btn btn-sm btn-green" onclick="assignUnmatched(${i})">Link…</button>
-      <button class="btn btn-sm" onclick="dismissUnmatched(${i})" title="Already dealt with, or not evidence for a claim. Clears it from this queue — the Discord message itself is untouched.">Dismiss</button>
+      <span class="um-why ${already.length?'ok':(x.code?'bad':'')}">${esc(why)}</span>
+      <span class="um-txt" title="${esc(x.note||'')}">${esc(line.slice(0,72))}
+        <span class="um-meta">${esc(meta)}</span></span>
+      ${g ? `<button class="um-sug" onclick="linkUnmatchedTo('${u}','${esc(g.r.id)}')"
+        title="Suggested because ${esc(g.why)}. Click to attach it to this claim.">↳ ${esc((g.r.name||'').slice(0,30))}</button>` : ''}
+      <button class="ev-go" onclick="openDiscordWithLink('${u}')">Open ↗</button>
+      <button class="btn btn-sm btn-green" onclick="assignUnmatched('${u}')">Link…</button>
+      <button class="btn btn-sm" onclick="dismissUnmatched('${u}')" title="Already dealt with, or not evidence for a claim. Clears it from this queue — the Discord message itself is untouched.">Dismiss</button>
     </div>`;
 }
 // The one-click version of assignUnmatched, for when the app already knows.
-function linkUnmatchedTo(idx, id) {
+function linkUnmatchedTo(url, id) {
+  const idx = umIndexOf(url); if (idx < 0) return;
   const item = UNMATCHED_EVIDENCE[idx]; if (!item) return;
   const r = DB.find(x => x.id === id); if (!r) return;
   attachEvidenceToClaim(id, item.url, item.note, 'manual');
@@ -8932,10 +8987,21 @@ function applyDiscordPaste() {
   // Attach to every claim named in the message, so a shared box message lands on
   // all of them from one paste.
   const targets = (p.codes || []).map(c => DB.find(r => String(r.rmv_code || '').toUpperCase() === c.toUpperCase())).filter(Boolean);
+  // Codes in the paste that match no claim used to be dropped in silence when at
+  // least one other code did match — so the second claim of a shared box got
+  // nothing and the app reported success. The bot has always parked them.
+  const missing = (p.codes || []).filter(c =>
+    !DB.some(r => String(r.rmv_code||'').toUpperCase() === c.toUpperCase()));
   if (targets.length > 1) {
     targets.forEach(t2 => attachEvidenceToClaim(t2.id, p.url, p.note, 'manual'));
     box.value = '';
-    flashSaved(`Attached to ${targets.map(t2 => t2.rmv_code).join(' and ')}`);
+    if (missing.length) {
+      UNMATCHED_EVIDENCE.push({ url:p.url, note:p.note, code:missing[0], at:new Date().toISOString() });
+      updateDiscordSidebar(); renderReimb();
+      appDialog(`Attached to ${targets.map(t2=>t2.rmv_code).join(' and ')}.\n\n`
+        + `${missing.join(', ')} ${missing.length>1?'match':'matches'} no claim, so the message is also waiting in the queue.`,
+        { title:'Partly placed' });
+    } else flashSaved(`Attached to ${targets.map(t2 => t2.rmv_code).join(' and ')}`);
     return;
   }
   const target = targets[0] || null;
@@ -8973,7 +9039,8 @@ function attachEvidenceToClaim(id, url, note, how) {
 // Not everything posted needs linking — some of it is already claimed, or is
 // simply not evidence. Dismissing clears it from HER QUEUE only: the Discord
 // message stays exactly where it is and is never touched.
-function dismissUnmatched(idx) {
+function dismissUnmatched(url) {
+  const idx = umIndexOf(url); if (idx < 0) return;
   const item = UNMATCHED_EVIDENCE[idx]; if (!item) return;
   appConfirm(
     'This clears it from the unmatched list so it stops asking for attention.\n\nThe Discord message is not touched — it stays in the channel exactly as it is.',
@@ -8982,7 +9049,8 @@ function dismissUnmatched(idx) {
   );
 }
 
-function assignUnmatched(idx) {
+function assignUnmatched(url) {
+  const idx = umIndexOf(url); if (idx < 0) return;
   const item = UNMATCHED_EVIDENCE[idx]; if (!item) return;
   // The list used to be "claims holding an evidence code", which today is one
   // record — so the only way to place a message was a dropdown with a single
@@ -8993,9 +9061,9 @@ function assignUnmatched(idx) {
   if (!all.length) { appDialog('No claims are open in the reimbursement queue.'); return; }
   const byNewest = (a,b) => String(b.dsub||'').localeCompare(String(a.dsub||''));
   const wait = waiting.slice().sort(byNewest);
-  const done = all.filter(r => evidenceLinks(r).length).sort(byNewest);
+  const done = all.filter(r => liveEvidenceLinks(r).length).sort(byNewest);
   if (g) { const k = wait.findIndex(r => r.id === g.r.id); if (k > 0) wait.unshift(wait.splice(k,1)[0]); }
-  const opt = r => `<option value="${r.id}">${r.rmv_code ? r.rmv_code + ' · ' : ''}${(r.name||'').slice(0,52)}${r.asin ? ' · ' + r.asin : ''}</option>`;
+  const opt = r => `<option value="${esc(r.id)}">${r.rmv_code ? esc(r.rmv_code) + ' · ' : ''}${esc((r.name||'').slice(0,52))}${r.asin ? ' · ' + esc(r.asin) : ''}</option>`;
   const opts = (wait.length ? `<optgroup label="Waiting for evidence">${wait.slice(0,80).map(opt).join('')}</optgroup>` : '')
              + (done.length ? `<optgroup label="Already has evidence">${done.slice(0,40).map(opt).join('')}</optgroup>` : '');
   appDialog(g ? `Top of the list is ${g.r.rmv_code} — ${g.why}.\n\nChange it if that is not the one.`
@@ -9029,15 +9097,54 @@ function assignUnmatched(idx) {
        <input type="checkbox" id="unmatched-keep"> Shared box evidence — keep it here so I can link it to another claim too</label>
      <div class="dlg-quote">${(item.note||'(no wording)').slice(0,180).replace(/</g,'&lt;')}</div>`);
 }
-function moveEvidence(id, idx) {
+// MOVE USED TO DESTROY EVIDENCE. The unlink was written to Supabase; the
+// replacement queue entry was pushed into a browser array and never saved. One
+// refresh and the message was in no state at all — not on the claim, not in the
+// queue, and the bot never brings it back because its bookmark is long past.
+// The comment on the old line claimed the opposite of what the code did.
+//
+// It now writes the queue row FIRST and only unlinks if that write succeeded.
+async function moveEvidence(id, idx) {
   const r = DB.find(x => x.id === id); if (!r) return;
   const link = evidenceLinks(r)[idx]; if (!link) return;
-  // Unlinking puts it back in the unmatched list rather than losing it.
-  UNMATCHED_EVIDENCE.push({ url: link.url, note: (r.rmv_evidence_note||''), code: null, at: new Date().toISOString() });
+
+  // The note is NOT carried across. rmv_evidence_note is the claim's whole
+  // accumulated wording from every message on it, so copying it moved the other
+  // messages' text onto the destination claim — and it stays on the original,
+  // which now describes photos it no longer holds. Both claims would go to
+  // Amazon describing the wrong product. Sarah re-reads the message via Open.
+  const row = {
+    message_url:  link.url,
+    message_text: '',
+    code_seen:    null,
+    author:       link.by || null,
+    attachments:  link.files || 0,
+    posted_at:    link.at || new Date().toISOString(),
+  };
+  if (SUPABASE_READY && window.sbClient) {
+    try {
+      const { error } = await window.sbClient
+        .from('removals_unmatched_evidence')
+        .upsert(row, { onConflict: 'message_url' });
+      if (error) throw error;
+    } catch (e) {
+      appDialog('Could not put that message back in the queue, so nothing has been unlinked.\n\n'
+        + 'The evidence is still on this claim. Try again in a moment.',
+        { tone:'stop', title:'Move failed — nothing changed' });
+      return;
+    }
+  }
+  UNMATCHED_EVIDENCE.push({
+    url: link.url, note: '', code: null, at: row.posted_at,
+    by: link.by || null, files: link.files || 0,
+    gone: !!link.gone, goneAt: link.goneAt || null,   // a deleted message stays flagged as one
+  });
   removeEvidenceLink(id, idx);
   logActivity(r, 'evidence unlinked and returned to unmatched');
+  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log: r.status_log });
+  updateDiscordSidebar();
   renderReimb();
-  flashSaved('Moved to unmatched — link it to the right claim');
+  flashSaved('Back in the queue — the wording stayed on this claim, edit it if it is wrong');
 }
 
 function chooseCheckinOutcome(type) {
@@ -9188,12 +9295,14 @@ function showEvidenceCode(rec) {
   const shell = msg.closest('.dlg');
   if (shell) shell.classList.add('evc2-dlg');
   msg.innerHTML = `
-    <div class="evc2-code" onclick="copyText('${code}');flashSaved('${code} copied')" title="Click to copy">
+    <button class="evc2-x" onclick="closeAppDialog()" title="Close (or press Escape)" aria-label="Close">✕</button>
+    <div class="evc2-code" onclick="copyText('${code}');flashSaved('${code} copied');closeAppDialog()"
+         title="Copy it and close">
       <span class="evc2-c">${code}</span>
-      <span class="evc2-copy">Click to copy</span>
+      <span class="evc2-copy">Tap to copy &amp; close</span>
     </div>
     <div class="evc2-alt"><b>${bare}</b> works too — capitals and dashes make no difference</div>
-    <div class="evc2-item">${(rec.name||'').slice(0,64).replace(/</g,'&lt;')}</div>
+    <div class="evc2-item"><span>for</span> ${(rec.name||'').slice(0,60).replace(/</g,'&lt;')}</div>
 
     <div class="evc2-eg-h">Post it in <b>#removals</b> like this</div>
     <div class="evc2-eg">
@@ -10449,6 +10558,12 @@ function appConfirm(msg, onYes, opts) {
   });
 }
 
+// Anything rendered inside a dialog can close it — the evidence popup wants the
+// code itself to be the exit, because that is where the thumb already is.
+function closeAppDialog() {
+  const b = document.querySelector('.dlg-back');
+  if (b) b.dispatchEvent(new MouseEvent('mousedown'));
+}
 function appDialog(msg, opts) {
   opts = opts || {};
   const tone = opts.tone || (/\brequired\b|\bneeds\b|fill in/i.test(msg) ? 'need' : 'warn');
