@@ -147,6 +147,12 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13
 .topbar-left h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
 .topbar-left p{font-size:11px;color:var(--text3);margin-top:1px}
 .content{flex:1;overflow-y:auto;padding:20px 24px}
+.totop-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;flex-shrink:0;
+  background:var(--bg3);border:1px solid var(--border2);border-radius:9px;color:var(--text2);cursor:pointer;
+  font-family:var(--font);transition:all .15s}
+.totop-btn:hover{background:var(--bg4);border-color:var(--c-cyan);color:var(--c-cyan);transform:translateY(-1px)}
+.totop-btn:active{transform:translateY(0)}
+.totop-btn svg{width:14px;height:14px;display:block}
 
 /* Tiles */
 .tile-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin-bottom:14px}
@@ -217,8 +223,10 @@ tbody tr:hover{background:var(--bg3)}
 /* Active table — compact so all columns fit on one screen */
 #main-table{font-size:11.5px}
 #main-table th{padding:9px 7px;font-size:10.5px;letter-spacing:.04em}
-#main-table td{padding:7px 7px}
-#main-table td{padding:9px 7px}
+#main-table td{padding:5px 7px;vertical-align:middle}
+.ar-name{font-weight:600;font-size:12px;line-height:1.3;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:150px}
+.ar-sub{font-size:9.5px;line-height:1.25;color:var(--text3);margin-top:0}
 #main-table th:first-child,#main-table td:first-child{padding-left:14px}
 #main-table th:last-child,#main-table td:last-child{padding-right:14px}
 #main-table .status-sel{font-size:10.5px!important;padding:3px 9px;border-radius:20px;font-weight:600}
@@ -1131,9 +1139,10 @@ body.light-mode .hp-ok{color:var(--text2)}
   background:color-mix(in srgb, var(--c-amber) 16%, transparent);
   border:1px solid color-mix(in srgb, var(--c-amber) 50%, transparent);vertical-align:middle}
 .msc-elig-go:hover,.am-msc-btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
-.msc-chip{display:inline-block;margin-top:4px;font-size:9px;font-weight:800;letter-spacing:.03em;
+.msc-chip{display:inline-flex;align-items:center;margin-top:3px;font-size:9px;font-weight:800;letter-spacing:.03em;
   color:var(--mc);background:color-mix(in srgb, var(--mc) 14%, transparent);
-  border:1px solid color-mix(in srgb, var(--mc) 34%, transparent);border-radius:4px;padding:1px 5px;white-space:nowrap}
+  border:1px solid color-mix(in srgb, var(--mc) 34%, transparent);border-radius:20px;padding:2px 8px;white-space:nowrap;
+  height:18px;line-height:1}
 @media(max-width:900px){.rc-statusgrid>.rc-statusnext{padding-left:0;border-left:none}}
 /* Block layout: the readiness checklist and next-step note stack normally under the
    attempts. Making this a flex row turned every checklist item into a flex child and
@@ -1495,6 +1504,21 @@ body.light-mode .hp-ok{color:var(--text2)}
 .loss-paid-row label{display:block;font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:4px}
 .loss-paid-row label span{display:block;font-weight:400;font-size:10px;color:var(--text3);margin-top:1px}
 .ca-reimbid-row{margin:-2px 0 8px 10px;padding:2px 4px 2px 12px;border-left:3px solid color-mix(in srgb,var(--c-green) 35%,transparent)}
+.ca-pay2{margin:2px 0 4px}
+.ca-pay2>label{display:block;font-size:11.5px;font-weight:800;color:var(--text);margin-bottom:5px}
+.ca-pay2>label span{font-weight:400;color:var(--text3)}
+.ca-pay2-note{font-size:10.5px;color:var(--text3);line-height:1.45;margin-top:8px}
+.ca-pay2-note b{color:var(--c-green)}
+.ca-pay2-btns{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.ca-p2{flex:1;min-width:150px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;padding:9px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.ca-p2:hover{border-color:var(--text3)}
+.ca-p2.primary{background:color-mix(in srgb,var(--c-green) 16%,transparent);
+  border-color:color-mix(in srgb,var(--c-green) 55%,transparent);color:var(--c-green);font-weight:800}
+.ca-p2.primary:hover{background:color-mix(in srgb,var(--c-green) 26%,transparent)}
+.ca-p2back{display:block;width:100%;margin-top:9px;background:none;border:none;color:var(--text3);
+  font-size:11px;cursor:pointer;font-family:var(--font);padding:4px}
+.ca-p2back:hover{color:var(--text)}
 .ca-reimbid-row label{display:block;font-size:10.5px;font-weight:700;color:var(--text2);margin-bottom:3px}
 .ca-reimbid-row label span{font-weight:400;color:var(--text3)}
 /* Saved-case toast: the 3-second stay-or-undo window. */
@@ -1506,6 +1530,16 @@ body.light-mode .hp-ok{color:var(--text2)}
   padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font)}
 .ct-b:hover{border-color:var(--text3)}
 .ct-undo{color:var(--c-amber)}
+.dlg-back.dlg-closing{animation:dlgFadeOut .17s ease-in forwards;pointer-events:none}
+.dlg-back.dlg-closing .dlg{animation:dlgOut .17s ease-in forwards}
+@keyframes dlgFadeOut{to{opacity:0}}
+@keyframes dlgOut{to{opacity:0;transform:translateY(-6px) scale(.985)}}
+.rc.rc-landed{outline:2px solid var(--c-green);outline-offset:2px;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--c-green) 13%,transparent),0 10px 34px rgba(0,0,0,.45);
+  animation:rcLand .5s cubic-bezier(.2,.9,.3,1);transition:outline-color .6s ease,box-shadow .6s ease}
+@keyframes rcLand{from{outline-color:transparent;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.rc.rc-landed{animation:none}
+  .dlg-back.dlg-closing,.dlg-back.dlg-closing .dlg{animation:none;opacity:0}}
 #cg-savedbar:not(:empty){display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;
   border:1px solid color-mix(in srgb,var(--c-green) 55%,transparent);border-radius:8px;
   background:color-mix(in srgb,var(--c-green) 8%,transparent)}
@@ -1520,6 +1554,10 @@ body.light-mode .hp-ok{color:var(--text2)}
   color:var(--c-blue);font-size:12px;font-weight:800;text-decoration:none}
 .ca-casebtn span{font-weight:500;color:var(--text2);font-size:11px}
 .ca-casebtn:hover{background:color-mix(in srgb,var(--c-blue) 22%,transparent)}
+.ca-casebtn.cb-green{background:color-mix(in srgb,var(--c-green) 13%,transparent);
+  border-color:color-mix(in srgb,var(--c-green) 45%,transparent);color:var(--c-green)}
+.ca-casebtn.cb-green:hover{background:color-mix(in srgb,var(--c-green) 22%,transparent)}
+.ca-casebtn.cb-inline{display:inline-flex;width:auto;margin:10px 0 2px;font-size:11px}
 .ca-opt{border-left-width:3px}
 .ca-green{border-color:color-mix(in srgb,var(--c-green) 45%,transparent)!important;background:color-mix(in srgb,var(--c-green) 7%,var(--bg3))}
 .ca-green:hover{border-color:var(--c-green)!important}
@@ -2038,7 +2076,15 @@ textarea#cg-msg:focus{border-color:var(--c-blue);color:var(--text)}
    and left the layer of dead space under the other two. Keep the marker, drop
    the height. */
 .rc-right-spacer{flex:0 0 0;min-height:0;height:0}
-.rc-right-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;align-self:flex-start;font-size:11px;font-weight:800;padding:8px 10px;border-radius:8px;border:1px solid;cursor:pointer;white-space:nowrap;transition:filter .12s,transform .1s;font-family:var(--font);margin-top:6px}
+.rc-right-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;align-self:flex-start;font-size:11px;font-weight:800;padding:8px 10px;border-radius:8px;border:1px solid;cursor:pointer;white-space:nowrap;transition:filter .12s,transform .1s;font-family:var(--font);margin-top:6px;text-decoration:none}
+.rc-pchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;justify-content:flex-end}
+.rc-pchip{font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:20px;border:1px solid;white-space:nowrap}
+.pc-danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.pc-vhigh{color:var(--c-amber);border-color:color-mix(in srgb,var(--c-amber) 55%,transparent);background:color-mix(in srgb,var(--c-amber) 13%,transparent)}
+.pc-high{color:var(--c-cyan);border-color:color-mix(in srgb,var(--c-cyan) 45%,transparent);background:color-mix(in srgb,var(--c-cyan) 10%,transparent)}
+.pc-snz{color:var(--text3);border-color:var(--border2);background:var(--bg3)}
+.rc-lastact{margin:2px 0 5px;font-size:10.5px;color:var(--text2)}
+.rc-lastact b{color:var(--text);font-weight:700}
 .rc-right-act:hover{filter:brightness(1.13);transform:translateY(-1px)}
 .rc-right-mini{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}
 .rc-right-mini .mdot{width:9px;height:9px;border-radius:50%}
@@ -2197,6 +2243,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
       </div>
       <div style="display:flex;gap:10px;align-items:center">
         <!-- PERSISTENT UK CLOCK — refined fintech time chip -->
+        <button type="button" id="totop-btn" class="totop-btn" onclick="scrollPageTop()" title="Back to the top of the page" aria-label="Back to the top of the page"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.5V4M8 4L4.3 7.7M8 4l3.7 3.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div id="topbar-clock" style="display:flex;align-items:center;gap:10px;padding:7px 13px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px" title="UK time (Europe/London)">
           <span style="position:relative;display:flex;width:7px;height:7px;flex-shrink:0">
             <span style="position:absolute;inset:0;border-radius:50%;background:var(--green);opacity:.4;animation:pulse 2s infinite"></span>
@@ -2981,7 +3028,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '8.2';
+const APP_VERSION = '8.8';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -3392,7 +3439,7 @@ const SETTINGS_DEFAULTS = {
   mscWaitDays: 30,            // required wait between MSC resubmissions
   reimbVerifyDays: 5,
   compareDays: 7,          // the window "Since last week" compares against
-  caseOpenMaxDays: 5,        // Amazon cases go stale fast — chase at 5 days of silence
+  caseOpenMaxDays: 4,        // Amazon cases go stale fast — chase at 4 days of silence (Jack, 17 Aug 2026)
   caseSnoozeDays: 3,         // how long the "give it a few more days" button defers a chase
   escalatedMaxDays: 14,   // how long something may sit with Jack before it's overdue
   mdResponseMaxDays: 14,  // how long to wait on the MD before chasing         // days to wait for a reimbursement to appear before chasing
@@ -3442,6 +3489,29 @@ function deadlineBase(r) {
 const MSC_STAGE_DONE = ['mscapproved','mscreduced','caseopen','reimbpending','escalated','mdsent'];
 // Hold a quiet case back for a few more days. Stored on the latest case object
 // inside the existing `cases` JSON column, so this needs no new database column.
+// Snooze works on ANYTHING that is waiting now, not just open cases (Jack:
+// "if there's a Snooze option available, let me press Snooze"). Unlimited
+// re-snoozes by design — some cases genuinely run for weeks.
+function snoozeClaim(id) {
+  const r = DB.find(x=>x.id===id); if(!r) return;
+  const days = SETTINGS.caseSnoozeDays || 3;
+  const n = new Date();
+  const until = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate() + days)).toISOString().slice(0,10);
+  if (!r.status_log) r.status_log = [];
+  r.status_log.push(`${new Date().toISOString()} | snoozed until ${until}`);
+  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log:r.status_log });
+  renderPage(CURRENT_PAGE); updateBadges();
+  flashSaved(`Snoozed \u2014 back on ${fmtDate(until)}, and it works its own priority out again`);
+}
+function unsnoozeClaim(id) {
+  const r = DB.find(x=>x.id===id); if(!r) return;
+  if (!r.status_log) r.status_log = [];
+  r.status_log.push(`${new Date().toISOString()} | snooze cleared`);
+  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log:r.status_log });
+  renderPage(CURRENT_PAGE); updateBadges();
+  flashSaved('Back in the queue');
+}
+
 function snoozeCase(id) {
   const r = DB.find(x=>x.id===id); if(!r) return;
   const days = SETTINGS.caseSnoozeDays || 3;
@@ -3633,28 +3703,30 @@ function counts() {
 
 // NAVIGATION --
 function navToCard(id) {
-  // Find the item to determine correct filter
   const r = DB.find(x=>x.id===id);
   if (!r) return;
-  // Set filter to show this item
   if (REIMB_STATUSES.includes(r.status)) {
     REIMB_FILTER = 'all';
     setTimeout(()=>{
+      // A search term left in the box hides every non-matching card with
+      // display:none, and a hidden card cannot be scrolled to — the page would
+      // change and nothing else would happen at all.
+      const sb = document.getElementById('search-reimb');
+      if (sb && sb.value) sb.value = '';
       navTo('reimb');
-      // After render, scroll to and flash the card
-      setTimeout(()=>{
+      // navTo -> renderPage -> renderReimb is synchronous, so the card already
+      // exists. Two frames though before touching scroll: #page-reimb only just
+      // flipped from display:none and its layout is not settled, so a scroll
+      // measured in the same tick starts from stale offsets.
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
         const card = document.querySelector(`[data-id="${id}"]`);
-        if (card) {
-          card.scrollIntoView({behavior:'smooth', block:'center'});
-          card.style.transition = 'box-shadow .3s, outline .3s';
-          card.style.outline = '2px solid var(--green)';
-          card.style.boxShadow = '0 0 20px color-mix(in srgb, var(--green) 27%, transparent)';
-          setTimeout(()=>{
-            card.style.outline = '';
-            card.style.boxShadow = '';
-          }, 2000);
-        }
-      }, 200);
+        if (!card) return;
+        document.querySelectorAll('.rc-landed').forEach(c=>c.classList.remove('rc-landed'));
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+        card.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+        card.classList.add('rc-landed');
+        setTimeout(()=>card.classList.remove('rc-landed'), 2200);
+      }));
     }, 0);
   } else if (ACTIVE_STATUSES.includes(r.status)) {
     navTo('active');
@@ -3819,8 +3891,12 @@ function renderActive() {
     else if (last.outcome==='approved-reduced')  { txt = 'MSC reduced';  col = 'var(--c-amber)'; }
     else if (last.outcome==='review'||last.outcome==='pending') {
       const d = daysApart(last.date, new Date().toISOString().slice(0,10));
-      const late = d !== null && d >= (SETTINGS.mscResultDays||5);
-      txt = late ? `MSC result due (${d}d)` : `MSC in${d!==null?` ${d}d`:''}`;
+      const sla = SETTINGS.mscResultDays || 5;
+      const late = d !== null && d >= sla;
+      txt = late ? `MSC overdue by ${d-sla}d`
+          : d === null ? 'MSC with Amazon'
+          : d === 0 ? 'MSC sent today'
+          : `MSC result in ${sla-d}d`;
       col = late ? 'var(--c-amber)' : 'var(--c-cyan)';
     } else { txt = `MSC \u00d7${att.length}`; col = 'var(--text3)'; }
     return `<span class="msc-chip" title="Attempt ${att.length}${last.date?' submitted '+fmtDate(last.date):''} \u2014 the claim clock runs whether or not the box has landed" style="--mc:${col}">${txt}</span>`;
@@ -3840,8 +3916,8 @@ function renderActive() {
     return `<tr class="ar-row${isOld?' ar-old':''}${expired?' ar-expired':''}" data-search="${searchBlob}">
     <td style="box-shadow:inset 3px 0 0 ${spine}">${formatDate(r.dsub, isOld)}</td>
     <td>
-      <div style="font-weight:600;font-size:12px;color:${isOld?'var(--red)':'var(--blue)'};cursor:pointer" onclick="openDetail('${r.id}')">${r.name.length>30?r.name.slice(0,30)+'…':r.name}</div>
-      <div style="font-size:10px;color:var(--text3);margin-top:1px">${r.src==='amazon'?'Amazon auto':'Seller-initiated'}</div>
+      <div class="ar-name" style="color:${isOld?'var(--red)':'var(--blue)'}" onclick="openDetail('${r.id}')" title="${esc(r.name||'')}">${esc(r.name||'')}</div>
+      <div class="ar-sub">${r.src==='amazon'?'Amazon auto':'Seller-initiated'}</div>
     </td>
     <td style="max-width:130px">${r.reason?reasonPill(r.reason):'<span style="color:var(--text3)">--</span>'}</td>
     <td style="font-weight:600;color:var(--cyan);text-align:center">${r.qord||'--'}</td>
@@ -4105,7 +4181,7 @@ function renderReimb() {
     // The default. Same ladder the action centre runs on, so the top of this page
     // is the top of her to-do list — biggest money first where two claims are
     // equally urgent. Only the order changes; the cards are untouched.
-    if (REIMB_SORT==='action')  return copy.sort((a,b)=>actionRank(a)-actionRank(b) || _val(b)-_val(a));
+    if (REIMB_SORT==='action')  return copy.sort((a,b)=>actionRank(a)-actionRank(b) || priTie(a,b));
     if (REIMB_SORT==='risk')    return copy.sort((a,b)=>_left(a)-_left(b) || _val(b)-_val(a));
     if (REIMB_SORT==='oldest')  return copy.sort(applySortByAge);
     if (REIMB_SORT==='newest')  return copy.sort((a,b)=>(b.checking_date||b.darr||b.dsub||'').localeCompare(a.checking_date||a.darr||a.dsub||''));
@@ -4339,6 +4415,9 @@ function reimbPanelExtras(r, col) {
   };
   // ── Readiness: the three things a claim needs before it can progress. Shown
   // while the claim is still being prepared so nothing gets started half-ready.
+  // "Open case" has to be a real link, not a button, or there is nothing for
+  // right-click > Copy Link Address to copy.
+  if (A.caseopen && latestCase && latestCase.id) A.caseopen.href = SC_CASE(latestCase.id);
   const PREP = ['checkdiscord','mscsubmit','mscreview','mscneedsdoc','mscdenied'];
   let ready = '';
   if (PREP.includes(r.status)) {
@@ -4361,9 +4440,31 @@ function reimbPanelExtras(r, col) {
       </div></div>`;
   }
   const atRisk = cogVal(r) * qtyOf(r);
-  const riskLine = atRisk>0 ? `<div class="rc-risk"><span>COG at risk</span><b>${fmtMoney(atRisk)}</b></div>` : '';
+  const _vb = valueBandOf(r);
+  const _dgr = inDanger(r);
+  const _left60 = deadline60(r);
+  const _la = lastActionedAt(r);
+  const _snzU = snoozedUntil(r);
+  const _snzOn = isSnoozed(r);
+  // Chips answer the question Jack kept asking of the queue: why is THIS one
+  // sitting where it is? Value band, dying claim, already dealt with today.
+  const priChips = [
+    _dgr ? `<span class="rc-pchip pc-danger" title="${_left60} days left of the 60-day claim window \u2014 this outranks everything">\u26a0 ${_left60}d LEFT \u00b7 DANGER</span>` : '',
+    _vb === 'vhigh' ? `<span class="rc-pchip pc-vhigh" title="Over ${fmtMoney(VHIGH_VALUE)} \u2014 lifted above others at the same stage">VERY HIGH VALUE</span>`
+      : _vb === 'high' ? `<span class="rc-pchip pc-high" title="Over ${fmtMoney(HIGH_VALUE)} \u2014 lifted above others at the same stage">HIGH VALUE</span>` : '',
+    _snzOn ? `<span class="rc-pchip pc-snz" title="Back in the queue on this date, with its priority worked out again">\u23f1 SNOOZED TO ${fmtDate(_snzU)}</span>` : ''
+  ].filter(Boolean).join('');
+  const priChipRow = priChips ? `<div class="rc-pchips">${priChips}</div>` : '';
+  const riskLine = (atRisk>0 ? `<div class="rc-risk"><span>COG at risk</span><b>${fmtMoney(atRisk)}</b></div>` : '') + priChipRow;
   // A quiet case can be held back from the card as well as from the action list.
   const _snz = caseSnoozedUntil(r);
+  // Jack: "if there's a Snooze option available, let me press Snooze." Anything
+  // sitting on somebody else's clock can be put down for 3 days.
+  const _canSnooze = ['caseopen','mscsubmit','mscreview','mscdenied','mscneedsdoc','escalated','mdsent'].includes(r.status);
+  const snoozeLine2 = !_canSnooze ? ''
+    : _snzOn
+      ? `<button class="lnkbtn" style="margin-top:6px;color:var(--c-amber);border-color:var(--border2);width:100%" onclick="event.stopPropagation();unsnoozeClaim('${r.id}')" title="Put it back in the working queue now">\u21a9 Un-snooze \u2014 back in the queue</button>`
+      : `<button class="lnkbtn" style="margin-top:6px;color:var(--text2);border-color:var(--border2);width:100%" onclick="event.stopPropagation();snoozeClaim('${r.id}')" title="Dealt with for now \u2014 drops down the queue and comes back on its own date">\u23f1 Snooze ${SETTINGS.caseSnoozeDays||3} days</button>`;
   // The one action that matters the moment Amazon replies, where the eye lands.
   const answeredLine = r.status==='caseopen'
     ? `<button class="rc-right-act" style="background:#3dd68c22;border-color:#3dd68c66;color:var(--c-green);margin-top:6px" onclick="event.stopPropagation();caseAnswered('${r.id}')">Amazon answered \u2192</button>`
@@ -4374,10 +4475,15 @@ function reimbPanelExtras(r, col) {
         : `<button class="lnkbtn" style="margin-top:6px;color:var(--text2);border-color:var(--border2);width:100%" onclick="event.stopPropagation();snoozeCase('${r.id}')" title="Hold the chase back and bring it round again">\u23f1 Give it ${SETTINGS.caseSnoozeDays||3} more days</button>`)
     : '';
   // Order on the card: Open case, then the green answered button, then snooze.
-  const snoozeAndAnswer = answeredLine + snoozeLine;
+  const snoozeAndAnswer = answeredLine + (snoozeLine2 || snoozeLine);
 
   const a = A[r.status];
-  const btn = a ? `<button class="rc-right-act" style="background:${withAlpha(col,'22')};border-color:${withAlpha(col,'66')};color:${col}" onclick="event.stopPropagation();${a.call}">${a.icon} ${a.label}</button>` : '';
+  // stopPropagation ONLY on the anchor — no preventDefault, no a.call, or the
+  // link either dies or opens the case twice.
+  const btn = !a ? ''
+    : (a.href
+        ? `<a class="rc-right-act" href="${a.href}" target="_blank" rel="noopener" style="background:${withAlpha(col,'22')};border-color:${withAlpha(col,'66')};color:${col}" onclick="event.stopPropagation()">${a.icon} ${a.label}</a>`
+        : `<button class="rc-right-act" style="background:${withAlpha(col,'22')};border-color:${withAlpha(col,'66')};color:${col}" onclick="event.stopPropagation();${a.call}">${a.icon} ${a.label}</button>`);
   return `${mini}${ready}<div class="rc-right-spacer"></div>${riskLine}${btn}${snoozeAndAnswer}`;
 }
 // Same content, split so the card can balance it across the status row instead of
@@ -4575,7 +4681,7 @@ function sharedWith(url, selfId) {
 //
 // Ranks 1-9 are work. 10 and 11 are watch-only and never count as a job.
 const ACTION_BANDS = [
-  {k:1,  label:'About to be lost',        sub:'Under 7 days before the 60-day window shuts for good',
+  {k:1,  label:'About to be lost',        sub:'10 days or fewer before the 60-day window shuts \u2014 this outranks everything else',
    color:'var(--red)',      icon:'warn',   fallback:'The 60-day window is nearly up on this one — claim it now or it is gone.'},
   {k:2,  label:'Amazon agreed it — claim it', sub:'The MSC is approved. One Seller Support case and the money is on its way',
    color:'var(--green)',    icon:'coin',   fallback:'Amazon has already agreed this. Open a Seller Support case and claim it.'},
@@ -4597,8 +4703,145 @@ const ACTION_BANDS = [
    color:'var(--blue)',     icon:'search', fallback:'With Amazon and inside the normal reply time. Nothing to do yet.'},
   {k:11, label:'Locked — nothing you can do', sub:'Inside a 30-day MSC wait. Each one comes back on its own date',
    color:'var(--text3)',    icon:'clock',  fallback:'Inside the 30-day wait. It comes back on its own date.'},
+  {k:12, label:'Done for now — back later', sub:'Actioned today or snoozed. Each one returns on its own date with its priority worked out again',
+   color:'var(--text3)',    icon:'clock',  fallback:'This has been dealt with for now. It comes back when it is due.'},
 ];
-const ACTION_WORK_MAX = 9;          // 10 and 11 are watch-only
+const ACTION_WORK_MAX = 9;          // 10, 11 and 12 are watch-only
+
+// ── THE PRIORITY ENGINE (Jack's spec, 17 Aug 2026) ──────────────────────────
+// ONE calculation, shared by the Overview action queue and the Reimbursements
+// "Order of action" sort, so a claim sits in the same place wherever it is
+// looked at. It answers one question, and it is not "what is oldest" or "what
+// is worth most": WHAT SHOULD I ACTUALLY WORK ON NEXT?
+//
+//   1. Can it be actioned right now?          -> those come first
+//   2. Has it been actioned today, or snoozed? -> out of the way until it is due
+//   3. Among things you CAN action:  claim danger first, then value
+//   4. Among things you CANNOT:      soonest to become actionable, then value
+//
+// The one override: a claim inside DANGER_DAYS of the 60-day cutoff outranks
+// everything, including its own snooze — losing the claim is the only thing
+// worse than being interrupted.
+const DANGER_DAYS  = 10;   // 10 days or fewer of the 60-day window left
+const HIGH_VALUE   = 50;   // "HIGH VALUE" chip
+const VHIGH_VALUE  = 100;  // "VERY HIGH VALUE" chip
+
+function claimValue(r) { return cogVal(r) * qtyOf(r); }
+
+// Days in the current stage. status_changed_at is the truth — but 5 legacy
+// records have never moved since that stamp existed, and with a bare null they
+// can never age into a chase band: they would sit at the bottom for ever
+// without once asking to be chased. Fall back to the best date we do hold.
+function stageAge(r) {
+  const d = r && (r.status_changed_at || r.checking_date || r.darr || r.dsub);
+  if (!d) return null;
+  const t = new Date(d);
+  if (isNaN(t)) return null;
+  return Math.floor((Date.now() - t) / 86400000);
+}
+function valueBandOf(r) {
+  const v = claimValue(r);
+  return v >= VHIGH_VALUE ? 'vhigh' : v >= HIGH_VALUE ? 'high' : null;
+}
+function inDanger(r) {
+  const l = deadline60(r);
+  return l !== null && l <= DANGER_DAYS && !claimExpired(r);
+}
+
+// Snooze lives in status_log, not in a new column — the Supabase project is
+// shared with 50+ apps and an unknown column is silently dropped by the
+// schema-driven writer. The trail is already the audit record, so the snooze
+// travels with it to every machine for free.
+function snoozedUntil(r) {
+  const log = Array.isArray(r && r.status_log) ? r.status_log : [];
+  for (let i = log.length - 1; i >= 0; i--) {
+    const l = String(log[i]);
+    if (l.indexOf('| snooze cleared') > -1) return null;
+    const m = l.match(/\| snoozed until (\d{4}-\d{2}-\d{2})/);
+    if (m) return m[1];
+    }
+  // Older case-level snoozes, written before the generic one existed.
+  return caseSnoozedUntil(r);
+}
+function isSnoozed(r) {
+  const u = snoozedUntil(r);
+  return !!(u && u > new Date().toISOString().slice(0,10));
+}
+
+// "Last actioned" — the newest real write against the claim. Creation lines and
+// the Jack-confirmed acknowledgements are not work, so they do not count.
+function lastActionedAt(r) {
+  const log = Array.isArray(r && r.status_log) ? r.status_log : [];
+  for (let i = log.length - 1; i >= 0; i--) {
+    const l = String(log[i]);
+    if (l.indexOf('Added to system') > -1) continue;
+    if (l.indexOf('\u00b7 Jack confirmed this was asked for') > -1) continue;
+    const m = l.match(/^(\d{4}-\d{2}-\d{2}T[\d:.]+Z)/);
+    if (m) return m[1];
+  }
+  return null;
+}
+// Only actions that START A WAIT push a claim down — chasing, snoozing, logging
+// an MSC, opening a case, any status move. Typing a cost price does not bury it.
+function actionedTodayStartsWait(r) {
+  const log = Array.isArray(r && r.status_log) ? r.status_log : [];
+  const today = new Date().toISOString().slice(0,10);
+  for (let i = log.length - 1; i >= 0; i--) {
+    const l = String(log[i]);
+    if (l.slice(0,10) !== today) { if (/^\d{4}-\d{2}-\d{2}/.test(l)) break; else continue; }
+    if (l.indexOf('| edit \u00b7') > -1) continue;          // a field edit is not a wait
+    if (l.indexOf('Added to system') > -1) continue;
+    // Un-snoozing is a deliberate "put it back in front of me" — it must beat
+    // the snooze it cancels, or the button appears to do nothing.
+    if (l.indexOf('| snooze cleared') > -1) return false;
+    if (l.indexOf('| snoozed until') > -1) return true;
+    if (l.indexOf('| msc \u00b7') > -1) return true;
+    if (l.indexOf('| case ') > -1) return true;
+    if (l.indexOf('\u2192') > -1) return true;               // a status move
+  }
+  return false;
+}
+
+// How many days until this can be worked on. null = actionable now (or never
+// on a timer). Drives the ordering of everything you cannot touch yet.
+function wakesInDays(r) {
+  const today = new Date().toISOString().slice(0,10);
+  const snz = snoozedUntil(r);
+  const cand = [];
+  if (snz && snz > today) cand.push(daysApart(today, snz));
+  const st = r.status || '';
+  const age = stageAge(r);
+  if (st === 'caseopen' && age !== null) {
+    const d = (SETTINGS.caseOpenMaxDays||4) - age;
+    if (d > 0) cand.push(d);
+  }
+  if ((st === 'mscsubmit' || st === 'mscreview') && age !== null) {
+    const d = (SETTINGS.mscResultDays||5) - age;
+    if (d > 0) cand.push(d);
+  }
+  if (st === 'mscdenied') {
+    const w = mscWaitState(r);
+    if (w && !w.ready && w.daysLeft > 0) cand.push(w.daysLeft);
+  }
+  const real = cand.filter(x => typeof x === 'number' && isFinite(x) && x > 0);
+  return real.length ? Math.max.apply(null, real) : null;   // the LATEST gate wins
+}
+
+// The tie-break inside a band. Actionable bands: value leads (Jack, Q9/Q14) —
+// two things you can both do today get done minutes apart, so take the money
+// first. Waiting bands: whatever wakes up soonest, then value.
+function priTie(a, b) {
+  const wa = wakesInDays(a), wb = wakesInDays(b);
+  const aWait = wa !== null, bWait = wb !== null;
+  if (aWait && bWait && wa !== wb) return wa - wb;          // soonest to wake first
+  const da = inDanger(a), db = inDanger(b);
+  if (da !== db) return da ? -1 : 1;                        // dying claims first
+  if (da && db) {
+    const la = deadline60(a), lb = deadline60(b);
+    if (la !== lb) return (la===null?999:la) - (lb===null?999:lb);
+  }
+  return claimValue(b) - claimValue(a);                     // then the money
+}
 
 function actionRank(r) {
   if (!r) return 99;
@@ -4628,11 +4871,16 @@ function actionRank(r) {
   const shut    = claimExpired(r);
   const left    = deadline60(r);
   const today   = new Date().toISOString().slice(0,10);
-  const age     = r.status_changed_at ? Math.floor((Date.now()-new Date(r.status_changed_at))/86400000) : null;
+  const age     = stageAge(r);
 
   // 1 — running out of time beats everything. Not the ones already gone: those
   //     are rank 9, because nothing about them is urgent any more.
-  if (!shut && left !== null && left <= 7) return 1;   // stays urgent past the 55-day buffer, until the real 60-day cutoff
+  if (!shut && left !== null && left <= DANGER_DAYS) return 1;   // Jack: 10 days or fewer is the danger zone, and it beats everything — snooze included
+
+  // Dealt with today, or deliberately put down. It comes back by itself: the
+  // snooze expires, or tomorrow arrives, and the priority is recalculated from
+  // scratch — a snooze lowers nothing permanently.
+  if (!shut && (isSnoozed(r) || actionedTodayStartsWait(r))) return 12;
 
   // 2 — Amazon has agreed it and no case exists yet. Money sitting on the table.
   if ((st==='mscapproved' || st==='mscreduced') && !hasCase) return 2;
@@ -5354,6 +5602,9 @@ function buildReimbCard(r, today) {
     <div class="rc-header">
       <div class="rc-header-left">
         <div class="rc-name">${r.name}</div>
+        <div class="rc-lastact">${(()=>{ const la = lastActionedAt(r), su = snoozedUntil(r), sn = isSnoozed(r);
+          return la ? `Last actioned <b>${fmtDateTime(la)}</b>${sn ? ` \u00b7 <span style="color:var(--c-amber)">snoozed to ${fmtDate(su)}</span>` : ''}`
+                    : `<span style="color:var(--text3)">Never actioned</span>`; })()}</div>
         <div class="rc-meta">
           <span style="font-size:9.5px;color:var(--text2);font-weight:600">ASIN</span><button class="rc-copy" onclick="copyText('${r.asin}',this)" title="Click to copy">${r.asin}</button>
           ${r.fnsku?`<span style="font-size:9.5px;color:var(--text2);font-weight:600;margin-left:2px">FNSKU</span><button class="rc-copy" onclick="copyText('${r.fnsku}',this)" title="Click to copy">${r.fnsku}</button>`:''}
@@ -5472,7 +5723,7 @@ function buildReimbCard(r, today) {
                     <span class="ev-c-go">\u2197</span>
                   </button>
                   <button class="ev-c-b" title="Copy the Discord link itself" onclick="event.stopPropagation();copyText('${l.url}');flashSaved('Discord link copied')">Copy link</button>
-                  ${also.length ? `<span class="ev-c-tag box" title="This message names more than one claim, so it is evidence for the whole box rather than this item alone. Also on ${esc(also.join(', '))}.">\u25a3 ${esc(shown.join(' '))}${extra > 0 ? ` +${extra}` : ''}</span>` : ''}
+                  ${also.length ? `<span class="ev-c-tag box" title="Your Discord message named more than one claim, so this photo set is evidence for the whole box and is attached to every claim it names. It is on this claim AND on ${esc(also.join(', '))} \u2014 that is correct, not a mix-up.">\u25a3 also on ${esc(shown.join(' '))}${extra > 0 ? ` +${extra}` : ''}</span>` : ''}
                   ${l.gone ? `<span class="ev-c-tag del" title="The Discord message was deleted${l.goneAt ? ' on ' + fmtDate(String(l.goneAt).slice(0,10)) : ''}. The record is kept so nothing disappears without trace, but it no longer counts as evidence.">Deleted</span>` : ''}
                   ${l.how === 'manual' ? `<span class="ev-c-hand" title="Linked here by hand, not matched by the bot">by hand</span>` : ''}
                   <button class="ev-c-b" title="Wrong claim? Send it back to the queue so it can go on the right one" onclick="event.stopPropagation();moveEvidence('${r.id}',${i})">Move</button>
@@ -7679,6 +7930,16 @@ function toggleSidebar() {
 
 // ── PERSISTENT TOPBAR CLOCK (UK time) ────────────────────────────────
 // Updates every 15 seconds, runs across all pages
+// The window never scrolls here: .shell is height:100vh/overflow:hidden and
+// .main is overflow:hidden, so <div class="content"> is the only scroller and
+// window.scrollTo(0,0) does nothing at all.
+function scrollPageTop() {
+  const c = document.querySelector('.content');
+  if (c) c.scrollTo({top:0, behavior:'smooth'});
+  const t = document.querySelector('#page-active .tbl-scroll');
+  if (t) t.scrollTo({top:0, behavior:'smooth'});
+}
+
 function tickTopbarClock() {
   const tEl = document.getElementById('tb-clock-time');
   const dEl = document.getElementById('tb-clock-day');
@@ -7695,6 +7956,19 @@ if (window._topbarClockInterval) clearInterval(window._topbarClockInterval);
 window._topbarClockInterval = setInterval(tickTopbarClock, 15000);
 
 // OVERVIEW PAGE --
+// "17 Aug, 21:44" — Jack's format for the Last actioned stamp.
+function fmtDateTime(d) {
+  if (!d) return '--';
+  const t = new Date(d);
+  if (isNaN(t)) return '--';
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const pad = n => String(n).padStart(2,'0');
+  const today = new Date();
+  const sameDay = t.toDateString() === today.toDateString();
+  const stamp = `${pad(t.getHours())}:${pad(t.getMinutes())}`;
+  return sameDay ? `today, ${stamp}` : `${t.getDate()} ${MON[t.getMonth()]}, ${stamp}`;
+}
+
 function fmtDate(d) {
   if (!d) return '--';
   try { const [y,m,day] = d.split('-'); return `${day}/${m}/${y}`; } catch(e) { return d; }
@@ -9096,13 +9370,12 @@ function renderOverview() {
     8:  {label:'View →', fn:"navTo('active')"},
   };
   // Open on the work; fold the bands that are only there for completeness.
-  const _collapsed = {7:true, 8:true, 9:true, 10:true, 11:true};
+  const _collapsed = {7:true, 8:true, 9:true, 10:true, 11:true, 12:true};
   const groups = ACTION_BANDS.map(b=>{
     const seen = new Set();
     const items = actions
       .filter(a => actionRank(a.r) === b.k)
-      .sort((x,y) => (x.pri??9)-(y.pri??9) || (x.sortKey??0)-(y.sortKey??0)
-                     || (cogVal(y.r)*qtyOf(y.r))-(cogVal(x.r)*qtyOf(x.r)))
+      .sort((x,y) => priTie(x.r, y.r) || (x.pri??9)-(y.pri??9) || (x.sortKey??0)-(y.sortKey??0))
       .filter(a => !seen.has(a.r.id) && seen.add(a.r.id));
     return {pri:b.k, label:b.label, sub:b.sub, icon:_GI[b.icon]||GI.warn, color:b.color,
             items, collapsed:!!_collapsed[b.k], maxShow:6, action:_bandAction[b.k]};
@@ -11321,7 +11594,7 @@ function askForCaseId(r) {
           <div class="dlg-msg">Message copied. Open the case on Amazon, paste it, then put the case ID here \u2014 the claim moves itself to Case opened.</div>
           <input id="cg-caseid-in" class="dlg-pick" placeholder="e.g. 12974722172" autocomplete="off">
           <a href="https://sellercentral.amazon.co.uk/help/center?redirectSource=HelpHub" target="_blank" rel="noopener"
-             class="lnkbtn" style="display:inline-block;margin-top:8px;font-size:11px">Open Amazon \u2192 new case \u2197</a>
+             class="ca-casebtn cb-green cb-inline">Open Amazon \u2192 new case \u2197</a>
           <div id="cg-savedbar"></div>
         </div>
       </div>
@@ -11355,7 +11628,11 @@ function askForCaseId(r) {
       bar.innerHTML = `<span class="ct-t">\u2713 Case ${esc(id)} saved \u2014 opening the claim\u2026</span>
         <button class="ct-b" id="cg-stay">Stay here</button>
         <button class="ct-b ct-undo" id="cg-undo">Undo</button>`;
-      timer = setTimeout(() => { kill(); navToCard(r.id); }, 3000);
+      timer = setTimeout(() => {
+        // Dissolve rather than blink out — the eye follows it to the card.
+        back.classList.add('dlg-closing');
+        setTimeout(() => { kill(); navToCard(r.id); }, 170);
+      }, 3000);
       document.getElementById('cg-stay').onclick = () => { clearTimeout(timer); kill(); };
       document.getElementById('cg-undo').onclick = () => {
         clearTimeout(timer);
@@ -12128,37 +12405,97 @@ function renderSettings(){
 
 // ── The case came back — one screen, three honest outcomes ──────────────────
 // "I can't do anything from here, idk what to click" — this is what you click.
+// ── "Amazon answered" — now TWO steps, because one press used to fire the
+// whole thing off before the Reimbursement ID could be typed (Jack: "i press
+// they are paying and then it went off ... major bug").
+//
+// Step 2 lives inside the SAME dialog: only the contents of .dlg-body are
+// swapped. .dlg-foot is left alone, because appDialog captured its OK button
+// and rebuilding it would leave the dialog with no working close.
+let CA_STEP = 'ask', CA_DONE = false;
+
+function caPill(r) {
+  const c = (r.cases||[]).length ? r.cases[r.cases.length-1] : null;
+  return c && c.id
+    ? `<a href="${SC_CASE(c.id)}" target="_blank" rel="noopener" class="ca-casebtn">&#8599; Open case ${esc(c.id)} <span>&mdash; read Amazon&rsquo;s reply</span></a>`
+    : '';
+}
+function caClearInjected(msg) {
+  let n = msg.nextElementSibling;
+  while (n) { const nx = n.nextElementSibling; n.remove(); n = nx; }
+}
+function caFootLabel(t) { const b = document.querySelector('.dlg-ok'); if (b) b.textContent = t; }
+
 function caseAnswered(id) {
   const r = DB.find(x => x.id === id); if (!r) return;
+  CA_STEP = 'ask'; CA_DONE = false;
   appDialog('What did Amazon say on the case?', {
     tone:'ask', title:(r.name||'').slice(0,52), ok:'Cancel', cancel:'',
-    onClose: () => {}
+    // Read lazily by close(), so it stays correct after we move to step 2.
+    // Enter and the footer button close with true; Escape and the backdrop
+    // close with false, which must NOT save.
+    onClose: yes => { if (yes && CA_STEP === 'pay' && !CA_DONE) caCommitPaying(id); }
   });
-  const msg = document.querySelector('.dlg-msg');
-  if (!msg) return;
-  const _cs = (r.cases||[]).length ? r.cases[r.cases.length-1] : null;
-  msg.insertAdjacentHTML('afterend', `${_cs?.id?`<a href="${SC_CASE(_cs.id)}" target="_blank" rel="noopener" class="ca-casebtn">&#8599; Open case ${esc(_cs.id)} <span>&mdash; read Amazon&rsquo;s reply while you pick</span></a>`:''}<div class="loss-opts">
-    <label class="loss-opt ca-opt ca-green" onclick="caApply('${r.id}','paying')">
-      <span><b style="color:var(--c-green)">\u2713 They are paying</b><em>Moves it to Reimbursement pending. The money shows in 3\u20135 days \u2014 confirm it then with Mark reimbursed, and THAT is what sends it to History.</em></span></label>
-    <div class="ca-reimbid-row" onclick="event.stopPropagation()">
-      <label>Did their reply include a Reimbursement ID? <span>optional \u2014 paste it and the report button searches it for you</span></label>
-      <input id="ca-reimbid" class="dlg-pick" type="text" placeholder="e.g. 8778632992" style="font-family:var(--mono)" onclick="event.stopPropagation()">
-    </div>
+  caAskStep(id);
+}
+
+function caAskStep(id) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  CA_STEP = 'ask';
+  const msg = document.querySelector('.dlg-msg'); if (!msg) return;
+  caClearInjected(msg);
+  msg.textContent = 'What did Amazon say on the case?';
+  caFootLabel('Cancel');
+  msg.insertAdjacentHTML('afterend', `${caPill(r)}<div class="loss-opts">
+    <label class="loss-opt ca-opt ca-green" onclick="caPayStep('${r.id}')">
+      <span><b style="color:var(--c-green)">&#10003; They are paying</b><em>Next step asks for the Reimbursement ID, then moves it to Reimbursement pending.</em></span></label>
     <label class="loss-opt ca-opt ca-blue" onclick="caApply('${r.id}','backforth')">
-      <span><b style="color:var(--c-blue)">\u21a9 Still going back and forth</b><em>They asked for more info or you replied. The case stays open and the 5-day clock restarts from today, so it will not nag tomorrow.</em></span></label>
+      <span><b style="color:var(--c-blue)">&#8617; Still going back and forth</b><em>They asked for more info or you replied. The case stays open and the clock restarts from today, so it will not nag tomorrow.</em></span></label>
     <label class="loss-opt ca-opt ca-pink" onclick="caApply('${r.id}','escalate')">
-      <span><b style="color:var(--c-pink)">\u2191 They said no \u2014 escalate to Jack</b><em>Jack takes it to the MD. It moves to his section.</em></span></label>
+      <span><b style="color:var(--c-pink)">&#8593; They said no &mdash; escalate to Jack</b><em>Jack takes it to the MD. It moves to his section.</em></span></label>
     <label class="loss-opt ca-opt ca-red" onclick="closeAppDialog();takeTheLoss('${r.id}')">
-      <span><b style="color:var(--red)">\u2715 They said no \u2014 give up on it</b><em>Records why and closes it into History as a loss.</em></span></label>
+      <span><b style="color:var(--red)">&#10005; They said no &mdash; give up on it</b><em>Records why and closes it into History as a loss.</em></span></label>
   </div>`);
+}
+
+// Step 2. Nothing has been saved yet — Back returns to the four options.
+function caPayStep(id) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  CA_STEP = 'pay';
+  const msg = document.querySelector('.dlg-msg'); if (!msg) return;
+  caClearInjected(msg);
+  msg.textContent = 'Good news. Did their reply include a Reimbursement ID?';
+  caFootLabel('Save and move \u2192');
+  msg.insertAdjacentHTML('afterend', `${caPill(r)}
+    <div class="ca-pay2">
+      <label for="ca-reimbid2">Reimbursement ID <span>optional \u2014 paste it and the report button searches straight for it</span></label>
+      <input id="ca-reimbid2" class="dlg-pick" type="text" placeholder="e.g. 8778632992" style="font-family:var(--mono)" autocomplete="off">
+      <div class="ca-pay2-note">Either way this moves to <b>Reimbursement pending</b>. The money shows in 3\u20135 days \u2014 confirming it with Mark reimbursed is what sends it to History.</div>
+      <div class="ca-pay2-btns">
+        <button class="ca-p2 primary" onclick="caCommitPaying('${r.id}',true)">&#10003; Save and move</button>
+        <button class="ca-p2" onclick="caCommitPaying('${r.id}',true,'skip')">No ID yet &mdash; move it anyway</button>
+      </div>
+      <button class="ca-p2back" onclick="caAskStep('${r.id}')">&#8592; Back to the other answers</button>
+    </div>`);
+  setTimeout(() => { const i = document.getElementById('ca-reimbid2'); if (i) i.focus(); }, 60);
+}
+
+// Called three ways: the Save button, the skip button, and the dialog's own
+// close(true) when Enter is pressed in the input. CA_DONE stops a double-apply.
+function caCommitPaying(id, closeIt, skip) {
+  if (CA_DONE) return;
+  const rid = skip ? '' : ((document.getElementById('ca-reimbid2')||{value:''}).value||'').trim();
+  CA_DONE = true; CA_STEP = 'ask';
+  if (closeIt) closeAppDialog();
+  caPerform(id, 'paying', rid);
 }
 
 // One press on the case-answered popup moves real state \u2014 so every press can
 // be taken back. The toast holds an Undo for 8 seconds; Undo restores the claim
 // exactly, Supabase included.
-function caApply(id, kind) {
-  const rid = kind === 'paying' ? ((document.getElementById('ca-reimbid')||{value:''}).value||'').trim() : '';
-  closeAppDialog();
+function caApply(id, kind) { closeAppDialog(); caPerform(id, kind, ''); }
+function caPerform(id, kind, rid) {
+  rid = String(rid || '').trim();
   const r = DB.find(x => x.id === id); if (!r) return;
   const ts = new Date().toISOString();
   if (!r.status_log) r.status_log = [];
