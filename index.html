@@ -227,6 +227,11 @@ tbody tr:hover{background:var(--bg3)}
 .ar-name{font-weight:600;font-size:12px;line-height:1.3;cursor:pointer;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:150px}
 .ar-sub{font-size:9.5px;line-height:1.25;color:var(--text3);margin-top:0}
+/* The actions column stays reachable however narrow the screen is — it used to
+   sit off the right edge on a 1440px laptop with no cue that it existed. */
+#main-table th:last-child,#main-table td:last-child{position:sticky;right:0;z-index:2;
+  background:var(--bg2);box-shadow:-6px 0 10px -6px rgba(0,0,0,.55)}
+#main-table tr:hover td:last-child{background:var(--bg3)}
 #main-table th:first-child,#main-table td:first-child{padding-left:14px}
 #main-table th:last-child,#main-table td:last-child{padding-right:14px}
 #main-table .status-sel{font-size:10.5px!important;padding:3px 9px;border-radius:20px;font-weight:600}
@@ -871,6 +876,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
    no graphs or line charts — table showing how things have gone in and out is fine" */
 .wwa-sec{padding:19px 28px;border-bottom:1px solid var(--border)}
 .wwa-sech{font-size:14px;font-weight:800;letter-spacing:-.01em;margin-bottom:11px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sh-sessions{display:flex;flex-wrap:wrap;gap:7px}
+.sh-sess{display:inline-flex;flex-direction:column;gap:2px;padding:8px 13px;border-radius:8px;
+  background:color-mix(in srgb,var(--c-blue) 9%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-blue) 32%,transparent);
+  font-size:13px;font-weight:800;color:var(--c-blue);font-variant-numeric:tabular-nums}
+.sh-sess em{font-style:normal;font-size:10.5px;font-weight:500;color:var(--text3);letter-spacing:.02em}
 .wwa-sech::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--blue);align-self:center;flex-shrink:0}
 .wwa-sech em{font-style:normal;font-size:11px;color:var(--text3);font-weight:600}
 .wwa-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;table-layout:fixed;
@@ -1558,6 +1569,14 @@ body.light-mode .hp-ok{color:var(--text2)}
   border-color:color-mix(in srgb,var(--c-green) 45%,transparent);color:var(--c-green)}
 .ca-casebtn.cb-green:hover{background:color-mix(in srgb,var(--c-green) 22%,transparent)}
 .ca-casebtn.cb-inline{display:inline-flex;width:auto;margin:10px 0 2px;font-size:11px}
+.cg-await{margin-bottom:10px;padding:11px 13px;border-radius:10px;
+  background:color-mix(in srgb,var(--c-green) 8%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-green) 42%,transparent)}
+.cg-await-hd{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text);font-weight:600}
+.cg-await-tick{width:18px;height:18px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--c-green) 20%,transparent);color:var(--c-green);font-size:11px;font-weight:800}
+.cg-await-nm{font-size:11px;color:var(--text3);margin:4px 0 8px 26px}
+.cg-await-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .ca-opt{border-left-width:3px}
 .ca-green{border-color:color-mix(in srgb,var(--c-green) 45%,transparent)!important;background:color-mix(in srgb,var(--c-green) 7%,var(--bg3))}
 .ca-green:hover{border-color:var(--c-green)!important}
@@ -1717,6 +1736,33 @@ textarea#cg-msg:focus{border-color:var(--c-blue);color:var(--text)}
 .cg-prior-row{font-size:11px;color:var(--text2);line-height:1.7}
 .cg-prior-row b{color:var(--text);font-family:var(--mono);font-size:10.5px;margin-right:6px}
 .cg-prior-note{font-size:10px;color:var(--text3);margin-top:5px}
+/* Prior cases — amber ONLY when Amazon already has a case on this claim. */
+.cgp{margin:10px 0;padding:11px 13px;border-radius:10px;border:1px solid}
+.cgp.warn{background:color-mix(in srgb,var(--c-amber) 9%,transparent);
+  border-color:color-mix(in srgb,var(--c-amber) 34%,transparent)}
+.cgp.info{background:var(--bg3);border-color:var(--border2)}
+.cgp-hd{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:800;margin-bottom:8px}
+.cgp.warn .cgp-hd{color:var(--c-amber)}
+.cgp.info .cgp-hd{color:var(--text2)}
+.cgp-hd>span{flex:1;min-width:0}
+.cgp-log{background:none;border:1px solid var(--border2);color:var(--text2);border-radius:6px;
+  padding:3px 9px;font-size:10px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.cgp-log:hover{border-color:var(--text3);color:var(--text)}
+.cgp-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--border)}
+.cgp-dot{width:6px;height:6px;border-radius:50%;background:var(--c-amber);flex-shrink:0}
+.cgp-dot.draft{background:var(--text3)}
+.cgp-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cgp-main b{color:var(--text);font-weight:700;font-size:11.5px}
+.cgp-main em{font-style:normal;font-size:10px;color:var(--text3)}
+.cgp-go{font-size:10px;font-weight:700;color:var(--c-blue);text-decoration:none;white-space:nowrap}
+.cgp-more{font-size:10px;color:var(--text3);padding-top:6px}
+.cgp-note{font-size:10.5px;color:var(--text3);margin-top:8px;line-height:1.5}
+/* For Sarah — reads as a checklist, not an alarm. */
+.cgs.need .cgs-row{display:flex;align-items:center;gap:9px;text-align:left;width:100%}
+.cgs-n{width:17px;height:17px;border-radius:50%;background:var(--bg4);color:var(--text2);
+  font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cgs-t{flex:1;min-width:0}
+.cgs-arrow{color:var(--text3);font-size:11px;flex-shrink:0}
 .cg-warn{margin:10px 0;padding:9px 12px;border-radius:9px;font-size:11.5px;color:var(--c-amber);
   background:color-mix(in srgb,var(--c-amber) 9%,transparent);
   border:1px solid color-mix(in srgb,var(--c-amber) 28%,transparent)}
@@ -2519,6 +2565,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
                 <a href="https://sellercentral.amazon.co.uk/help/center?redirectSource=HelpHub" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;display:flex;align-items:center;gap:4px">🔗 Amazon Contact</a>
               </div>
             </div>
+            <div id="cg-await"></div>
             <textarea class="case-out" id="cg-msg" spellcheck="true"
               oninput="CG_EDITED=true;cgEditedChip()"
               title="Edit this freely — the app stops rewriting it as soon as you type"></textarea>
@@ -3028,7 +3075,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '8.8';
+const APP_VERSION = '9.8';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -3429,7 +3476,7 @@ const REIMB_STATUSES  = ['checkdiscord','mscsubmit','mscreview','mscapproved','m
 const HIST_STATUSES   = ['reimbursed','alreadyreimbursed','na','sentnew','sentused','sentout','writeoff'];
 
 let PDF_IMAGES = []; // {dataUrl, name}
-let CASE_LOG = []; // {id, ts, removalName, removalOid, issues:[{label,note}], message}
+let CASE_LOG = []; // {id, ts, removalId, removalName, removalOid, issues:[{label,note}], message}
 
 // SETTINGS — device-local (localStorage), not synced to Supabase. Wired into
 // deadline maths, MSC wait logic and reimbursement-verify timing.
@@ -3507,7 +3554,15 @@ function unsnoozeClaim(id) {
   const r = DB.find(x=>x.id===id); if(!r) return;
   if (!r.status_log) r.status_log = [];
   r.status_log.push(`${new Date().toISOString()} | snooze cleared`);
-  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log:r.status_log });
+  // There are two snooze mechanisms — this one, and the older per-case
+  // snoozed_until inside the cases JSON. Clearing only one left the claim
+  // stuck in watch-only, which is the opposite of what the button promises.
+  const _up = { status_log:r.status_log };
+  if (Array.isArray(r.cases) && r.cases.length && r.cases[r.cases.length-1].snoozed_until) {
+    r.cases[r.cases.length-1].snoozed_until = '';
+    _up.cases = r.cases;
+  }
+  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, _up);
   renderPage(CURRENT_PAGE); updateBadges();
   flashSaved('Back in the queue');
 }
@@ -3648,6 +3703,18 @@ function syncViews() {
   clearTimeout(_syncViewsTimer);
   _syncViewsTimer = setTimeout(() => {
     try { updateBadges(); } catch(e) {}
+    // NEVER re-render out from under someone who is typing. onchange fires on
+    // blur, i.e. once she has already moved into the next field — re-rendering
+    // then destroys that field and silently eats everything she types into it.
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !a.readOnly && !a.disabled) {
+      const again = () => {
+        a.removeEventListener('blur', again);
+        setTimeout(() => { try { renderPage(CURRENT_PAGE); } catch(e) {} }, 60);
+      };
+      a.addEventListener('blur', again, { once: true });
+      return;
+    }
     try { renderPage(CURRENT_PAGE); } catch(e) {}
   }, 140);
 }
@@ -3765,7 +3832,7 @@ function renderPage(page) {
   if (page==='active')   renderActive();
   if (page==='reimb')    renderReimb();
   if (page==='hist')     renderHist();
-  if (page==='case')     loadCaseDropdown();
+  if (page==='case')   { loadCaseDropdown(); renderCgAwait(); }   // an unfinished case ID survives leaving the page
   if (page==='caselog')  renderCaseLog();
   if (page==='pdf')      loadPdfDropdown();
   if (page==='auditlog') renderAuditLog();
@@ -3913,7 +3980,8 @@ function renderActive() {
       .filter(Boolean).join(' ').toLowerCase().replace(/"/g,'&quot;');
     const _d60 = deadline60(r);
     const expired = _d60 !== null && _d60 <= 0;
-    return `<tr class="ar-row${isOld?' ar-old':''}${expired?' ar-expired':''}" data-search="${searchBlob}">
+    return `<tr class="ar-row${isOld?' ar-old':''}${expired?' ar-expired':''}" data-search="${searchBlob}"
+      onclick="if(!event.target.closest('button,a,input,select,textarea,label')) openDetail('${r.id}')" style="cursor:pointer">
     <td style="box-shadow:inset 3px 0 0 ${spine}">${formatDate(r.dsub, isOld)}</td>
     <td>
       <div class="ar-name" style="color:${isOld?'var(--red)':'var(--blue)'}" onclick="openDetail('${r.id}')" title="${esc(r.name||'')}">${esc(r.name||'')}</div>
@@ -4449,7 +4517,7 @@ function reimbPanelExtras(r, col) {
   // Chips answer the question Jack kept asking of the queue: why is THIS one
   // sitting where it is? Value band, dying claim, already dealt with today.
   const priChips = [
-    _dgr ? `<span class="rc-pchip pc-danger" title="${_left60} days left of the 60-day claim window \u2014 this outranks everything">\u26a0 ${_left60}d LEFT \u00b7 DANGER</span>` : '',
+    _dgr ? `<span class="rc-pchip pc-danger" title="${hardDaysLeft(r)} days left of Amazon's real 60-day claim window \u2014 this outranks everything">\u26a0 ${hardDaysLeft(r)}d LEFT \u00b7 DANGER</span>` : '',
     _vb === 'vhigh' ? `<span class="rc-pchip pc-vhigh" title="Over ${fmtMoney(VHIGH_VALUE)} \u2014 lifted above others at the same stage">VERY HIGH VALUE</span>`
       : _vb === 'high' ? `<span class="rc-pchip pc-high" title="Over ${fmtMoney(HIGH_VALUE)} \u2014 lifted above others at the same stage">HIGH VALUE</span>` : '',
     _snzOn ? `<span class="rc-pchip pc-snz" title="Back in the queue on this date, with its priority worked out again">\u23f1 SNOOZED TO ${fmtDate(_snzU)}</span>` : ''
@@ -4460,7 +4528,10 @@ function reimbPanelExtras(r, col) {
   const _snz = caseSnoozedUntil(r);
   // Jack: "if there's a Snooze option available, let me press Snooze." Anything
   // sitting on somebody else's clock can be put down for 3 days.
-  const _canSnooze = ['caseopen','mscsubmit','mscreview','mscdenied','mscneedsdoc','escalated','mdsent'].includes(r.status);
+  // Danger outranks snooze (Jack's rule), and a shut window cannot be deferred,
+  // so on those two the button would do nothing at all. Better to not offer it.
+  const _canSnooze = ['caseopen','mscsubmit','mscreview','mscdenied','mscneedsdoc','escalated','mdsent'].includes(r.status)
+                     && !_dgr && !claimExpired(r);
   const snoozeLine2 = !_canSnooze ? ''
     : _snzOn
       ? `<button class="lnkbtn" style="margin-top:6px;color:var(--c-amber);border-color:var(--border2);width:100%" onclick="event.stopPropagation();unsnoozeClaim('${r.id}')" title="Put it back in the working queue now">\u21a9 Un-snooze \u2014 back in the queue</button>`
@@ -4743,8 +4814,17 @@ function valueBandOf(r) {
   const v = claimValue(r);
   return v >= VHIGH_VALUE ? 'vhigh' : v >= HIGH_VALUE ? 'high' : null;
 }
+// Days left on AMAZON'S clock, not the internal buffer. deadline60() counts to
+// base+55 (a deliberate margin behind the amber warnings); the danger band has
+// to use the real cutoff or "10 days left" actually means 15.
+function hardDaysLeft(r) {
+  if (!r || HIST_STATUSES.includes(r.status)) return null;
+  const base = deadlineBase(r); if (!base) return null;
+  const d = new Date(base); d.setDate(d.getDate() + (SETTINGS.hardDeadlineDays || 60));
+  return Math.ceil((d - new Date()) / 86400000);
+}
 function inDanger(r) {
-  const l = deadline60(r);
+  const l = hardDaysLeft(r);
   return l !== null && l <= DANGER_DAYS && !claimExpired(r);
 }
 
@@ -4831,19 +4911,40 @@ function wakesInDays(r) {
 // two things you can both do today get done minutes apart, so take the money
 // first. Waiting bands: whatever wakes up soonest, then value.
 function priTie(a, b) {
-  const wa = wakesInDays(a), wb = wakesInDays(b);
-  const aWait = wa !== null, bWait = wb !== null;
-  if (aWait && bWait && wa !== wb) return wa - wb;          // soonest to wake first
+  // Order matters here. A dying claim is judged on how long it has left before
+  // anything else is considered — inside "About to be lost", sorting by when a
+  // claim wakes up buried the one closest to the cutoff.
   const da = inDanger(a), db = inDanger(b);
   if (da !== db) return da ? -1 : 1;                        // dying claims first
   if (da && db) {
     const la = deadline60(a), lb = deadline60(b);
     if (la !== lb) return (la===null?999:la) - (lb===null?999:lb);
   }
+  // Then: anything on a clock is ranked by how soon it can be worked. A claim
+  // with no gate is actionable now and counts as zero, so it is never compared
+  // against a waiting claim by value alone — that inconsistency made the
+  // comparator cyclic, which V8 resolves by scrambling the list.
+  const wa = wakesInDays(a) || 0, wb = wakesInDays(b) || 0;
+  if (wa !== wb) return wa - wb;                            // soonest to wake first
   return claimValue(b) - claimValue(a);                     // then the money
 }
 
+// The natural band — what the claim needs, ignoring whether anyone has touched
+// it today. actionRank wraps this to apply "done for now".
 function actionRank(r) {
+  const k = naturalRank(r);
+  // Dying claims and out-of-scope records are never demoted.
+  if (k === 1 || k >= 99 || claimExpired(r)) return k;
+  // A deliberate snooze always puts it down.
+  if (isSnoozed(r)) return 12;
+  // Touching a claim only puts it down if it is now WAITING on somebody else.
+  // Bands 1-8 mean there is work available right now — hiding those because she
+  // logged the result that created them is exactly backwards.
+  if ((k === 10 || k === 11) && actionedTodayStartsWait(r)) return 12;
+  return k;
+}
+
+function naturalRank(r) {
   if (!r) return 99;
   const st = r.status || '';
 
@@ -4875,12 +4976,12 @@ function actionRank(r) {
 
   // 1 — running out of time beats everything. Not the ones already gone: those
   //     are rank 9, because nothing about them is urgent any more.
-  if (!shut && left !== null && left <= DANGER_DAYS) return 1;   // Jack: 10 days or fewer is the danger zone, and it beats everything — snooze included
+  if (!shut && inDanger(r)) return 1;   // Jack: 10 days or fewer is the danger zone, and it beats everything — snooze included
 
   // Dealt with today, or deliberately put down. It comes back by itself: the
   // snooze expires, or tomorrow arrives, and the priority is recalculated from
   // scratch — a snooze lowers nothing permanently.
-  if (!shut && (isSnoozed(r) || actionedTodayStartsWait(r))) return 12;
+  // (band 12 is applied by actionRank, once the natural band below is known)
 
   // 2 — Amazon has agreed it and no case exists yet. Money sitting on the table.
   if ((st==='mscapproved' || st==='mscreduced') && !hasCase) return 2;
@@ -6655,7 +6756,7 @@ function claimSteps(r) {
 
     case 'mscapproved':
       // The generator logs every copy, so the app knows the wording is done.
-      const _worded = !!(r.oid && (CASE_LOG||[]).some(cl => cl && String(cl.removalOid||'') === String(r.oid)));
+      const _worded = caseLogFor(r).length > 0;
       S.push(_worded
         ? {t:'Case wording generated and copied \u2014 done.', done:true}
         : {t:'Amazon has agreed the money. Generate the case wording.', go:{l:'Case msg', c:`openCaseGenModal('${r.id}')`}});
@@ -8167,7 +8268,11 @@ function stageSampleNote() {
 // moves money that day. Read from the same status_log the audit page uses, so it
 // covers status moves and, from 14 Aug, the field edits that used to be invisible.
 function shiftWindowActions(hrs) {
-  const since = Date.now() - hrs*3600*1000;
+  // 0 = today, from midnight. A rolling 24h quietly spans two days, which is
+  // why today needed a window of its own.
+  let since;
+  if (!hrs) { const m = new Date(); m.setHours(0,0,0,0); since = m.getTime(); }
+  else since = Date.now() - hrs*3600*1000;
   const out = [];
   DB.forEach(r => (r.status_log||[]).forEach(raw => {
     const e = String(raw);
@@ -8217,12 +8322,13 @@ function setShiftHours(n) {
 }
 
 function shiftLogHtml() {
-  const hrs = SETTINGS.shiftHours || 24;
+  const hrs = SETTINGS.shiftHours === 0 ? 0 : (SETTINGS.shiftHours || 0);
+  const WIN = hrs ? `in the last ${hrs} hours` : 'today';
   const acts = shiftWindowActions(hrs);
-  const pick = [12,24,48,168].map(n=>`<button class="${n===hrs?'on':''}" onclick="setShiftHours(${n})">${n===168?'7d':n+'h'}</button>`).join('');
+  const pick = [0,12,24,48,168].map(n=>`<button class="${n===hrs?'on':''}" onclick="setShiftHours(${n})">${n===0?'Today':n===168?'7d':n+'h'}</button>`).join('');
   if (!acts.length) return `
     <div class="wwa-sec"><div class="wwa-sech">Nothing logged<span class="wwa-wkpick">${pick}</span></div>
-    <div class="sh-empty">No action has been recorded against any removal in the last ${hrs} hours.</div></div>`;
+    <div class="sh-empty">No action has been recorded against any removal ${WIN}.</div></div>`;
 
   const jackActs  = acts.filter(a=>a.byJack);
   const sarahActs = acts.filter(a=>!a.byJack);
@@ -8263,33 +8369,73 @@ function shiftLogHtml() {
   acts.forEach(a=>{ (byRec[a.r.id] = byRec[a.r.id] || {r:a.r, list:[]}).list.push(a); });
   const recs = Object.values(byRec).sort((a,b)=>b.list[0].t - a.list[0].t);
 
-  const esc = t => String(t).replace(/"/g,'&quot;');
+  // (was a local one-character escape shadowing the global esc, so VA-typed
+  //  notes and product names reached innerHTML with < and & intact)
   const chip = a => a.to
     ? `<span class="sl-chip" style="--c:${(STATE_CONFIG[a.to]||{}).color||'var(--text3)'}" title="moved to ${esc(SL[a.to]||a.to)} at ${hhmm(a.t)}">${(SL[a.to]||a.to)}</span>`
     : /^msc \u00b7/.test(a.text)
       ? `<span class="sl-chip" style="--c:var(--c-amber)" title="${esc(a.text)}">${a.text.replace(/^msc \u00b7 /,'')}</span>`
       : `<span class="sl-edit" title="${esc(a.text)}${a.dateOnly?'':' \u2014 '+hhmm(a.t)}">${a.text}</span>`;
 
+  // Sittings: runs with no gap over 20 minutes. That makes "active at it" an
+  // honest figure rather than first-click-to-last.
+  const sess = [];
+  if (timed.length) {
+    const ts = timed.slice().sort((a,b)=>a-b);
+    let cur = [ts[0]];
+    for (let i=1;i<ts.length;i++){ if ((ts[i]-ts[i-1])/60000 > 20){ sess.push(cur); cur=[]; } cur.push(ts[i]); }
+    sess.push(cur);
+  }
+  const activeMin = sess.reduce((a,g)=>a + Math.round((g[g.length-1]-g[0])/60000), 0);
+  const sessHtml = sess.map(g=>`<span class="sh-sess">${hhmm(g[0])}\u2013${hhmm(g[g.length-1])}
+      <em>${Math.round((g[g.length-1]-g[0])/60000)}m \u00b7 ${g.length} action${g.length!==1?'s':''}</em></span>`).join('');
+
+  // What she has NOT got to, ranked by the same engine the board uses — so this
+  // is literally what sits at the top of her list right now.
+  const touchedIds = new Set(acts.map(a=>a.r.id));
+  const BANDNM = {1:'About to be lost',2:'Amazon agreed \u2014 claim it',3:'Confirm the money',4:'Late \u2014 overdue',
+                  5:'Blocked \u2014 needs invoice',6:'Chase the case',7:'Not started',8:'No MSC yet'};
+  const BANDWHY = {1:'the window is nearly shut on these',2:'Amazon has already agreed the money',
+                   3:'money should have landed',4:'past the date it should have been pushed',
+                   5:'Amazon will not look without the invoice',6:'no reply past the limit',
+                   7:'evidence is in, nothing started',8:'nothing has ever been claimed'};
+  const openAll = DB.filter(r=>REIMB_STATUSES.includes(r.status)||ACTIVE_STATUSES.includes(r.status));
+  const left = openAll.filter(r=>{const k=actionRank(r); return k>=1 && k<=8 && !touchedIds.has(r.id);});
+  const leftBands = {};
+  left.forEach(r=>{const k=actionRank(r);(leftBands[k]=leftBands[k]||{n:0,v:0}).n++;leftBands[k].v+=claimValue(r);});
+  const leftRows = Object.entries(leftBands).sort((a,b)=>a[0]-b[0]).map(([k,v])=>
+    `<tr><td><i style="background:${(ACTION_BANDS.find(b=>b.k===+k)||{}).color||'var(--text3)'}"></i>${BANDNM[k]||('Band '+k)}</td>
+       <td class="r b">${v.n}</td><td class="r">${fmtMoney(v.v)}</td><td class="note">${BANDWHY[k]||''}</td></tr>`).join('');
+  const leftVal = left.reduce((a,r)=>a+claimValue(r),0);
+
   return `
     <div class="wwa-headline">
       <div class="wwa-hl" style="--tc:var(--c-cyan)"><b>${sarahActs.length}</b><span>SARAH \u00b7 ACTIONS</span></div>
-      <div class="wwa-hl" style="--tc:var(--c-blue)"><b>${jackActs.length}</b><span>YOU \u00b7 CHECK-INS</span></div>
       <div class="wwa-hl" style="--tc:var(--c-purple)"><b>${touched.length}</b><span>REMOVALS TOUCHED</span></div>
       <div class="wwa-hl" style="--tc:var(--c-amber)"><b>${fmtMoney(stock)}</b><span>OF STOCK WORKED</span></div>
       <div class="wwa-hl" style="--tc:${paidAmt?'var(--c-green)':'var(--text3)'}"><b>${fmtMoney(paidAmt)}</b><span>ACTUALLY LANDED</span></div>
-      <div class="wwa-hl" style="--tc:var(--c-blue)"><b>${(()=>{ if(!timed.length) return '\u2014';
-        const a=times[0], z=times[times.length-1];
-        const sameDay = a.toDateString()===z.toDateString();
-        const dayOf = d => d.toDateString()===new Date().toDateString() ? 'today'
-          : d.toDateString()===new Date(Date.now()-86400000).toDateString() ? 'yesterday'
-          : `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
-        return sameDay ? `${hhmm(a)}<span class="of">to ${hhmm(z)}</span>`
-                       : `${hhmm(z)}<span class="of">back to ${hhmm(a)} ${dayOf(a)}</span>`; })()}</b>
-        <span>${timed.length&&times[0].toDateString()!==times[times.length-1].toDateString()?'MOST RECENT FIRST':'ACTIVE BETWEEN'}</span></div>
+      <div class="wwa-hl" style="--tc:${left.length?'var(--c-amber)':'var(--c-green)'}"><b>${left.length}</b><span>STILL ON HER LIST</span></div>
+      <div class="wwa-hl" style="--tc:var(--c-blue)"><b>${activeMin?Math.floor(activeMin/60)+'h '+(activeMin%60)+'m':'\u2014'}</b><span>ACTIVE AT IT</span></div>
+      ${jackActs.length?`<div class="wwa-hl" style="--tc:var(--c-blue)"><b>${jackActs.length}</b><span>YOU \u00b7 CHECK-INS</span></div>`:''}
+    </div>
+
+    ${sess.length ? `<div class="wwa-sec">
+      <div class="wwa-sech">When she worked<span class="wwa-wkpick">${pick}</span>
+        <em>${sess.length} sitting${sess.length!==1?'s':''} ${WIN}, split wherever she was away more than 20 minutes</em></div>
+      <div class="sh-sessions">${sessHtml}</div>
+    </div>` : ''}
+
+    <div class="wwa-sec">
+      <div class="wwa-sech">What she has not got to yet
+        <em>${left.length} claim${left.length!==1?'s':''} she could action right now, worth ${fmtMoney(leftVal)} \u2014 in the order the board ranks them</em></div>
+      ${left.length ? `<table class="wwa-tbl w-work">
+        <tr><th>Where it is stuck</th><th class="r">Claims</th><th class="r">Value</th><th>Why it counts</th></tr>
+        ${leftRows}
+      </table>` : `<div class="sh-empty">Nothing actionable is left untouched \u2014 the board is clear.</div>`}
     </div>
 
     <div class="wwa-sec">
-      <div class="wwa-sech">What the work was<span class="wwa-wkpick">${pick}</span>
+      <div class="wwa-sech">What the work was
         <em>${moves.length} stage move${moves.length!==1?'s':''}${edits.length?` and ${edits.length} detail${edits.length!==1?'s':''} filled in`:''} by Sarah${jackActs.length?`, plus ${jackActs.length} check-in${jackActs.length!==1?'s':''} by you`:''} \u2014 most of it does not turn into money the same day</em></div>
       <table class="wwa-tbl w-work">
         <tr><th>What got done</th><th class="r">Count</th><th>Why that is work</th></tr>
@@ -8302,7 +8448,7 @@ function shiftLogHtml() {
     </div>
 
     <div class="wwa-sec">
-      <div class="wwa-sech">Every removal she touched<em>${recs.length} in the last ${hrs} hours, most recent first</em></div>
+      <div class="wwa-sech">Every removal she touched<em>${recs.length} ${WIN}, most recent first</em></div>
       <div class="sl-list">
         ${recs.map(x=>`<div class="sl-row">
           <div class="sl-time">${(()=>{
@@ -9349,7 +9495,7 @@ function renderOverview() {
   const _rowIds = new Set(actions.map(a=>a.r.id));
   DB.forEach(r=>{
     const k = actionRank(r);
-    if (k > 11 || _rowIds.has(r.id)) return;
+    if (k > 12 || _rowIds.has(r.id)) return;   // 12 has its own band; it must not fall through the net
     const band = ACTION_BANDS.find(b=>b.k===k);
     actions.push({r, dot:'ad-cyan', pri:k, watch:k>ACTION_WORK_MAX,
       label: band ? band.fallback : 'Needs looking at',
@@ -10791,11 +10937,28 @@ let CASELOG_VIEW = 'removal';   // removal | day
 let CASELOG_FILTER = 'all';     // all | repeat | open | paid
 
 function caseLogJoin() {
-  // Attach the live claim to each logged case, via the removal order ID.
+  // Attach the live claim to each logged case. The claim id is exact and is
+  // stored on everything logged from now on; older entries fall back to the
+  // order ID *and the product name*, which is what separates two different
+  // items that came back in the same box.
   return (CASE_LOG || []).map((e, i) => {
-    const rec = e.removalOid ? DB.find(x => String(x.oid || '') === String(e.removalOid)) : null;
+    let rec = null;
+    if (e.removalId) rec = DB.find(x => x.id === e.removalId) || null;
+    if (!rec && e.removalOid) {
+      const sameOrder = DB.filter(x => String(x.oid || '') === String(e.removalOid));
+      const nm = String(e.removalName || '').trim();
+      rec = sameOrder.find(x => String(x.name || '').trim() === nm)
+         || (sameOrder.length === 1 ? sameOrder[0] : null);
+    }
     return { e, i, rec };
   });
+}
+// The key a logged case is grouped under. Two products from one box must never
+// collapse into a single row.
+function caseLogKey(j) {
+  if (j.rec) return 'r:' + j.rec.id;
+  const nm = String(j.e.removalName || '').trim().toLowerCase();
+  return 'o:' + (j.e.removalOid || '?' + j.i) + '|' + nm;
 }
 function caseOutcome(rec) {
   if (!rec) return { key:'gone',  label:'Removal not found', color:'var(--text3)' };
@@ -10825,7 +10988,7 @@ function renderCaseLog() {
 
   // ── Headline numbers, because 207 cases with no total is just a pile ──
   const byOid = {};
-  joined.forEach(j => { const k = j.e.removalOid || ('?'+j.i); (byOid[k] = byOid[k] || []).push(j); });
+  joined.forEach(j => { const k = caseLogKey(j); (byOid[k] = byOid[k] || []).push(j); });
   const groups = Object.values(byOid);
   const repeats = groups.filter(g => g.length > 1);
   const recovered = groups.reduce((sum,g) => {
@@ -10944,8 +11107,9 @@ function expandAllCaseLog(open) {
 function copyCaseLogEntry(idx, btn) {
   const entry = CASE_LOG[idx];
   if(!entry) return;
-  navigator.clipboard.writeText(entry.message).then(()=>{
-    if(btn){ const o=btn.textContent; btn.textContent='✓ Copied'; setTimeout(()=>btn.textContent=o,1200); }
+  copyToClipboard(entry.message).then(ok=>{
+    if(btn){ const o=btn.textContent; btn.textContent = ok ? '✓ Copied' : '⚠ select it';
+             setTimeout(()=>btn.textContent=o,1400); }
   });
 }
 
@@ -11201,7 +11365,7 @@ function cgSarahPanel() {
     : '';
   box.innerHTML = need.length
     ? `<div class="cgs need"><div class="cgs-hd">For Sarah — ${need.length} thing${need.length!==1?'s':''} the app cannot fill</div>
-        ${need.map(x=>`<button class="cgs-row" onclick="const e=document.getElementById('${x.f}');if(e){e.scrollIntoView({block:'center'});if(e.focus)e.focus();}">${esc(x.t)}</button>`).join('')}</div>`
+        ${need.map((x,i)=>`<button class="cgs-row" onclick="const e=document.getElementById('${x.f}');if(e){e.scrollIntoView({block:'center'});if(e.focus)e.focus();}"><span class="cgs-n">${i+1}</span><span class="cgs-t">${esc(x.t)}</span><span class="cgs-arrow">\u2192</span></button>`).join('')}</div>`
     : `<div class="cgs ok"><div class="cgs-hd">Nothing left to add</div>
         <div class="cgs-ok">Read the message once, press Copy, then paste the Amazon case ID when it comes back.${photoStep}</div></div>`;
 }
@@ -11227,20 +11391,66 @@ function cgUndoDecision(i) {
 }
 // 21 removals were cased more than once — one of them seven times — with nothing
 // on screen to say so.
+// A logged case belongs to a CLAIM, not to a box. One removal order routinely
+// carries several different products; matching on the order alone told Sarah a
+// product was already cased when its case had never been written.
+function caseLogFor(r) {
+  if (!r) return [];
+  const nm = String(r.name || '').trim().toLowerCase();
+  return (CASE_LOG || []).filter(c => {
+    if (!c) return false;
+    if (c.removalId) return String(c.removalId) === String(r.id);
+    if (!c.removalOid || !r.oid) return false;
+    if (String(c.removalOid) !== String(r.oid)) return false;
+    // Legacy entries carry no claim id — fall back to the product name, which
+    // is what separates two items that came back in the same box.
+    return String(c.removalName || '').trim().toLowerCase() === nm;
+  });
+}
+
 function cgPriorCases(r) {
   const box = document.getElementById('cg-prior');
   if (!box || !r) return;
-  const prior = (CASE_LOG || []).filter(c => c.removalOid && r.oid && String(c.removalOid) === String(r.oid));
-  if (!prior.length) { box.innerHTML = ''; return; }
-  const list = prior.slice(-4).reverse().map(c => {
+  const prior = caseLogFor(r);
+  const raised = (r.cases || []).filter(c => c && c.id);
+  if (!prior.length && !raised.length) { box.innerHTML = ''; return; }
+
+  // Cases Amazon ACTUALLY has. This is the only thing that makes another one a
+  // duplicate — the raw count of times wording was generated never did.
+  const raisedRows = raised.slice().reverse().map(c => `
+    <div class="cgp-row live">
+      <span class="cgp-dot"></span>
+      <span class="cgp-main"><b>Case ${esc(c.id)}</b><em>raised with Amazon${c.date?' \u00b7 '+fmtDate(c.date):''}</em></span>
+      <a class="cgp-go" href="${SC_CASE(c.id)}" target="_blank" rel="noopener">Open \u2197</a>
+    </div>`).join('');
+
+  // Then the drafts. The old panel said "5 cases" and listed 4, hiding one.
+  const SHOW = 5;
+  const shown = prior.slice(-SHOW).reverse();
+  const hidden = prior.length - shown.length;
+  const draftRows = shown.map(c => {
     const when = c.ts ? new Date(c.ts).toLocaleDateString('en-GB') : '';
-    const iss = (c.issues||[]).map(i => (i && i.label) ? i.label : '').filter(Boolean).join(', ');
-    return `<div class="cg-prior-row"><b>${when}</b> ${iss || 'case raised'}</div>`;
+    const iss = (c.issues||[]).map(i => (i && i.label) ? i.label : '').filter(Boolean).join(' \u00b7 ');
+    return `<div class="cgp-row">
+      <span class="cgp-dot draft"></span>
+      <span class="cgp-main"><b>${esc(when)}</b><em>${esc(iss || 'wording generated')}</em></span>
+    </div>`;
   }).join('');
-  box.innerHTML = `<div class="cg-prior-box">
-    <div class="cg-prior-hd">⚠ This removal already has ${prior.length} case${prior.length!==1?'s':''}</div>
-    ${list}
-    <div class="cg-prior-note">Check the Case Log before raising another — a duplicate weakens the claim.</div>
+
+  const dup = raised.length > 0;
+  box.innerHTML = `<div class="cgp ${dup?'warn':'info'}">
+    <div class="cgp-hd">
+      <span>${dup
+        ? `Already raised with Amazon \u2014 ${raised.length} case${raised.length!==1?'s':''} on this claim`
+        : `Wording generated ${prior.length} time${prior.length!==1?'s':''} \u2014 no case raised yet`}</span>
+      <button class="cgp-log" onclick="navTo('caselog')">Case Log \u2192</button>
+    </div>
+    ${raisedRows}
+    ${draftRows}
+    ${hidden > 0 ? `<div class="cgp-more">and ${hidden} earlier draft${hidden!==1?'s':''} \u2014 see the Case Log</div>` : ''}
+    <div class="cgp-note">${dup
+      ? 'Amazon already has this one. A second case on the same claim weakens both \u2014 chase the existing case unless it was refused.'
+      : 'The wording has been written before but never sent. Copying it again is fine.'}</div>
   </div>`;
 }
 
@@ -11259,6 +11469,13 @@ function cgMscWarning(r) {
 
 function onCgRemovalChange() {
   const rid = document.getElementById('cg-removal').value;
+  // Changing claim abandons any half-finished case-ID bar. It belonged to the
+  // PREVIOUS claim, and leaving it on screen meant the next ID typed into it
+  // was saved against the wrong removal.
+  if (typeof CG_AWAIT !== 'undefined' && CG_AWAIT && String(CG_AWAIT.id) !== String(rid)) {
+    CG_AWAIT = null;
+    try { renderCgAwait(); } catch(e) {}
+  }
   if(!rid) return;
   const r = DB.find(x=>x.id==rid); if(!r) return;
   track('cg_open', { rid });
@@ -11532,16 +11749,29 @@ function copyCase() {
     return;
   }
   track('cg_copy', { oid: CG_CURRENT && CG_CURRENT.oid });
-  navigator.clipboard.writeText(document.getElementById('cg-msg').value).then(()=>{
+  // Jack believed this already happened. It did not — she had to find the link.
+  try { window.open('https://sellercentral.amazon.co.uk/help/center?redirectSource=HelpHub', '_blank', 'noopener'); } catch(e) {}
+  const _done = (copied) => {
     const b = document.querySelector('#page-case .btn-blue');
-    const o = b.textContent; b.textContent='✓ Copied!';
-    setTimeout(()=>b.textContent=o, 2000);
+    if (b) {
+      const o = b.getAttribute('data-label') || b.textContent;
+      b.setAttribute('data-label', o);
+      b.textContent = copied ? '\u2713 Copied!' : '\u26a0 Copy it by hand';
+      setTimeout(()=>{ b.textContent = o; }, 2000);
+    }
+    if (!copied) {
+      // Select the message so Cmd-C works, and say so plainly.
+      const ta = document.getElementById('cg-msg');
+      if (ta) { ta.focus(); ta.select(); }
+      flashSaved('The browser blocked the copy \u2014 the message is selected, press Cmd-C');
+    }
     // The log entry happens HERE, once — not on every regenerate. Copying is
     // the moment a case actually exists.
     if (CG_CURRENT) {
       const dupe = CASE_LOG.length && CASE_LOG[CASE_LOG.length-1].message === CG_CURRENT.message;
       if (!dupe) {
         CASE_LOG.push({ id: Date.now(), ts: new Date().toISOString(),
+          removalId: (document.getElementById('cg-removal')||{}).value || null,
           removalName: CG_CURRENT.name, removalOid: CG_CURRENT.oid,
           issues: CG_CURRENT.issues, quote: CG_CURRENT.quote || '',
           message: CG_CURRENT.message });
@@ -11550,12 +11780,24 @@ function copyCase() {
     }
     const rid = document.getElementById('cg-removal').value;
     const r = DB.find(x => x.id == rid);
-    if (r) setTimeout(() => askForCaseId(r), 400);
-  });
+    if (r) cgAwaitCaseId(r);
+  };
+  try {
+    copyToClipboard(document.getElementById('cg-msg').value)
+      .then(ok=>_done(ok)).catch(()=>_done(false));
+  } catch(e) { _done(false); }
 }
 
-// After the case ID is saved on the generator page, the work moves to the claim
-// card — so the app goes there, after a 3-second window to stay or undo.
+// After the case ID is saved, go back to the Reimbursements list she came from,
+// on the SAME filter — jumping to the claim card was measured as useless (she
+// never touched it) and navToCard resets the filter to All, throwing away the
+// queue she was working.
+function backToTheList() {
+  try { navTo('reimb'); } catch(e) {}
+}
+
+// After the case ID is saved on the generator page, the work moves back to the
+// list, after a 3-second window to stay or undo.
 let CASE_TOAST_TIMER = null;
 function caseSavedToast(r, caseId, snap) {
   document.querySelectorAll('.case-toast').forEach(x => x.remove());
@@ -11576,7 +11818,63 @@ function caseSavedToast(r, caseId, snap) {
     flashSaved('Undone \u2014 case removed');
     done();
   };
-  CASE_TOAST_TIMER = setTimeout(() => { done(); navToCard(r.id); }, 3000);
+  CASE_TOAST_TIMER = setTimeout(() => { done(); backToTheList(); }, 3000);
+}
+
+// Sits under the Copy button and does not go anywhere until the case ID is in
+// or she says it was not raised. Survives leaving the page and coming back.
+let CG_AWAIT = null;
+function cgAwaitCaseId(r) {
+  // A second Copy on the SAME claim must not wipe a half-typed case ID.
+  const typed = (document.getElementById('cg-await-in') || {}).value || '';
+  if (CG_AWAIT && String(CG_AWAIT.id) === String(r.id) && typed.trim()) return;
+  CG_AWAIT = { id: r.id, at: new Date().toISOString() };
+  renderCgAwait();
+}
+function renderCgAwait() {
+  const box = document.getElementById('cg-await');
+  if (!box) return;
+  if (!CG_AWAIT) { box.innerHTML = ''; return; }
+  const r = DB.find(x => x.id === CG_AWAIT.id);
+  if (!r) { CG_AWAIT = null; box.innerHTML = ''; return; }
+  const t = new Date(CG_AWAIT.at);
+  const hh = String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
+  box.innerHTML = `
+    <div class="cg-await">
+      <div class="cg-await-hd">
+        <span class="cg-await-tick">&#10003;</span>
+        <span>Message copied at <b>${hh}</b> and Amazon opened in a new tab \u2014 paste it there, then bring the case ID back here.</span>
+      </div>
+      <div class="cg-await-nm">${esc((r.name||'').slice(0,72))}</div>
+      <div class="cg-await-row">
+        <input id="cg-await-in" class="dlg-pick" placeholder="Case ID, e.g. 13187139462" autocomplete="off"
+          style="font-family:var(--mono);margin:0;flex:1"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();cgSaveAwait()}">
+        <button class="btn btn-green btn-sm" onclick="cgSaveAwait()">Save case ID</button>
+        <a class="btn btn-blue btn-sm" style="text-decoration:none" target="_blank" rel="noopener"
+           href="https://sellercentral.amazon.co.uk/help/center?redirectSource=HelpHub">Amazon &#8599;</a>
+        <button class="btn btn-sm" onclick="CG_AWAIT=null;renderCgAwait()">Not raised it</button>
+      </div>
+    </div>`;
+  setTimeout(()=>{ const i=document.getElementById('cg-await-in'); if(i) i.focus(); }, 40);
+}
+function cgSaveAwait() {
+  if (!CG_AWAIT) return;
+  const r = DB.find(x => x.id === CG_AWAIT.id); if (!r) return;
+  const el = document.getElementById('cg-await-in');
+  const id = el ? el.value.trim() : '';
+  if (!id) { if (el) el.focus(); return; }
+  const bad = caseIdProblem(id);
+  if (bad) { appDialog(bad, { tone:'stop', title:'That is not the case ID', ok:'Let me fix it',
+    onClose: () => setTimeout(()=>{ const i=document.getElementById('cg-await-in'); if(i){i.select();i.focus();} }, 60) });
+    return; }
+  const snap = { status:r.status, changed:r.status_changed_at,
+                 cases: JSON.parse(JSON.stringify(r.cases||[])), logLen:(r.status_log||[]).length };
+  caseIdLanded(r, id, null, { onSaved: () => {
+    logActivity(r, `case ${id} logged from the case generator`);
+    CG_AWAIT = null; renderCgAwait();
+    caseSavedToast(r, id, snap);
+  }});
 }
 
 function askForCaseId(r) {
@@ -11614,6 +11912,10 @@ function askForCaseId(r) {
   const doSave = () => {
     const id = input.value.trim();
     if (!id) { input.focus(); return; }
+    const bad = caseIdProblem(id);
+    if (bad) { appDialog(bad, { tone:'stop', title:'That is not the case ID', ok:'Let me fix it',
+      onClose: () => setTimeout(()=>{ const i=document.getElementById('cg-caseid-in'); if(i){ i.select(); i.focus(); } },60) });
+      return; }
     const snap = { status: r.status, changed: r.status_changed_at,
                    cases: JSON.parse(JSON.stringify(r.cases||[])), logLen: (r.status_log||[]).length };
     caseIdLanded(r, id, null, { onSaved: () => {
@@ -11631,7 +11933,7 @@ function askForCaseId(r) {
       timer = setTimeout(() => {
         // Dissolve rather than blink out — the eye follows it to the card.
         back.classList.add('dlg-closing');
-        setTimeout(() => { kill(); navToCard(r.id); }, 170);
+        setTimeout(() => { kill(); backToTheList(); }, 170);
       }, 3000);
       document.getElementById('cg-stay').onclick = () => { clearTimeout(timer); kill(); };
       document.getElementById('cg-undo').onclick = () => {
@@ -11834,7 +12136,26 @@ function closeBg(e, id) { if (e.target===document.getElementById(id)) closeModal
 // the same ID logged twice through different doors is ONE case — and it moves
 // the claim to Case opened, because an ID existing IS the case being open.
 // Nobody should have to tell the app a second time.
+// An Amazon case ID is a plain number, around 10-13 digits. Anything with
+// spaces, letters or real length is the case message pasted by mistake.
+function caseIdProblem(v) {
+  const c = String(v == null ? '' : v).trim();
+  if (!c) return null;
+  if (/\s/.test(c) || c.length > 24)
+    return 'That looks like the case MESSAGE, not the case ID.\n\nThe case ID is the number Amazon gives you once the case exists \u2014 about 11 digits, like 13187139462. You will find it at the top of the case in Seller Central, or in their confirmation email.\n\nPaste the message into Amazon, then come back for the number.';
+  const digits = c.replace(/[^0-9]/g, '');
+  if (!/^[0-9][0-9\-]*$/.test(c) || digits.length < 8 || digits.length > 14)
+    return `\u201c${c}\u201d does not look like an Amazon case ID.\n\nIt should be a number of about 11 digits, like 13187139462 \u2014 this one has ${digits.length} digit${digits.length===1?'':'s'}. Check you have copied the case ID and not the removal order or the shipment ID.`;
+  return null;
+}
+
 function caseIdLanded(r, caseId, extra, opts) {
+  const _bad = caseIdProblem(caseId);
+  if (_bad) {
+    appDialog(_bad, { tone:'stop', title:'That is not the case ID', ok:'Got it' });
+    if (typeof track === 'function') track('case_id_rejected', { len: String(caseId||'').length });
+    return false;
+  }
   const c = String(caseId || '').trim();
   if (!r || !c) return false;
   opts = opts || {};
@@ -11886,11 +12207,38 @@ function caseIdLanded(r, caseId, extra, opts) {
 function saveCaseId(removalId, caseIdValue) {
   const r = DB.find(x => x.id === removalId);
   if (!r) return;
-  caseIdLanded(r, caseIdValue);
+  // On a rejection the box still holds the pasted essay — put the card back the
+  // way it was so nothing looks half-saved.
+  if (!caseIdLanded(r, caseIdValue) && caseIdProblem(caseIdValue)) renderPage(CURRENT_PAGE);
+}
+
+// Returns a promise of true/false. execCommand first: no permission prompt, and
+// it is the only thing that works on a file:// page.
+function copyToClipboard(text) {
+  const str = String(text == null ? '' : text);
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    const sel = document.getSelection();
+    const prev = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    ta.select();
+    ta.setSelectionRange(0, str.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (prev && sel) { sel.removeAllRanges(); sel.addRange(prev); }
+    if (ok) return Promise.resolve(true);
+  } catch (e) { /* fall through */ }
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    return navigator.clipboard.writeText(str).then(()=>true).catch(()=>false);
+  return Promise.resolve(false);
 }
 
 function copyText(text, btn) {
-  navigator.clipboard.writeText(text).then(()=>{
+  copyToClipboard(text).then(ok=>{
+    if (!ok && btn) { btn.textContent = 'select it'; setTimeout(()=>{ btn.textContent = '\u29c9'; }, 1500); return; }
     if (btn) {
       const orig = btn.textContent;
       btn.textContent = '✓';
@@ -12705,8 +13053,12 @@ const UP_TYPES = {
       if (error) {
         console.error('Failed to load removals:', error);
         setSyncState('error', error.message.slice(0, 30));
-        showError('Failed to load data: ' + error.message);
+        showError('Failed to load data: ' + error.message + ' \u2014 retrying automatically');
         DB = [];
+        // Without this a single failed first load leaves the app permanently
+        // frozen with an empty board and no retry. supabase-js reports HTTP
+        // failures here rather than throwing, so this is the likelier path.
+        try { startSyncPolling(); } catch(e) {}
       } else {
         // First row tells us exactly which columns exist (see isSavableField).
         if (data && data.length) SCHEMA_COLS = new Set(Object.keys(data[0]));
