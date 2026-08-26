@@ -1560,6 +1560,32 @@ body.light-mode .hp-ok{color:var(--text2)}
   border:1px solid color-mix(in srgb,var(--c-green) 25%,transparent);border-radius:20px;padding:2px 9px;white-space:nowrap}
 .mv-chip b{color:var(--c-green);font-weight:800}
 .cka.nci .cka-all.ghost2{border-color:var(--border2);color:var(--text3)}
+.cka.jw{border-color:color-mix(in srgb,var(--c-pink) 40%,transparent);
+  background:color-mix(in srgb,var(--c-pink) 7%,transparent)}
+.cka.jw .cka-t{color:var(--c-pink)}
+.cka.jw .cka-all{border-color:color-mix(in srgb,var(--c-pink) 45%,transparent);color:var(--c-pink)}
+.jw-row{display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-top:1px solid var(--border);cursor:pointer}
+.jw-row:hover{background:color-mix(in srgb,var(--c-pink) 6%,transparent)}
+.jw-d{font-size:11px;font-weight:800;color:var(--c-pink);width:46px;flex-shrink:0;padding-top:1px;
+  font-variant-numeric:tabular-nums}
+.jw-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.jw-n{font-size:12px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jw-ask{font-size:11px;color:var(--c-amber);font-style:italic}
+.jw-st{font-size:10px;color:var(--text3)}
+.jw-v{font-size:12px;font-weight:700;color:var(--text2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.jw-code{color:var(--c-green);font-weight:800;font-size:11px}
+.jw-acts{display:flex;gap:5px;flex-shrink:0}
+.jw-go{background:none;border:1px solid color-mix(in srgb,var(--c-pink) 45%,transparent);color:var(--c-pink);
+  border-radius:6px;padding:3px 9px;font-size:10px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.jw-go:hover{background:color-mix(in srgb,var(--c-pink) 14%,transparent)}
+.rc-jackask{align-items:center}
+.rc-jackask-m{flex:1;min-width:0}
+.rc-jackask-go{background:color-mix(in srgb,var(--c-green) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-green) 50%,transparent);color:var(--c-green);
+  border-radius:7px;padding:5px 12px;font-size:11px;font-weight:800;cursor:pointer;
+  font-family:var(--font);white-space:nowrap;flex-shrink:0}
+.rc-jackask-ed{background:none;border:1px solid var(--border2);color:var(--text3);border-radius:7px;
+  padding:5px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:var(--font);flex-shrink:0}
 .ca-casebtn{display:flex;align-items:center;gap:6px;margin:2px 0 10px;padding:8px 12px;border-radius:8px;
   background:color-mix(in srgb,var(--c-blue) 13%,transparent);border:1px solid color-mix(in srgb,var(--c-blue) 45%,transparent);
   color:var(--c-blue);font-size:12px;font-weight:800;text-decoration:none}
@@ -2129,6 +2155,15 @@ textarea#cg-msg:focus{border-color:var(--c-blue);color:var(--text)}
 .pc-vhigh{color:var(--c-amber);border-color:color-mix(in srgb,var(--c-amber) 55%,transparent);background:color-mix(in srgb,var(--c-amber) 13%,transparent)}
 .pc-high{color:var(--c-cyan);border-color:color-mix(in srgb,var(--c-cyan) 45%,transparent);background:color-mix(in srgb,var(--c-cyan) 10%,transparent)}
 .pc-snz{color:var(--text3);border-color:var(--border2);background:var(--bg3)}
+.pc-jack{color:var(--c-pink);border-color:color-mix(in srgb,var(--c-pink) 55%,transparent);
+  background:color-mix(in srgb,var(--c-pink) 14%,transparent)}
+.sb-needsjack{background:color-mix(in srgb,var(--c-pink) 16%,transparent);color:var(--c-pink)}
+.rc-jackask{display:flex;align-items:flex-start;gap:9px;padding:9px 14px;font-size:12px;
+  background:color-mix(in srgb,var(--c-pink) 9%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--c-pink) 30%,transparent);color:var(--text2)}
+.rc-jackask b{color:var(--c-pink)}
+.rc-jackask em{display:block;font-style:normal;color:var(--text);margin-top:2px}
+.rc-jackask-ico{color:var(--c-pink);flex-shrink:0}
 .rc-lastact{margin:2px 0 5px;font-size:10.5px;color:var(--text2)}
 .rc-lastact b{color:var(--text);font-weight:700}
 .rc-right-act:hover{filter:brightness(1.13);transform:translateY(-1px)}
@@ -3075,14 +3110,14 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '9.8';
+const APP_VERSION = '10.2';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
 // never sent through the generic save/update paths so writes can't fail on them.
 // `already_reimbursed` IS a real column now (added to Supabase), so it must save
 // normally. unit_note/orig_qty are display-only and would break the insert.
-const LOCAL_ONLY_FIELDS = new Set(['_localWriteAt', '_unsaved']);
+const LOCAL_ONLY_FIELDS = new Set(['_localWriteAt', '_unsaved', '_pendingUpdate']);
 // The real column list, learned from the first row Supabase returns. Until it is
 // known we fall back to FALLBACK_LOCAL_ONLY so a missing column can't break a write.
 // Add the column in Supabase and it starts saving on the next load -- no code change.
@@ -3122,7 +3157,7 @@ function setSyncState(state, detail) {
     dot.style.boxShadow = '0 0 6px color-mix(in srgb,var(--c-amber) 55%,transparent)';
     label.style.color = 'var(--c-amber)';
     label.textContent = `${UNSAVED_COUNT} not saved`;
-    timeEl.textContent = 'only in this browser · click to retry';
+    timeEl.textContent = 'only in this browser \u00b7 click to retry now';
   } else if (state === 'ok') {
     SYNC_LAST_OK = new Date();
     dot.style.background = 'var(--c-green)';
@@ -3159,8 +3194,8 @@ function setSyncState(state, detail) {
     dot.style.background = 'var(--red)';
     dot.style.boxShadow = 'none';
     label.style.color = 'var(--text3)';
-    label.textContent = 'Offline mode';
-    timeEl.textContent = 'Changes saved locally';
+    label.textContent = 'Offline \u2014 not saving';
+    timeEl.textContent = 'nothing is being saved \u00b7 do not close this tab';
   }
 }
 
@@ -3179,7 +3214,31 @@ function updateSyncTimeAgo() {
 async function manualSync() {
   if (!SUPABASE_READY || !window.sbClient) return;
   setSyncState('pending', 'Syncing...');
+  // Anything that failed to save gets ACTUALLY re-sent. The old version only
+  // re-read from the server, so "click to retry" retried nothing.
+  const stuck = DB.filter(x => x && x._unsaved);
+  let fixed = 0, stillStuck = 0;
+  for (const rec of stuck) {
+    const payload = rec._pendingUpdate;
+    if (!payload) { stillStuck++; continue; }
+    try {
+      const clean = {};
+      for (const [key, val] of Object.entries(payload)) {
+        if (!isSavableField(key)) continue;
+        clean[key] = (key === 'cases')
+          ? (Array.isArray(val) ? val : (typeof val === 'string' ? JSON.parse(val) : val))
+          : (Array.isArray(val) ? JSON.stringify(val) : val);
+      }
+      const { error } = await window.sbClient.from('removals').update(clean).eq('id', rec.id);
+      if (error) { stillStuck++; continue; }
+      delete rec._unsaved; delete rec._pendingUpdate; delete rec._localWriteAt;
+      fixed++;
+    } catch (e) { stillStuck++; }
+  }
+  if (fixed)      flashSaved(`${fixed} saved that had not reached the cloud`);
+  if (stillStuck) showError(`${stillStuck} still could not be saved \u2014 they are safe here, try again shortly`);
   await pullFromSupabase();
+  updateBadges();
 }
 
 async function pullFromSupabase() {
@@ -3390,8 +3449,13 @@ async function updateInSupabase(id, updates) {
       .eq('id', id);
     if (error) {
       console.error('Update error:', error);
+      // Mark it, exactly as saveToSupabase does — otherwise the failure is
+      // invisible and the next poll quietly replaces the edit with old data.
+      const rec = DB.find(x => x.id === id);
+      if (rec) { rec._unsaved = true; rec._pendingUpdate = Object.assign({}, rec._pendingUpdate || {}, updates); }
       setSyncState('error', error.message.slice(0, 30));
-      showError('Failed to update: ' + error.message);
+      showError('Failed to save: ' + error.message + ' \u2014 kept here, click the sync bar to retry');
+      updateBadges();
     } else {
       console.log('✓ Updated removal:', id);
       // Clear the write protection — Supabase now has the correct data
@@ -3401,8 +3465,11 @@ async function updateInSupabase(id, updates) {
     }
   } catch (e) {
     console.error('Supabase update error:', e);
+    const rec = DB.find(x => x.id === id);
+    if (rec) { rec._unsaved = true; rec._pendingUpdate = Object.assign({}, rec._pendingUpdate || {}, updates); }
     setSyncState('error', e.message.slice(0, 20));
-    showError('Update error: ' + e.message);
+    showError('Save error: ' + e.message + ' \u2014 kept here, click the sync bar to retry');
+    updateBadges();
   }
 }
 
@@ -3653,6 +3720,15 @@ function claimRiskBadge(r) {
   // Returns HTML badge showing claim deadline risk, or empty string
   if (HIST_STATUSES.includes(r.status)) return '';
   if (claimExpired(r)) return `<span style="display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb, var(--red) 20%, transparent);border:1px solid var(--red);color:var(--red);border-radius:4px;padding:1px 7px;font-size:10px;font-weight:700">⚠ CLAIM EXPIRED</span>`;
+  const _s = deadlineState(r);
+  if (_s) {
+    if (_s.state === 'green') return '';
+    const _c = _s.state === 'amber' ? 'var(--amber)' : 'var(--red)';
+    const _bg = _s.state === 'amber' ? '#f5a62333' : 'color-mix(in srgb, var(--red) 20%, transparent)';
+    const _ico = _s.state === 'lastchance' ? '\u26a0 ' : _s.state === 'red' ? '\ud83d\udd34 ' : '\u26a0 ';
+    return `<span title="${_s.buffer > 0 ? _s.buffer + ' days of your buffer left' : 'your buffer has gone'} \u00b7 Amazon\u2019s window shuts in ${_s.amazon} days"
+      style="display:inline-flex;align-items:center;gap:4px;background:${_bg};border:1px solid ${_c};color:${_c};border-radius:4px;padding:1px 7px;font-size:10px;font-weight:700">${_ico}${_s.headline}</span>`;
+  }
   const days = claimDaysLeft(r);
   if (days === null) return '';
   if (days < 0 && !claimExpired(r))   return `<span style="display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb, var(--red) 20%, transparent);border:1px solid var(--red);color:var(--red);border-radius:4px;padding:1px 7px;font-size:10px;font-weight:700">⚠ Past your buffer</span>`;
@@ -4046,6 +4122,7 @@ const MSC_STATUS_LIST = [
   {v:'mscdenied',    l:'MSC denied',           cls:'sb-mscdenied',   border:'var(--red)'},
   {v:'caseopen',     l:'Case opened',          cls:'sb-caseopen',    border:'var(--c-cyan)'},
   {v:'reimbpending', l:'Reimbursement pending',cls:'sb-reimbpending',border:'var(--c-cyan-alt)'},
+  {v:'needsjack',    l:'Waiting on you',       cls:'sb-needsjack',   border:'var(--c-pink)'},
   {v:'escalated',    l:'Escalated to Jack',    cls:'sb-escalated',   border:'var(--c-pink)'},
   {v:'mdsent',       l:'Awaiting MD response', cls:'sb-mdsent',      border:'var(--c-purple-alt)'},
 ];
@@ -4209,6 +4286,7 @@ function renderReimb() {
     let count;
     if (f.v==='all') count = reimb.length;
     else if (f.v==='overdue') count = reimb.filter(r=>r.reupdate&&r.reupdate<=today).length;
+    else if (f.v==='needsjack') count = reimb.filter(r=>needsJack(r)).length;
     else count = reimb.filter(r=>r.status===f.v).length;
     return `<button class="chip${REIMB_FILTER===f.v?' on':''}" onclick="setReimbFilter('${f.v}')">${f.l}<span class="chip-n">${count}</span></button>`;
   }).join('');
@@ -4240,7 +4318,7 @@ function renderReimb() {
   const _val = r => cogVal(r)*qtyOf(r);
   // Days left before the 60-day window shuts. Already-shut claims sort first:
   // they are the ones that need a decision, not the ones with time in hand.
-  const _left = r => { const d = deadline60(r); return d===null ? 9999 : d; };
+  const _left = r => deadlineUrgency(r);   // last chance sorts above red
   // Alphabetical status keys put caseopen before checkdiscord and mdsent in the
   // middle — an order that matches nothing. This is the real pipeline order.
   const _stage = r => { const i = MSC_STATUS_LIST.findIndex(x=>x.v===r.status); return i<0 ? 99 : i; };
@@ -4267,6 +4345,7 @@ function renderReimb() {
   let rows;
   if (REIMB_FILTER==='all') rows = applySort(reimb);
   else if (REIMB_FILTER==='overdue') rows = applySort(reimb.filter(r=>r.reupdate&&r.reupdate<=today));
+  else if (REIMB_FILTER==='needsjack') rows = applySort(reimb.filter(r=>needsJack(r)));
   else rows = applySort(reimb.filter(r=>r.status===REIMB_FILTER));
 
   // Draw the paste box whatever the filter shows — it is not tied to the list.
@@ -4522,6 +4601,8 @@ function reimbPanelExtras(r, col) {
       : _vb === 'high' ? `<span class="rc-pchip pc-high" title="Over ${fmtMoney(HIGH_VALUE)} \u2014 lifted above others at the same stage">HIGH VALUE</span>` : '',
     _snzOn ? `<span class="rc-pchip pc-snz" title="Back in the queue on this date, with its priority worked out again">\u23f1 SNOOZED TO ${fmtDate(_snzU)}</span>` : ''
   ].filter(Boolean).join('');
+  const _nj = needsJack(r), _njd = jackWaitDays(r);
+  // No pill here — the banner at the top of the card already says it, in her words.
   const priChipRow = priChips ? `<div class="rc-pchips">${priChips}</div>` : '';
   const riskLine = (atRisk>0 ? `<div class="rc-risk"><span>COG at risk</span><b>${fmtMoney(atRisk)}</b></div>` : '') + priChipRow;
   // A quiet case can be held back from the card as well as from the action list.
@@ -4546,7 +4627,12 @@ function reimbPanelExtras(r, col) {
         : `<button class="lnkbtn" style="margin-top:6px;color:var(--text2);border-color:var(--border2);width:100%" onclick="event.stopPropagation();snoozeCase('${r.id}')" title="Hold the chase back and bring it round again">\u23f1 Give it ${SETTINGS.caseSnoozeDays||3} more days</button>`)
     : '';
   // Order on the card: Open case, then the green answered button, then snooze.
-  const snoozeAndAnswer = answeredLine + (snoozeLine2 || snoozeLine);
+  // One button. Already flagged, and it becomes the way to release it.
+  // Only the ASK lives in the rail. Releasing it happens on the banner, next to
+  // what was actually asked for.
+  const jackLine = _nj ? ''
+    : `<button class="lnkbtn" style="margin-top:6px;color:var(--text2);border-color:var(--border2);width:100%" onclick="event.stopPropagation();askJackFor('${r.id}')" title="Tell Jack what you need. The claim stays exactly where it is.">Need something from Jack</button>`;
+  const snoozeAndAnswer = answeredLine + (snoozeLine2 || snoozeLine) + jackLine;
 
   const a = A[r.status];
   // stopPropagation ONLY on the anchor — no preventDefault, no a.call, or the
@@ -4752,6 +4838,8 @@ function sharedWith(url, selfId) {
 //
 // Ranks 1-9 are work. 10 and 11 are watch-only and never count as a job.
 const ACTION_BANDS = [
+  {k:0,  label:'Last chance \u2014 margin gone', sub:'Your safety buffer has run out. These are still claimable, but only for a few more days',
+   color:'var(--red)',      icon:'flame',  fallback:'Your buffer has gone on this one. Amazon will still take it for a few more days \u2014 claim it today.'},
   {k:1,  label:'About to be lost',        sub:'10 days or fewer before the 60-day window shuts \u2014 this outranks everything else',
    color:'var(--red)',      icon:'warn',   fallback:'The 60-day window is nearly up on this one — claim it now or it is gone.'},
   {k:2,  label:'Amazon agreed it — claim it', sub:'The MSC is approved. One Seller Support case and the money is on its way',
@@ -4823,15 +4911,112 @@ function hardDaysLeft(r) {
   const d = new Date(base); d.setDate(d.getDate() + (SETTINGS.hardDeadlineDays || 60));
   return Math.ceil((d - new Date()) / 86400000);
 }
+// The single source of truth for "how long have we got". Every badge, bar,
+// band and sort reads this and nothing computes its own days again.
+//   green      16+ buffer days
+//   amber      11-15 buffer days
+//   red        1-10 buffer days     <- the danger band
+//   lastchance buffer gone, Amazon still open  <- counts down REAL days
+//   shut       past Amazon's 60
+function deadlineState(r) {
+  if (!r || HIST_STATUSES.includes(r.status)) return null;
+  const base = deadlineBase(r); if (!base) return null;
+  const buffer = deadline60(r);          // base + internalDeadlineDays (55)
+  const amazon = hardDaysLeft(r);        // base + hardDeadlineDays (60)
+  if (amazon === null) return null;
+  let state;
+  if (amazon <= 0)      state = 'shut';
+  else if (buffer <= 0) state = 'lastchance';
+  else if (buffer <= DANGER_DAYS) state = 'red';
+  else if (buffer <= 15) state = 'amber';
+  else state = 'green';
+  return { buffer, amazon, state,
+    // What a human reads. Never a negative number.
+    headline: state === 'shut'       ? 'WINDOW SHUT'
+            : state === 'lastchance' ? `${amazon}d with Amazon`
+            : `${buffer}d left`,
+    sub: state === 'shut'       ? 'past Amazon\u2019s 60 days'
+       : state === 'lastchance' ? 'buffer gone \u2014 still claimable'
+       : `Amazon ${amazon}d`,
+    colour: state === 'shut' ? 'var(--text3)'
+          : (state === 'lastchance' || state === 'red') ? 'var(--red)'
+          : state === 'amber' ? 'var(--c-amber)' : 'var(--c-green)' };
+}
+// Sort key: the fewer real days left, the more urgent. Last chance always
+// beats red because it has no margin left at all.
+function deadlineUrgency(r) {
+  const d = deadlineState(r);
+  if (!d || d.state === 'shut') return 9999;
+  return d.state === 'lastchance' ? d.amazon - 100 : d.buffer;
+}
+
 function inDanger(r) {
-  const l = hardDaysLeft(r);
-  return l !== null && l <= DANGER_DAYS && !claimExpired(r);
+  const d = deadlineState(r);
+  return !!d && (d.state === 'red' || d.state === 'lastchance');
+}
+function inLastChance(r) {
+  const d = deadlineState(r);
+  return !!d && d.state === 'lastchance';
 }
 
 // Snooze lives in status_log, not in a new column — the Supabase project is
 // shared with 50+ apps and an unknown column is silently dropped by the
 // schema-driven writer. The trail is already the audit record, so the snooze
 // travels with it to every machine for free.
+// {since, text} while a claim is blocked on Jack, else null. Scanned backwards
+// so a "cleared" always beats an older raise.
+function needsJack(r) {
+  const log = Array.isArray(r && r.status_log) ? r.status_log : [];
+  for (let i = log.length - 1; i >= 0; i--) {
+    const l = String(log[i]);
+    if (l.indexOf('| needs jack cleared') > -1) return null;
+    const m = l.match(/^(\S+)\s*\|\s*needs jack \u00b7 ([\s\S]*)$/);
+    if (m) return { since: m[1], text: (m[2] || '').trim() };
+  }
+  return null;
+}
+function jackWaitDays(r) {
+  const n = needsJack(r);
+  if (!n) return null;
+  const t = new Date(n.since);
+  return isNaN(t) ? null : Math.floor((Date.now() - t) / 86400000);
+}
+function flagForJack(id, text) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  const t = String(text || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 240);
+  if (!t) return;
+  if (!r.status_log) r.status_log = [];
+  r.status_log.push(`${new Date().toISOString()} | needs jack \u00b7 ${t}`);
+  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log: r.status_log });
+  renderPage(CURRENT_PAGE); updateBadges();
+  flashSaved('Flagged for Jack \u2014 it stays where it is and shows on his list');
+}
+function clearJackFlag(id) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  if (!r.status_log) r.status_log = [];
+  r.status_log.push(`${new Date().toISOString()} | needs jack cleared`);
+  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log: r.status_log });
+  renderPage(CURRENT_PAGE); updateBadges();
+  flashSaved('Cleared \u2014 back on your list');
+}
+function askJackFor(id) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  const cur = needsJack(r);
+  appDialog('What do you need from Jack on this one? Write it how you would say it \u2014 he sees exactly this.\n\nThe claim does not move. It stays where it is and keeps its deadline.', {
+    tone:'ask', title:(r.name||'').slice(0,52), ok:'Ask Jack', cancel:'Cancel',
+    onClose: yes => {
+      if (!yes) return;
+      const el = document.getElementById('askjack-in');
+      flagForJack(id, el ? el.value : '');
+    }
+  });
+  const msg = document.querySelector('.dlg-msg');
+  if (msg) msg.insertAdjacentHTML('afterend',
+    `<textarea id="askjack-in" class="dlg-pick" style="min-height:64px;resize:vertical;font-family:var(--font)"
+       placeholder="e.g. photos do not show the cracked housing \u2014 can you take one of the underside?">${cur?esc(cur.text):''}</textarea>`);
+  setTimeout(()=>{ const el=document.getElementById('askjack-in'); if(el){el.focus();el.select&&el.select();} }, 60);
+}
+
 function snoozedUntil(r) {
   const log = Array.isArray(r && r.status_log) ? r.status_log : [];
   for (let i = log.length - 1; i >= 0; i--) {
@@ -4976,6 +5161,7 @@ function naturalRank(r) {
 
   // 1 — running out of time beats everything. Not the ones already gone: those
   //     are rank 9, because nothing about them is urgent any more.
+  if (!shut && inLastChance(r)) return 0;   // no margin left, Amazon days ticking
   if (!shut && inDanger(r)) return 1;   // Jack: 10 days or fewer is the danger zone, and it beats everything — snooze included
 
   // Dealt with today, or deliberately put down. It comes back by itself: the
@@ -5102,6 +5288,46 @@ function mscMovedHtml() {
 function hideMscMoved() {
   try { localStorage.setItem('rmv_mscmoved_hide','1'); } catch(e) {}
   MSC_MOVED = []; renderPage(CURRENT_PAGE);
+}
+
+function jackWaitingHtml() {
+  const daysIn = r => {
+    const d = jackWaitDays(r);
+    if (d !== null) return d;
+    return r.status_changed_at ? Math.floor((Date.now()-new Date(r.status_changed_at))/86400000) : 0;
+  };
+  const rows = DB.filter(r => REIMB_STATUSES.includes(r.status)
+                 && (needsJack(r) || r.status === 'escalated'))   // NOT mdsent — that is Amazon's clock
+                 .sort((a,b) => daysIn(b) - daysIn(a));
+  if (!rows.length) return '';
+  const money = rows.reduce((a,r) => a + claimValue(r), 0);
+  const oldest = daysIn(rows[0]) || 0;
+  const mine = whoAmI() !== 'sarah';
+  return `<div class="cka jw">
+    <div class="cka-hd">
+      <span class="cka-t">${rows.length} claim${rows.length!==1?'s':''} ${mine?'waiting on you':'waiting on Jack'}
+        <span style="font-weight:400;color:var(--text3)">\u00b7 ${fmtMoney(money)} held up \u00b7 oldest ${oldest===0?'today':oldest+' day'+(oldest!==1?'s':'')}</span></span>
+      <button class="cka-all" onclick="REIMB_FILTER='needsjack';navTo('reimb')">See them \u2192</button>
+    </div>
+    ${rows.slice(0,6).map(r => { const n = needsJack(r), d = daysIn(r);
+      const ask = n ? n.text : 'Escalated to you \u2014 you have not emailed the MD yet';
+      // The one button most likely to help, guessed from her own words. "Open
+      // claim" is always there, so a wrong guess costs nothing.
+      const ev = liveEvidenceLinks(r);
+      const wantsPhoto = /photo|image|picture|pic\b|shot/i.test(ask);
+      const extra = (wantsPhoto && ev.length)
+        ? `<button class="jw-go" onclick="event.stopPropagation();openDiscordWithLink('${ev[0].url}')">Discord \u2197</button>` : '';
+      return `<div class="jw-row" onclick="navToCard('${r.id}')">
+        <span class="jw-d">${d===0?'today':d+'d'}</span>
+        <span class="jw-m"><span class="jw-n">${r.rmv_code?`<b class="jw-code">${esc(r.rmv_code)}</b> `:''}${esc((r.name||'').slice(0,50))}</span>
+          <span class="jw-ask">\u201c${esc((ask||'').slice(0,110))}\u201d</span>
+          <span class="jw-st">${esc((STATE_CONFIG[r.status]||{}).label||r.status)}${
+            hardDaysLeft(r)!==null?` \u00b7 ${hardDaysLeft(r)}d left on the claim`:''}</span></span>
+        <span class="jw-v">${fmtMoney(claimValue(r))}</span>
+        <span class="jw-acts">${extra}<button class="jw-go" onclick="event.stopPropagation();navToCard('${r.id}')">Open \u2192</button></span>
+      </div>`; }).join('')}
+    ${rows.length>6?`<div class="cka-more">and ${rows.length-6} more</div>`:''}
+  </div>`;
 }
 
 function neverCheckedIn() {
@@ -5459,9 +5685,12 @@ function buildReimbCard(r, today) {
   if (tlBase && !HIST_STATUSES.includes(r.status)) {
     const elapsed = Math.max(0, Math.floor((new Date() - new Date(tlBase)) / 86400000));
     const pct = Math.min(100, (elapsed / 60) * 100);
-    const dLeft = 60 - elapsed;                 // days until Amazon's window closes
-    const tlCol = elapsed >= 55 ? 'var(--red)' : elapsed >= 45 ? 'var(--c-amber)' : 'var(--c-green)';
-    const tlMsg = dLeft <= 0 ? 'WINDOW CLOSED' : elapsed >= 55 ? `${dLeft}d to cliff` : `${dLeft}d left`;
+    const _ds = deadlineState(r);
+    const dLeft = _ds ? _ds.amazon : (60 - elapsed);
+    const tlCol = _ds ? _ds.colour : 'var(--c-green)';
+    // Buffer number while there is buffer; Amazon's real countdown after it,
+    // with the other figure always alongside so nothing can be caught lying.
+    const tlMsg = _ds ? `${_ds.headline} \u00b7 ${_ds.sub}` : `${dLeft}d left`;
     timelineHtml = `
     <div class="rc-timeline">
       <div class="rc-tl-head">
@@ -5700,6 +5929,13 @@ function buildReimbCard(r, today) {
   <div class="${cardCls}" data-id="${r.id}" data-search="${cardSearch}">
     <div data-product="${r.name}" data-asin="${r.asin}" data-removid="${r.oid}"></div>
     ${alertHtml}
+    ${(()=>{const n=needsJack(r);if(!n)return '';const d=jackWaitDays(r);
+      return `<div class="rc-jackask"><span class="rc-jackask-ico">\u23f8</span>
+        <span class="rc-jackask-m"><b>Waiting on Jack</b> \u00b7 asked ${d===0?'today':d+' day'+(d!==1?'s':'')+' ago'}
+        <em>\u201c${esc(n.text)}\u201d</em></span>
+        <button class="rc-jackask-go" onclick="event.stopPropagation();clearJackFlag('${r.id}')"
+          title="You have what you needed \u2014 put it back on your list">\u2713 Got it \u2014 carry on</button>
+        <button class="rc-jackask-ed" onclick="event.stopPropagation();askJackFor('${r.id}')" title="Change what you asked for">Edit</button></div>`;})()}
     <div class="rc-header">
       <div class="rc-header-left">
         <div class="rc-name">${r.name}</div>
@@ -5893,7 +6129,10 @@ function buildReimbCard(r, today) {
   </div>`;
 }
 
-const REASON_LABELS = {damaged:'Damaged',missing:'Missing',wrong:'Wrong item',nolpn:'No LPN',notracking:'No tracking',notarrived:'Never arrived',unknown:'To assess'};
+const REASON_LABELS = {damaged:'Damaged',missing:'Missing',wrong:'Wrong item',nolpn:'No LPN',notracking:'No tracking',notarrived:'Never arrived',unknown:'To assess',
+  // Amazon's own removal reasons, spelled out. "Expired" alone sat next to the
+  // deadline counter and read as though the CLAIM had expired.
+  'Expired':'Expired stock', 'expired':'Expired stock'};
 
 function setReimbFilter(f) { REIMB_FILTER=f; renderReimb(); }
 
@@ -8945,7 +9184,9 @@ function renderOverview() {
   const overdueReu  = DB.filter(_reuDue);
   const needsDoc    = DB.filter(r=>r.status==='mscneedsdoc');
   const approaching = DB.filter(r=>{const d=deadline60(r);return d!==null&&d>=0&&d<=14;});
-  const critical    = DB.filter(r=>{const d=deadline60(r);return d!==null&&d>=0&&d<=7;});
+  // Was `deadline60(r) <= 7` — a different rule from the ranking's, so the band
+  // and the sort held different claims under the same name.
+  const critical    = DB.filter(r=>inDanger(r));
   const expiredClaims = DB.filter(r=>claimExpired(r));
   const totalActive = DB.filter(r=>!HIST_STATUSES.includes(r.status));
   const noCaseYet   = DB.filter(r=>r.status==='checkdiscord'&&!(r.cases&&r.cases.length));
@@ -9184,9 +9425,10 @@ function renderOverview() {
 
     ${mscMovedHtml()}
     ${checkinAlertHtml()}
+    ${jackWaitingHtml()}
     ${neverCheckedInHtml()}
     ${(escalatedRecs.length || mdSentRecs.length || DB.some(awaitingJacksPhotos))
-        ? jackSectionHtml(escalatedRecs, mdSentRecs, escOverdue, escMax) : ''}`;
+        ? jackSectionHtml([], mdSentRecs, escOverdue, escMax) : ''}`;   // escalated now lives in the bottleneck block above
 
   // Clock lives in topbar (started once on page load by initTopbarClock) — no overview-specific clock needed here.
   // ── URGENT ALERT BANNER ───────────────────────────────────────────────
@@ -9382,8 +9624,14 @@ function renderOverview() {
 
   // Priority 1 — Critical deadlines
   critical.forEach(r=>{
-    const d=deadline60(r);
-    actions.push({r,dot:'ad-red',label:`File this claim now — only ${d} day${d!==1?'s':''} left before the 60-day window shuts for good`,meta:fmtDate(r.darr||r.dsub),pri:1, urg:{t:`${d}d left`,c:'var(--red)'}});
+    const _s = deadlineState(r) || {buffer:0, amazon:0, state:'red', headline:'', sub:''};
+    const _lc = _s.state === 'lastchance';
+    actions.push({r,dot:'ad-red',
+      label: _lc
+        ? `Claim this today — your safety margin has gone and Amazon shuts the window in ${_s.amazon} day${_s.amazon!==1?'s':''}. It is still claimable.`
+        : `File this claim now — ${_s.buffer} day${_s.buffer!==1?'s':''} of your safety margin left, and Amazon shuts the window in ${_s.amazon}.`,
+      meta:fmtDate(r.darr||r.dsub), pri: _lc ? 0.5 : 1,
+      urg:{t: _lc ? `LAST CHANCE ${_s.amazon}d` : `${_s.buffer}d left`, c:'var(--red)'}});
   });
 
   // Priority 2 — Overdue re-updates (sorted worst first)
