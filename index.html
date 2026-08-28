@@ -1358,6 +1358,28 @@ body.light-mode .hp-ok{color:var(--text2)}
 .evc2-dlg .dlg-ok{--dc:var(--c-blue);padding:8px 24px;font-size:12.5px}
 .evc2-foot{font-size:11.5px;color:var(--text2);line-height:1.55;margin-top:12px}
 .evc2-foot b{color:var(--text)}
+/* Take off the queue */
+.offq-item{font-size:13px;font-weight:700;color:var(--text);line-height:1.35;margin-bottom:11px}
+.offq-item .offq-sub{display:block;font-size:11px;font-weight:500;color:var(--text3);margin-top:3px}
+.offq-twin{background:var(--green-bg);border:1px solid var(--c-green);border-radius:7px;padding:8px 10px;
+ font-size:11.5px;color:var(--c-green);line-height:1.45;margin-bottom:12px}
+.offq-k{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.offq-opt{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid var(--border2);
+ border-radius:7px;margin-bottom:6px;cursor:pointer;font-size:12.5px;color:var(--text2);background:var(--bg3)}
+.offq-opt:hover{border-color:var(--text3)}
+.offq-opt.on{border-color:var(--c-blue);background:var(--blue-bg)}
+.offq-opt b{color:var(--text);font-weight:700}
+.offq-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--border2);flex:none;margin-top:2px}
+.offq-opt.on .offq-dot{border-color:var(--c-blue);background:var(--c-blue);box-shadow:inset 0 0 0 2px var(--bg3)}
+.offq-d{display:block;font-size:11px;color:var(--text3);margin-top:1px}
+.offq-warn{background:var(--amber-bg);border:1px solid var(--c-amber);border-radius:7px;padding:9px 11px;
+ font-size:11.5px;color:var(--c-amber);line-height:1.5;margin:9px 0 2px}
+.offq-warn b{color:var(--text)}
+.offq-note{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:7px;padding:8px 10px;
+ color:var(--text);font:inherit;font-size:12.5px;resize:vertical}
+.offq-note:focus{outline:none;border-color:var(--c-blue)}
+.offq-foot{font-size:11px;color:var(--text3);line-height:1.5;margin-top:11px}
+.offq-foot b{color:var(--text2)}
 .dlg.evc2-dlg{max-width:470px;position:relative}
 .evc2-x{position:absolute;top:9px;right:10px;z-index:3;width:26px;height:26px;border-radius:7px;
   background:var(--bg4);border:1px solid var(--border2);color:var(--text3);font-size:12px;
@@ -3110,7 +3132,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '10.2';
+const APP_VERSION = '10.4';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -7447,7 +7469,9 @@ function openDetail(id) {
     <div class="modal-foot">
       <button class="btn btn-primary" onclick="closeModal('detail-overlay');renderPage(CURRENT_PAGE)">Save & close</button>
       <button class="btn btn-blue" onclick="closeModal('detail-overlay');openCaseGenModal('${r.id}')">Generate case message</button>
-      <button class="btn btn-red btn-sm" style="margin-left:auto" onclick="delR('${r.id}')">Delete</button>
+      <button class="btn btn-sm" style="margin-left:auto" onclick="openOffQueue('${r.id}')"
+        title="Duplicate, or already paid? Take it off the queue and keep the record.">Take off the queue</button>
+      <button class="btn btn-red btn-sm" onclick="delR('${r.id}')">Delete</button>
     </div>`;
   document.getElementById('detail-overlay').classList.remove('h');
   renderDetailMsc(r.id);
@@ -10706,12 +10730,27 @@ function applyDiscordPaste() {
   if (targets.length && (targets.length > 1 || missing.length)) {
     targets.forEach(t2 => attachEvidenceToClaim(t2.id, p.url, p.note, 'manual'));
     box.value = '';
+    // Codes alone are not enough to check by eye. "Attached to GG14 and GG15"
+    // reads as two things; it was in fact the same product twice, and a Lemon box
+    // stayed claimed as Gluten Free for eleven days because nothing on screen ever
+    // said so. So the products get named.
+    //
+    // It NAMES and does not judge. A "these two are the same product" warning was
+    // measured against the live data before being rejected: it would have fired on
+    // 8 of the 15 coded claims, because claiming several units of one product out
+    // of a multi-product removal is the normal way this job runs. A warning that is
+    // wrong half the time only teaches you to click through it.
+    const claimLine = t2 => `  ${t2.rmv_code} — ${(t2.name||'').slice(0,44)}${(t2.name||'').length>44?'…':''} ×${qtyOf(t2)||1}`;
     if (missing.length) {
       parkPastedMessage({ url:p.url, note:p.note, code:missing[0] });
       updateDiscordSidebar(); renderReimb();
-      appDialog(`Attached to ${targets.map(t2=>t2.rmv_code).join(' and ')}.\n\n`
+      appDialog(`Attached to ${targets.length} claim${targets.length>1?'s':''}:\n\n`
+        + targets.map(claimLine).join('\n') + `\n\n`
         + `${missing.join(', ')} ${missing.length>1?'match':'matches'} no claim, so the message is also waiting in the queue.`,
         { title:'Partly placed' });
+    } else if (targets.length > 1) {
+      appDialog(`Attached to ${targets.length} claims:\n\n` + targets.map(claimLine).join('\n'),
+        { title:'Check these are the right items' });
     } else flashSaved(`Attached to ${targets.map(t2 => t2.rmv_code).join(' and ')}`);
     return;
   }
@@ -10727,7 +10766,9 @@ function applyDiscordPaste() {
   }
   attachEvidenceToClaim(target.id, p.url, p.note, 'manual');
   box.value = '';
-  flashSaved(`Attached to ${target.rmv_code}`);
+  // The product name rides along in the toast. It costs no click and no wait, and
+  // it is the only moment anybody is told WHAT the evidence just landed on.
+  flashSaved(`Attached to ${target.rmv_code} — ${(target.name||'').slice(0,40)}`);
 }
 function attachEvidenceToClaim(id, url, note, how, extra) {
   const r = DB.find(x => x.id === id); if (!r) return;
@@ -11133,6 +11174,107 @@ function confirmDelR(id) {
   DB = DB.filter(x=>x.id!==id);
   closeModal('detail-overlay');
   renderPage(CURRENT_PAGE);
+}
+
+// ── Take off the queue ──────────────────────────────────────────────────────
+// Sarah, 28 Aug: "those marked Check Discord no longer need a case opened — most
+// of them are duplicates or already reimbursed. How do I delete them?"
+//
+// She should not delete them, and the delete confirm already says why: every MSC
+// attempt and case is lost, out of a shared table, with no undo. The record IS
+// the proof we did not claim the same unit twice — the day Amazon asks about a
+// double claim, a deleted row answers nothing.
+//
+// So this does the thing she actually wants, using statuses the app already has,
+// and makes her reason part of the record instead of a note in Discord.
+const OFFQ_REASONS = [
+  { v:'alreadyreimbursed', l:'Already reimbursed',        d:'Amazon has paid for this one' },
+  { v:'alreadyreimbursed', l:'Duplicate of another claim', d:'Same unit is claimed on another record', dup:true },
+  { v:'na',                l:'Not applicable',             d:'Never a real claim' },
+];
+let OFFQ_PICK = 0;
+
+// Settled records for the same item on the same removal. This is what makes
+// "duplicate" checkable instead of a hunch — and its ABSENCE is the warning.
+function offQueueTwins(r) {
+  return DB.filter(x => x.id !== r.id && x.asin === r.asin && x.oid === r.oid
+    && (x.status === 'reimbursed' || x.status === 'alreadyreimbursed'));
+}
+
+function offQPick(i) { OFFQ_PICK = i; offQPaint(); }
+function offQPaint() {
+  document.querySelectorAll('.offq-opt').forEach((el, i) => el.classList.toggle('on', i === OFFQ_PICK));
+  const w = document.getElementById('offq-warn');
+  if (w) w.style.display = (OFFQ_REASONS[OFFQ_PICK].dup && w.dataset.notwin === '1') ? '' : 'none';
+}
+
+function openOffQueue(id) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  const twins = offQueueTwins(r);
+  const left  = (typeof hardDaysLeft === 'function') ? hardDaysLeft(r) : null;
+  OFFQ_PICK = twins.length ? 1 : 0;   // a real twin exists, so "duplicate" is the likely answer
+
+  appDialog('', {
+    tone:'ask', title:'Take this off the queue', ok:'Take it off', cancel:'Cancel',
+    onClose: yes => { if (yes) applyOffQueue(id); }
+  });
+  const msg = document.querySelector('.dlg-msg'); if (!msg) return;
+  const esc = s => String(s == null ? '' : s).replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+  // The warning only fires where "duplicate" would be WRONG: nothing else on this
+  // removal has ever been paid for this item, and the claim window is still open.
+  // It never blocks — Sarah can see something the database cannot.
+  const noTwin = !twins.length && left !== null && left > 0;
+
+  msg.innerHTML = `
+    <div class="offq-item">${esc((r.name||'').slice(0,64))}${(r.name||'').length>64?'…':''}
+      <span class="offq-sub">${qtyOf(r)} unit${qtyOf(r)!==1?'s':''} · removal ${esc(r.oid||'—')}</span></div>
+    ${twins.length ? `<div class="offq-twin">✓ ${twins.length} record${twins.length!==1?'s':''} for this
+      item on the same removal ${twins.length!==1?'have':'has'} already been settled
+      — ${fmtMoney(twins.reduce((s,x)=>s+Number(x.ramt||0),0))} paid.</div>` : ''}
+    <div class="offq-k">Why is it coming off?</div>
+    ${OFFQ_REASONS.map((o,i)=>`<div class="offq-opt${i===OFFQ_PICK?' on':''}" onclick="offQPick(${i})">
+        <span class="offq-dot"></span><span><b>${o.l}</b><span class="offq-d">${o.d}</span></span></div>`).join('')}
+    <div id="offq-warn" data-notwin="${noTwin?'1':'0'}" class="offq-warn" style="display:none">
+      ⚠ Nothing else on removal ${esc(r.oid||'—')} has been paid for this item, and there
+      ${left===1?'is':'are'} <b>${left} day${left!==1?'s':''}</b> left on the claim window.
+      If it really is a duplicate, carry on — but this is the shape of a live claim.</div>
+    <div class="offq-k" style="margin-top:13px">Reason — in your own words</div>
+    <textarea id="offq-note" class="offq-note" rows="2"
+      placeholder="e.g. already on history, paid on the claim for this removal"></textarea>
+    <div class="offq-foot">It stays in History under <b>Already reimb.</b> or <b>N/A</b>, with this
+      reason in the audit log. Nothing is deleted and the money totals do not move.</div>`;
+  offQPaint();
+  setTimeout(()=>{ try{ document.getElementById('offq-note').focus(); }catch(e){} }, 60);
+}
+
+function applyOffQueue(id) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  const opt  = OFFQ_REASONS[OFFQ_PICK] || OFFQ_REASONS[0];
+  const note = (document.getElementById('offq-note')?.value || '').trim();
+
+  // The reason is the whole point — without it this is just a quieter delete.
+  if (!note) {
+    appDialog('Put the reason in before it comes off.\n\nIn six months "why was there never a claim on this?" '
+      + 'has to answer itself, and only your wording can do that.', { tone:'need', title:'Reason first' });
+    setTimeout(()=>openOffQueue(id), 10);
+    return;
+  }
+
+  const now = new Date().toISOString();
+  const from = r.status;
+  r.status = opt.v;
+  r.status_changed_at = now;
+  if (!Array.isArray(r.status_log)) r.status_log = [];
+  r.status_log.push(`${now} | ${from} → ${opt.v} (${opt.l}) | ${note} | off the queue by ${whoLabel()}`);
+
+  if (SUPABASE_READY && window.sbClient) {
+    updateInSupabase(id, { status: r.status, status_changed_at: now, status_log: r.status_log });
+  }
+  closeModal('detail-overlay');
+  renderPage(CURRENT_PAGE);
+  updateBadges();
+  flashSaved(`Off the queue — ${opt.l}, kept in History`);
 }
 
 // CASE LOG --
