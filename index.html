@@ -1601,6 +1601,9 @@ body.light-mode .hp-ok{color:var(--text2)}
   border-radius:6px;padding:3px 9px;font-size:10px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap}
 .jw-go:hover{background:color-mix(in srgb,var(--c-pink) 14%,transparent)}
 .rc-jackask{align-items:center}
+/* Waiting-on-Jack tag — same family as the banner, sized as a tag */
+.rc-jacktag{background:color-mix(in srgb,var(--c-pink) 16%,transparent);color:var(--c-pink);
+ border:1px solid color-mix(in srgb,var(--c-pink) 55%,transparent);font-weight:800;letter-spacing:.03em}
 .rc-jackask-m{flex:1;min-width:0}
 .rc-jackask-go{background:color-mix(in srgb,var(--c-green) 15%,transparent);
   border:1px solid color-mix(in srgb,var(--c-green) 50%,transparent);color:var(--c-green);
@@ -3132,7 +3135,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '10.4';
+const APP_VERSION = '10.7';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -4087,10 +4090,10 @@ function renderActive() {
     </td>
     <td style="max-width:130px">${r.reason?reasonPill(r.reason):'<span style="color:var(--text3)">--</span>'}</td>
     <td style="font-weight:600;color:var(--cyan);text-align:center">${r.qord||'--'}</td>
-    <td style="font-family:var(--mono);font-size:11px;color:var(--text2);cursor:pointer" onclick="copyText('${r.asin}')" title="Click to copy">${r.asin}</td>
+    <td style="font-family:var(--mono);font-size:11px;color:var(--text2);cursor:pointer" onclick="event.stopPropagation();copyText('${r.asin}')" title="Click to copy">${r.asin}</td>
     <td style="font-family:var(--mono);font-size:11px;color:var(--text2)">${r.fnsku||'--'}</td>
     <td>
-      <div style="font-family:var(--mono);font-size:11px;color:var(--text2);cursor:pointer" onclick="copyText('${r.sku}')" title="Click to copy">${r.sku||'--'}</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--text2);cursor:pointer" onclick="event.stopPropagation();copyText('${r.sku}')" title="Click to copy">${r.sku||'--'}</div>
       ${retSkuCell(r)}
     </td>
     <td style="font-family:var(--mono);font-size:11px">${r.oid?`<a href="https://sellercentral.amazon.co.uk/recoveryui/removal-order/detail?sourceRemovalOrderId=${r.oid}" target="_blank" style="color:var(--blue);text-decoration:none">${r.oid} ↗</a>`:'--'}</td>
@@ -4621,9 +4624,19 @@ function reimbPanelExtras(r, col) {
     _dgr ? `<span class="rc-pchip pc-danger" title="${hardDaysLeft(r)} days left of Amazon's real 60-day claim window \u2014 this outranks everything">\u26a0 ${hardDaysLeft(r)}d LEFT \u00b7 DANGER</span>` : '',
     _vb === 'vhigh' ? `<span class="rc-pchip pc-vhigh" title="Over ${fmtMoney(VHIGH_VALUE)} \u2014 lifted above others at the same stage">VERY HIGH VALUE</span>`
       : _vb === 'high' ? `<span class="rc-pchip pc-high" title="Over ${fmtMoney(HIGH_VALUE)} \u2014 lifted above others at the same stage">HIGH VALUE</span>` : '',
-    _snzOn ? `<span class="rc-pchip pc-snz" title="Back in the queue on this date, with its priority worked out again">\u23f1 SNOOZED TO ${fmtDate(_snzU)}</span>` : ''
+    _snzOn ? `<span class="rc-pchip pc-snz" title="Snoozed on ${fmtDate(snoozeInfo(r)?.since)} \u2014 back in the queue on ${fmtDate(_snzU)}, with its priority worked out again">\u23f1 SNOOZED${snoozeInfo(r)?.since?' '+fmtDate(snoozeInfo(r).since).slice(0,5):''} \u00b7 ${(snoozeInfo(r)?.leftLabel||'').toUpperCase()}</span>` : ''
   ].filter(Boolean).join('');
   const _nj = needsJack(r), _njd = jackWaitDays(r);
+  // Jack, 29 Aug: "wanna add a waiting on jack tag."
+  //
+  // The banner at the top of the card carries her actual words and stays — that is
+  // the thing he has to read. But a banner only works on the card you are already
+  // looking at: scanning a column of them, nothing marks which ones are his. So the
+  // tag goes in the tag row beside the code and the status, where the eye already
+  // goes, and it carries the wait in days so a stale ask stands out from this
+  // morning's.
+  // (the tag itself is built in the reimbursement card's tag row, where the code
+  // and status tags live — this function does not render that row)
   // No pill here — the banner at the top of the card already says it, in her words.
   const priChipRow = priChips ? `<div class="rc-pchips">${priChips}</div>` : '';
   const riskLine = (atRisk>0 ? `<div class="rc-risk"><span>COG at risk</span><b>${fmtMoney(atRisk)}</b></div>` : '') + priChipRow;
@@ -5053,6 +5066,33 @@ function snoozedUntil(r) {
 function isSnoozed(r) {
   const u = snoozedUntil(r);
   return !!(u && u > new Date().toISOString().slice(0,10));
+}
+
+// Jack, 29 Aug: "if stuff has been snoozed can we get a snoozed on x day, got x
+// days left of being snoozed."
+//
+// "Back on the 31st" makes you work out the countdown yourself every time you
+// read it, and it never says how long it was put down for in the first place —
+// so a claim snoozed three times running looks the same as one snoozed once.
+// The log already holds both: the line's own timestamp is the day it was set.
+function snoozeInfo(r) {
+  const until = snoozedUntil(r);
+  if (!until) return null;
+  const today = new Date().toISOString().slice(0,10);
+  if (until <= today) return null;                       // it has already come back
+  let since = null;
+  const log = Array.isArray(r && r.status_log) ? r.status_log : [];
+  for (let i = log.length - 1; i >= 0; i--) {
+    const m = String(log[i]).match(/^(\S+)\s*\|\s*(?:snoozed until|case chase snoozed to) /);
+    if (m) { since = String(m[1]).slice(0,10); break; }
+  }
+  const day = s => { const d = new Date(s + 'T00:00:00'); return isNaN(d) ? null : d; };
+  const dTo = day(until), dFrom = since ? day(since) : null, dNow = day(today);
+  const daysLeft  = dTo && dNow ? Math.max(0, Math.round((dTo - dNow)/86400000)) : null;
+  const totalDays = dTo && dFrom ? Math.max(1, Math.round((dTo - dFrom)/86400000)) : null;
+  return { since, until, daysLeft, totalDays,
+    // "0d left" reads as expired when it actually means it is due back today.
+    leftLabel: daysLeft === 0 ? 'back today' : daysLeft + 'd left' };
 }
 
 // "Last actioned" — the newest real write against the claim. Creation lines and
@@ -5961,9 +6001,12 @@ function buildReimbCard(r, today) {
     <div class="rc-header">
       <div class="rc-header-left">
         <div class="rc-name">${r.name}</div>
-        <div class="rc-lastact">${(()=>{ const la = lastActionedAt(r), su = snoozedUntil(r), sn = isSnoozed(r);
-          return la ? `Last actioned <b>${fmtDateTime(la)}</b>${sn ? ` \u00b7 <span style="color:var(--c-amber)">snoozed to ${fmtDate(su)}</span>` : ''}`
-                    : `<span style="color:var(--text3)">Never actioned</span>`; })()}</div>
+        <div class="rc-lastact">${(()=>{ const la = lastActionedAt(r), s = snoozeInfo(r);
+          // The header has the room the chip does not, so it spells the whole thing
+          // out: when it was put down, how long for, and what is left to run.
+          const snz = s ? ` \u00b7 <span style="color:var(--c-amber)">snoozed ${fmtDate(s.since)}${s.totalDays?` for ${s.totalDays}d`:''} \u00b7 ${s.leftLabel} (back ${fmtDate(s.until)})</span>` : '';
+          return la ? `Last actioned <b>${fmtDateTime(la)}</b>${snz}`
+                    : `<span style="color:var(--text3)">Never actioned</span>${snz}`; })()}</div>
         <div class="rc-meta">
           <span style="font-size:9.5px;color:var(--text2);font-weight:600">ASIN</span><button class="rc-copy" onclick="copyText('${r.asin}',this)" title="Click to copy">${r.asin}</button>
           ${r.fnsku?`<span style="font-size:9.5px;color:var(--text2);font-weight:600;margin-left:2px">FNSKU</span><button class="rc-copy" onclick="copyText('${r.fnsku}',this)" title="Click to copy">${r.fnsku}</button>`:''}
@@ -5972,7 +6015,9 @@ function buildReimbCard(r, today) {
           <a href="https://sellercentral.amazon.co.uk/inventory-reimbursement/cost-management" target="_blank" style="font-size:9.5px;font-weight:700;color:var(--amber);background:var(--amber-bg);border:1px solid color-mix(in srgb, var(--amber) 27%, transparent);border-radius:4px;padding:1px 7px;text-decoration:none;margin-left:4px;transition:all .12s" onmouseover="this.style.borderColor='var(--amber)'" onmouseout="this.style.borderColor='color-mix(in srgb, var(--amber) 27%, transparent)'">MSC ↗</a>
         </div>
       </div>
-      <div class="rc-tags">${codeTag}${qtyOf(r)>1?`<span class="rc-tag" style="background:var(--cyan-bg);color:var(--cyan);border:1px solid var(--cyan-dim)" title="This claim covers ${r.qord} units">×${r.qord} units</span>`:''}${reasonTag}<span style="position:relative;display:inline-block"><span class="rc-tag rc-statustag" style="background:${withAlpha(col,'1f')};color:${col};border:1px solid ${withAlpha(col,'55')}" onclick="event.stopPropagation();toggleStatusPop('${r.id}')" title="Click to change status"><span class="rc-tag-dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>${sc.label}<span class="rc-pop-chev">▾</span></span>${reimbStatusPopover(r)}</span></div>
+      <div class="rc-tags">${(()=>{ const n = needsJack(r); if (!n) return '';
+        const d = jackWaitDays(r);
+        return `<span class="rc-tag rc-jacktag" title="Waiting on you &mdash; &quot;${esc(n.text)}&quot; · asked ${d===0?'today':d+' day'+(d!==1?'s':'')+' ago'}">⏸ WAITING ON JACK${d?` · ${d}d`:''}</span>`; })()}${codeTag}${qtyOf(r)>1?`<span class="rc-tag" style="background:var(--cyan-bg);color:var(--cyan);border:1px solid var(--cyan-dim)" title="This claim covers ${r.qord} units">×${r.qord} units</span>`:''}${reasonTag}<span style="position:relative;display:inline-block"><span class="rc-tag rc-statustag" style="background:${withAlpha(col,'1f')};color:${col};border:1px solid ${withAlpha(col,'55')}" onclick="event.stopPropagation();toggleStatusPop('${r.id}')" title="Click to change status"><span class="rc-tag-dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>${sc.label}<span class="rc-pop-chev">▾</span></span>${reimbStatusPopover(r)}</span></div>
     </div>
     <div class="rc-topbars">
       <div class="rc-progress">
@@ -7306,7 +7351,25 @@ function openDetail(id) {
   if (!r) return;
 
   // RET SKU auto-generator — removes 4-digit date suffix, converts to return format
-  const retSku = r.sku ? r.sku.replace(/_\d{4}_/g,'_').replace(/(\d{4})(?=[^_]*$)/,'') : '';
+  // Jack, 29 Aug: "ret sku should be 1 unit not 5 even if the og was 5."
+  //
+  // This modal had its own private RET SKU built from two regexes, and it agreed
+  // with generateRetSku() on NONE of the 207 records where both produced one. It
+  // kept the original quantity (Bosch_..._TFTJ_03 instead of _01_Ret), never added
+  // the _Ret suffix, and only stripped 4-digit dates — so a 5-digit one like
+  // 16066 came through untouched. On the 125 Amazon-style SKUs it echoed the SKU
+  // back unchanged and labelled it RET, including ones that were already returns.
+  //
+  // One implementation now. A return is always one unit, and generateRetSku is
+  // the thing that knows that.
+  const retSku = generateRetSku(r.sku);
+  // Wider than generateRetSku's own already-a-return test, which accepts _Ret
+  // exactly. Real SKUs carry _RetU too, and calling one of those a format problem
+  // sends you hunting a fault that is not there. This picks the wording only —
+  // it never decides whether a RET SKU gets generated.
+  const retNote = (!retSku && r.sku)
+    ? (/_Ret[A-Za-z]?(_|$)/i.test(r.sku) ? 'already a RET SKU' : 'no RET — check SKU format')
+    : '';
 
   // Next MSC submit date from last denied attempt
   const lastDeniedAttempt = (r.msc_attempts||[]).slice().reverse().find(a=>a.outcome==='denied'&&a.next_date);
@@ -7327,7 +7390,8 @@ function openDetail(id) {
           ${r.asin?`<span class="dm-chip" onclick="copyText('${r.asin}',this)" title="Click to copy ASIN">${r.asin}</span>`:''}
           ${r.fnsku?`<span class="dm-chip" onclick="copyText('${r.fnsku}',this)" title="Click to copy FNSKU">${r.fnsku}</span>`:''}
           ${r.sku?`<span class="dm-chip blue" onclick="copyText('${r.sku}',this)" title="Click to copy SKU">${r.sku}</span>`:''}
-          ${retSku?`<span class="dm-chip red" onclick="copyText('${retSku}',this)" title="Click to copy RET SKU">RET: ${retSku}</span>`:''}
+          ${retSku?`<span class="dm-chip red" onclick="copyText('${retSku}',this)" title="Click to copy RET SKU — always 1 unit, whatever the original quantity">RET: ${retSku}</span>`
+                  :retNote?`<span class="dm-chip" style="opacity:.6;font-style:italic" title="${retNote==='already a RET SKU'?'This SKU is already a return SKU, so there is nothing to generate.':'Expected format: Channel_BuyCost_Date_SellPrice_Source_Qty'}">RET: ${retNote}</span>`:''}
           ${r.oid?`<span class="dm-chip" onclick="copyText('${r.oid}',this)" title="Click to copy Removal ID">${r.oid}</span>`:''}
           ${r.reimbid?`<span class="dm-chip green" onclick="copyText('${r.reimbid}',this)" title="Click to copy Reimbursement ID">${r.reimbid}</span>`:''}
           <span class="dm-chip static">${SL[r.status]||r.status}</span>
