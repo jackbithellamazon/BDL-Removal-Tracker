@@ -3135,7 +3135,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '10.7';
+const APP_VERSION = '10.8';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -3637,7 +3637,9 @@ function snoozeClaim(id) {
   const n = new Date();
   const until = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate() + days)).toISOString().slice(0,10);
   if (!r.status_log) r.status_log = [];
-  r.status_log.push(`${new Date().toISOString()} | snoozed until ${until}`);
+  // Jack, 3 Sep: "add on when sarah is snoozing it." Who put it down matters as
+  // much as when — a claim Sarah parked and one Jack parked are different facts.
+  r.status_log.push(`${new Date().toISOString()} | snoozed until ${until} | by ${whoLabel()}`);
   if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log:r.status_log });
   renderPage(CURRENT_PAGE); updateBadges();
   flashSaved(`Snoozed \u2014 back on ${fmtDate(until)}, and it works its own priority out again`);
@@ -3667,7 +3669,7 @@ function snoozeCase(id) {
   if (!Array.isArray(r.cases) || !r.cases.length) r.cases = [{ id:'', opened:new Date().toISOString().slice(0,10) }];
   r.cases[r.cases.length-1].snoozed_until = until;
   if (!r.status_log) r.status_log = [];
-  r.status_log.push(`${new Date().toISOString()} | case chase snoozed to ${until}`);
+  r.status_log.push(`${new Date().toISOString()} | case chase snoozed to ${until} | by ${whoLabel()}`);
   if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { cases:r.cases, status_log:r.status_log });
   renderOverview(); renderReimb(); updateBadges();
   if (typeof showToast==='function') showToast(`\u23f1 Snoozed \u2014 back in ${days} days (${fmtDate(until)})`);
@@ -4147,7 +4149,9 @@ const MSC_STATUS_LIST = [
   {v:'mscdenied',    l:'MSC denied',           cls:'sb-mscdenied',   border:'var(--red)'},
   {v:'caseopen',     l:'Case opened',          cls:'sb-caseopen',    border:'var(--c-cyan)'},
   {v:'reimbpending', l:'Reimbursement pending',cls:'sb-reimbpending',border:'var(--c-cyan-alt)'},
-  {v:'needsjack',    l:'Waiting on you',       cls:'sb-needsjack',   border:'var(--c-pink)'},
+  // "Waiting on you" only read correctly over Jack's shoulder. Sarah uses this
+  // board more than he does, and to her "you" meant herself — the exact opposite.
+  {v:'needsjack',    l:'Waiting on Jack',      cls:'sb-needsjack',   border:'var(--c-pink)'},
   {v:'escalated',    l:'Escalated to Jack',    cls:'sb-escalated',   border:'var(--c-pink)'},
   {v:'mdsent',       l:'Awaiting MD response', cls:'sb-mdsent',      border:'var(--c-purple-alt)'},
 ];
@@ -5080,17 +5084,19 @@ function snoozeInfo(r) {
   if (!until) return null;
   const today = new Date().toISOString().slice(0,10);
   if (until <= today) return null;                       // it has already come back
-  let since = null;
+  let since = null, by = null;
   const log = Array.isArray(r && r.status_log) ? r.status_log : [];
   for (let i = log.length - 1; i >= 0; i--) {
-    const m = String(log[i]).match(/^(\S+)\s*\|\s*(?:snoozed until|case chase snoozed to) /);
-    if (m) { since = String(m[1]).slice(0,10); break; }
+    // The actor is only on lines written from 3 Sep on. Older snoozes have no
+    // name and must stay nameless rather than be attributed to a guess.
+    const m = String(log[i]).match(/^(\S+)\s*\|\s*(?:snoozed until|case chase snoozed to) \S+(?:\s*\|\s*by (.+))?$/);
+    if (m) { since = String(m[1]).slice(0,10); by = (m[2]||'').trim() || null; break; }
   }
   const day = s => { const d = new Date(s + 'T00:00:00'); return isNaN(d) ? null : d; };
   const dTo = day(until), dFrom = since ? day(since) : null, dNow = day(today);
   const daysLeft  = dTo && dNow ? Math.max(0, Math.round((dTo - dNow)/86400000)) : null;
   const totalDays = dTo && dFrom ? Math.max(1, Math.round((dTo - dFrom)/86400000)) : null;
-  return { since, until, daysLeft, totalDays,
+  return { since, until, daysLeft, totalDays, by,
     // "0d left" reads as expired when it actually means it is due back today.
     leftLabel: daysLeft === 0 ? 'back today' : daysLeft + 'd left' };
 }
@@ -5981,6 +5987,23 @@ function buildReimbCard(r, today) {
       <div class="rc-esc-track"><span style="width:${d!==null?Math.min(100,Math.round(d/max*100)):0}%;background:${col}"></span></div>`;
   }
 
+  // Jack, 3 Sep: "can we add a waiting on jack button/stats."
+  //
+  // A claim blocked on Jack is blocked on Jack whatever stage it sits at, so this
+  // takes the panel over \u2014 same as the MD wait does. Nothing is lost: the stage
+  // age is still on the stepper ("Case / Claim 20d"), and the panel now answers
+  // the question that actually stops the work, which the stage age does not.
+  const _njp = needsJack(r);
+  if (_njp) {
+    const d = jackWaitDays(r), max = SETTINGS.jackResponseMaxDays || 3;
+    const over = d !== null && d > max;
+    const col = over ? 'var(--red)' : 'var(--c-pink)';
+    rightContent = `<div class="rc-right-label">Waiting on Jack</div>
+      <div class="rc-right-val" style="color:${col}">${d!==null?d+'d':'--'}</div>
+      <div class="rc-right-sub" style="color:${col}" title="${esc(_njp.text)}">${over?`\u26a0 ${d-max}d over \u2014 chase him`:'\u201c'+esc((_njp.text||'').slice(0,46))+((_njp.text||'').length>46?'\u2026':'')+'\u201d'}</div>
+      <div class="rc-esc-track"><span style="width:${d!==null?Math.min(100,Math.round(d/max*100)):0}%;background:${col}"></span></div>`;
+  }
+
   const showMscDate = ['mscreview','mscsubmit'].includes(r.status);
   const _panel = reimbPanelSplit(r, col);
   // Same sentence the detail popup shows, so the card and the popup always agree.
@@ -6004,7 +6027,7 @@ function buildReimbCard(r, today) {
         <div class="rc-lastact">${(()=>{ const la = lastActionedAt(r), s = snoozeInfo(r);
           // The header has the room the chip does not, so it spells the whole thing
           // out: when it was put down, how long for, and what is left to run.
-          const snz = s ? ` \u00b7 <span style="color:var(--c-amber)">snoozed ${fmtDate(s.since)}${s.totalDays?` for ${s.totalDays}d`:''} \u00b7 ${s.leftLabel} (back ${fmtDate(s.until)})</span>` : '';
+          const snz = s ? ` \u00b7 <span style="color:var(--c-amber)">snoozed ${fmtDate(s.since)}${s.by?` by ${esc(s.by)}`:''}${s.totalDays?` for ${s.totalDays}d`:''} \u00b7 ${s.leftLabel} (back ${fmtDate(s.until)})</span>` : '';
           return la ? `Last actioned <b>${fmtDateTime(la)}</b>${snz}`
                     : `<span style="color:var(--text3)">Never actioned</span>${snz}`; })()}</div>
         <div class="rc-meta">
@@ -6017,7 +6040,7 @@ function buildReimbCard(r, today) {
       </div>
       <div class="rc-tags">${(()=>{ const n = needsJack(r); if (!n) return '';
         const d = jackWaitDays(r);
-        return `<span class="rc-tag rc-jacktag" title="Waiting on you &mdash; &quot;${esc(n.text)}&quot; · asked ${d===0?'today':d+' day'+(d!==1?'s':'')+' ago'}">⏸ WAITING ON JACK${d?` · ${d}d`:''}</span>`; })()}${codeTag}${qtyOf(r)>1?`<span class="rc-tag" style="background:var(--cyan-bg);color:var(--cyan);border:1px solid var(--cyan-dim)" title="This claim covers ${r.qord} units">×${r.qord} units</span>`:''}${reasonTag}<span style="position:relative;display:inline-block"><span class="rc-tag rc-statustag" style="background:${withAlpha(col,'1f')};color:${col};border:1px solid ${withAlpha(col,'55')}" onclick="event.stopPropagation();toggleStatusPop('${r.id}')" title="Click to change status"><span class="rc-tag-dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>${sc.label}<span class="rc-pop-chev">▾</span></span>${reimbStatusPopover(r)}</span></div>
+        return `<span class="rc-tag rc-jacktag" title="Waiting on Jack &mdash; &quot;${esc(n.text)}&quot; · asked ${d===0?'today':d+' day'+(d!==1?'s':'')+' ago'}">⏸ WAITING ON JACK${d?` · ${d}d`:''}</span>`; })()}${codeTag}${qtyOf(r)>1?`<span class="rc-tag" style="background:var(--cyan-bg);color:var(--cyan);border:1px solid var(--cyan-dim)" title="This claim covers ${r.qord} units">×${r.qord} units</span>`:''}${reasonTag}<span style="position:relative;display:inline-block"><span class="rc-tag rc-statustag" style="background:${withAlpha(col,'1f')};color:${col};border:1px solid ${withAlpha(col,'55')}" onclick="event.stopPropagation();toggleStatusPop('${r.id}')" title="Click to change status"><span class="rc-tag-dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>${sc.label}<span class="rc-pop-chev">▾</span></span>${reimbStatusPopover(r)}</span></div>
     </div>
     <div class="rc-topbars">
       <div class="rc-progress">
