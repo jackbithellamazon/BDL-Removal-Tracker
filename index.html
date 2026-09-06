@@ -3135,7 +3135,7 @@ body.light-mode .rc-pseg.done{background:rgba(5,150,105,.14)}
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '10.8';
+const APP_VERSION = '11.0';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
@@ -3549,6 +3549,10 @@ const STATUS_LIST = [
   // Post-MSC
   {v:'caseopen',      l:'Case opened',             cls:'ss-caseopen'},
   {v:'reimbpending',  l:'Reimbursement pending',   cls:'ss-reimbpending'},
+  // Sarah, 4 Sep: picked "Waiting on Jack" from this dropdown and the claim
+  // vanished off every page — it was a FILTER key with no status behind it.
+  // It is a real state of a real claim, so it is a real status now.
+  {v:'needsjack',     l:'Waiting on Jack',         cls:'ss-needsjack'},
   {v:'escalated',     l:'Escalated to Jack',       cls:'ss-escalated'},
   {v:'mdsent',        l:'Awaiting MD response',    cls:'ss-mdsent'},
   // Closed / historic
@@ -3564,7 +3568,7 @@ const SL = Object.fromEntries(STATUS_LIST.map(s=>[s.v,s.l]));
 const SC = Object.fromEntries(STATUS_LIST.map(s=>[s.v,s.cls]));
 
 const ACTIVE_STATUSES = ['transit','arrived'];
-const REIMB_STATUSES  = ['checkdiscord','mscsubmit','mscreview','mscapproved','mscreduced','mscdenied','mscneedsdoc','escalated','mdsent','caseopen','reimbpending'];
+const REIMB_STATUSES  = ['checkdiscord','mscsubmit','mscreview','mscapproved','mscreduced','mscdenied','mscneedsdoc','needsjack','escalated','mdsent','caseopen','reimbpending'];
 const HIST_STATUSES   = ['reimbursed','alreadyreimbursed','na','sentnew','sentused','sentout','writeoff'];
 
 let PDF_IMAGES = []; // {dataUrl, name}
@@ -4166,6 +4170,10 @@ const STATE_CONFIG = {
   mscreduced:   {color:'var(--c-amber)', bar:80,  step:4, label:'Reduced MSC approved',alert:{color:'#1a1000',border:'var(--c-amber)',text:'⚠ Reduced MSC -- open a case to claim or appeal',btn:null}},
   mscdenied:    {color:'var(--red)', bar:0,   step:4, label:'MSC denied',          alert:{color:'#180303',border:'var(--red)',text:'✗ MSC rejected — Amazon requires a wait before it can be updated',btn:null}},
   mscneedsdoc:  {color:'var(--c-purple)', bar:35,  step:2, label:'Needs document',      alert:{color:'#0d0620',border:'var(--c-purple)',text:'📄 Document required -- find invoice in purchase sheet',btn:null}},
+  // bar/step deliberately left where the claim already was in spirit — this is a
+  // pause on somebody else, not progress. Sarah cannot move it, so it never sits
+  // in her queue (naturalRank sends it to Jack's section, same as escalated).
+  needsjack:    {color:'var(--c-pink)', bar:35,  step:2, label:'Waiting on Jack',     alert:{color:'#2d1028',border:'var(--c-pink)',text:'⏸ Blocked on Jack — he sends what was asked for, then this goes straight back to Sarah',btn:null}},
   escalated:    {color:'var(--c-pink)', bar:60,  step:3, label:'Escalated to Jack',   alert:{color:'#2d1028',border:'var(--c-pink)',text:'⬆ With Jack — he reviews and emails the MD, then confirms on Discord',btn:null}},
   mdsent:       {color:'var(--c-purple-alt)', bar:70,  step:3, label:'Awaiting MD response',alert:{color:'#1d1233',border:'var(--c-purple-alt)',text:'✉ Jack has emailed the MD — watch the Case Log for the response',btn:null}},
   caseopen:     {color:'var(--c-cyan)', bar:100, step:5, label:'Case opened',         alert:null},
@@ -4670,7 +4678,7 @@ function reimbPanelExtras(r, col) {
   // Only the ASK lives in the rail. Releasing it happens on the banner, next to
   // what was actually asked for.
   const jackLine = _nj ? ''
-    : `<button class="lnkbtn" style="margin-top:6px;color:var(--text2);border-color:var(--border2);width:100%" onclick="event.stopPropagation();askJackFor('${r.id}')" title="Tell Jack what you need. The claim stays exactly where it is.">Need something from Jack</button>`;
+    : `<button class="lnkbtn" style="margin-top:6px;color:var(--text2);border-color:var(--border2);width:100%" onclick="event.stopPropagation();askJackFor('${r.id}')" title="Tell Jack what you need. The claim moves to Waiting on Jack and comes straight back to this stage when he answers.">Waiting on Jack →</button>`;
   const snoozeAndAnswer = answeredLine + (snoozeLine2 || snoozeLine) + jackLine;
 
   const a = A[r.status];
@@ -5009,9 +5017,15 @@ function needsJack(r) {
   for (let i = log.length - 1; i >= 0; i--) {
     const l = String(log[i]);
     if (l.indexOf('| needs jack cleared') > -1) return null;
-    const m = l.match(/^(\S+)\s*\|\s*needs jack \u00b7 ([\s\S]*)$/);
-    if (m) return { since: m[1], text: (m[2] || '').trim() };
+    // Matches both shapes: the old "ts | needs jack \u00b7 text" and the new
+    // "ts | from \u2192 needsjack | needs jack \u00b7 text | by X".
+    const m = l.match(/^(\S+)\s*\|.*?needs jack \u00b7 ([\s\S]*)$/);
+    if (m) return { since: m[1], text: (m[2] || '').replace(/\s*\|\s*by .+$/, '').trim() };
   }
+  // The status alone is enough to say a claim is waiting on Jack. A record put
+  // here by hand from the dropdown has no ask written against it, and must still
+  // show up rather than sit in the status with nothing acknowledging it.
+  if (r && r.status === 'needsjack') return { since: r.status_changed_at || '', text: '' };
   return null;
 }
 function jackWaitDays(r) {
@@ -5020,23 +5034,61 @@ function jackWaitDays(r) {
   const t = new Date(n.since);
   return isNaN(t) ? null : Math.floor((Date.now() - t) / 86400000);
 }
+// The ask now MOVES the claim to the needsjack status, and writes the stage it
+// came from into the same line so releasing it can put it back exactly there.
+// Before this, the flag left the status alone \u2014 which read fine on the card but
+// meant the board still counted the claim as Sarah's work when it was not.
 function flagForJack(id, text) {
   const r = DB.find(x => x.id === id); if (!r) return;
   const t = String(text || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 240);
   if (!t) return;
   if (!r.status_log) r.status_log = [];
-  r.status_log.push(`${new Date().toISOString()} | needs jack \u00b7 ${t}`);
-  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log: r.status_log });
+  const from = r.status;
+  const now = new Date().toISOString();
+  // Already waiting on Jack \u2014 this is an edit of the ask, so the stage it came
+  // from must not be overwritten with 'needsjack' itself.
+  const move = from !== 'needsjack';
+  r.status_log.push(`${now} | ${move ? from + ' \u2192 needsjack | ' : ''}needs jack \u00b7 ${t} | by ${whoLabel()}`);
+  const upd = { status_log: r.status_log };
+  if (move) { r.status = 'needsjack'; r.status_changed_at = now;
+    upd.status = r.status; upd.status_changed_at = now; }
+  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, upd);
   renderPage(CURRENT_PAGE); updateBadges();
-  flashSaved('Flagged for Jack \u2014 it stays where it is and shows on his list');
+  flashSaved(move ? 'Waiting on Jack \u2014 off your list until he answers' : 'Updated what you asked Jack for');
 }
+
+// The stage the claim was at when it was handed over, so it can go back there.
+function jackPriorStatus(r) {
+  const log = Array.isArray(r && r.status_log) ? r.status_log : [];
+  for (let i = log.length - 1; i >= 0; i--) {
+    const l = String(log[i]);
+    if (l.indexOf('| needs jack cleared') > -1) return null;
+    const m = l.match(/\|\s*(\S+)\s*\u2192\s*needsjack\s*\|/);
+    if (m && ALL_STATUSES.includes(m[1])) return m[1];
+    // Deliberately walks PAST ask-only lines. Editing what was asked for writes
+    // another "needs jack \u00b7" line, and stopping at it lost the stage the claim
+    // came from \u2014 which stranded the claim on release, the exact bug this is
+    // fixing. "needs jack cleared" above ends the walk, so any transition found
+    // here belongs to the wait currently in progress.
+  }
+  return null;   // flagged before this was a status \u2014 nothing to restore
+}
+
 function clearJackFlag(id) {
   const r = DB.find(x => x.id === id); if (!r) return;
   if (!r.status_log) r.status_log = [];
-  r.status_log.push(`${new Date().toISOString()} | needs jack cleared`);
-  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log: r.status_log });
+  const back = jackPriorStatus(r);
+  const now = new Date().toISOString();
+  // Only move it if it is actually sitting in needsjack. A flag raised before
+  // this became a status left the claim where it was, and it must stay there.
+  const move = r.status === 'needsjack' && back;
+  r.status_log.push(`${now} | ${move ? 'needsjack \u2192 ' + back + ' | ' : ''}needs jack cleared | by ${whoLabel()}`);
+  const upd = { status_log: r.status_log };
+  if (move) { r.status = back; r.status_changed_at = now;
+    upd.status = back; upd.status_changed_at = now; }
+  if (SUPABASE_READY && window.sbClient) updateInSupabase(id, upd);
   renderPage(CURRENT_PAGE); updateBadges();
-  flashSaved('Cleared \u2014 back on your list');
+  flashSaved(move ? `Cleared \u2014 back to ${SL[back] || back}` : 'Cleared \u2014 back on your list');
 }
 function askJackFor(id) {
   const r = DB.find(x => x.id === id); if (!r) return;
@@ -5210,7 +5262,7 @@ function naturalRank(r) {
     return (t && (Date.now()-t)/86400000 <= 30) ? 3 : 99;
   }
   // Jack's own section, above the queue — never banded here.
-  if (st === 'escalated' || st === 'mdsent') return 99;
+  if (st === 'escalated' || st === 'mdsent' || st === 'needsjack') return 99;
   // A claim that has been given a code but has no photos against it is waiting on
   // JACK, not on Sarah — she cannot check Discord for something that was never
   // posted. 6 of the last 11 posts carried no text at all, so a forgotten code is
@@ -6008,7 +6060,12 @@ function buildReimbCard(r, today) {
   const _panel = reimbPanelSplit(r, col);
   // Same sentence the detail popup shows, so the card and the popup always agree.
   const _nextStep = (()=>{ try { return renderSteps(r); } catch(e) { return ''; } })();
-  const statusOpts = MSC_STATUS_LIST.map(s=>`<option value="${s.v}"${r.status===s.v?' selected':''}>${s.l}</option>`).join('');
+  // MSC_STATUS_LIST doubles as the filter chips, so it carries entries that are
+  // views rather than statuses. The chips already strip them; this dropdown never
+  // did, and picking one wrote a status no page could show — which is how a live
+  // claim went missing on 4 Sep. Only real statuses are offered.
+  const statusOpts = MSC_STATUS_LIST.filter(s=>ALL_STATUSES.includes(s.v))
+    .map(s=>`<option value="${s.v}"${r.status===s.v?' selected':''}>${s.l}</option>`).join('');
 
   return `
   <div class="${cardCls}" data-id="${r.id}" data-search="${cardSearch}">
@@ -6153,7 +6210,8 @@ function buildReimbCard(r, today) {
                   ${also.length ? `<span class="ev-c-tag box" title="Your Discord message named more than one claim, so this photo set is evidence for the whole box and is attached to every claim it names. It is on this claim AND on ${esc(also.join(', '))} \u2014 that is correct, not a mix-up.">\u25a3 also on ${esc(shown.join(' '))}${extra > 0 ? ` +${extra}` : ''}</span>` : ''}
                   ${l.gone ? `<span class="ev-c-tag del" title="The Discord message was deleted${l.goneAt ? ' on ' + fmtDate(String(l.goneAt).slice(0,10)) : ''}. The record is kept so nothing disappears without trace, but it no longer counts as evidence.">Deleted</span>` : ''}
                   ${l.how === 'manual' ? `<span class="ev-c-hand" title="Linked here by hand, not matched by the bot">by hand</span>` : ''}
-                  <button class="ev-c-b" title="Wrong claim? Send it back to the queue so it can go on the right one" onclick="event.stopPropagation();moveEvidence('${r.id}',${i})">Move</button>
+                  <button class="ev-c-b" title="Wrong claim? Move it straight onto the right one" onclick="event.stopPropagation();reassignEvidence('${r.id}',${i})">Wrong claim →</button>
+                  <button class="ev-c-b" title="Not sure whose it is? Send it back to the Unmatched queue to place later" onclick="event.stopPropagation();moveEvidence('${r.id}',${i})">Move</button>
                   <button class="ev-c-b x" title="Remove this link from the claim" onclick="event.stopPropagation();removeEvidenceLink('${r.id}',${i})">\u00d7</button>
                 </div>`;
             }).join('');
@@ -6905,6 +6963,19 @@ function canCheckIn() { return whoAmI() !== 'sarah'; }
 function changeStatus(id, val, page) {
   const r = DB.find(x=>x.id===id);
   if (r) {
+    // Last line of defence. A status that is not a real status belongs to no
+    // page, so the record disappears from Active, Reimbursements and History at
+    // once, with nothing on screen to say where it went. Refuse it here and no
+    // future edit to a status list can strand a claim again.
+    if (!ALL_STATUSES.includes(val)) {
+      console.warn('Refused unknown status:', val);
+      appDialog(`"${val}" is not a status a claim can be in, so nothing has been changed.\n\n`
+        + 'If you were trying to say you need something from Jack, use the '
+        + '"Waiting on Jack" button on the claim — it keeps the claim visible and tells him what you need.',
+        { tone:'stop', title:'Nothing changed' });
+      renderPage(CURRENT_PAGE);
+      return;
+    }
     // THE IRON RULE: nothing reaches the reimbursement flow without a check-in.
     // The dropdown greys these out, but a greyed option is a suggestion, not a
     // rule — the guard belongs at the point the change is made. An MSC approval
@@ -10957,6 +11028,80 @@ function assignUnmatched(url) {
 // The comment on the old line claimed the opposite of what the code did.
 //
 // It now writes the queue row FIRST and only unlinks if that write succeeded.
+// ── Wrong claim picked the message up ───────────────────────────────────────
+// Jack, 6 Sep: "can we add an unlinking thing for if the wrong code picks up the
+// message on removals."
+//
+// "Move" already existed but only sends it back to the Unmatched queue, so
+// correcting a mis-linked message meant unlinking here, going to find it in the
+// queue, then assigning it — three screens for one mistake, with the message
+// homeless in between. This does it in one step, straight onto the right claim.
+//
+// The note is deliberately NOT carried across: rmv_evidence_note is the claim's
+// whole accumulated wording from every message on it, so copying it would move
+// the OTHER messages' text onto the destination and leave the source describing
+// photos it no longer holds — both claims then go to Amazon describing the wrong
+// product. Same reasoning as moveEvidence.
+function reassignEvidence(id, idx) {
+  const r = DB.find(x => x.id === id); if (!r) return;
+  const link = evidenceLinks(r)[idx]; if (!link) return;
+  const { waiting, all } = umCandidates();
+  // Never offer the claim it is already on.
+  const pool = all.filter(x => x.id !== id);
+  if (!pool.length) { appDialog('There is no other open claim to move it to.'); return; }
+  const byNewest = (a,b) => String(b.dsub||'').localeCompare(String(a.dsub||''));
+  const wait = waiting.filter(x => x.id !== id).sort(byNewest);
+  const done = pool.filter(x => liveEvidenceLinks(x).length).sort(byNewest);
+  const opt = x => `<option value="${esc(x.id)}">${x.rmv_code ? esc(x.rmv_code) + ' · ' : ''}${esc((x.name||'').slice(0,52))}${x.asin ? ' · ' + esc(x.asin) : ''}</option>`;
+  const opts = (wait.length ? `<optgroup label="Waiting for evidence">${wait.slice(0,80).map(opt).join('')}</optgroup>` : '')
+             + (done.length ? `<optgroup label="Already has evidence">${done.slice(0,40).map(opt).join('')}</optgroup>` : '');
+
+  appDialog(`This message is on ${r.rmv_code || 'this claim'} — ${(r.name||'').slice(0,44)}.\n\n`
+    + 'Pick the claim it should be on. It moves straight there, and both claims record the move.', {
+    tone:'ask', title:'Wrong claim — move it', ok:'Move it', cancel:'Cancel',
+    onClose: yes => {
+      if (!yes) return;
+      const sel = document.getElementById('reassign-pick');
+      const destId = sel ? sel.value : '';
+      const dest = DB.find(x => x.id === destId); if (!dest) return;
+
+      const unlinkFromSource = () => {
+        const now = new Date().toISOString();
+        if (!r.status_log) r.status_log = [];
+        r.status_log.push(`${now} | edit · evidence moved to ${dest.rmv_code || (dest.name||'').slice(0,28)} — wrong claim | by ${whoLabel()}`);
+        removeEvidenceLink(id, idx);
+        if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log: r.status_log });
+        updateDiscordSidebar(); renderReimb(); updateBadges();
+        flashSaved(`Moved to ${dest.rmv_code || 'the other claim'}`);
+      };
+
+      // The destination already holding this message is a real case — a shared
+      // box post the bot put on both claims. attachEvidenceToClaim refuses it and
+      // says so on screen, and unlinking the source anyway made the app do the
+      // opposite of what that dialog had just said. It is a different question,
+      // so it gets asked instead of assumed.
+      if (evidenceLinks(dest).some(x => x && x.url === link.url)) {
+        appDialog(`${dest.rmv_code || 'That claim'} already has this message.\n\n`
+          + `Take it off ${r.rmv_code || 'this claim'} so it is only on ${dest.rmv_code || 'the other one'}?`,
+          { tone:'ask', title:'It is on both already',
+            ok:`Remove it from ${r.rmv_code || 'this claim'}`, cancel:'Leave it on both',
+            onClose: yes2 => { if (yes2) unlinkFromSource(); } });
+        return;
+      }
+
+      // Attach FIRST, and only unlink once the destination really holds it —
+      // a refusal here would otherwise delete the only copy.
+      attachEvidenceToClaim(destId, link.url, '', 'manual',
+        { by: link.by, files: link.files, at: link.at });
+      if (!evidenceLinks(dest).some(x => x && x.url === link.url)) return;
+      unlinkFromSource();
+    }
+  });
+  const msg = document.querySelector('.dlg-msg');
+  if (msg) msg.insertAdjacentHTML('afterend',
+    `<select id="reassign-pick" class="dlg-pick">${opts}</select>`);
+}
+
 async function moveEvidence(id, idx) {
   const r = DB.find(x => x.id === id); if (!r) return;
   const link = evidenceLinks(r)[idx]; if (!link) return;
