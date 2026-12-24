@@ -1,0 +1,11 @@
+REMOVALS v11.4: HOW TO PUSH
+
+1. Open the Removals repo on GitHub: https://github.com/jackbithellamazon/BDL-Removal-Tracker
+2. Press Add file, then Upload files.
+3. Open this folder, select everything in it (index.html, css, js) and drag it all in together.
+4. Wait until every file is listed, then press Commit changes. Do it as ONE commit.
+5. Wait about 2 minutes, then open https://jackbithellamazon.github.io/BDL-Removal-Tracker/ and refresh.
+6. The top left should say v11.4. Ask Sarah to refresh her page too.
+
+There is no SQL to run. The web address and your data stay the same.
+If a red bar says part of the app did not load, wait a minute and refresh.

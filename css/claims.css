@@ -1,0 +1,638 @@
+/* Status row holds only short blocks now — the MSC ladder has its own full-width
+   section below, so there are no longer one tall and one short column side by side. */
+/* Three parts: where it is | what to do about it | the button. The state block
+   used to grow and shove the button against the far edge, leaving a card-width
+   of nothing in between. Now the instruction fills that space. */
+.rc-statusgrid{display:flex!important;flex-wrap:wrap;gap:10px 26px;align-items:flex-start}
+.rc-statusgrid>.rc-statuscol{min-width:0}
+.rc-statusgrid>.rc-statusstate{flex:0 1 260px;min-width:200px}
+.rc-statusgrid>.rc-statusnext{flex:1 1 300px;min-width:220px;padding-left:26px;border-left:1px solid var(--border)}
+.rc-statusgrid>.rc-statusact{flex:0 1 auto;min-width:190px;max-width:300px;display:flex;flex-direction:column;gap:0}
+.rc-next-txt{font-size:12px;line-height:1.55;color:var(--text2);max-width:620px}
+/* Do this next — numbered steps, each carrying the button that does it. A single
+   paragraph made you read the whole thing to find the one action inside it. */
+.rc-steplist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-width:660px;counter-reset:none}
+.rc-stepli{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5;color:var(--text2)}
+.rc-stepli.solo{color:var(--text3)}
+.rc-stepn{flex:0 0 17px;height:17px;margin-top:1px;border-radius:50%;background:var(--bg5);color:var(--text2);
+  font-size:9.5px;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.rc-stept{min-width:0}
+.rc-steplist.big{font-size:12.5px;gap:8px;max-width:none}
+.rc-steplist.big .rc-stepli{font-size:12.5px}
+/* the first step is the one to do now, so it leads */
+.rc-steplist:not(.is-waiting) .rc-stepli:first-child{color:var(--text)}
+.rc-steplist:not(.is-waiting) .rc-stepli:first-child .rc-stepn{background:var(--blue-bg);color:var(--blue)}
+/* nothing to do right now reads differently to a job */
+.rc-steplist.is-waiting .rc-stepn{background:var(--bg5);color:var(--text3)}
+.rc-stepgo{flex-shrink:0;align-self:flex-start;margin-top:-1px;background:var(--bg2);border:1px solid var(--border2);
+  color:var(--text);border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:700;font-family:var(--font);
+  text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .12s,background .12s,color .12s}
+.rc-stepgo:hover{background:var(--bg4,var(--bg3));border-color:var(--blue);color:var(--blue)}
+.rc-stepgo.primary{background:color-mix(in srgb,var(--c-green) 16%,transparent);
+  border-color:color-mix(in srgb,var(--c-green) 55%,transparent);color:var(--c-green);
+  font-weight:800;padding:5px 14px}
+.rc-stepgo.primary:hover{background:color-mix(in srgb,var(--c-green) 26%,transparent);color:var(--c-green)}
+.rc-blocked{margin-top:9px;font-size:11px;font-weight:600;color:var(--c-amber);
+  background:color-mix(in srgb, var(--c-amber) 11%, transparent);
+  border:1px solid color-mix(in srgb, var(--c-amber) 30%, transparent);border-radius:7px;padding:5px 9px}
+.rc-blocked b{color:var(--c-amber);font-weight:800}
+.msc-elig{font-size:11.5px;line-height:1.5;color:var(--text2);margin-bottom:9px;padding:8px 11px;border-radius:7px;
+  border:1px solid color-mix(in srgb, var(--ec, var(--border2)) 32%, transparent);
+  background:color-mix(in srgb, var(--ec, var(--border2)) 9%, transparent)}
+.msc-elig b{color:var(--ec, var(--text));font-weight:800}
+.msc-elig-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.msc-elig-lbl{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text3)}
+.msc-elig-in{background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:4px 8px;
+  color:var(--text);font-size:11px;font-family:var(--font);outline:none}
+.msc-elig-in:focus{border-color:var(--ec, var(--blue))}
+.msc-elig-txt{font-size:11.5px;line-height:1.5}
+.msc-elig-go,.am-msc-btn{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;
+  font-family:var(--font);font-weight:800;border-radius:7px;transition:filter .12s,transform .1s}
+.msc-elig-go{font-size:10.5px;padding:4px 10px;color:var(--c-amber);
+  background:color-mix(in srgb, var(--c-amber) 14%, transparent);
+  border:1px solid color-mix(in srgb, var(--c-amber) 40%, transparent)}
+.am-msc-btn{font-size:11.5px;padding:6px 13px;margin-left:12px;color:var(--c-amber);
+  background:color-mix(in srgb, var(--c-amber) 16%, transparent);
+  border:1px solid color-mix(in srgb, var(--c-amber) 50%, transparent);vertical-align:middle}
+.msc-elig-go:hover,.am-msc-btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.msc-chip{display:inline-flex;align-items:center;margin-top:3px;font-size:9px;font-weight:800;letter-spacing:.03em;
+  color:var(--mc);background:color-mix(in srgb, var(--mc) 14%, transparent);
+  border:1px solid color-mix(in srgb, var(--mc) 34%, transparent);border-radius:20px;padding:2px 8px;white-space:nowrap;
+  height:18px;line-height:1}
+@media(max-width:900px){.rc-statusgrid>.rc-statusnext{padding-left:0;border-left:none}}
+/* Block layout: the readiness checklist and next-step note stack normally under the
+   attempts. Making this a flex row turned every checklist item into a flex child and
+   spread them down the page. The ladder itself already flows and wraps on its own. */
+.rc-ladsec{display:flex!important;flex-wrap:wrap;gap:10px 26px;align-items:flex-start}
+.rc-ladsec .rc-lad-foot{display:inline-block;margin-top:9px;max-width:420px}
+
+
+/* documents: icon + name + link field + action, one row each */
+/* Both documents share one row; the notes run the full width underneath, which
+   is where the space saved on this card has gone — Jack's wording is the thing
+   that gets long, and it was boxed into the narrow half of a stacked row. */
+.rc-note-wrap{grid-column:1/-1;display:block;margin-top:2px}
+.rc-note-l{display:block;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:4px}
+.rc-note-l em{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0;
+  font-size:10px;color:var(--text3);opacity:.8;margin-left:7px}
+@media(max-width:1100px){.rc-docgrid{grid-template-columns:1fr}}
+.rc-doc{display:flex;align-items:center;gap:10px;min-width:0}
+.rc-doc-ico{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.rc-doc-txt{display:flex;flex-direction:column;min-width:118px;flex-shrink:0}
+.rc-doc-txt b{font-size:11.5px;font-weight:700;color:var(--text);line-height:1.25}
+.rc-doc-txt span{font-size:9.5px;color:var(--text3)}
+.rc-doc-in{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--border2);border-radius:7px;
+  padding:6px 9px;font-size:11px;font-family:var(--mono);color:var(--text)}
+.rc-doc-go{border:1px solid;border-radius:7px;padding:6px 11px;font-size:11px;font-weight:700;
+  font-family:var(--font);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:filter .12s}
+.rc-doc-go:hover{filter:brightness(1.25)}
+.rc-doc-tag{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;flex-shrink:0}
+@media(max-width:900px){.rc-sec{grid-template-columns:1fr}.rc-statusgrid{grid-template-columns:1fr}
+  .rc-doc{flex-wrap:wrap}.rc-doc-in{flex-basis:100%}}
+/* MSC history reads left to right as a negotiation: each attempt is a card, the
+   enforced wait sits between them as a labelled gap. */
+.rc-lad{margin-top:5px;display:flex;flex-wrap:wrap;align-items:stretch;gap:6px 0}
+/* Cards share the row, so one attempt reads as a full-width bar and four split it
+   evenly — instead of a single 140px card marooned in a card-width of space. */
+.rc-lad-card{flex:1 1 150px;min-width:0;background:var(--bg2);border:1px solid var(--border2);border-top:2px solid var(--oc);
+  border-radius:9px;padding:7px 11px;display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:2px 11px;
+  cursor:default;outline:none;position:relative;
+  transition:transform .16s cubic-bezier(.2,.7,.3,1),border-color .16s,box-shadow .16s,background .16s}
+.rc-lad-card:hover,.rc-lad-card:focus-visible{transform:translateY(-2px);background:var(--bg3);
+  border-color:color-mix(in srgb, var(--oc) 45%, transparent);
+  box-shadow:0 5px 16px color-mix(in srgb, var(--oc) 20%, transparent)}
+/* the newest attempt is the one that matters — it leads the row */
+.rc-lad-card.is-last{background:color-mix(in srgb, var(--oc) 7%, var(--bg2));
+  border-color:color-mix(in srgb, var(--oc) 34%, transparent)}
+.rc-lad-tag{font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--oc);background:color-mix(in srgb, var(--oc) 15%, transparent);
+  border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+/* still with Amazon: a slow breath so you can see which one is live */
+.rc-lad-card.is-live::after{content:"";position:absolute;inset:-1px;border-radius:9px;pointer-events:none;
+  border:1px solid var(--oc);opacity:.5}
+/* Extra detail floats under the attempt instead of growing it, so moving along
+   the row never pushes the rest of the claim card up and down. */
+.rc-lad-more{position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);z-index:6;
+  background:var(--bg3);border:1px solid color-mix(in srgb, var(--oc) 38%, transparent);
+  border-radius:8px;padding:6px 10px;font-size:9.5px;color:var(--text2);line-height:1.5;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);pointer-events:none;
+  opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .16s ease,transform .16s ease,visibility 0s .16s}
+.rc-lad-more::before{content:"";position:absolute;top:-4px;left:16px;width:7px;height:7px;
+  background:var(--bg3);border-left:1px solid color-mix(in srgb, var(--oc) 38%, transparent);
+  border-top:1px solid color-mix(in srgb, var(--oc) 38%, transparent);transform:rotate(45deg)}
+.rc-lad-card:hover .rc-lad-more,.rc-lad-card:focus-visible .rc-lad-more{
+  opacity:1;visibility:visible;transform:translateY(0);transition-delay:0s}
+.rc-lad-hd{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.rc-lad-no{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text3)}
+.rc-lad-oc{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--oc)}
+.rc-lad-val{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+.rc-lad-u{font-size:10px;font-weight:600;color:var(--text3);margin-left:5px;letter-spacing:0}
+.rc-lad-sub{font-size:10px;color:var(--text2);line-height:1.45;font-variant-numeric:tabular-nums}
+/* The connector reads left to right like the negotiation it describes: a flowing
+   dashed line with an arrowhead, the elapsed time above it and what the claim
+   value did below. It used to be two vertical dashes, which read as a divider. */
+.rc-lad-gap{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:0 10px;min-width:92px;align-self:center}
+.rc-lad-gapline{position:relative;width:100%;min-width:44px;height:1px;
+  background-image:repeating-linear-gradient(90deg,var(--border2) 0 4px,transparent 4px 10px);
+  background-size:10px 1px}
+.rc-lad-gapline::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);
+  border-left:4px solid var(--border2);border-top:3px solid transparent;border-bottom:3px solid transparent}
+.rc-lad-gaptxt{font-size:9.5px;font-weight:700;color:var(--text3);text-align:center;line-height:1.35;white-space:nowrap}
+.rc-lad-delta{font-size:9.5px;font-weight:800;letter-spacing:.01em;border-radius:4px;padding:1px 5px;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.rc-lad-delta.down{color:var(--red);background:color-mix(in srgb, var(--red) 13%, transparent)}
+.rc-lad-delta.up{color:var(--c-green);background:color-mix(in srgb, var(--c-green) 13%, transparent)}
+.rc-lad-delta.flat{color:var(--text3);background:var(--bg5)}
+.rc-lad-erode{margin-left:9px;font-size:9.5px;font-weight:800;color:var(--red);
+  background:color-mix(in srgb, var(--red) 12%, transparent);
+  border:1px solid color-mix(in srgb, var(--red) 30%, transparent);border-radius:4px;padding:1px 6px}
+@media(prefers-reduced-motion:reduce){
+  .rc-lad-card{transition:none}
+  .rc-lad-more{transition:none;transform:none}
+  .rc-lad-card:hover,.rc-lad-card:focus-visible{transform:none}}
+.rc-lad-no{font-size:9.5px;font-weight:800;color:var(--text3)}
+.rc-lad-val{font-size:11px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.rc-lad-oc{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.rc-lad-sub{flex:1 1 130px;min-width:0;font-size:9.5px;color:var(--text2);font-family:var(--font);font-variant-numeric:tabular-nums;line-height:1.45}
+.evcode-big{position:relative;font-family:var(--mono);font-size:40px;font-weight:800;letter-spacing:.05em;
+  color:var(--c-green);text-align:center;padding:18px 10px;cursor:pointer;
+  background:color-mix(in srgb,var(--c-green) 10%,transparent);border-radius:12px;
+  border:1px dashed color-mix(in srgb,var(--c-green) 45%,transparent);transition:filter .12s}
+.evcode-big:hover{filter:brightness(1.18)}
+.evcode-copyhint{position:absolute;right:10px;bottom:6px;font-family:var(--font);font-size:9px;
+  font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text3)}
+.evcode-sub{text-align:center;font-size:12px;font-weight:600;color:var(--text2);margin:9px 0 3px}
+.evcode-steps{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.evcode-step{display:flex;align-items:baseline;gap:9px;font-size:11.5px;color:var(--text2);line-height:1.5}
+.evcode-step b{color:var(--text)}
+.evcode-n{flex-shrink:0;width:17px;height:17px;border-radius:50%;display:inline-flex;align-items:center;
+  justify-content:center;font-size:10px;font-weight:800;color:var(--c-green);
+  background:color-mix(in srgb,var(--c-green) 14%,transparent);transform:translateY(2px)}
+.evcode-ok{font-size:10px;color:var(--text3);font-style:italic;margin-left:2px}
+.dlg-pick{width:100%;margin:10px 22px 0;max-width:calc(100% - 44px);background:var(--bg3);
+  border:1px solid var(--border2);border-radius:7px;padding:7px 9px;color:var(--text);
+  font-size:12px;font-family:var(--font);outline:none}
+.dlg-quote{margin:8px 22px 0;padding:8px 10px;background:var(--bg3);border-radius:7px;
+  border-left:2px solid var(--c-purple);font-size:11px;color:var(--text2);white-space:pre-wrap;line-height:1.5}
+/* One strip: bot health left, queue right. Each half carries its own colour so
+   a full queue does not make a healthy bot look broken. */
+.es-strip{display:flex;align-items:center;gap:10px;margin-bottom:7px;padding:3px 5px 3px 4px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:9px;min-height:28px}
+.es-sp{flex:1}
+.es-bot{display:inline-flex;align-items:center;gap:8px;border-radius:7px;padding:4px 11px;
+  font-size:11px;font-weight:700;border:1px solid transparent}
+.es-bot .bot-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.es-bot.ok{color:var(--c-green);background:color-mix(in srgb,var(--c-green) 9%,transparent);
+  border-color:color-mix(in srgb,var(--c-green) 24%,transparent)}
+.es-bot.ok .bot-dot{background:var(--c-green)}
+.es-bot.warn{color:var(--c-amber);background:color-mix(in srgb,var(--c-amber) 10%,transparent);
+  border-color:color-mix(in srgb,var(--c-amber) 30%,transparent)}
+.es-bot.warn .bot-dot{background:var(--c-amber)}
+.es-bot.dead{color:var(--red);background:color-mix(in srgb,var(--red) 11%,transparent);
+  border-color:color-mix(in srgb,var(--red) 34%,transparent)}
+.es-bot.dead .bot-dot{background:var(--red);animation:pulse 2s infinite}
+.es-um{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--font);
+  font-size:11px;font-weight:700;color:var(--c-amber);border-radius:7px;padding:4px 6px 4px 5px;
+  background:color-mix(in srgb,var(--c-amber) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-amber) 30%,transparent);transition:filter .12s}
+.es-um:hover{filter:brightness(1.2)}
+.es-um-n{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;
+  border-radius:5px;background:var(--c-amber);color:#1a1200;font-size:10.5px;font-weight:800;padding:0 4px}
+.es-um-go{font-size:10px;font-weight:700;color:var(--text);background:var(--bg4);
+  border:1px solid var(--border2);border-radius:5px;padding:2px 8px}
+.bot-err{font-weight:500;opacity:.8;font-family:var(--mono);font-size:10px}
+/* KPI footer: two boxed stats plus a bordered footer row was three blocks of
+   chrome to carry three numbers, and the boxes had to stretch to fill the tile.
+   One line, no boxes, no hole. */
+.kpi-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:9px;
+  border-top:1px solid var(--border);font-size:11px;color:var(--text2)}
+.kpi-line b{font-size:14px;font-weight:800;color:var(--text);margin-right:3px}
+.kpi-line .kpi-pl{margin-left:auto;font-size:14px;font-weight:800;display:flex;align-items:baseline;gap:5px}
+.kpi-line .kpi-pl em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--text3);
+  text-transform:uppercase;letter-spacing:.05em}
+.kpi-line .kpi-pl i{font-style:normal;font-size:10px;font-weight:800}
+/* Workload headline — count, what it means, and what it is worth, one row. */
+.wl-head{display:flex;align-items:center;gap:13px;margin-bottom:10px}
+.wl-num{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:.85;font-variant-numeric:tabular-nums}
+.wl-lbl{flex:1;min-width:0;line-height:1.3}
+.wl-lbl-t{font-size:13px;color:var(--text);font-weight:700}
+.wl-lbl-s{font-size:10px;color:var(--text2);font-weight:600;margin-top:3px}
+.wl-lbl-s b{color:var(--text)}
+.wl-money{flex-shrink:0;text-align:right;border-left:1px solid var(--border);padding-left:13px}
+.wl-money-v{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--rc);
+  line-height:1;font-variant-numeric:tabular-nums}
+.wl-money-t{display:block;font-size:9.5px;font-weight:700;color:var(--text3);margin-top:3px;
+  text-transform:uppercase;letter-spacing:.05em}
+/* Evidence code dialog */
+.evc2-code{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  margin:2px 0 9px;padding:18px 16px 20px;border-radius:13px;
+  background:radial-gradient(120% 140% at 50% 0%, color-mix(in srgb,var(--c-green) 20%,transparent), color-mix(in srgb,var(--c-green) 8%,transparent));
+  border:1.5px solid color-mix(in srgb,var(--c-green) 42%,transparent);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c-green) 22%,transparent);
+  transition:transform .1s, box-shadow .15s, border-color .15s}
+.evc2-code:hover{transform:translateY(-1px);border-color:var(--c-green);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c-green) 30%,transparent), 0 6px 18px color-mix(in srgb,var(--c-green) 18%,transparent)}
+.evc2-code:active{transform:translateY(0)}
+.evc2-c{font-family:var(--mono);font-size:40px;font-weight:800;letter-spacing:.07em;color:var(--c-green);
+  line-height:1;text-shadow:0 0 22px color-mix(in srgb,var(--c-green) 45%,transparent)}
+.evc2-copy{position:absolute;right:13px;bottom:9px;font-size:9px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--c-green);opacity:.75}
+.evc2-alt{text-align:center;font-size:12px;color:var(--text2);margin-bottom:10px}
+.evc2-alt b{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--c-green);
+  background:color-mix(in srgb,var(--c-green) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-green) 34%,transparent);border-radius:6px;padding:1px 8px;margin-right:3px}
+.evc2-item{text-align:center;font-size:11.5px;color:var(--text2);margin-bottom:13px;
+  padding-bottom:11px;border-bottom:1px solid var(--border)}
+.evc2-item span{color:var(--text3)}
+.evc2-eg-h{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:7px}
+.evc2-eg-h b{color:#7c86f7;font-size:11px}
+.evc2-eg{background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:10px 12px;
+  border-left:3px solid #5865f2}
+.evc2-eg-line{font-size:12px;color:var(--text2);line-height:1.5}
+.evc2-eg-code{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--text);margin-bottom:2px}
+.evc2-eg-photos{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:10.5px;color:var(--text3);font-weight:600}
+.evc2-eg-photos span{width:24px;height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;background:color-mix(in srgb,var(--c-blue) 8%,var(--bg5));
+  border:1px solid color-mix(in srgb,var(--c-blue) 25%,var(--border2));margin-right:1px}
+/* This popup's footer only: the copy action leads, Close follows — everywhere
+   else in the app keeps Cancel-then-OK. */
+.evc2-dlg .dlg-foot{flex-direction:row-reverse;justify-content:flex-start}
+.evc2-dlg .dlg-ok{--dc:var(--c-blue);padding:8px 24px;font-size:12.5px}
+.evc2-foot{font-size:11.5px;color:var(--text2);line-height:1.55;margin-top:12px}
+.evc2-foot b{color:var(--text)}
+/* Take off the queue */
+.offq-item{font-size:13px;font-weight:700;color:var(--text);line-height:1.35;margin-bottom:11px}
+.offq-item .offq-sub{display:block;font-size:11px;font-weight:500;color:var(--text3);margin-top:3px}
+.offq-twin{background:var(--green-bg);border:1px solid var(--c-green);border-radius:7px;padding:8px 10px;
+ font-size:11.5px;color:var(--c-green);line-height:1.45;margin-bottom:12px}
+.offq-k{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.offq-opt{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid var(--border2);
+ border-radius:7px;margin-bottom:6px;cursor:pointer;font-size:12.5px;color:var(--text2);background:var(--bg3)}
+.offq-opt:hover{border-color:var(--text3)}
+.offq-opt.on{border-color:var(--c-blue);background:var(--blue-bg)}
+.offq-opt b{color:var(--text);font-weight:700}
+.offq-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--border2);flex:none;margin-top:2px}
+.offq-opt.on .offq-dot{border-color:var(--c-blue);background:var(--c-blue);box-shadow:inset 0 0 0 2px var(--bg3)}
+.offq-d{display:block;font-size:11px;color:var(--text3);margin-top:1px}
+.offq-warn{background:var(--amber-bg);border:1px solid var(--c-amber);border-radius:7px;padding:9px 11px;
+ font-size:11.5px;color:var(--c-amber);line-height:1.5;margin:9px 0 2px}
+.offq-warn b{color:var(--text)}
+.offq-note{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:7px;padding:8px 10px;
+ color:var(--text);font:inherit;font-size:12.5px;resize:vertical}
+.offq-note:focus{outline:none;border-color:var(--c-blue)}
+.offq-foot{font-size:11px;color:var(--text3);line-height:1.5;margin-top:11px}
+.offq-foot b{color:var(--text2)}
+.dlg.evc2-dlg{max-width:470px;position:relative}
+.evc2-x{position:absolute;top:9px;right:10px;z-index:3;width:26px;height:26px;border-radius:7px;
+  background:var(--bg4);border:1px solid var(--border2);color:var(--text3);font-size:12px;
+  cursor:pointer;font-family:var(--font);line-height:1;transition:all .12s}
+.evc2-x:hover{color:var(--text);border-color:var(--text3);background:var(--bg5)}
+.evc2-dlg .dlg-ico{display:none}
+.evc2-dlg .dlg-body{padding:18px 22px 6px;gap:0}
+.evc2-dlg .dlg-msg{white-space:normal}
+/* Escalated to Jack / MD — Jack's own section, out of Sarah's action queue */
+.jk-sec{margin-top:12px;background:linear-gradient(100deg,var(--pink-bg),var(--bg2) 60%);
+  border:1px solid var(--pink);border-radius:12px;overflow:hidden}
+.jk-head{display:flex;align-items:center;gap:10px;padding:7px 13px;border-bottom:1px solid color-mix(in srgb,var(--pink) 30%,transparent)}
+.jk-ico{width:30px;height:30px;border-radius:8px;background:var(--pink-bg);border:1.5px solid var(--pink);
+  color:var(--pink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.jk-ttl{flex:1;min-width:0;font-size:11.5px;font-weight:800;color:var(--pink);text-transform:uppercase;letter-spacing:.05em}
+.jk-sub{display:block;font-size:11px;font-weight:500;color:var(--text2);text-transform:none;letter-spacing:0;margin-top:2px}
+.jk-view{color:var(--pink);border-color:color-mix(in srgb,var(--pink) 42%,transparent);font-size:10.5px;white-space:nowrap}
+.jk-list{display:flex;flex-direction:column}
+.jk-row{display:flex;align-items:center;gap:10px;padding:6px 13px;cursor:pointer;transition:background .12s;
+  border-bottom:1px solid color-mix(in srgb,var(--pink) 15%,transparent)}
+.jk-row:last-child{border-bottom:none}
+.jk-row:hover{background:color-mix(in srgb,var(--pink) 8%,transparent)}
+.jk-kind{flex-shrink:0;width:92px;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  border-radius:5px;padding:2px 7px;text-align:center}
+.jk-kind.esc{color:var(--pink);background:color-mix(in srgb,var(--pink) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--pink) 38%,transparent)}
+.jk-kind.md{color:var(--c-purple-alt);background:color-mix(in srgb,var(--c-purple-alt) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-purple-alt) 38%,transparent)}
+.jk-nm{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--text);overflow:hidden}
+.jk-meta{display:block;font-size:9.5px;font-weight:500;color:var(--text3);margin-top:1px}
+.jk-late{flex-shrink:0;font-size:9.5px;font-weight:800;color:var(--red);
+  background:color-mix(in srgb,var(--red) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--red) 38%,transparent);border-radius:5px;padding:2px 7px}
+.jk-val{flex-shrink:0;font-size:12px;font-weight:800;color:var(--pink);min-width:66px;text-align:right}
+.jk-do{flex-shrink:0;font-family:var(--font);font-size:10.5px;font-weight:700;cursor:pointer;
+  border-radius:7px;padding:5px 11px;white-space:nowrap;color:var(--pink);
+  background:color-mix(in srgb,var(--pink) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--pink) 42%,transparent);transition:filter .12s}
+.jk-do.md{color:var(--c-purple-alt);background:color-mix(in srgb,var(--c-purple-alt) 14%,transparent);
+  border-color:color-mix(in srgb,var(--c-purple-alt) 42%,transparent)}
+.jk-kind.pic{color:var(--c-amber);background:color-mix(in srgb,var(--c-amber) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-amber) 38%,transparent)}
+.jk-do.pic{color:var(--c-amber);background:color-mix(in srgb,var(--c-amber) 14%,transparent);
+  border-color:color-mix(in srgb,var(--c-amber) 42%,transparent)}
+.jk-do:hover{filter:brightness(1.25)}
+.ar-expired td{background:color-mix(in srgb,var(--red) 5%,transparent)}
+.ar-expired td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.ar-code{display:block;margin-bottom:3px;font-family:var(--mono);font-size:10px;font-weight:800;
+  color:var(--c-green);background:color-mix(in srgb,var(--c-green) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-green) 34%,transparent);
+  border-radius:5px;padding:1px 6px;cursor:pointer;white-space:nowrap}
+.ar-code:hover{filter:brightness(1.25)}
+.dp-toggle{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dp-open{font-size:11px;color:#7c86f7;border-color:color-mix(in srgb,#5865f2 40%,transparent)}
+.dp-hint{font-size:10.5px;color:var(--text3)}
+.dp-wrap{background:var(--bg2);border:1px solid var(--border2);border-radius:11px;padding:12px 14px;margin-bottom:12px}
+.dp-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.dp-title{font-size:12.5px;font-weight:800;color:var(--text)}
+.dp-sub{font-size:11px;color:var(--text3)}
+.dp-row{display:flex;gap:8px;align-items:flex-start}
+.dp-in{flex:1;min-height:52px;resize:vertical;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:8px;padding:8px 10px;color:var(--text);font-size:11.5px;font-family:var(--font);
+  line-height:1.5;outline:none}
+.dp-in:focus{border-color:#5865f2}
+.um-list{display:flex;flex-direction:column;gap:5px;margin:0 0 10px}
+.um-hidden{font-size:10px;color:var(--text3);padding:5px 10px 2px;line-height:1.45;font-style:italic}
+.rc-stepn.rc-stepdone{background:var(--c-green);color:#04130b}
+.rc-stepli.is-done .rc-stept{color:var(--c-green)}
+/* Case Generator decisions ledger */
+.cgd{background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:12px}
+.cgd-hd{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.cgd-row{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:11.5px;color:var(--text2)}
+.cgd-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;position:relative;top:0px}
+.cgd-dot.green{background:var(--c-green)}
+.cgd-dot.amber{background:var(--c-amber)}
+.cgd-dot.grey{background:var(--text3)}
+.cgd-t{flex:1;min-width:0;line-height:1.45}
+.cgd-src{display:block;font-size:10px;font-style:italic;color:var(--text3);margin-top:1px}
+.cgd-undo{flex-shrink:0;background:none;border:1px solid var(--border2);color:var(--text3);border-radius:5px;
+  padding:1px 8px;font-size:10px;font-weight:600;cursor:pointer;font-family:var(--font)}
+.cgd-undo:hover{color:var(--text);border-color:var(--text3)}
+.cg-needs-you{outline:1.5px solid var(--c-amber);outline-offset:1px}
+/* Checked in by someone else — Jack's report strip */
+.cka{border:1px solid color-mix(in srgb,var(--c-amber) 38%,transparent);
+  background:color-mix(in srgb,var(--c-amber) 7%,transparent);
+  border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:14px}
+.cka-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cka-t{font-size:12.5px;font-weight:800;color:var(--c-amber);letter-spacing:.01em}
+.cka-all{background:none;border:1px solid color-mix(in srgb,var(--c-amber) 40%,transparent);
+  color:var(--c-amber);border-radius:6px;padding:3px 11px;font-size:10.5px;font-weight:700;
+  cursor:pointer;font-family:var(--font)}
+.cka-all:hover{background:color-mix(in srgb,var(--c-amber) 14%,transparent)}
+.cka-sub{font-size:11px;color:var(--text2);margin:3px 0 8px}
+.cka-row{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:8px;
+  background:var(--bg3);border:1px solid var(--border);margin-top:6px;cursor:pointer}
+.cka-row:hover{border-color:color-mix(in srgb,var(--c-amber) 45%,transparent)}
+.cka-by{flex-shrink:0;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--c-amber);background:color-mix(in srgb,var(--c-amber) 13%,transparent);
+  border-radius:10px;padding:2px 9px}
+.cka-nm{flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cka-meta{display:block;font-size:10.5px;font-weight:400;color:var(--text3);margin-top:1px}
+.cka-ok{flex-shrink:0;background:var(--bg4);border:1px solid var(--border2);color:var(--text2);
+  border-radius:6px;padding:4px 11px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.cka-ok:hover{color:var(--text);border-color:var(--text3)}
+.cka-more{font-size:10.5px;color:var(--text3);margin-top:7px;text-align:center}
+.cka.nci{border-color:color-mix(in srgb,var(--red) 38%,transparent);
+  background:color-mix(in srgb,var(--red) 6%,transparent)}
+.cka.nci .cka-t{color:var(--red)}
+.cka.nci .cka-all{border-color:color-mix(in srgb,var(--red) 40%,transparent);color:var(--red)}
+.cka.nci .cka-all:hover{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.cka.nci .cka-by{color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent)}
+.cka.nci .cka-row:hover{border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+/* The pre-check-in list. Twelve identical red rows each needing its own dialog
+   was a chore built out of a job the app could already finish itself. */
+.nci-all{display:block;width:100%;margin:8px 0 4px;padding:9px 12px;border-radius:8px;cursor:pointer;
+  font-family:var(--font);font-size:12px;font-weight:800;text-align:left;
+  color:var(--c-green);background:color-mix(in srgb,var(--c-green) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-green) 40%,transparent)}
+.nci-all:hover{filter:brightness(1.2)}
+.nci-acts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.nci-acts .nci-all{flex:1;min-width:220px;margin:0}
+.nci-all.ghost{color:var(--text2);background:var(--bg3);border-color:var(--border2)}
+.nci-all.ghost:hover{color:var(--text);border-color:var(--text3);filter:none}
+.nci-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:2px 14px;margin-top:6px}
+.nci-row{display:flex;align-items:center;gap:10px;padding:4px 8px;border-radius:6px;
+  background:color-mix(in srgb,var(--bg3) 70%,transparent)}
+.nci-row:hover{background:var(--bg3)}
+.nci-st{flex-shrink:0;width:132px;font-size:9px;font-weight:800;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nci-nm{flex:1;min-width:0;font-size:11.5px;color:var(--text2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nci-v{flex-shrink:0;font-size:11px;font-weight:700;color:var(--c-amber);
+  font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.nci-v.none{color:var(--text3);font-weight:400;font-size:10px}
+.nci-d{flex-shrink:0}
+.nci-d input{background:var(--bg4);border:1px solid var(--border2);border-radius:5px;
+  padding:2px 6px;color:var(--text);font-family:var(--font);font-size:10.5px;
+  color-scheme:dark;cursor:pointer}
+.nci-d input:hover{border-color:var(--c-green)}
+/* Take the loss — the other way a claim can end, beside the one that pays. */
+.rc-loss{background:none;border-color:var(--border2);color:var(--text3);font-weight:600}
+.rc-loss:hover{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);
+  background:color-mix(in srgb,var(--red) 10%,transparent)}
+.loss-opts{display:flex;flex-direction:column;gap:5px;margin:12px 0 8px}
+.loss-opt{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;
+  background:var(--bg3);border:1px solid var(--border2);transition:border-color .12s}
+.loss-opt:hover{border-color:var(--text3)}
+.loss-opt:has(input:checked){border-color:var(--red);
+  background:color-mix(in srgb,var(--red) 9%,transparent)}
+.loss-opt input{margin-top:3px;flex-shrink:0;accent-color:var(--red)}
+.loss-opt b{display:block;font-size:12px;font-weight:700;color:var(--text)}
+.loss-opt em{display:block;font-style:normal;font-size:10.5px;color:var(--text3);margin-top:1px;line-height:1.4}
+.loss-paid-row{margin:10px 0 2px}
+.loss-paid-row label{display:block;font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:4px}
+.loss-paid-row label span{display:block;font-weight:400;font-size:10px;color:var(--text3);margin-top:1px}
+.ca-reimbid-row{margin:-2px 0 8px 10px;padding:2px 4px 2px 12px;border-left:3px solid color-mix(in srgb,var(--c-green) 35%,transparent)}
+.ca-pay2{margin:2px 0 4px}
+.ca-pay2>label{display:block;font-size:11.5px;font-weight:800;color:var(--text);margin-bottom:5px}
+.ca-pay2>label span{font-weight:400;color:var(--text3)}
+.ca-pay2-note{font-size:10.5px;color:var(--text3);line-height:1.45;margin-top:8px}
+.ca-pay2-note b{color:var(--c-green)}
+.ca-pay2-btns{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.ca-p2{flex:1;min-width:150px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;padding:9px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.ca-p2:hover{border-color:var(--text3)}
+.ca-p2.primary{background:color-mix(in srgb,var(--c-green) 16%,transparent);
+  border-color:color-mix(in srgb,var(--c-green) 55%,transparent);color:var(--c-green);font-weight:800}
+.ca-p2.primary:hover{background:color-mix(in srgb,var(--c-green) 26%,transparent)}
+.ca-p2back{display:block;width:100%;margin-top:9px;background:none;border:none;color:var(--text3);
+  font-size:11px;cursor:pointer;font-family:var(--font);padding:4px}
+.ca-p2back:hover{color:var(--text)}
+.ca-reimbid-row label{display:block;font-size:10.5px;font-weight:700;color:var(--text2);margin-bottom:3px}
+.ca-reimbid-row label span{font-weight:400;color:var(--text3)}
+/* Saved-case toast: the 3-second stay-or-undo window. */
+.case-toast{position:fixed;top:42%;left:50%;transform:translate(-50%,-50%);z-index:9999;
+  display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--c-green);
+  border-radius:10px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ct-t{font-size:12px;font-weight:700;color:var(--c-green)}
+.ct-b{background:var(--bg4);border:1px solid var(--border2);color:var(--text);border-radius:7px;
+  padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.ct-b:hover{border-color:var(--text3)}
+.ct-undo{color:var(--c-amber)}
+.dlg-back.dlg-closing{animation:dlgFadeOut .17s ease-in forwards;pointer-events:none}
+.dlg-back.dlg-closing .dlg{animation:dlgOut .17s ease-in forwards}
+@keyframes dlgFadeOut{to{opacity:0}}
+@keyframes dlgOut{to{opacity:0;transform:translateY(-6px) scale(.985)}}
+.rc.rc-landed{outline:2px solid var(--c-green);outline-offset:2px;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--c-green) 13%,transparent),0 10px 34px rgba(0,0,0,.45);
+  animation:rcLand .5s cubic-bezier(.2,.9,.3,1);transition:outline-color .6s ease,box-shadow .6s ease}
+@keyframes rcLand{from{outline-color:transparent;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.rc.rc-landed{animation:none}
+  .dlg-back.dlg-closing,.dlg-back.dlg-closing .dlg{animation:none;opacity:0}}
+#cg-savedbar:not(:empty){display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;
+  border:1px solid color-mix(in srgb,var(--c-green) 55%,transparent);border-radius:8px;
+  background:color-mix(in srgb,var(--c-green) 8%,transparent)}
+.cka.slim{padding:7px 12px}
+.mv-chips{flex:1;display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
+.mv-chip{font-size:10.5px;color:var(--text2);background:color-mix(in srgb,var(--c-green) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-green) 25%,transparent);border-radius:20px;padding:2px 9px;white-space:nowrap}
+.mv-chip b{color:var(--c-green);font-weight:800}
+.cka.nci .cka-all.ghost2{border-color:var(--border2);color:var(--text3)}
+.cka.jw{border-color:color-mix(in srgb,var(--c-pink) 40%,transparent);
+  background:color-mix(in srgb,var(--c-pink) 7%,transparent)}
+.cka.jw .cka-t{color:var(--c-pink)}
+.cka.jw .cka-all{border-color:color-mix(in srgb,var(--c-pink) 45%,transparent);color:var(--c-pink)}
+.jw-row{display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-top:1px solid var(--border);cursor:pointer}
+.jw-row:hover{background:color-mix(in srgb,var(--c-pink) 6%,transparent)}
+.jw-d{font-size:11px;font-weight:800;color:var(--c-pink);width:46px;flex-shrink:0;padding-top:1px;
+  font-variant-numeric:tabular-nums}
+.jw-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.jw-n{font-size:12px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jw-ask{font-size:11px;color:var(--c-amber);font-style:italic}
+.jw-st{font-size:10px;color:var(--text3)}
+.jw-v{font-size:12px;font-weight:700;color:var(--text2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.jw-code{color:var(--c-green);font-weight:800;font-size:11px}
+.jw-acts{display:flex;gap:5px;flex-shrink:0}
+.jw-go{background:none;border:1px solid color-mix(in srgb,var(--c-pink) 45%,transparent);color:var(--c-pink);
+  border-radius:6px;padding:3px 9px;font-size:10px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.jw-go:hover{background:color-mix(in srgb,var(--c-pink) 14%,transparent)}
+.rc-jackask{align-items:center}
+/* Waiting-on-Jack tag — same family as the banner, sized as a tag */
+.rc-jacktag{background:color-mix(in srgb,var(--c-pink) 16%,transparent);color:var(--c-pink);
+ border:1px solid color-mix(in srgb,var(--c-pink) 55%,transparent);font-weight:800;letter-spacing:.03em}
+.rc-jackask-m{flex:1;min-width:0}
+.rc-jackask-go{background:color-mix(in srgb,var(--c-green) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-green) 50%,transparent);color:var(--c-green);
+  border-radius:7px;padding:5px 12px;font-size:11px;font-weight:800;cursor:pointer;
+  font-family:var(--font);white-space:nowrap;flex-shrink:0}
+.rc-jackask-ed{background:none;border:1px solid var(--border2);color:var(--text3);border-radius:7px;
+  padding:5px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:var(--font);flex-shrink:0}
+.ca-casebtn{display:flex;align-items:center;gap:6px;margin:2px 0 10px;padding:8px 12px;border-radius:8px;
+  background:color-mix(in srgb,var(--c-blue) 13%,transparent);border:1px solid color-mix(in srgb,var(--c-blue) 45%,transparent);
+  color:var(--c-blue);font-size:12px;font-weight:800;text-decoration:none}
+.ca-casebtn span{font-weight:500;color:var(--text2);font-size:11px}
+.ca-casebtn:hover{background:color-mix(in srgb,var(--c-blue) 22%,transparent)}
+.ca-casebtn.cb-green{background:color-mix(in srgb,var(--c-green) 13%,transparent);
+  border-color:color-mix(in srgb,var(--c-green) 45%,transparent);color:var(--c-green)}
+.ca-casebtn.cb-green:hover{background:color-mix(in srgb,var(--c-green) 22%,transparent)}
+.ca-casebtn.cb-inline{display:inline-flex;width:auto;margin:10px 0 2px;font-size:11px}
+.cg-await{margin-bottom:10px;padding:11px 13px;border-radius:10px;
+  background:color-mix(in srgb,var(--c-green) 8%,transparent);
+  border:1px solid color-mix(in srgb,var(--c-green) 42%,transparent)}
+.cg-await-hd{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text);font-weight:600}
+.cg-await-tick{width:18px;height:18px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--c-green) 20%,transparent);color:var(--c-green);font-size:11px;font-weight:800}
+.cg-await-nm{font-size:11px;color:var(--text3);margin:4px 0 8px 26px}
+.cg-await-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ca-opt{border-left-width:3px}
+.ca-green{border-color:color-mix(in srgb,var(--c-green) 45%,transparent)!important;background:color-mix(in srgb,var(--c-green) 7%,var(--bg3))}
+.ca-green:hover{border-color:var(--c-green)!important}
+.ca-blue{border-color:color-mix(in srgb,var(--c-blue) 45%,transparent)!important;background:color-mix(in srgb,var(--c-blue) 7%,var(--bg3))}
+.ca-blue:hover{border-color:var(--c-blue)!important}
+.ca-pink{border-color:color-mix(in srgb,var(--c-pink) 45%,transparent)!important;background:color-mix(in srgb,var(--c-pink) 6%,var(--bg3))}
+.ca-pink:hover{border-color:var(--c-pink)!important}
+.ca-red{border-color:color-mix(in srgb,var(--red) 45%,transparent)!important;background:color-mix(in srgb,var(--red) 6%,var(--bg3))}
+.ca-red:hover{border-color:var(--red)!important}
+.ca-undo-toast{top:auto;bottom:24px;transform:translateX(-50%)}
+.ct-ok{width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--c-green) 18%,transparent);
+  color:var(--c-green);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
+.ct-count{display:inline-block;min-width:16px;text-align:center;background:var(--bg3);border-radius:5px;
+  padding:0 3px;margin-left:4px;color:var(--text3);font-variant-numeric:tabular-nums}
+.ct-x{background:none;border:none;color:var(--text3);font-size:12px;cursor:pointer;padding:2px 4px}
+.ct-x:hover{color:var(--text)}
+.mr-agreed:not(:empty){display:block;margin-bottom:10px;padding:8px 10px;border-radius:8px;font-size:11.5px;font-weight:600;
+  color:var(--c-green);background:color-mix(in srgb,var(--c-green) 9%,transparent);border:1px solid color-mix(in srgb,var(--c-green) 30%,transparent)}
+/* The attached-invoice pill was too small to read, let alone press. */
+.ev-inv.has .ev-inv-b{padding:6px 14px;font-size:11px}
+/* Settings — name this computer */
+.who-pick{flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text2);
+  border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);
+  transition:all .12s}
+.who-pick:hover{border-color:var(--text3);color:var(--text)}
+.who-pick.on{background:color-mix(in srgb,var(--c-cyan) 13%,transparent);
+  border-color:var(--c-cyan);color:var(--c-cyan)}
+.who-pick.on::before{content:'\2713 ';font-weight:800}
+/* Who this computer belongs to — a status light, not a question. */
+.who-chip{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:0 8px 6px;border-radius:8px;
+  cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);background:var(--bg3);
+  border:1px solid var(--border);transition:border-color .12s}
+.who-chip:hover{border-color:var(--text3);color:var(--text)}
+.who-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.who-dot.j{background:var(--c-green)}
+.who-dot.s{background:var(--c-cyan)}
+/* What the Active page is for, said on the page instead of in a video. */
+.act-note{font-size:11.5px;color:var(--text2);line-height:1.5;padding:9px 12px;margin:0 0 10px;
+  border-radius:8px;background:var(--bg3);border:1px solid var(--border);
+  border-left:3px solid var(--c-blue)}
+.act-note b{display:block;color:var(--text);font-size:12px;margin-bottom:2px}
+.act-note.sarah{border-left-color:var(--c-cyan);
+  background:color-mix(in srgb,var(--c-cyan) 6%,var(--bg3))}
+
+/* Case Generator — issue chips. Seven full-width checkbox rows were 350px of
+   list to carry seven booleans; a chip wall carries the same in ~70px and the
+   ticked state is readable at a glance. */
+.cg-chips{display:flex;flex-wrap:wrap;gap:7px}
+.cg-chip{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
+  background:var(--bg4);border:1px solid var(--border2);border-radius:20px;padding:6px 13px;
+  font-size:11.5px;font-weight:600;color:var(--text2);transition:all .12s}
+.cg-chip:hover{border-color:var(--text3)}
+.cg-chip input{position:absolute;opacity:0;pointer-events:none}
+.cg-chip:has(input:checked){background:color-mix(in srgb,var(--c-green) 13%,transparent);
+  border-color:var(--c-green);color:var(--c-green)}
+.cg-chip:has(input:checked) span::before{content:'✓ ';font-weight:800}
+.cg-chip em{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--c-green);background:color-mix(in srgb,var(--c-green) 13%,transparent);
+  border-radius:10px;padding:1px 7px}
+#page-case .cg-card{max-width:1620px;margin:0 auto;padding:16px 18px}
+/* Two columns: the form on the left, the EMAIL always on screen on the right.
+   One column of everything meant the message lived below the fold and the page
+   floated in dead margins — the email is the product, it stays visible. */
+.cg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,44%);gap:14px;align-items:start}
+.cg-right{position:sticky;top:10px}
+@media(max-width:1150px){.cg-grid{grid-template-columns:1fr}.cg-right{position:static}}
+#cg-msg{max-height:calc(100vh - 300px);margin-top:8px}
+.cg-emptymsg{border:1px dashed var(--border2);border-radius:var(--radius);padding:26px 18px;
+  text-align:center;font-size:12px;color:var(--text3)}
+/* For Sarah panel */
+.cgs{border-radius:var(--radius);padding:10px 12px;margin-bottom:10px;border:1px solid}
+.cgs.need{background:color-mix(in srgb,var(--c-amber) 8%,transparent);border-color:color-mix(in srgb,var(--c-amber) 32%,transparent)}
+.cgs.ok{background:color-mix(in srgb,var(--c-green) 8%,transparent);border-color:color-mix(in srgb,var(--c-green) 30%,transparent)}
+.cgs-hd{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.cgs.need .cgs-hd{color:var(--c-amber)}
+.cgs.ok .cgs-hd{color:var(--c-green)}
+.cgs-row{display:block;width:100%;text-align:left;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:7px;padding:6px 10px;margin-top:5px;font-size:11.5px;font-weight:600;color:var(--text);
+  cursor:pointer;font-family:var(--font);transition:border-color .12s}
+.cgs-row:hover{border-color:var(--c-amber)}
+.cgs-ok{font-size:11.5px;color:var(--text2);line-height:1.5}
+.cgs-link{color:#7c86f7;font-weight:700;text-decoration:none}
+.cgs-link:hover{text-decoration:underline}
+/* provenance */
+#page-case input.cg-auto{border-color:color-mix(in srgb,var(--c-green) 40%,transparent);
+  box-shadow:inset 2px 0 0 color-mix(in srgb,var(--c-green) 55%,transparent)}
+#page-case input.cg-needs-you{border-color:color-mix(in srgb,var(--c-amber) 55%,transparent);
+  box-shadow:inset 2px 0 0 var(--c-amber)}
+#page-case .field{margin-bottom:0}
+#cg-msg,.case-out{border-left:3px solid var(--c-blue)}
+/* The message is a draft, not a read-out — it has to be editable. */
+textarea#cg-msg{width:100%;resize:vertical;min-height:260px;outline:none;
+  font-family:var(--mono);font-size:11.5px;line-height:1.9;color:var(--text2);
+  background:var(--bg3);border:1px solid var(--border2)}
+textarea#cg-msg:focus{border-color:var(--c-blue);color:var(--text)}
+.cg-edited{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cg-edited span{flex:1;min-width:0;font-size:10.5px;color:var(--c-amber);line-height:1.4}
+.cg-edited button{flex-shrink:0;background:none;border:1px solid var(--border2);color:var(--text3);
+  border-radius:6px;padding:3px 10px;font-size:10.5px;font-weight:600;cursor:pointer;font-family:var(--font)}
+.cg-edited button:hover{color:var(--text);border-color:var(--text3)}
+.es-err{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--red);
+  background:color-mix(in srgb,var(--red) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--red) 34%,transparent);border-radius:7px;padding:4px 10px}
