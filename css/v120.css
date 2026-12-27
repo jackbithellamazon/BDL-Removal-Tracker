@@ -19,3 +19,4 @@
 @media(max-width:560px){.pc-n,.pc-w{flex-basis:100%;width:100%}.pc-b input[type=date]{font-size:16px;width:150px}}
 
 a.btn{text-decoration:none}
+.pc-bot{font-size:12.5px;line-height:1.5;color:var(--text2);padding:4px 15px 11px}.pc-bot.soon{color:var(--c-amber);font-weight:700}
