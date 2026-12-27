@@ -58,9 +58,10 @@ async function pollBotStatus() {
   if (!window.sbClient) return;
   try {
     const { data, error } = await window.sbClient
-      .from('removals_bot_status').select('*').eq('id', 'discord').limit(1);
+      .from('removals_bot_status').select('*').in('id', ['discord', 'parcels']);
     if (error) return;                       // table missing / not set up yet — stay silent
-    BOT_STATUS = (data && data[0]) || null;
+    BOT_STATUS = (data || []).find(x => x.id === 'discord') || null;
+    setParcelBot((data || []).find(x => x.id === 'parcels'));
     updateDiscordSidebar();
   } catch (e) { /* never let this break the page */ }
 }

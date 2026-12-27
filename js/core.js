@@ -1,7 +1,7 @@
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '12.0';
+const APP_VERSION = '12.1';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
