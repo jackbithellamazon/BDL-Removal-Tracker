@@ -114,6 +114,7 @@ function openAddMsc(rid, skipRedirect, noShow) {
   document.getElementById('am-denial-date').value = '';
   document.getElementById('am-next-date').value = '';
   document.getElementById('am-note').value = '';
+  document.getElementById('am-denial-reason').selectedIndex = 0;
   document.getElementById('am-approved-amt').value = '';
   document.getElementById('am-denial-section').style.display = 'none';
   document.getElementById('am-approved-section').style.display = 'none';
@@ -154,6 +155,8 @@ function openMscUpdateLast(rid) {
   openAddMsc(rid, true, true);
   const idx = att.length - 1, a = att[idx];
   document.getElementById('addmsc-idx').value = idx;
+  const _why = document.getElementById('am-denial-reason');
+  if (a.denial_reason) _why.value = a.denial_reason; else _why.selectedIndex = 0;
   document.getElementById('addmsc-title').textContent = `What did Amazon say?`;
   document.getElementById('am-attempt').value = a.num || idx + 1;
   if (a.date) document.getElementById('am-date').value = a.date;
@@ -298,6 +301,7 @@ function saveMscAttempt() {
     outcome: outcome,
     denial_date: denialDate||undefined,
     next_date:   nextDate||undefined,
+    denial_reason: outcome === 'denied' ? (denialReason || undefined) : undefined,
     approved_amt: approvedAmt||undefined,
     note:    document.getElementById('am-note').value.trim(),
   };

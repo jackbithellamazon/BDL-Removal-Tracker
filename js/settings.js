@@ -245,11 +245,16 @@ function renderSettings(){
     <div class="set-card">
       <div class="set-head" style="--sc:var(--c-cyan)"><div><div class="set-title">Who is using this computer</div><div class="set-sub">Check-ins are Jack's decision at the unit. The app stamps each one with whoever this computer belongs to, and tells Jack about any he did not do. It is a signpost, not a lock.</div></div></div>
       <div style="display:flex;gap:8px;padding:0 16px 14px">
-        <button class="who-pick${who==='jack'?' on':''}" onclick="setWhoAmI('jack')">This is Jack's computer</button>
-        <button class="who-pick${who==='sarah'?' on':''}" onclick="setWhoAmI('sarah')">This is Sarah's computer</button>
+        ${AUTH_WHO ? `<button class="who-pick on" onclick="signedInMenu()">Signed in as ${AUTH_NAME[AUTH_WHO]}</button>` : `<button class="who-pick${who==='jack'?' on':''}" onclick="setWhoAmI('jack')">This is Jack's computer</button>
+        <button class="who-pick${who==='sarah'?' on':''}" onclick="setWhoAmI('sarah')">This is Sarah's computer</button>`}
       </div>
       <div class="set-sub" style="padding:0 16px 14px">${loginWho()?`PrepHub is signed in here as <b>${loginWho()==='jack'?'Jack':'Sarah'}</b>. `:''}The app notes which buttons are used, by whom and how long things take, so it can be improved. It never records what anyone types.</div>
       ${who?'':'<div style="padding:0 16px 14px;font-size:11px;color:var(--c-amber)">Not set yet — the app will ask the first time this computer checks something in.</div>'}
+    </div>
+    <div class="set-card">
+      <div class="set-head" style="--sc:var(--c-blue)"><div><div class="set-title">Help and files</div><div class="set-sub">For anybody covering, and the one file Amazon does not send by itself.</div></div></div>
+      <div class="set-row"><div><div class="set-rowt">How Removals works</div><div class="set-rows">What to do each day, when a box arrives, and when something goes wrong.</div></div><button class="btn btn-sm" onclick="openGuide()">Open the guide</button></div>
+      ${returnsSetting()}
     </div>
     <div class="set-card">
       <div class="set-head" style="--sc:var(--amber)"><div><div class="set-title">Deadlines & timings</div><div class="set-sub">Drives the Active deadline meter, the Expired flag and MSC resubmission dates.</div></div></div>
@@ -284,7 +289,7 @@ function renderSettings(){
       </div>
       <div class="set-row">
         <div><div class="set-rowt">Clear case log</div><div class="set-rows">Removes every generated case message. Your removals and their data are not touched.</div></div>
-        <button class="btn btn-sm btn-red" onclick="appConfirm('Every entry in the case log will be removed. This cannot be undone.',()=>{CASE_LOG=[];saveCaseLog();flashSaved('Case log cleared');renderSettings();},{title:'Clear the whole case log?',ok:'Clear it'})">Clear log</button>
+        <button class="btn btn-sm btn-red" onclick="appConfirm('Every entry in the case log will be removed. This cannot be undone.',()=>{CASE_LOG.slice().forEach(e=>CASE_LOG_GONE.add(caseKey(e)));CASE_LOG=[];saveCaseLog();flashSaved('Case log cleared');renderSettings();},{title:'Clear the whole case log?',ok:'Clear it'})">Clear log</button>
       </div>
     </div>`;
 }

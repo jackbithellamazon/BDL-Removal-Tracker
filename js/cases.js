@@ -151,40 +151,69 @@ function applyOffQueue(id) {
 }
 
 // CASE LOG --
-function saveCaseLog() {
-  if (SUPABASE_READY && window.sbClient) {
-    try {
-      window.sbClient
-        .from('case_log')
-        .upsert({ id: 'main', data: JSON.stringify(CASE_LOG), updated_at: new Date().toISOString() })
-        .then(result => {
-          if (result.error) console.error('Case log save error:', result.error);
-          else console.log('✓ Case log saved to Supabase');
-        });
-    } catch(e) {
-      console.error('Supabase case log error:', e);
+// The whole log is one row in the cloud, so saving it means replacing it. Before
+// v11.5 each computer wrote its own copy over the other's. Now every save reads
+// the cloud first, adds what is missing, and only writes if nobody else has
+// written in between. If the cloud cannot be read, nothing is written at all.
+let CASE_LOG_DIRTY = false, CASE_LOG_BUSY = false;
+const CASE_LOG_GONE = new Set();          // entries deleted on purpose here
+const caseKey = e => e.id != null ? 'i' + e.id + '|' + (e.removalId || e.removalOid || '') : 't' + e.ts + '|' + String(e.message || '').slice(0, 60);
+function readCaseLogRow(row) {
+  if (!row) return [];
+  const v = typeof row.data === 'string' ? JSON.parse(row.data || '[]') : row.data;
+  if (!Array.isArray(v)) throw new Error('case log is not a list');
+  return v;
+}
+function mergeCaseLog(theirs, mine) {
+  const by = new Map();
+  [...theirs, ...mine].forEach(e => {
+    if (!e || CASE_LOG_GONE.has(caseKey(e))) return;
+    const k = caseKey(e), have = by.get(k);
+    if (!have || String(e.up || e.ts || '') >= String(have.up || have.ts || '')) by.set(k, e);
+  });
+  return [...by.values()].sort((a, b) => new Date(a.ts) - new Date(b.ts));
+}
+function saveCaseLog() { CASE_LOG_DIRTY = true; return flushCaseLog(); }
+async function flushCaseLog() {
+  if (!CASE_LOG_DIRTY || CASE_LOG_BUSY || !SUPABASE_READY || !window.sbClient) return !CASE_LOG_DIRTY;
+  CASE_LOG_BUSY = true;
+  try {
+    for (let go = 0; go < 4; go++) {
+      const { data, error } = await window.sbClient.from('case_log').select('*').eq('id', 'main');
+      if (error) throw error;
+      const row = data && data[0];
+      CASE_LOG = mergeCaseLog(readCaseLogRow(row), CASE_LOG);
+      CASE_LOG_DIRTY = false;           // anything added from here on sets it again
+      const pack = { data: JSON.stringify(CASE_LOG), updated_at: new Date().toISOString() };
+      const T = window.sbClient.from('case_log');
+      const res = row
+        ? await (row.updated_at ? T.update(pack).eq('id', 'main').eq('updated_at', row.updated_at) : T.update(pack).eq('id', 'main')).select('id')
+        : await T.insert([{ id: 'main', ...pack }]);
+      if (res.error) { CASE_LOG_DIRTY = true; throw res.error; }
+      if (!row || (res.data && res.data.length)) { if (!CASE_LOG_DIRTY) return true; continue; }
+      CASE_LOG_DIRTY = true;            // somebody wrote in between: read again
     }
-  }
+  } catch (e) {
+    CASE_LOG_DIRTY = true;
+    console.error('Case log not saved yet:', e);
+  } finally { CASE_LOG_BUSY = false; }
+  return false;                         // tried again before every 30-second refresh
+}
+function dropCaseLogEntry(e) {
+  if (!e) return;
+  CASE_LOG_GONE.add(caseKey(e));
+  CASE_LOG = CASE_LOG.filter(x => x !== e && caseKey(x) !== caseKey(e));
+  return saveCaseLog();
 }
 
 async function loadCaseLog() {
-  if (SUPABASE_READY && window.sbClient) {
-    try {
-      const { data, error } = await window.sbClient
-        .from('case_log')
-        .select('data')
-        .eq('id', 'main');
-      if (!error && data && data.length > 0 && data[0].data) {
-        try {
-          CASE_LOG = JSON.parse(data[0].data);
-          console.log('✓ Case log loaded from Supabase');
-        } catch(e) {
-          console.error('Failed to parse case log:', e);
-        }
-      }
-    } catch(e) {
-      console.error('Supabase case log error:', e);
-    }
+  if (!(SUPABASE_READY && window.sbClient)) return;
+  try {
+    const { data, error } = await window.sbClient.from('case_log').select('*').eq('id', 'main');
+    if (error) throw error;
+    CASE_LOG = mergeCaseLog(readCaseLogRow(data && data[0]), CASE_LOG);
+  } catch (e) {
+    console.error('Case log could not be read, so it will not be written over:', e);
   }
 }
 
@@ -245,7 +274,7 @@ function renderCaseLog() {
 
   const joined = caseLogJoin().filter(({e}) => {
     if (!q) return true;
-    const hay = [e.removalName, e.removalOid, e.message, ...(e.issues||[]).map(x=>x.label+' '+(x.txt||x.note||''))].join(' ').toLowerCase();
+    const hay = [e.removalName, e.removalOid, e.caseId, e.message, ...(e.issues||[]).map(x=>x.label+' '+(x.txt||x.note||''))].join(' ').toLowerCase();
     return hay.includes(q);
   });
 
@@ -280,6 +309,8 @@ function renderCaseLog() {
 
   if (stats) stats.textContent = q ? `${joined.length} of ${CASE_LOG.length} shown` : `${CASE_LOG.length} case${CASE_LOG.length!==1?'s':''} logged`;
 
+  paintDraftHabits();
+
   // ── The rows ────────────────────────────────────────────────────────────
   const caseRow = ({e,i}) => {
     const ts = new Date(e.ts);
@@ -291,12 +322,12 @@ function renderCaseLog() {
       <div class="cl-case-hd" onclick="toggleCaseLog(${i})">
         <span class="cl-chevron">›</span>
         <span class="cl-when">${when}</span>
-        <span class="cl-tagwrap">${tags}</span>
-        <span class="cl-notepeek">${(notes||'').slice(0,60)}</span>
+        <span class="cl-tagwrap">${e.caseId ? `<span class="cl-caseid">Case ${esc(e.caseId)}</span>` : `<span class="cl-caseid none">${e.copied === false ? 'written, copy was blocked' : 'copied, no case ID yet'}</span>`}${tags}</span>
+        <span class="cl-notepeek">${esc((notes||'').slice(0,60))}</span>
         <button class="cl-copy-btn" onclick="event.stopPropagation();copyCaseLogEntry(${i},this)">Copy</button>
       </div>
       <div class="cl-body">
-        <div class="cl-msg">${e.message}</div>
+        ${e.draft ? draftDiffHtml(e) : `<div class="cl-msg">${esc(e.message)}</div>`}
         <div style="display:flex;gap:8px;margin-top:10px">
           <button class="btn btn-sm btn-blue" onclick="copyCaseLogEntry(${i},this)">📋 Copy message</button>
           <button class="btn btn-sm btn-red" onclick="deleteCaseLogEntry(${i})">Delete entry</button>
@@ -378,8 +409,7 @@ function copyCaseLogEntry(idx, btn) {
 
 function deleteCaseLogEntry(idx) {
   appConfirm('This entry will be removed from the case log.', () => {
-    CASE_LOG.splice(idx,1);
-    saveCaseLog();
+    dropCaseLogEntry(CASE_LOG[idx]);
     renderCaseLog();
   }, {title:'Delete this entry?', ok:'Delete it'});
 }

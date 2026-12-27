@@ -1,14 +1,14 @@
 // DATA --
 // ── Version & changelog ───────────────────────────────────────────────
 // Bumps 0.1 per shipped build (2.2 → 2.3 → 2.4 …).
-const APP_VERSION = '11.4';
+const APP_VERSION = '12.0';
 
 let DB = [];
 // Fields that live only in-memory (or aren't columns in the Supabase table) —
 // never sent through the generic save/update paths so writes can't fail on them.
 // `already_reimbursed` IS a real column now (added to Supabase), so it must save
 // normally. unit_note/orig_qty are display-only and would break the insert.
-const LOCAL_ONLY_FIELDS = new Set(['_localWriteAt', '_unsaved', '_pendingUpdate']);
+const LOCAL_ONLY_FIELDS = new Set(['_localWriteAt', '_unsaved', '_pendingUpdate', '_pendSeq', '_neverSaved', '_savedAt', '_base']);
 // The real column list, learned from the first row Supabase returns. Until it is
 // known we fall back to FALLBACK_LOCAL_ONLY so a missing column can't break a write.
 // Add the column in Supabase and it starts saving on the next load -- no code change.
@@ -71,7 +71,7 @@ function setSyncState(state, detail) {
     dot.style.background = 'var(--red)';
     dot.style.boxShadow = '0 0 6px color-mix(in srgb, var(--red) 53%, transparent)';
     label.style.color = 'var(--red)';
-    label.textContent = 'Sync error';
+    label.textContent = UNSAVED_COUNT ? `${UNSAVED_COUNT} not saved yet` : 'Sync error';
     timeEl.textContent = (detail || 'Failed') + ' · click to retry';
   } else if (state === 'connecting') {
     dot.style.background = 'var(--text3)';
@@ -101,38 +101,47 @@ function updateSyncTimeAgo() {
   setTimeout(() => updateSyncTimeAgo(), 60000);
 }
 
+// Re-sends everything that never reached the cloud. Runs by itself before every
+// 30-second check, and when the sync bar is clicked.
+let RETRYING = false;
+async function retryUnsaved() {
+  if (RETRYING || !SUPABASE_READY || !window.sbClient) return { fixed: 0, stuck: 0 };
+  RETRYING = true;
+  let fixed = 0;
+  try {
+    for (const rec of DB.filter(x => x && x._unsaved)) {
+      const ok = rec._neverSaved ? await saveToSupabase(rec, { quiet: true })
+                                 : await updateInSupabase(rec.id, {}, { quiet: true });
+      if (ok) fixed++;
+    }
+  } finally { RETRYING = false; }
+  countUnsaved();
+  if (fixed) flashSaved(`${fixed} saved that had not reached the cloud`);
+  return { fixed, stuck: UNSAVED_COUNT };
+}
+function countUnsaved() {
+  UNSAVED_COUNT = DB.filter(x => x && x._unsaved).length;
+  if (typeof keepWaiting === 'function') keepWaiting();
+  return UNSAVED_COUNT;
+}
+
 async function manualSync() {
   if (!SUPABASE_READY || !window.sbClient) return;
   setSyncState('pending', 'Syncing...');
-  // Anything that failed to save gets ACTUALLY re-sent. The old version only
-  // re-read from the server, so "click to retry" retried nothing.
-  const stuck = DB.filter(x => x && x._unsaved);
-  let fixed = 0, stillStuck = 0;
-  for (const rec of stuck) {
-    const payload = rec._pendingUpdate;
-    if (!payload) { stillStuck++; continue; }
-    try {
-      const clean = {};
-      for (const [key, val] of Object.entries(payload)) {
-        if (!isSavableField(key)) continue;
-        clean[key] = (key === 'cases')
-          ? (Array.isArray(val) ? val : (typeof val === 'string' ? JSON.parse(val) : val))
-          : (Array.isArray(val) ? JSON.stringify(val) : val);
-      }
-      const { error } = await window.sbClient.from('removals').update(clean).eq('id', rec.id);
-      if (error) { stillStuck++; continue; }
-      delete rec._unsaved; delete rec._pendingUpdate; delete rec._localWriteAt;
-      fixed++;
-    } catch (e) { stillStuck++; }
-  }
-  if (fixed)      flashSaved(`${fixed} saved that had not reached the cloud`);
-  if (stillStuck) showError(`${stillStuck} still could not be saved \u2014 they are safe here, try again shortly`);
+  const { stuck } = await retryUnsaved();
+  if (stuck) showError(`${stuck} still could not be saved \u2014 kept on this screen and tried again every 30 seconds. Do not close this tab.`);
   await pullFromSupabase();
   updateBadges();
 }
 
+function safeList(v) {
+  if (Array.isArray(v)) return v;
+  if (typeof v !== 'string') return [];
+  try { const j = JSON.parse(v || '[]'); return Array.isArray(j) ? j : []; } catch (e) { return []; }
+}
 async function pullFromSupabase() {
   if (!window.sbClient) return;
+  const askedAt = Date.now();
   try {
     const { data, error } = await window.sbClient
       .from('removals')
@@ -140,17 +149,22 @@ async function pullFromSupabase() {
       .order('created_at', { ascending: false });
     if (error) {
       setSyncState('error', error.message.slice(0, 30));
+      if (shutOut(error)) lockedOut();
       return;
     }
+    // A list that was full a moment ago and is now empty means no access, not no removals.
+    if (data && !data.length && DB.some(r => !r._neverSaved)) { setSyncState('error', 'nothing came back'); await whoIsSignedIn(); if (AUTH_STRANGER) askSignIn(true); return; }
     // First row tells us exactly which columns exist.
     if (data && data.length && !SCHEMA_COLS) SCHEMA_COLS = new Set(Object.keys(data[0]));
 
+    // One row with a bad list in it used to stop the whole refresh.
     const fresh = (data || []).map(r => ({
       ...r,
-      cases: Array.isArray(r.cases) ? r.cases : (typeof r.cases === 'string' ? JSON.parse(r.cases || '[]') : []),
-      msc_attempts: Array.isArray(r.msc_attempts) ? r.msc_attempts : (typeof r.msc_attempts === 'string' ? JSON.parse(r.msc_attempts || '[]') : []),
-      status_log: typeof r.status_log === 'string' ? JSON.parse(r.status_log || '[]') : (r.status_log || [])
+      cases: safeList(r.cases),
+      msc_attempts: safeList(r.msc_attempts),
+      status_log: safeList(r.status_log)
     }));
+    fresh.forEach(r => { r._base = baseOf(r); });
 
     // Protect any records written locally in the last 15 seconds —
     // Supabase may return stale data for these (write hasn't propagated yet)
@@ -159,6 +173,17 @@ async function pullFromSupabase() {
     const merged = fresh.map(freshRecord => {
       const localRecord = DB.find(x => x.id === freshRecord.id);
       if (!localRecord) return freshRecord;
+      // Work that has not reached the cloud is laid over the server's copy, for as
+      // long as it takes. It used to be protected for 15 seconds and then replaced
+      // with the old data. Everything else on the row still updates normally, so
+      // the bot's photos and the other person's changes keep arriving.
+      if (localRecord._pendingUpdate) {
+        return { ...freshRecord, ...localRecord._pendingUpdate,
+          _pendingUpdate: localRecord._pendingUpdate, _pendSeq: localRecord._pendSeq, _base: localRecord._base || freshRecord._base,
+          _unsaved: localRecord._unsaved, _localWriteAt: localRecord._localWriteAt };
+      }
+      // Saved while this refresh was already on its way: the answer is older than the save.
+      if ((localRecord._savedAt || 0) >= askedAt) return localRecord;
       // If local record was written recently, keep local version
       const localWriteTime = localRecord._localWriteAt || 0;
       if ((now - localWriteTime) < SAFE_WINDOW_MS) {
@@ -170,9 +195,12 @@ async function pullFromSupabase() {
     // it failed — and a failed one must stay on screen rather than evaporate.
     const serverIds = new Set(fresh.map(f => f.id));
     const orphans = DB.filter(x => x && !serverIds.has(x.id) &&
-      (x._unsaved || (now - (x._localWriteAt || 0)) < SAFE_WINDOW_MS));
+      (x._unsaved || (x._savedAt || 0) >= askedAt || (now - (x._localWriteAt || 0)) < SAFE_WINDOW_MS));
     DB = merged.concat(orphans);
-    UNSAVED_COUNT = DB.filter(x => x && x._unsaved).length;
+    // An insert whose answer got lost can still have landed.
+    DB.forEach(x => { if (x._neverSaved && serverIds.has(x.id)) delete x._neverSaved; });
+    countUnsaved();
+    if (typeof finishPendingCheckin === 'function') finishPendingCheckin(serverIds);
 
     // The SKU already carries the cost of one unit. Reading it only where a
     // display happened to call cogVal() left the figure showing in one place and
@@ -186,7 +214,9 @@ async function pullFromSupabase() {
     // these sat still until someone reloaded.
     if (repairMscFirstClaims() && CURRENT_PAGE === 'overview') renderPage('overview');
 
-    setSyncState('ok');
+    // "Synced" only when it is true.
+    if (UNSAVED_COUNT) setSyncState('error', 'trying again by itself');
+    else setSyncState('ok');
     // Only re-render if no modal is currently open
     const anyModalOpen = document.querySelector('.overlay:not(.h)');
     if (!anyModalOpen) renderPage(CURRENT_PAGE);
@@ -219,6 +249,8 @@ function startSyncPolling() {
     const isSearch = active && (active.id === 'search-reimb' || active.id === 'search-active');
     if (!isSearch && active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT')) return;
     const refocus = isSearch ? active.id : null;
+    if (countUnsaved()) await retryUnsaved();
+    if (typeof flushCaseLog === 'function') await flushCaseLog();
     await pullFromSupabase();
     // These two used to run ONCE, in the boot sequence. So the queue froze at
     // whatever it said when the page was opened — the bot could park a message
@@ -254,7 +286,7 @@ async function initSupabase() {
     
     // Create the client using the correct export
     const { createClient } = window.supabase;
-    window.sbClient = createClient(SUPABASE_URL, SUPABASE_KEY);
+    window.sbClient = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storageKey: 'bdl-removals-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
     console.log('✓ Supabase initialized', window.sbClient);
     SUPABASE_READY = true;
     return true;
@@ -267,101 +299,144 @@ async function initSupabase() {
 }
 
 // SUPABASE HELPERS --
-async function saveToSupabase(removal) {
-  if (!window.sbClient) return;
-  setSyncState('pending', 'Saving new...');
-
-  // Stamp so poll doesn't overwrite before confirmed
-  const localRecord = DB.find(x => x.id === removal.id);
-  if (localRecord) localRecord._localWriteAt = Date.now();
-
-  try {
-    const cleanRemoval = {};
-    for (const [key, val] of Object.entries(removal)) {
-      if (!isSavableField(key)) continue; // in-memory / not-a-column fields, never sent to Supabase
-      if (key === 'cases') {
-        cleanRemoval[key] = Array.isArray(val) ? val : (typeof val === 'string' ? JSON.parse(val || '[]') : val);
-      } else if (key === 'msc_attempts') {
-        cleanRemoval[key] = Array.isArray(val) ? JSON.stringify(val) : (val||'[]');
-      } else if (Array.isArray(val)) {
-        cleanRemoval[key] = JSON.stringify(val);
-      } else {
-        cleanRemoval[key] = val;
-      }
-    }
-    const { error } = await window.sbClient.from('removals').insert([cleanRemoval]);
-    if (error) {
-      console.error('Save error:', error);
-      const rec = DB.find(x => x.id === removal.id);
-      if (rec) rec._unsaved = true;          // keeps it alive through the next poll
-      setSyncState('error', error.message.slice(0, 30));
-      showError('Failed to save: ' + error.message);
-    } else {
-      console.log('✓ Saved:', removal.name);
-      const rec = DB.find(x => x.id === removal.id);
-      if (rec) { delete rec._localWriteAt; delete rec._unsaved; }
-      setSyncState('ok');
-    }
-  } catch (e) {
-    console.error('Supabase save error:', e);
-    const rec = DB.find(x => x.id === removal.id);
-    if (rec) rec._unsaved = true;
-    setSyncState('error', e.message.slice(0, 20));
-    showError('Save error: ' + e.message);
+// Both of these answer true or false now. Nothing on screen should say "saved",
+// and no evidence code should be shown, until the answer is true.
+function cleanForSave(obj) {
+  const out = {};
+  for (const [key, val] of Object.entries(obj)) {
+    if (!isSavableField(key)) continue; // in-memory / not-a-column fields, never sent to Supabase
+    if (key === 'cases') out[key] = Array.isArray(val) ? val : safeList(val);
+    else if (key === 'msc_attempts') out[key] = Array.isArray(val) ? JSON.stringify(val) : (val || '[]');
+    else out[key] = Array.isArray(val) ? JSON.stringify(val) : val;
   }
+  return out;
+}
+// Is this row in the cloud? true / false / null when we could not ask.
+async function rowOnServer(id, cols) {
+  try {
+    const { data, error } = await window.sbClient.from('removals').select(cols || 'id').eq('id', id);
+    if (error) return null;
+    return data && data.length ? data[0] : false;
+  } catch (e) { return null; }
+}
+// The insert on its own: no screen, no flags. A second go at a row that did land
+// the first time counts as saved, never as a duplicate.
+async function insertRemoval(removal) {
+  let error;
+  try { ({ error } = await window.sbClient.from('removals').insert([cleanForSave(removal)])); }
+  catch (e) { error = e; }
+  if (!error) return { ok: true };
+  const why = String((error.message || '') + ' ' + (error.details || ''));
+  if (/rmv_code/i.test(why) && /duplicate|unique|23505/i.test(why + (error.code || '')))
+    return { ok: false, codeTaken: true, error };
+  if (await rowOnServer(removal.id)) return { ok: true, already: true };
+  return { ok: false, error };
 }
 
-async function updateInSupabase(id, updates) {
-  if (!window.sbClient) return;
+async function saveToSupabase(removal, opts) {
+  if (!window.sbClient) return false;
+  const quiet = opts && opts.quiet;
+  setSyncState('pending', 'Saving new...');
+  // Stamp so poll doesn't overwrite before confirmed
+  const local = DB.find(x => x.id === removal.id);
+  if (local) local._localWriteAt = Date.now();
+  const sent = JSON.stringify(cleanForSave(removal));
+
+  const res = await insertRemoval(removal);
+  const rec = DB.find(x => x.id === removal.id);
+  if (res.ok) {
+    if (rec) {
+      const now = cleanForSave(rec);
+      const changed = JSON.stringify(now) !== sent;
+      delete rec._localWriteAt; delete rec._unsaved; delete rec._neverSaved;
+      delete rec._pendingUpdate; delete rec._pendSeq; rec._savedAt = Date.now();
+      // Edited while it was still waiting to be saved: send the newer version too.
+      if (changed || res.already) { delete now.id; delete now.created_at; return updateInSupabase(rec.id, now, opts); }
+    }
+    countUnsaved();
+    setSyncState(UNSAVED_COUNT ? 'error' : 'ok', 'trying again by itself');
+    return true;
+  }
+  console.error('Save error:', res.error);
+  if (rec) { rec._unsaved = true; rec._neverSaved = true; }   // keeps it alive and re-sent
+  countUnsaved();
+  setSyncState('error', 'trying again by itself');
+  if (!quiet) showError('Not saved yet: ' + (res.error.message || 'no connection') + ' \u2014 kept here and tried again every 30 seconds. Do not close this tab.');
+  updateBadges();
+  return false;
+}
+
+let SAVE_SEQ = 0;
+async function updateInSupabase(id, updates, opts) {
+  if (!window.sbClient) return false;
+  const quiet = opts && opts.quiet;
+  const before = DB.find(x => x.id === id);
+  // A row the cloud has never seen cannot be updated: Supabase answers "fine" and
+  // changes nothing. Send the whole row instead.
+  if (before && before._neverSaved) return saveToSupabase(before, opts);
   setSyncState('pending', 'Saving...');
 
-  // Stamp the local record so the poll doesn't overwrite it before Supabase confirms
-  const localRecord = DB.find(x => x.id === id);
-  if (localRecord) localRecord._localWriteAt = Date.now();
-
-  try {
-    const cleanUpdates = {};
-    for (const [key, val] of Object.entries(updates)) {
-      if (!isSavableField(key)) continue; // in-memory / not-a-column fields, never sent to Supabase
-      if (key === 'cases') {
-        cleanUpdates[key] = Array.isArray(val) ? val : (typeof val === 'string' ? JSON.parse(val) : val);
-      } else if (key === 'msc_attempts') {
-        cleanUpdates[key] = Array.isArray(val) ? JSON.stringify(val) : val;
-      } else if (Array.isArray(val)) {
-        cleanUpdates[key] = JSON.stringify(val);
-      } else {
-        cleanUpdates[key] = val;
-      }
-    }
-    const { error } = await window.sbClient
-      .from('removals')
-      .update(cleanUpdates)
-      .eq('id', id);
-    if (error) {
-      console.error('Update error:', error);
-      // Mark it, exactly as saveToSupabase does — otherwise the failure is
-      // invisible and the next poll quietly replaces the edit with old data.
-      const rec = DB.find(x => x.id === id);
-      if (rec) { rec._unsaved = true; rec._pendingUpdate = Object.assign({}, rec._pendingUpdate || {}, updates); }
-      setSyncState('error', error.message.slice(0, 30));
-      showError('Failed to save: ' + error.message + ' \u2014 kept here, click the sync bar to retry');
-      updateBadges();
-    } else {
-      console.log('✓ Updated removal:', id);
-      // Clear the write protection — Supabase now has the correct data
-      const rec = DB.find(x => x.id === id);
-      if (rec) delete rec._localWriteAt;
-      setSyncState('ok');
-    }
-  } catch (e) {
-    console.error('Supabase update error:', e);
-    const rec = DB.find(x => x.id === id);
-    if (rec) { rec._unsaved = true; rec._pendingUpdate = Object.assign({}, rec._pendingUpdate || {}, updates); }
-    setSyncState('error', e.message.slice(0, 20));
-    showError('Save error: ' + e.message + ' \u2014 kept here, click the sync bar to retry');
-    updateBadges();
+  // Written down BEFORE it is sent, so a slow or failed save cannot be painted
+  // over by the 30-second refresh. Anything still waiting from an earlier failure
+  // goes with it.
+  const seq = ++SAVE_SEQ;
+  let send = updates;
+  if (before) {
+    before._localWriteAt = Date.now();
+    before._pendingUpdate = Object.assign({}, before._pendingUpdate || {}, updates);
+    before._pendSeq = Object.assign({}, before._pendSeq || {});
+    Object.keys(updates).forEach(k => { before._pendSeq[k] = seq; });
+    send = before._pendingUpdate;
   }
+  const sentSeq = before ? Object.assign({}, before._pendSeq) : {};
+  if (!Object.keys(send).length) { if (before) delete before._unsaved; countUnsaved(); return true; }
+
+  keepWaiting();                 // on this computer too, in case the tab closes before it lands
+  let error = null;
+  try {
+    const joined = await joinLists(id, send);
+    if (joined.error) error = joined.error;
+    else {
+      send = joined.send;
+      ({ error } = await window.sbClient.from('removals').update(cleanForSave(send)).eq('id', id));
+    }
+  } catch (e) { error = e; }
+
+  const rec = DB.find(x => x.id === id);
+  if (error) {
+    console.error('Update error:', error);
+    if (shutOut(error)) lockedOut();
+    if (rec) rec._unsaved = true;
+    countUnsaved();
+    setSyncState('error', 'trying again by itself');
+    if (!quiet) showError('Not saved yet: ' + (error.message || 'no connection') + ' \u2014 kept here and tried again every 30 seconds. Do not close this tab.');
+    updateBadges();
+    return false;
+  }
+  if (rec) {
+    rec._savedAt = Date.now(); noteSaved(rec, send);
+    // Only clear what this save actually carried: a newer edit made while it was
+    // in flight is still waiting for its own.
+    const pend = rec._pendingUpdate || {}, ps = rec._pendSeq || {};
+    Object.keys(sentSeq).forEach(k => { if (ps[k] === sentSeq[k]) { delete pend[k]; delete ps[k]; } });
+    if (!Object.keys(pend).length) {
+      delete rec._pendingUpdate; delete rec._pendSeq; delete rec._unsaved; delete rec._localWriteAt;
+    }
+  }
+  countUnsaved();
+  setSyncState(UNSAVED_COUNT ? 'error' : 'ok', 'trying again by itself');
+  return true;
 }
+// Drop a change that was rolled back on screen, so it is not sent later.
+function forgetPending(rec) {
+  if (!rec) return;
+  delete rec._pendingUpdate; delete rec._pendSeq; delete rec._unsaved; delete rec._localWriteAt;
+  countUnsaved();
+}
+window.addEventListener('beforeunload', e => {
+  if (!countUnsaved()) return;
+  e.preventDefault(); e.returnValue = '';
+});
 
 async function deleteFromSupabase(id) {
   if (!window.sbClient) return;
@@ -426,6 +501,7 @@ const STATUS_LIST = [
   {v:'sentnew',       l:'Sent back as New',        cls:'ss-sentout'},
   {v:'sentused',      l:'Sent back as Used',       cls:'ss-sentout'},
   {v:'na',            l:'N/A — not claimable',     cls:'ss-writeoff'},
+  {v:'cancelled',     l:'Cancelled by Amazon',     cls:'ss-writeoff'},
   {v:'sentout',       l:'Sent back out',           cls:'ss-sentout'},
   {v:'writeoff',      l:'Written off',             cls:'ss-writeoff'},
 ];
@@ -434,7 +510,7 @@ const SC = Object.fromEntries(STATUS_LIST.map(s=>[s.v,s.cls]));
 
 const ACTIVE_STATUSES = ['transit','arrived'];
 const REIMB_STATUSES  = ['checkdiscord','mscsubmit','mscreview','mscapproved','mscreduced','mscdenied','mscneedsdoc','needsjack','escalated','mdsent','caseopen','reimbpending'];
-const HIST_STATUSES   = ['reimbursed','alreadyreimbursed','na','sentnew','sentused','sentout','writeoff'];
+const HIST_STATUSES   = ['reimbursed','alreadyreimbursed','na','sentnew','sentused','sentout','writeoff','cancelled'];
 
 let PDF_IMAGES = []; // {dataUrl, name}
 let CASE_LOG = []; // {id, ts, removalId, removalName, removalOid, issues:[{label,note}], message}

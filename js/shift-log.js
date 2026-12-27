@@ -93,7 +93,7 @@ function renderAuditLog() {
     mscdenied:'var(--red)', mscneedsdoc:'var(--c-purple)', mscreduced:'var(--c-amber)',
     checkdiscord:'var(--c-purple)', transit:'var(--c-blue)', arrived:'var(--c-amber)',
     mscsubmit:'var(--c-blue)', mscreview:'var(--c-amber)', reimbpending:'var(--c-cyan-alt)',
-    sentout:'var(--c-purple)', sentnew:'var(--c-cyan)', sentused:'var(--c-blue)', writeoff:'#7c8597', escalated:'var(--c-pink)'
+    sentout:'var(--c-purple)', sentnew:'var(--c-cyan)', sentused:'var(--c-blue)', writeoff:'#7c8597', cancelled:'#7c8597', escalated:'var(--c-pink)'
   };
 
   function changeChip(change) {

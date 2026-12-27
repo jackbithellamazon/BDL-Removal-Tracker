@@ -51,10 +51,12 @@ function navTo(page) {
     auditlog:['Audit Log','Every status change across all removals — full history'],
     settings:['Settings','Deadlines, timings, data and appearance']
   };
+  navMore(false);
   const t = titles[page];
   document.getElementById('page-title').textContent = t[0];
   document.getElementById('page-sub').textContent = t[1];
   renderPage(page);
+  if (page === 'active') setTimeout(readyToScan, 0);
 }
 
 function renderPage(page) {
@@ -108,12 +110,20 @@ function renderActive() {
   const active = DB.filter(r => ACTIVE_STATUSES.includes(r.status));
   const today = new Date().toISOString().split('T')[0];
 
-  const filterDefs = [{v:'all',l:'All active'}, ...ACTIVE_STATUSES.map(s=>({v:s,l:SL[s]}))];
+  // By how long ago it shipped, which is what decides whether to go looking for it.
+  const shipAge = r => { const on = shippedOn(r); return on ? daysSince(on) : null; };
+  const filterDefs = [{v:'all',l:'All active',f:()=>true}, ...(SF_LINES.length ? [
+    {v:'coming',l:'On the way',f:r=>shipAge(r)!==null&&shipAge(r)<LATE_DAYS},
+    {v:'late',l:'Late, find these',f:r=>shipAge(r)>=LATE_DAYS&&shipAge(r)<=NEW_DAYS},
+    {v:'old',l:`Over ${NEW_DAYS} days`,f:r=>shipAge(r)>NEW_DAYS},
+    {v:'noship',l:'No ship date',f:r=>shipAge(r)===null}] : ACTIVE_STATUSES.map(s=>({v:s,l:SL[s],f:r=>r.status===s})))];
+  if (!filterDefs.some(f=>f.v===ACTIVE_FILTER)) ACTIVE_FILTER = 'all';
   document.getElementById('filter-row').innerHTML = filterDefs.map(f=>
-    `<button class="chip${ACTIVE_FILTER===f.v?' on':''}" onclick="setActiveFilter('${f.v}')">${f.l}<span class="chip-n">${f.v==='all'?active.length:DB.filter(r=>r.status===f.v).length}</span></button>`
+    `<button class="chip${ACTIVE_FILTER===f.v?' on':''}" onclick="setActiveFilter('${f.v}')">${f.l}<span class="chip-n">${active.filter(f.f).length}</span></button>`
   ).join('');
+  paintNew(); paintParcels();
 
-  let rows = ACTIVE_FILTER==='all' ? active : active.filter(r=>r.status===ACTIVE_FILTER);
+  let rows = active.filter(filterDefs.find(f=>f.v===ACTIVE_FILTER).f);
   
   // Sort by date based on ACTIVE_SORT_DESC flag
   rows.sort((a, b) => {
@@ -210,12 +220,12 @@ function renderActive() {
       .filter(Boolean).join(' ').toLowerCase().replace(/"/g,'&quot;');
     const _d60 = deadline60(r);
     const expired = _d60 !== null && _d60 <= 0;
-    return `<tr class="ar-row${isOld?' ar-old':''}${expired?' ar-expired':''}" data-search="${searchBlob}"
+    return `<tr data-id="${r.id}" class="ar-row${isOld?' ar-old':''}${expired?' ar-expired':''}" data-search="${searchBlob}"
       onclick="if(!event.target.closest('button,a,input,select,textarea,label')) openDetail('${r.id}')" style="cursor:pointer">
     <td style="box-shadow:inset 3px 0 0 ${spine}">${formatDate(r.dsub, isOld)}</td>
     <td>
       <div class="ar-name" style="color:${isOld?'var(--red)':'var(--blue)'}" onclick="openDetail('${r.id}')" title="${esc(r.name||'')}">${esc(r.name||'')}</div>
-      <div class="ar-sub">${r.src==='amazon'?'Amazon auto':'Seller-initiated'}</div>
+      <div class="ar-sub">${r.src==='amazon'?'Amazon auto':'Seller-initiated'}</div>${sfLineHtml(r)}<div class="ar-trk">${trackLinks(r)}</div>
     </td>
     <td style="max-width:130px">${r.reason?reasonPill(r.reason):'<span style="color:var(--text3)">--</span>'}</td>
     <td style="font-weight:600;color:var(--cyan);text-align:center">${r.qord||'--'}</td>
@@ -236,7 +246,7 @@ function renderActive() {
       </div>
       ${mscChip(r)}
     </td>
-    <td>${deadlineCell(r)}</td>
+    <td>${deadlineCell(r)}${amazonDayHtml(r)}</td>
     <td>${noteCell(r)}</td>
     <td>
       <div style="display:flex;gap:4px">
