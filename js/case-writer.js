@@ -17,22 +17,49 @@ function cgResetMessage() {
 
 let CG_X = null;            // last extraction, read by genCaseMsg
 let CG_DECISIONS = [];      // ledger rows {dot,text,src,undo:{type,...}}
+// Reading Jack's note. Two rules, both learned the hard way:
+//   1. "no damage" and "nothing missing" are not damage and not missing.
+//   2. If the note does not say how many, the app does not guess. It asks.
+const CG_NUM = { one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, eleven:11, twelve:12 };
+const CG_PARTS = 'lids?|tops?|bottoms?|bottem|straws?|cables?|wires?|chargers?|plugs?|remotes?|accessor\\w*|instructions?|filters?|batter(?:y|ies)|bulbs?|parts?|heads?|screws?|spatulas?|icing|holders?|handles?|cups?|adapters?|stands?|straps?|mitts?|mits?|gloves?|manuals?|half|some|pieces?';
+const CG_BAD = 'damag\\w*|broken|smashed|cracked|crushed|unsellable|leak\\w*|bent|dented';
+function cgPlain(l) {   // for matching only, never for printing
+  return String(l).toLowerCase().replace(/[\u2018\u2019]/g, "'")
+    .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g, w => CG_NUM[w]);
+}
+function cgNoNegatives(t) {   // take out what the note says is NOT wrong
+  return String(t).split('\n').map(l => l
+    .replace(new RegExp(`\\b(?:no|not|nothing|without|isn't|wasn't|aren't|weren't|never)\\s+(?:\\w+\\s+){0,2}?(?:${CG_BAD}|missing|wrong)\\b`, 'g'), ' ')
+    .replace(new RegExp(`\\b(?:no|not|nothing)\\s+(?:${CG_BAD}|missing)\\s+(?:or|and|nor)\\s+(?:${CG_BAD}|missing)\\b`, 'g'), ' ')).join('\n');
+}
 function cgExtract(note, rec) {
   const qty = rec ? qtyOf(rec) : 1;
   const out = { quote:[], issues:[], decisions:[], lpnPresent:null, slipPresent:null,
-                ordered:null, arrived:null, claimQty:null };
+                ordered:null, arrived:null, claimQty:null,
+                missing:null, damaged:null, wrong:null, incomplete:null,
+                kind:'', restFine:false, noFault:false, warn:[] };
   const dec = (dot,text,src,undo) => out.decisions.push({dot,text,src,undo:undo||null});
   const lines = String(note||'').split('\n').map(x=>x.trim()).filter(Boolean);
-  const negLpn  = /\bno\s+lpn/i, negSlip = /\b(?:but\s+)?no\s+(?:tracking\s+)?slip/i;
-  const metaOnly = /^(?:lpn'?s?|tracking|slips?|labels?|photos?|attached|arrived|included|present|and|but|no|with|\+|&|,|\s)+$/i;
+  const negLpn  = /\bno\s+lpn/i, negSlip = /\b(?:but\s+)?no\s+(?:tracking\s+)?sl?k?ip/i;
+  const metaOnly = /^(?:lpn'?s?|tracking|sl?k?ips?|labels?|photos?|images?|of|the|box|attached|arrived|included|present|and|but|no|or|with|\+|&|,|\s)+$/i;
+  const bad = '(?:' + CG_BAD + '|open(?:ed)?)';
 
-  for (const l of lines) {
+  for (let l of lines) {
+    // A private note tucked into the end of a line: "One missing. (Sarah, check the slip)"
+    const priv = !/^\(.*\)$/.test(l) && l.match(/\([^()]*\b(?:sarah|jack|check|private|don'?t (?:send|tell))\b[^()]*\)/i);
+    if (priv) {
+      dec('amber', 'Note for Sarah — kept out of the Amazon message', priv[0], {type:'restore', line:priv[0]});
+      l = l.replace(priv[0], ' ').replace(/\s{2,}/g, ' ').trim();
+      if (!l) continue;
+    }
     // Jack's convention: a line wrapped in ( brackets ) is a note for SARAH.
     // It stays on the claim and shows in the ledger — it never goes to Amazon.
     if (/^\(.*\)$/.test(l)) {
       dec('amber', 'Note for Sarah — kept out of the Amazon message', l, {type:'restore', line:l});
       continue;
     }
+    if (/^[-\u2013\u2014_.\s]+$/.test(l)) continue;      // a dash on its own
+    if (/^mixed box\.?$/i.test(l)) { dec('grey', 'Mixed box — kept out of the wording, Amazon does not need it', l, {type:'restore', line:l}); continue; }
     // "LPN WE 43628 5297" — the digits are ON the label he photographed, so the
     // last 4 go straight into the LPN field instead of being retyped from the photo.
     let lm;
@@ -50,52 +77,123 @@ function cgExtract(note, rec) {
       dec('grey', `Evidence code ${l} — kept out of the wording`, l); continue;
     }
     // pure evidence-meta line: sets LPN / tracking-slip state, leaves the quote
-    if (metaOnly.test(l) && /lpn|slip/i.test(l)) {
+    if (metaOnly.test(l) && /lpn|sl?k?ip|images?|photos?/i.test(l)) {
       if (/\blpn/i.test(l))  out.lpnPresent  = !negLpn.test(l);
-      if (/slip/i.test(l))   out.slipPresent = !negSlip.test(l);
+      if (/sl?k?ip/i.test(l)) out.slipPresent = !negSlip.test(l);
       continue;   // ledger rows for these are written by the caller, which knows the field states
     }
-    // bare counts — numbers with no product words attached
-    let m;
-    if ((m = l.match(/^(\d+)\s+on\s+(?:the\s+)?slip$/i)))            { out.ordered = +m[1]; dec('green', `${m[1]} on the tracking slip — quantity set`, l); continue; }
-    if ((m = l.match(/^(\d+)\s+arrived(?:\s+back)?$/i)))             { out.arrived = +m[1]; dec('green', `${m[1]} arrived — count set`, l); continue; }
-    if ((m = l.match(/^only\s+(\d+)\s+(?:unit[s]?\s+)?(?:arrived|returned|came)(?:\s+back)?$/i))) { out.arrived = +m[1]; dec('green', `only ${m[1]} arrived — count set`, l); continue; }
-    if ((m = l.match(/out of (?:the )?(\d+)[^\d]{0,20}?(?:only )?(\d+) arrived/i))) { out.ordered=+m[1]; out.arrived=+m[2]; dec('green', `${m[2]} of ${m[1]} arrived — counts set`, l); continue; }
-    if ((m = l.match(/^(\d+)\s+arrived\s+(?:open|damaged|broken|crushed|smashed)$/i))) { out.damagedCount = +m[1];
-      dec('green', `${m[1]} arrived damaged — the claim covers those ${m[1]}`, l); out.quote.push(l); continue; }
-    if ((m = l.match(/^claiming for\s+(\d+)$/i)))                    { out.claimQty = +m[1]; dec('green', `claiming for ${m[1]} — request written for ${m[1]} unit${+m[1]!==1?'s':''}`, l); continue; }
-    if (/^(?:so\s+)?(?:full\s+)?reimburse?ment\s+(?:needed|please|required)\.?$/i.test(l)) { dec('grey', 'Full reimbursement — the Request section already asks for it', l); continue; }
+    if (/^no\s+(?:lpn|tracking slip)/i.test(l) && metaOnly.test(l.replace(/\s*-?\s*this is recalled/i,''))) {
+      if (negLpn.test(l)) out.lpnPresent = false;
+      if (negSlip.test(l)) out.slipPresent = false;
+    }
+
+    // ── How many. Read from every line, in figures or words. ──
+    const p = cgPlain(l), f = cgNoNegatives(p);
+    let m, only = false;       // only = the line is nothing but numbers
+    const set = (k, v, why) => { if (out[k] === null && Number.isInteger(+v)) { out[k] = +v; dec('green', why, l); return true; } return false; };
+    if ((m = p.match(/\b(\d+)\s+(?:items?\s+|units?\s+)?(?:was\s+|were\s+)?(?:on\s+(?:the\s+)?(?:tracking\s+)?(?:slip|tracking)|expected|ordered)\b/))) set('ordered', m[1], `${m[1]} on the tracking slip — quantity set`);
+    if ((m = p.match(/\b(\d+)\s+(?:units?\s+|items?\s+)?(?:arrived|came|returned|received|in (?:the )?box)(?:\s+back)?\s+(?:out\s+)?of\s+(?:the\s+)?(\d+)\b/))) { set('arrived', m[1], `${m[1]} of ${m[2]} arrived — counts set`); if (out.ordered === null) out.ordered = +m[2]; }
+    else if ((m = p.match(/\bout of (?:the )?(\d+)[^\d]{0,20}?(?:only )?(\d+) arrived/))) { set('arrived', m[2], `${m[2]} of ${m[1]} arrived — counts set`); if (out.ordered === null) out.ordered = +m[1]; }
+    else if ((m = p.match(new RegExp(`\\b(\\d+)\\s+(?:only\\s+)?(?:units?\\s+|items?\\s+|box(?:es)?\\s+)?(?:only\\s+)?(?:have\\s+|has\\s+)?(?:arrived|returned|came back|received)(?:\\s+back)?(?!\\s+(?:back\\s+)?${bad})(?!\\w)`)))) set('arrived', m[1], `${m[1]} arrived — count set`);
+    if ((m = f.match(/\b(\d+)\s+(?:units?\s+|items?\s+|box(?:es)?\s+)?(?:is\s+|are\s+|was\s+|were\s+)?(?:missing|never arrived|didn'?t arrive|not arrived|never came)(?:\s+(?:units?|items?|box(?:es)?))?\s*(?:$|[,.;(]|and\b|but\b)/))
+     || (m = f.match(/\bmissing\s+(\d+)\s*(?:units?|items?|box(?:es)?)?\s*(?:$|[,.;])/))) set('missing', m[1], `${m[1]} not in the parcel — the claim covers ${+m[1]===1?'it':'them'}`);
+    else if ((m = f.match(/\b(\d+)\s+(?:box\s+|unit\s+)?(?:missing|had|has)\s+(?:an?\s+)?[a-z]/)) && /missing|empty/.test(f)) out.incomplete = (out.incomplete || 0) + (+m[1]);
+    if ((m = f.match(/\b(\d+)\s+of\s+(?:the\s+)?(\d+)\s+(?:is|are|was|were)\s+(?:the\s+|a\s+)?(?:wrong|different)/))) { set('wrong', m[1], `${m[1]} of ${m[2]} is a different product`); if (out.ordered === null) out.ordered = +m[2]; }
+    else if ((m = f.match(/\b(\d+)\s+(?:is\s+|are\s+)?(?:the\s+)?(?:wrong|different)\s+(?:items?|products?)/))) set('wrong', m[1], `${m[1]} wrong item${+m[1]!==1?'s':''}`);
+    if ((m = f.match(new RegExp(`\\b(\\d+)\\s+(?:[a-z']+\\s+){0,3}?${bad}\\b`)))) set('damaged', m[1], `${m[1]} damaged — the claim covers ${+m[1]===1?'it':'those '+m[1]}`);
+    if (/^(?:both|all)\b/.test(f)) {
+      if (new RegExp(`\\b${bad}\\b`).test(f) && out.damaged === null) { out.damaged = 'all'; dec('green', 'All of them damaged — the claim covers them all', l); }
+      else if (/\bmissing\b/.test(f) && out.incomplete === null) { out.incomplete = 'all'; }
+    }
+    if ((m = p.match(/\bclaiming for\s+(\d+)\b/)) || (m = p.match(/\b(\d+)\s+(?:full\s+)?reimburse?ments?\b/)) || (m = p.match(/\b(\d+)\s+(?:units?\s+)?needs?\s+(?:to be\s+)?reimburs/)))
+      set('claimQty', m[1], `claiming for ${m[1]} — request written for ${m[1]} unit${+m[1]!==1?'s':''}`);
+    if (/\b(?:fine|good condition|all good|all ok|sellable)\b/.test(p) || /\bno damage\b/.test(p)) out.restFine = true;
+
+    // ── What stays out of the message ──
+    only = /^(?:only\s+)?\d+\s+(?:(?:was\s+|were\s+)?on\s+(?:the\s+)?(?:tracking\s+)?(?:slip|tracking)|(?:only\s+)?(?:units?\s+|items?\s+)?(?:arrived|returned|came)(?:\s+back)?(?:\s+out of (?:the )?\d+)?)$/.test(p)
+        || /^claiming for\s+\d+$/.test(p) || /^items arrived \d+$/.test(p);
+    if (only) continue;
+    if (/^(?:so\s+|want\s+|need\s+|needs\s+|looking for\s+(?:a\s+)?)?(?:\d+\s+)?(?:full\s+)?reimburse?ments?(?:\s+(?:needed|please|required))?\.?$/i.test(p)) { dec('grey', 'The request section already asks for this', l); continue; }
     // chatter never goes to Amazon
-    if (/accidentall|pressed\s+sent|sent as new|wrong (?:button|option)|this is a test|just a test|checking the bot|^testing\b|^test$/i.test(l)) {
+    if (/accidentall|pressed\s+sent|sent as new|wrong (?:button|option)|this is a test|just a test|checking the bot|^testing\b|^test$|^again$|^-?\s*sarah\b|won'?t get a full|want something for it|\bsent? back out\b/i.test(l)) {
       dec('amber', 'Kept out of the message — reads as chat, not evidence', l, {type:'restore', line:l}); continue;
     }
     out.quote.push(l);        // substance — Jack's words, untouched
   }
 
-  const t = out.quote.join('\n');
-  // arrived for the whole message, from substance the line pass could not carry
-  if (out.arrived === null) {
-    // Explicit emptiness — the box itself came back with nothing usable in it.
-    if (/empty (?:box|packet|bag)|nothing (?:inside|arrived|in the box)|arrived empty|no item arrived|completely empty|\bno \w+ (?:in it|inside|in the box)\b/i.test(t)) out.arrived = 0;
-    // A one-unit removal where the item is missing AND nothing is described as
-    // having arrived. If parts DID come back ("instructions came with it and the
-    // body but no shaver") this stays null and the message says "incomplete"
-    // instead of "the product was not inside" — the old builder called every one
-    // of these an empty box, which overclaims to Amazon.
-    else if (qty === 1
-      && /\bmissing\b(?!\s+(?:lid|top|straw|cable|wire|charger|remote|accessor|instruction|filter|battery|bulb|part))/i.test(t)
-      && !(/\b(?:arrived|came|got the|received)\b/i.test(t) && !/never arrived|didn'?t arrive/i.test(t))) out.arrived = 0;
-  }
+  const t = cgPlain(out.quote.join('\n')), F = cgNoNegatives(t);
+  const all = cgNoNegatives(cgPlain(lines.filter(l => !/^\(.*\)$/.test(l)).join('\n')));
+  const O = out.ordered || qty;
+  if (out.damaged === 'all')    out.damaged = O;
+  if (out.incomplete === 'all') out.incomplete = O;
+  // "1 missing" and "4 arrived" are the same fact said two ways: fill in the other.
+  if (out.arrived === null && out.missing !== null && out.missing <= O && O > 1) out.arrived = O - out.missing;
+  if (out.missing === null && out.arrived !== null && out.arrived < O && O > 1)  out.missing = O - out.arrived;
+
   const add = (id, why, src) => { if (!out.issues.some(x=>x.id===id)) out.issues.push({id, why, src}); };
-  if (/\bmissing\b|empty box|arrived empty|nothing inside|no item\b|not returned|wasn'?t in/i.test(t)) add('ci-missing','item or contents missing', (t.match(/^.*(?:missing|empty|no item).*$/im)||[''])[0]);
-  if (/\bdamag|broken|smashed|cracked|seal was broken|taped (?:up|together)|unsellable|arrived open/i.test(t)) add('ci-damaged','damage described', (t.match(/^.*(?:damag|broken|seal|open).*$/im)||[''])[0]);
-  if (/wrong item|switcharoo|different item|completely wrong/i.test(t)) add('ci-wrong','wrong item described','');
-  if (/never arrived|didn'?t arrive|nothing was delivered/i.test(t)) add('ci-notarrived','never arrived','');
-  if (out.lpnPresent === false)  add('ci-nolpn','no LPN with the return','');
-  if (out.slipPresent === false) add('ci-notrack','no tracking slip','');
-  if (out.arrived !== null && out.arrived > 0 && (out.ordered||qty) > out.arrived) add('ci-partialarr', `${out.arrived} of ${out.ordered||qty} arrived`,'');
-  if (/only (?:the )?(?:top|lid|straw|accessor|charger|remote|head|screws|instructions|cups?|lids?|spatula)/i.test(t)) add('ci-partialarr','only parts arrived','');
+  const src = re => { const hit = out.quote.find(l => re.test(cgNoNegatives(cgPlain(l)))); return hit || ''; };
+  const RE_EMPTY = /\bempty (?:\w+ ){0,3}?(?:box|packet|bag)\b|arrived empty|completely empty|nothing (?:left )?(?:inside|in (?:the )?box)(?! other)/;
+  const RE_NONE  = /\bno (?!lpn|tracking|slip|label)(?:[\w']+ ){1,5}(?:inside|in (?:the )?box|in it|on it|with it|in them|on them|in sight)\b|\bno (?:actual )?item\b|\bnothing in (?:the )?box other/;
+  const RE_MISS  = /\bmissing\b|not returned|wasn'?t in\b/;
+  const RE_BAD   = new RegExp(`\\b(?:${CG_BAD})\\b|seal was broken|taped (?:up|together)|arrived open|box (?:was|came) open|bag opened`);
+  const RE_WRONG = /wrong item|switcharoo|different (?:item|product)|completely wrong|(?:is|was) (?:the )?wrong\b/;
+  const RE_NEVER = /never arrived|didn'?t arrive|has not arrived|not arrived|nothing was delivered|never came/;
+  const wholeMissingOnly = out.missing !== null && O > 1 && !/\bmissing\s+(?:the|a|an|both|all|half|every|\w+\s+(?:from|in))\b/.test(F) && out.incomplete === null;
+  if (RE_EMPTY.test(F) || RE_NONE.test(F) || (RE_MISS.test(F) && !wholeMissingOnly) || out.incomplete) add('ci-missing', 'item or contents missing', src(/missing|empty|no /));
+  const seen = F.split('\n').filter(l => !/\b(?:carrier|courier|warehouse)\b/.test(l)).join('\n');
+  out.openOnly = !new RegExp(`\\b(?:${CG_BAD})\\b|taped (?:up|together)|seal was broken`).test(seen);
+  if (RE_BAD.test(seen) || out.damaged) add('ci-damaged', 'damage described', src(RE_BAD));
+  if (RE_WRONG.test(F) || out.wrong) add('ci-wrong', 'wrong item described', '');
+  if (out.arrived !== null && out.arrived > 0 && O > out.arrived) add('ci-partialarr', `${out.arrived} of ${O} arrived`, '');
+  // "The main components never arrived" is a part. Only a note that says nothing
+  // came at all is a box that never arrived.
+  else if (F.split('\n').some(l => RE_NEVER.test(l) && /^(?:it|the (?:box|parcel|removal|order|item)|box|parcel|removal|order|never|nothing|not|has|still|both|all|\d+)?\b[^a-z]*(?:(?:has|have|it|just)\s+)*(?:never|didn|not|nothing|has not|hasn)/.test(l)) && !RE_MISS.test(F) && !out.issues.some(x => x.id === 'ci-missing')) add('ci-notarrived', 'never arrived', '');
+  if (out.lpnPresent === false)  add('ci-nolpn', 'no LPN with the return', '');
+  if (out.slipPresent === false) add('ci-notrack', 'no tracking slip', '');
+
+  // WHAT is missing. "The product was not inside" is only ever written when the
+  // note says so, or names the product itself. A lid is never "the product".
+  const part = new RegExp(`\\b(?:${CG_PARTS})\\b`);
+  // In a bundle, one product missing is a part missing, not "the main item".
+  const bundle = /\b(?:bundle|hamper|gift|set|kit|with|and)\b|[+&]/i.test(rec && rec.name || '');
+  const words = bundle ? [] : String(rec && rec.name || '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 3 && !/^(?:with|pack|from|black|white|blue|green|pink|grey|size|large|small|demo|free|and)$/.test(w));
+  const missLines = F.split('\n').filter(l => RE_MISS.test(l) || RE_EMPTY.test(l) || RE_NONE.test(l));
+  if (missLines.some(l => RE_EMPTY.test(l) && !part.test(l))) out.kind = 'empty';
+  else if (missLines.some(l => /\bmain (?:item|part|unit|shaver|product|thing)\b|\bactual\b|\bno item\b|^missing item$/.test(l)
+        && !/\bmain components\b/.test(l))) out.kind = 'main';
+  else if (missLines.some(l => { const after = (l.split(/\bmissing\b/)[1] || (RE_NONE.test(l) ? l : '')).split(/\s(?:has|had|have|but|and|or|with|in|from|once)\s/)[0];
+        return after && !part.test(after) && !/^\s*\d/.test(after) && words.some(w => new RegExp(`\\b${w.replace(/s$/, '')}s?\\b`).test(after)); })) out.kind = 'main';
+  else if (missLines.length) out.kind = 'part';
+
+  const faulty = out.issues.some(i => !['ci-nolpn','ci-notrack'].includes(i.id));
+  out.noFault = !faulty && lines.length > 0 && (F !== t || out.restFine);
+  const biggest = Math.max(+out.damaged || 0, +out.wrong || 0, +out.incomplete || 0, +out.missing || 0, +out.claimQty || 0);
+  if (biggest > O) out.warn.push(`The note talks about ${biggest} units but only ${O} ${O===1?'was':'were'} on this removal`);
+  if (out.arrived !== null && out.arrived > O) out.warn.push(`The note says ${out.arrived} arrived but only ${O} ${O===1?'was':'were'} on this removal`);
   return out;
+}
+
+// How many units the claim is for, from what is on the screen right now. null
+// means it cannot be known, and then Sarah is asked instead of Amazon being told.
+let CG_CLAIM_TYPED = false;
+function cgClaimUnits(O, A, has) {
+  if (O === 1) return 1;
+  const x = CG_X || {};
+  if (x.claimQty) return x.claimQty;
+  if (has('ci-notarrived')) return O;
+  const M = A !== null && A < O ? O - A : 0, here = O - M;
+  let n = 0;
+  for (const [id, k] of [['ci-damaged','damaged'],['ci-wrong','wrong'],['ci-missing','incomplete']]) {
+    if (!has(id)) continue;
+    if (x[k] > here) return M + x[k];                    // the note does not add up: shown and stopped
+    if (x[k]) n += x[k];
+    else if (id === 'ci-missing' && M) continue;         // "missing" there IS the units that did not come
+    else if (A === 0) continue;
+    else return null;
+  }
+  // One unit can be damaged AND incomplete. It is still one unit.
+  n = M + Math.min(n, here);
+  return n || null;
 }
 // The app fills everything it can; this panel names what it CANNOT — the only
 // jobs left that are genuinely Sarah's. Each row focuses the field it names.
@@ -112,20 +210,37 @@ function cgSarahPanel() {
     need.push({t:'LPN last 4 — Jack says it is with the return, read it off the photo', f:'cg-lpn4'});
   const qty = parseInt((document.getElementById('cg-qty')||{}).value)||1;
   const arr = (document.getElementById('cg-arrived')||{value:''}).value;
-  if (qty > 1 && arr === '') need.push({t:'How many arrived — the maths sentence writes itself from this', f:'cg-arrived'});
   const anyIssue = ['ci-damaged','ci-missing','ci-wrong','ci-notarrived','ci-nolpn','ci-notrack','ci-partialarr']
     .some(id => (document.getElementById(id)||{}).checked);
-  if (!anyIssue) need.push({t:'Pick the issue — nothing could be read from the message', f:'cg-issues-list'});
+  if (!anyIssue) need.push({t: CG_X && CG_X.noFault ? 'The note describes no fault — check with Jack before claiming anything' : 'Pick the issue — nothing could be read from the message', f:'cg-issues-list'});
+  const claim = (document.getElementById('cg-claim')||{value:''}).value;
+  if (anyIssue && qty > 1 && claim === '') need.push({t:`How many of the ${qty} are you claiming for? The note does not say`, f:'cg-claim'});
+  if (claim !== '' && (+claim > qty || +claim < 1 || !Number.isInteger(+claim))) need.push({t:`Claiming for ${claim} but ${qty} ${qty===1?'was':'were'} on the removal — check the numbers`, f:'cg-claim'});
+  if (arr !== '' && (+arr > qty || +arr < 0)) need.push({t:`${arr} arrived but only ${qty} on the removal — check the numbers`, f:'cg-arrived'});
+  if (qty === 1 && ['ci-wrong','ci-missing'].every(id => (document.getElementById(id)||{}).checked)) need.push({t:'It cannot be a wrong item AND missing a part — untick one', f:'cg-issues-list'});
   const rec = DB.find(x => x.id == rid);
   const ev  = rec ? liveEvidenceLinks(rec) : [];
-  const photoStep = ev.length
-    ? ` Then attach Jack\u2019s photos to the Amazon case \u2014 <a class="cgs-link" href="#" onclick="event.preventDefault();openDiscordWithLink('${esc(ev[0].url)}')">open the Discord post \u2197</a> and save them from there.`
-    : '';
+  if (rec) (CG_X && CG_X.warn || []).forEach(w => { if (!need.some(n => /check the numbers/.test(n.t))) need.push({t: w + ' — check with Jack', f:'cg-qty', soft:true}); });
+  const pics = ev.reduce((n, l) => n + (typeof l.files === 'number' ? l.files : 0), 0);
+  const counted = ev.every(l => typeof l.files === 'number');
+  const posts = !rec ? '' : ev.length
+    ? `<div class="cgp2"><div class="cgs-hd">Jack\u2019s Discord posts \u2014 ${ev.length} post${ev.length!==1?'s':''}${counted ? `, ${pics} photo${pics!==1?'s':''}` : ''}</div>
+        ${ev.map((l, i) => { const also = sharedWith(l.url, rec.id);
+          return `<a class="cgp2-row" href="#" onclick="event.preventDefault();openDiscordWithLink('${esc(l.url)}')">
+            <span class="cgs-n">${i+1}</span><span class="cgs-t"><b>${esc(evChipMeta(l))}</b>
+            ${l.files === 0 ? '<i class="warn">words only, no photos in this one</i>' : ''}
+            ${l.flag ? `<i class="warn">${esc(l.flag)}</i>` : ''}
+            ${also.length ? `<i>whole box, shared with ${esc(also.slice(0,3).join(', '))}: find the photo of this item</i>` : ''}</span>
+            <span class="cgs-arrow">open \u2197</span></a>`; }).join('')}
+        ${counted && !pics ? '<div class="cgp2-warn">No photos on this claim yet. Ask Jack before opening the case.</div>' : '<div class="cgp2-foot">Open every post, save the photos, and attach them to the Amazon case.</div>'}</div>`
+    : `<div class="cgp2"><div class="cgp2-warn">${evidenceNote(rec) ? 'Jack\u2019s wording is here but no Discord post is linked, so there are no photos to open. Look in Unmatched, or ask Jack.' : 'No Discord post on this claim yet.'}</div></div>`;
+  const photoStep = '';
   box.innerHTML = need.length
     ? `<div class="cgs need"><div class="cgs-hd">For Sarah — ${need.length} thing${need.length!==1?'s':''} the app cannot fill</div>
         ${need.map((x,i)=>`<button class="cgs-row" onclick="const e=document.getElementById('${x.f}');if(e){e.scrollIntoView({block:'center'});if(e.focus)e.focus();}"><span class="cgs-n">${i+1}</span><span class="cgs-t">${esc(x.t)}</span><span class="cgs-arrow">\u2192</span></button>`).join('')}</div>`
     : `<div class="cgs ok"><div class="cgs-hd">Nothing left to add</div>
         <div class="cgs-ok">Read the message once, press Copy, then paste the Amazon case ID when it comes back.${photoStep}</div></div>`;
+  box.innerHTML += posts;
 }
 function renderCgDecisions() {
   const box = document.getElementById('cg-decisions'); if (!box) return;
@@ -246,10 +361,16 @@ function onCgRemovalChange() {
   // cogVal, not the raw field — the SKU carries the cost on most records.
   document.getElementById('cg-cog').value      = cogVal(r)||'';
   document.getElementById('cg-lpn4').value     = r.lpn||'';
+  { const h = document.getElementById('cg-lpn-hint'); if (h) h.innerHTML = lpnHint(r); }
   document.getElementById('cg-qty').value      = qtyOf(r);
   document.getElementById('cg-out').style.display = 'none';
   const arrivedEl = document.getElementById('cg-arrived');
   if (arrivedEl) arrivedEl.value = '';
+  const claimEl = document.getElementById('cg-claim');
+  if (claimEl) claimEl.value = '';
+  CG_CLAIM_TYPED = false;
+  const picsEl = document.getElementById('cg-photos');
+  if (picsEl) picsEl.checked = false;     // Sarah ticks it when the photos really are going on
   const quoteEl = document.getElementById('cg-quote');
   if (quoteEl) quoteEl.value = '';
   cgPriorCases(r);
@@ -292,7 +413,7 @@ function onCgRemovalChange() {
           CG_DECISIONS.push({dot:'green', text:`Ticked ${({'ci-missing':'Missing item / arrived empty','ci-damaged':'Damaged / unsellable','ci-wrong':'Wrong item returned','ci-notarrived':'Never arrived','ci-nolpn':'No LPN on product','ci-notrack':'No tracking slip','ci-partialarr':'Partial arrival'})[is.id]||is.id} — ${is.why}`,
             src: is.src||'', undo:{type:'tick', id:is.id}}); } });
     } else {
-      CG_DECISIONS.push({dot:'amber', text:'Could not read an issue from the message — pick one above', src:'', undo:null});
+      CG_DECISIONS.push({dot:'amber', text: x.noFault ? 'The note describes no fault, so nothing has been ticked and nothing has been written' : 'Could not read an issue from the message — pick one above', src:'', undo:null});
     }
     // LPN / tracking-slip states, lifted out of the wording
     if (x.lpnDigits) {
@@ -310,9 +431,9 @@ function onCgRemovalChange() {
     if (x.slipPresent === false) CG_DECISIONS.push({dot:'green', text:'No tracking slip — box ticked, line added to the message', src:'no tracking slip', undo:{type:'tick', id:'ci-notrack'}});
     // counts
     if (x.ordered !== null) { const q = document.getElementById('cg-qty'); if (q) q.value = x.ordered; }
-    if (x.arrived !== null) { const a = document.getElementById('cg-arrived');
-      if (a && !a.value) { a.value = x.arrived;
-        if (!CG_DECISIONS.some(d=>/count set|arrived/i.test(d.text))) CG_DECISIONS.push({dot:'green', text:`${x.arrived} of ${x.ordered||qtyOf(r)} arrived — quantity sentence written`, src:'', undo:{type:'arrived'}}); } }
+    if (x.arrived !== null && (x.ordered || qtyOf(r)) > 1) { const a = document.getElementById('cg-arrived');
+      if (a && !a.value) a.value = x.arrived; }
+    x.warn.forEach(w => CG_DECISIONS.push({dot:'amber', text: w, src:'', undo:null}));
     // the wording itself
     if (quoteEl) quoteEl.value = x.quote.join('\n');
     setTimeout(cgLive, 50);
@@ -358,9 +479,6 @@ function genCaseMsg() {
   if(!issues.length){document.getElementById('cg-out').style.display='none';return;}
 
   const has = id => issues.some(i=>i.id===id);
-  const primary = has('ci-missing') ? 'missing' : has('ci-damaged') ? 'damaged'
-                : has('ci-wrong') ? 'wrong' : has('ci-notarrived') ? 'notarrived'
-                : has('ci-partialarr') ? 'partial' : 'other';
 
   // The MSC agreement is the strongest card in the email and it was never
   // played: Amazon has already agreed a number, so the case cites it — value,
@@ -372,17 +490,20 @@ function genCaseMsg() {
   const ordered  = parseInt(document.getElementById('cg-qty').value) || 1;
   const arrRaw   = (document.getElementById('cg-arrived')||{}).value;
   const arrived  = arrRaw === '' ? null : parseInt(arrRaw);
-  const _rawClaim = CG_X && (CG_X.claimQty || CG_X.damagedCount) || null;
-  // Never ask Amazon for more units than the removal covers.
-  const claimQty = _rawClaim ? Math.min(_rawClaim, parseInt(document.getElementById('cg-qty').value) || 1) : null;
+  const claimEl  = document.getElementById('cg-claim');
+  if (claimEl && !CG_CLAIM_TYPED) { const n = cgClaimUnits(ordered, arrived, has); claimEl.value = n === null ? '' : n; }
+  const claimQty = claimEl && claimEl.value !== '' ? Number(claimEl.value) : null;
+  const units = n => `${n} unit${n===1?'':'s'}`;
+  const allGone = has('ci-notarrived') && !(arrived > 0);
 
   // ── Intro. NEVER a placeholder: no removal ID falls back to the shipment ID,
   // and with neither the message still previews but Copy is gated — "[Missing]"
   // went to Amazon in a real message once, which is once too many.
   let msg = 'Hi,\n\n';
-  if (oid)         msg += `I am writing regarding Removal Order ID ${oid}, which has been received back with an issue.\n\n`;
-  else if (shipid) msg += `I am writing regarding the return from shipment ${shipid}, which has been received back with an issue.\n\n`;
-  else             msg += `I am writing regarding a removal that has been received back with an issue.\n\n`;
+  const what = allGone ? 'was dispatched but has not arrived' : 'has been received back with an issue';
+  if (oid)         msg += `I am writing regarding Removal Order ID ${oid}, which ${what}.\n\n`;
+  else if (shipid) msg += `I am writing regarding the return from shipment ${shipid}, which ${what}.\n\n`;
+  else             msg += `I am writing regarding a removal that ${what}.\n\n`;
 
   // ── Header: a line with nothing after the colon is never printed.
   msg += `Product: ${name}\n`;
@@ -398,63 +519,83 @@ function genCaseMsg() {
   // ── Jack's words, quoted whole — never spliced into template prose, never
   // spell-fixed, never trimmed. The extractor already lifted out codes, LPN and
   // slip notes, counts and chat, so what is left is the fault in his words.
-  if (quote) msg += `\nWhat we found at check-in:\n"${quote}"\n`;
+  if (quote) msg += `\n${allGone ? 'Our note' : 'What we found at check-in'}:\n"${quote}"\n`;
 
-  // ── The typed lead-in is chosen by the FACTS and never claims more than they
-  // support. The old builder sent every non-component claim as "returned as an
-  // empty box" — including damaged units that had arrived fine.
-  msg += `\nIssue\n`;
-  if (primary === 'missing') {
-    if (arrived === 0) {
-      msg += `The return arrived, but the product itself was not inside. This is not the condition in which the item was sent to Amazon, and the unit cannot be relisted or recovered.`;
-    } else if (arrived !== null && arrived > 0) {
-      msg += `The unit came back incomplete — key components are missing, as described above. This is not the condition in which it was sent to Amazon, and it cannot be relisted.`;
-    } else {
-      msg += `The unit was not returned complete, as described above. This is not the condition in which it was sent to Amazon, and it cannot be relisted.`;
-    }
-  } else if (primary === 'damaged') {
-    if (ordered > 1 && claimQty) {
-      msg += `All ${ordered} units on the removal arrived back. ${claimQty} of them arrived damaged and are unsellable as returned, as described above. This claim covers those ${claimQty} units. This is not the condition in which they were sent to Amazon, and they cannot be relisted.`;
-    } else {
-      msg += `The unit arrived back damaged and unsellable, as described above. This is not the condition in which it was sent to Amazon, and it cannot be relisted.`;
-    }
-  } else if (primary === 'partial') {
-    msg += `Only part of this removal arrived back, as described above. The units that did not arrive are unaccounted for while under Amazon's control.`;
-  } else if (primary === 'wrong') {
-    msg += `The returned unit is not the same product as originally fulfilled, as described above. As the returned item cannot be verified as matching the original inventory, it is unsellable and cannot be relisted.`;
-  } else if (primary === 'notarrived') {
-    msg += `The removal was dispatched to our facility but never arrived, as described above. This represents inventory that is missing and unaccounted for while under Amazon's control.`;
+  // ── One short sentence per fact. Missing units, damaged units and a wrong item
+  // are separate things and each gets its own number, so the message can never
+  // say "all 5 arrived" and "only 4 arrived" in the same breath.
+  const say = [];
+  let unexplained = 0, faultless = false;
+  const kind = (CG_X && CG_X.kind) || 'part';
+  const isAre = n => n === 1 ? 'is' : 'are';
+  if (allGone) {
+    say.push(`${ordered === 1 ? 'The unit was' : `All ${ordered} units were`} dispatched to us but ${ordered === 1 ? 'has' : 'have'} not arrived.`);
+    if (tracking) say.push(`Please check the tracking: ${tracking}.`);
+  } else if (ordered === 1) {
+    if (has('ci-missing')) say.push(arrived === 0 || kind === 'empty' ? 'The box arrived but the product was not inside.'
+      : kind === 'main' ? 'The box arrived but the main item was not in it.'
+      : 'The unit came back incomplete: what is missing is described above.');
+    const opened = CG_X && CG_X.openOnly;
+    if (has('ci-damaged')) say.push(has('ci-missing') ? (opened ? 'The packaging had also been opened.' : 'There was also damage, as described above.')
+      : opened ? 'The unit arrived with its packaging opened, as described above, and cannot be sold as returned.'
+      : 'The unit arrived damaged, as described above, and cannot be sold as returned.');
+    if (has('ci-wrong')) say.push('The item returned is not the product we sent to Amazon, as described above.');
+    if (has('ci-partialarr') && !has('ci-missing')) say.push('Only part of the unit arrived back, as described above.');
   } else {
-    msg += `The unit was not returned in the condition in which it was sent to Amazon, as described above, and cannot be relisted.`;
+    const M = arrived !== null && arrived < ordered ? ordered - arrived : 0;
+    const pool = arrived !== null ? arrived : ordered;
+    const F = claimQty === null || claimQty - M > pool ? null : claimQty - M;       // arrived, but not right
+    const good = arrived !== null && F === 0 && CG_X && CG_X.restFine;
+    say.push(`${ordered} units were on this removal.`);
+    if (arrived !== null) say.push(arrived === 0 ? 'None of them arrived.' : arrived >= ordered ? `All ${ordered} arrived.`
+      : `${arrived} arrived${good ? ' in good condition' : ''} and ${M} ${M===1?'was':'were'} not in the parcel.`);
+    const faults = [has('ci-damaged') && (CG_X && CG_X.openOnly ? 'opened' : 'damaged'), has('ci-missing') && (M ? F > 0 && !(has('ci-damaged')||has('ci-wrong')) : true) && 'incomplete', has('ci-wrong') && 'a different product'].filter(Boolean);
+    if (faults.length && F !== 0) {
+      const from = arrived !== null && arrived < ordered && arrived > 1 ? `Of the ${arrived} that arrived, ` : '';
+      const who = arrived === 1 && F === 1 ? 'The one that arrived is' : F === null ? 'Some of them are' : F === pool && pool > 1 ? `${from ? (pool === 2 ? 'both' : `all ${F}`) : (pool === 2 ? 'Both' : `All ${F}`)} are`
+        : `${F}${from ? '' : ` of the ${pool}`} ${isAre(F)}`;
+      say.push(`${from}${who} ${faults.join(' or ')}, as described above.`);
+    }
+    if (claimQty !== null && arrived !== null && F >= 0 && arrived - F > 0 && !good)
+      say.push(F === 0 ? (arrived === 1 ? 'The one that arrived is not part of this claim.' : `The ${arrived} that arrived are not part of this claim.`)
+        : arrived - F === 1 ? 'The other unit is not part of this claim.' : `The other ${arrived - F} units are not part of this claim.`);
+    if (F > 0 && !faults.length) unexplained = F;
+    faultless = F === 0;
   }
-
-  // The arithmetic is never Sarah's to do — the sentence goes in by itself.
-  // One-unit claims carry the fact in the lead-in, so no extra line there.
-  if (ordered > 1 && arrived !== null && arrived >= 0 && arrived < ordered) {
-    msg += `\n\nOut of ${ordered} units removed, only ${arrived} arrived back — ${ordered-arrived} ${ordered-arrived===1?'unit is':'units are'} missing.`;
+  if (!say.length || (say.length === 1 && ordered > 1)) {
+    const no = [has('ci-nolpn') && 'its LPN label', has('ci-notrack') && 'a tracking slip'].filter(Boolean);
+    if (no.length) say.push(`The return arrived without ${no.join(' or ')}.`);
   }
+  if (!allGone && !faultless && (has('ci-damaged') || has('ci-missing') || has('ci-wrong')))
+    say.push(`This is not the condition in which ${ordered === 1 || claimQty === 1 ? 'it was' : 'they were'} sent to Amazon.`);
+  msg += `\nIssue\n${say.join(' ')}`;
 
-  msg += `\n\nRequest\n\n`;
+  msg += `\n\nRequest\n`;
   if (_ok && _ok.cog) {
     // _ok.cog is the TOTAL submitted (units x per-unit), so it must be divided
     // back out before it can be called a per-unit price — this line goes to Amazon.
-    const _okUnits = _ok.units || 1;
-    const _okPer   = +( (_ok.cog || 0) / _okUnits ).toFixed(2);
-    msg += _okUnits > 1
-      ? `A reimbursement value of ${fmtMoney(_okPer)} per unit (${fmtMoney(_ok.cog)} for ${_okUnits} units) has already been agreed${_ok.date ? ` on ${fmtDate(_ok.date)}` : ''} via the Manage Your Product Cost tool${_ok.outcome==='approved-reduced' ? ' (reduced figure accepted)' : ''}.\n`
-      : `The reimbursement value of ${fmtMoney(_okPer)} per unit has already been agreed${_ok.date ? ` on ${fmtDate(_ok.date)}` : ''} via the Manage Your Product Cost tool${_ok.outcome==='approved-reduced' ? ' (reduced figure accepted)' : ''}.\n`;
+    const _okPer = +( (_ok.cog || 0) / (_ok.units || 1) ).toFixed(2);
+    msg += `A sourcing cost of ${fmtMoney(_okPer)} per unit was approved${_ok.date ? ` on ${fmtDate(_ok.date)}` : ''} in the Manage Your Product Cost tool.\n`;
   }
-  if (claimQty) {
-    msg += `I request reimbursement for the ${claimQty} affected unit${claimQty!==1?'s':''}.`;
-  } else if (primary === 'wrong') {
-    msg += `As the returned item does not match the original inventory and cannot be verified or resold, I request full reimbursement for this unit.`;
-  } else if (primary === 'notarrived') {
-    msg += `As the inventory was lost during transit under Amazon's control, I request full reimbursement for this removal.`;
-  } else {
-    msg += `As the unit${ordered>1?'s were':' was'} not returned in a sellable condition, I request full reimbursement.`;
-  }
+  const onlyGone = !allGone && ordered > 1 && arrived !== null && claimQty === ordered - arrived;
+  msg += ordered === 1 ? 'I request full reimbursement for this unit.'
+       : claimQty === null ? 'I request reimbursement for [how many?] units.'
+       : onlyGone ? `I request reimbursement for the ${claimQty} missing unit${claimQty===1?'':'s'}.`
+       : claimQty === ordered ? `I request reimbursement for ${ordered === 2 ? 'both' : `all ${ordered}`} units.`
+       : `I request reimbursement for ${units(claimQty)}.`;
 
-  msg += `\n\nPhotos have been attached clearly showing the condition of the returned item.\n\nThank you for your assistance.`;
+  // Only said when photos really are going with it.
+  if (!allGone && (document.getElementById('cg-photos')||{}).checked) msg += `\n\nPhotos of the return are attached to this case.`;
+  msg += `\n\nThank you for your assistance.`;
+
+  // Reasons the message must not be copied yet, in plain words.
+  const stop = [];
+  if (ordered > 1 && claimQty === null) stop.push(`The app does not know how many of the ${ordered} units you are claiming for.\n\nPut the number in \u201cHow many are you claiming for?\u201d, then copy.`);
+  else if (claimQty !== null && (claimQty > ordered || claimQty < 1 || !Number.isInteger(claimQty))) stop.push(`The message claims for ${claimQty} but ${ordered} ${ordered===1?'was':'were'} on the removal.\n\nCheck the numbers, then copy.`);
+  if (arrived !== null && (arrived > ordered || arrived < 0)) stop.push(`${arrived} arrived, but only ${ordered} on the removal. Check the numbers, then copy.`);
+  if (claimQty !== null && arrived !== null && arrived < ordered && claimQty < ordered - arrived) stop.push(`${ordered - arrived} did not arrive but the message only claims for ${claimQty}. Check the numbers, then copy.`);
+  if (unexplained) stop.push(`The message claims for ${claimQty} but does not say what is wrong with ${unexplained} of them.\n\nTick what is wrong, or change the number, then copy.`);
+  if (ordered === 1 && has('ci-wrong') && has('ci-missing')) stop.push('It is ticked as a wrong item AND as missing something. Only one of those can be true of one unit: untick one, then copy.');
 
   // no removal ID and no shipment ID → preview stands, Copy is gated
   const warnEl = document.getElementById('cg-noid');
@@ -467,7 +608,10 @@ function genCaseMsg() {
   CG_GENERATED = msg;
   cgEditedChip();
   document.getElementById('cg-out').style.display = 'block';
-  CG_CURRENT = { name, oid: oid||'', shipid: shipid||'', gate, issues, quote, message: msg };
+  CG_CURRENT = { name, oid: oid||'', shipid: shipid||'', gate, stop, issues, quote, message: msg };
+  const cgSt = document.getElementById('cg-stop');
+  if (cgSt) { cgSt.style.display = stop.length ? '' : 'none'; cgSt.textContent = stop.length ? stop[0].split('\n')[0] : ''; }
+  cgSarahPanel();
 }
 
 // What the Copy button logs — set fresh on every rebuild.
@@ -486,7 +630,9 @@ function cgLive() {
   if (!name || !asin) return;
   const anyIssue = ['ci-damaged','ci-missing','ci-wrong','ci-notarrived','ci-nolpn','ci-notrack','ci-partialarr']
     .some(id => (document.getElementById(id)||{}).checked);
-  if (!anyIssue) { document.getElementById('cg-out').style.display='none'; return; }
+  if (!anyIssue) { document.getElementById('cg-out').style.display='none';
+    if (!CG_EDITED) { const b = document.getElementById('cg-msg'); if (b) b.value = ''; CG_CURRENT = null; }   // nothing stale left behind
+    return; }
   genCaseMsg();
 }
 let CG_LIVE_T = null;
@@ -500,10 +646,61 @@ setTimeout(() => {
   }));
 }, 800);
 
+// One entry per case, holding the words that were really in the box, not the app's
+// own version of them. Copying writes it; the case ID completes the same entry.
+function logCaseMessage(removalId, copied) {
+  const box = document.getElementById('cg-msg');
+  const text = (box && box.value) || (CG_CURRENT && CG_CURRENT.message) || '';
+  const last = [...CASE_LOG].reverse().find(e => e && String(e.removalId||'') === String(removalId||'') && !e.caseId);
+  const now = new Date().toISOString();
+  if (last && (last.message === text || Date.now() - new Date(last.ts) < 36e5)) {
+    if (copied === true && !last.copied) { last.copied = true; last.up = now; saveCaseLog(); }
+    if (last.message !== text) { last.message = text; last.issues = CG_CURRENT.issues; last.quote = CG_CURRENT.quote || ''; last.up = now;
+      if (CG_GENERATED && CG_GENERATED !== text) last.draft = CG_GENERATED; else delete last.draft;
+      saveCaseLog(); }
+    return last;
+  }
+  const e = { id: Date.now(), ts: now, up: now, removalId, removalName: CG_CURRENT.name, removalOid: CG_CURRENT.oid,
+    issues: CG_CURRENT.issues, quote: CG_CURRENT.quote || '', message: text, copied: copied === true };
+  if (CG_GENERATED && CG_GENERATED !== text) e.draft = CG_GENERATED;
+  CASE_LOG.push(e); saveCaseLog(); updateBadges();
+  return e;
+}
+// Called from caseIdLanded, the one door every case ID comes through, so a case
+// typed straight onto a claim card is logged as well.
+function logCaseRaised(r, caseId) {
+  if (!r || !caseId) return;
+  if (CASE_LOG.some(e => e && String(e.caseId||'') === String(caseId) && String(e.removalId) === String(r.id))) return;
+  const now = new Date().toISOString();
+  const onPage = CG_CURRENT && String((document.getElementById('cg-removal')||{}).value||'') === String(r.id)
+    && (CURRENT_PAGE === 'case' || (CG_AWAIT && String(CG_AWAIT.id) === String(r.id)));
+  let e = onPage ? logCaseMessage(r.id)
+    : [...CASE_LOG].reverse().find(x => x && String(x.removalId||'') === String(r.id) && !x.caseId && Date.now() - new Date(x.ts) < 14*864e5);
+  if (!e) {
+    e = { id: Date.now(), ts: now, removalId: r.id, removalName: r.name || '', removalOid: r.oid || '', issues: [], quote: evidenceNote(r),
+      message: 'The case ID was added straight to the claim, so the wording sent to Amazon was not kept here.', noText: true, viaId: true };
+    CASE_LOG.push(e);
+  }
+  e.caseId = String(caseId); e.raised = now; e.up = now;
+  saveCaseLog(); updateBadges();
+}
+function unlogCase(r, caseId) {      // Undo
+  const e = CASE_LOG.find(x => x && String(x.caseId||'') === String(caseId) && String(x.removalId) === String(r.id));
+  if (!e) return;
+  if (e.viaId) return dropCaseLogEntry(e);
+  delete e.caseId; delete e.raised; e.caseId = null; e.up = new Date().toISOString();
+  saveCaseLog();
+}
+
 function copyCase() {
   if (CG_CURRENT && CG_CURRENT.gate) {
     appDialog('This claim has no Removal Order ID and no Shipment ID — Amazon cannot locate the removal without one.\n\nAdd the Removal Order ID above (it saves back to the claim), then copy.',
       { tone:'need', title:'Add the removal ID first' });
+    return;
+  }
+  // Her own edits win: if she has rewritten the message, the number may be in it.
+  if (CG_CURRENT && CG_CURRENT.stop && CG_CURRENT.stop.length && !CG_EDITED) {
+    appDialog(CG_CURRENT.stop[0], { tone:'need', title:'Check the numbers first' });
     return;
   }
   track('cg_copy', { oid: CG_CURRENT && CG_CURRENT.oid });
@@ -526,15 +723,7 @@ function copyCase() {
     // The log entry happens HERE, once — not on every regenerate. Copying is
     // the moment a case actually exists.
     if (CG_CURRENT) {
-      const dupe = CASE_LOG.length && CASE_LOG[CASE_LOG.length-1].message === CG_CURRENT.message;
-      if (!dupe) {
-        CASE_LOG.push({ id: Date.now(), ts: new Date().toISOString(),
-          removalId: (document.getElementById('cg-removal')||{}).value || null,
-          removalName: CG_CURRENT.name, removalOid: CG_CURRENT.oid,
-          issues: CG_CURRENT.issues, quote: CG_CURRENT.quote || '',
-          message: CG_CURRENT.message });
-        saveCaseLog(); updateBadges();
-      }
+      logCaseMessage((document.getElementById('cg-removal')||{}).value || null, copied);
     }
     const rid = document.getElementById('cg-removal').value;
     const r = DB.find(x => x.id == rid);
@@ -572,6 +761,7 @@ function caseSavedToast(r, caseId, snap) {
     r.status = snap.status; r.status_changed_at = snap.changed;
     r.cases = snap.cases; r.status_log = (r.status_log||[]).slice(0, snap.logLen);
     if (SUPABASE_READY && window.sbClient) updateInSupabase(r.id, { status: r.status, status_changed_at: r.status_changed_at, cases: r.cases, status_log: r.status_log });
+    unlogCase(r, caseId);
     renderPage(CURRENT_PAGE);
     flashSaved('Undone \u2014 case removed');
     done();
@@ -699,6 +889,7 @@ function askForCaseId(r) {
         r.status = snap.status; r.status_changed_at = snap.changed; r.cases = snap.cases;
         r.status_log = (r.status_log||[]).slice(0, snap.logLen);
         if (SUPABASE_READY && window.sbClient) updateInSupabase(r.id, { status:r.status, status_changed_at:r.status_changed_at, cases:r.cases, status_log:r.status_log });
+        unlogCase(r, id);
         renderPage(CURRENT_PAGE); kill(); flashSaved('Undone \u2014 case removed');
       };
     }});
@@ -712,177 +903,4 @@ function openCaseGenModal(id) { navTo('case'); setTimeout(()=>prefillCase(id), 1
 function copyCaseModal(){} // legacy stub
 function updateCaseModal(){} // legacy stub
 function buildCaseMsg(){} // legacy stub
-
-// PDF BUILDER --
-// PDF_IMAGES items: {kind:'image'|'pdf', dataUrl, name, bytes(for pdf), pageCount(for pdf)}
-function handlePdfDrop(e) {
-  e.preventDefault();
-  document.getElementById('pdf-drop').classList.remove('drag');
-  handlePdfFiles(e.dataTransfer.files);
-}
-
-function handlePdfFiles(files) {
-  const allowedImg = ['image/jpeg','image/png','image/webp','image/gif'];
-  Array.from(files).forEach(f=>{
-    if (allowedImg.includes(f.type)) {
-      // Image file — read as data URL
-      const reader = new FileReader();
-      reader.onload = ev => {
-        PDF_IMAGES.push({kind:'image', dataUrl:ev.target.result, name:f.name, type:f.type});
-        renderPdfThumbs();
-      };
-      reader.readAsDataURL(f);
-    } else if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
-      // PDF file — read as ArrayBuffer; we'll embed pages directly
-      const reader = new FileReader();
-      reader.onload = async ev => {
-        const bytes = new Uint8Array(ev.target.result);
-        // Try to count pages so we can show it in the thumb
-        let pageCount = '?';
-        try {
-          if (window.PDFLib) {
-            const doc = await PDFLib.PDFDocument.load(bytes, {ignoreEncryption:true});
-            pageCount = doc.getPageCount();
-          }
-        } catch(e) { /* ignore */ }
-        PDF_IMAGES.push({kind:'pdf', bytes, name:f.name, pageCount});
-        renderPdfThumbs();
-      };
-      reader.readAsArrayBuffer(f);
-    }
-  });
-  // Reset input so the same file can be re-selected
-  const inp = document.getElementById('pdf-file-input');
-  if (inp) inp.value = '';
-}
-
-function renderPdfThumbs() {
-  const wrap = document.getElementById('pdf-thumbs');
-  wrap.innerHTML = PDF_IMAGES.map((item,i)=>{
-    if (item.kind === 'image') {
-      return `<div class="pdf-thumb" title="${item.name}">
-        <img src="${item.dataUrl}" alt="${item.name}">
-        <button class="pdf-thumb-rm" onclick="removePdfImg(${i})">×</button>
-      </div>`;
-    } else {
-      // PDF thumb — icon + page count
-      return `<div class="pdf-thumb" title="${item.name} (${item.pageCount} page${item.pageCount===1?'':'s'})" style="background:var(--red-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px">
-        <svg viewBox="0 0 24 24" fill="none" style="width:26px;height:26px;color:var(--red)"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="1.5"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.5"/><text x="12" y="17" text-anchor="middle" fill="currentColor" style="font-size:5px;font-weight:bold;font-family:sans-serif">PDF</text></svg>
-        <div style="font-size:9.5px;color:var(--red);font-weight:700;margin-top:1px;line-height:1">${item.pageCount}p</div>
-        <button class="pdf-thumb-rm" onclick="removePdfImg(${i})">×</button>
-      </div>`;
-    }
-  }).join('');
-  document.getElementById('pdf-actions').style.display = PDF_IMAGES.length ? 'flex' : 'none';
-  // Counter shows breakdown
-  const imgCount = PDF_IMAGES.filter(x=>x.kind==='image').length;
-  const pdfCount = PDF_IMAGES.filter(x=>x.kind==='pdf').length;
-  const totalPages = PDF_IMAGES.reduce((s,x)=>s+(x.kind==='pdf'?(typeof x.pageCount==='number'?x.pageCount:1):1), 0);
-  const parts = [];
-  if (imgCount) parts.push(`${imgCount} image${imgCount!==1?'s':''}`);
-  if (pdfCount) parts.push(`${pdfCount} PDF${pdfCount!==1?'s':''}`);
-  document.getElementById('pdf-status').textContent = parts.length ? `${parts.join(' + ')} · ${totalPages} page${totalPages!==1?'s':''} total` : '';
-}
-
-function removePdfImg(i) {
-  PDF_IMAGES.splice(i,1);
-  renderPdfThumbs();
-}
-
-function clearPdfImages() {
-  PDF_IMAGES=[];
-  renderPdfThumbs();
-}
-
-async function buildPdf() {
-  if (!PDF_IMAGES.length) { alert('Add at least one file first'); return; }
-  if (!window.PDFLib) { alert('PDF library not loaded yet — please wait a second and try again'); return; }
-
-  const statusEl = document.getElementById('pdf-status');
-  statusEl.textContent = 'Building PDF…';
-
-  const rid = document.getElementById('pdf-removal').value;
-  const r = rid ? DB.find(x=>x.id==rid) : null;
-  const filename = r ? `${r.oid||r.asin}_removal.pdf` : 'removal_photos.pdf';
-
-  try {
-    const { PDFDocument } = PDFLib;
-    const outDoc = await PDFDocument.create();
-
-    for (let i=0; i<PDF_IMAGES.length; i++) {
-      const item = PDF_IMAGES[i];
-      statusEl.textContent = `Building PDF… ${i+1}/${PDF_IMAGES.length}`;
-
-      if (item.kind === 'image') {
-        // Embed image (auto-detect PNG vs JPEG)
-        const isPng = item.type === 'image/png' || /\.png$/i.test(item.name);
-        // Convert dataUrl to bytes
-        const b64 = item.dataUrl.split(',')[1];
-        const bin = atob(b64);
-        const bytes = new Uint8Array(bin.length);
-        for (let j=0; j<bin.length; j++) bytes[j] = bin.charCodeAt(j);
-
-        // PDF-lib supports JPG and PNG natively. WEBP/GIF need converting to PNG first via canvas.
-        let img;
-        if (isPng) {
-          img = await outDoc.embedPng(bytes);
-        } else if (item.type === 'image/jpeg') {
-          img = await outDoc.embedJpg(bytes);
-        } else {
-          // Convert other formats (webp, gif) to PNG via canvas
-          const pngBytes = await convertImageToPng(item.dataUrl);
-          img = await outDoc.embedPng(pngBytes);
-        }
-        const page = outDoc.addPage([img.width, img.height]);
-        page.drawImage(img, { x:0, y:0, width:img.width, height:img.height });
-      } else if (item.kind === 'pdf') {
-        // Copy all pages from the source PDF into the output
-        const srcDoc = await PDFDocument.load(item.bytes, {ignoreEncryption:true});
-        const pageIdxs = srcDoc.getPageIndices();
-        const copied = await outDoc.copyPages(srcDoc, pageIdxs);
-        copied.forEach(p => outDoc.addPage(p));
-      }
-    }
-
-    const outBytes = await outDoc.save();
-    const blob = new Blob([outBytes], {type:'application/pdf'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = filename; a.click();
-    URL.revokeObjectURL(url);
-    const totalPages = outDoc.getPageCount();
-    statusEl.textContent = `✓ ${filename} downloaded (${totalPages} page${totalPages!==1?'s':''})`;
-  } catch (err) {
-    console.error('PDF build error:', err);
-    statusEl.textContent = `Error: ${err.message || 'failed to build PDF'}`;
-  }
-}
-
-// Convert any image data URL (webp/gif/etc) to PNG bytes via canvas
-function convertImageToPng(dataUrl) {
-  return new Promise((res, rej)=>{
-    const im = new Image();
-    im.onload = ()=>{
-      const cv = document.createElement('canvas');
-      cv.width = im.naturalWidth; cv.height = im.naturalHeight;
-      const ctx = cv.getContext('2d');
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0,0,cv.width,cv.height);
-      ctx.drawImage(im,0,0);
-      cv.toBlob(async b=>{
-        const ab = await b.arrayBuffer();
-        res(new Uint8Array(ab));
-      }, 'image/png');
-    };
-    im.onerror = rej;
-    im.src = dataUrl;
-  });
-}
-
-function loadPdfDropdown(){
-  const sel=document.getElementById('pdf-removal');
-  if(!sel) return;
-  sel.innerHTML=`<option value="">No removal selected</option>`+
-    DB.filter(r=>!HIST_STATUSES.includes(r.status)).map(r=>`<option value="${r.id}">${r.name} -- ${r.oid||r.asin}</option>`).join('');
-}
 

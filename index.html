@@ -14,10 +14,14 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<link rel="stylesheet" href="css/base.css?v=11.4">
-<link rel="stylesheet" href="css/overview.css?v=11.4">
-<link rel="stylesheet" href="css/claims.css?v=11.4">
-<link rel="stylesheet" href="css/evidence.css?v=11.4">
+<link rel="stylesheet" href="css/base.css?v=12.0">
+<link rel="stylesheet" href="css/overview.css?v=12.0">
+<link rel="stylesheet" href="css/claims.css?v=12.0">
+<link rel="stylesheet" href="css/evidence.css?v=12.0">
+<link rel="stylesheet" href="css/look-v115.css?v=12.0">
+<link rel="stylesheet" href="css/v116.css?v=12.0">
+<link rel="stylesheet" href="css/v118.css?v=12.0">
+<link rel="stylesheet" href="css/v120.css?v=12.0">
 </head>
 <body>
 <div class="shell">
@@ -49,6 +53,10 @@
       <button class="nav-item" id="nav-case" onclick="navTo('case')">
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 6h6M5 9h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <span class="nav-label">Case Generator</span>
+      </button>
+      <button class="nav-item" id="nav-more" aria-expanded="false" onclick="navMore()">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="nav-label">More</span>
       </button>
       <button class="nav-item" id="nav-hist" onclick="navTo('hist')">
         <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -148,6 +156,9 @@
 
       <!-- OVERVIEW PAGE -->
       <div id="page-overview">
+
+        <div id="today-panel"></div>
+        <div id="week-panel"></div>
 
         <!-- RECOVERY COMMAND BAR (hero: workload + recovered + MTD) -->
         <div id="overview-financials"></div>
@@ -273,8 +284,12 @@
         </div>
         <div style="padding:14px 0;border-bottom:1px solid var(--border)">
           <input type="text" id="search-active" autocomplete="off" spellcheck="false" placeholder="Search product, evidence code (A-1 or a1), ASIN, FNSKU, SKU, Removal ID, Reimbursement ID, case ID or notes&hellip;" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);font-size:14px" oninput="filterActiveTable()">
+          <div class="search-note" id="search-note-active"></div>
+          <div id="last-checkin"></div>
         </div>
         <div id="active-purpose"></div>
+        <div id="sfnew-panel"></div>
+        <div id="parcel-panel"></div>
         <div class="filter-row" id="filter-row"></div>
         <div class="tbl-wrap">
           <div class="tbl-scroll">
@@ -314,12 +329,14 @@
         </div>
         <div style="padding:14px 0;border-bottom:1px solid var(--border)">
           <input type="text" id="search-reimb" autocomplete="off" spellcheck="false" placeholder="Search product, evidence code (A-1 or a1), ASIN, FNSKU, SKU, Removal ID, Reimbursement ID, case ID or notes&hellip;" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);font-size:14px" oninput="filterReimbCards()">
+          <div class="search-note" id="search-note-reimb"></div>
         </div>
         <div class="filter-row" id="reimb-filter-row"></div>
         <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)">
           <span style="font-size:10px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.06em;flex-shrink:0">Sort:</span>
           <div id="reimb-sort-row" style="display:flex;gap:6px;flex-wrap:wrap"></div>
         </div>
+        <div id="pay-panel"></div>
         <div id="discord-paste"></div>
         <div id="reimb-cards"></div>
       </div>
@@ -328,7 +345,7 @@
       <div id="page-case" style="display:none">
         <div class="cg-card">
           <div style="font-size:14px;font-weight:600;margin-bottom:4px">Amazon Seller Support — Case Generator</div>
-          <p style="font-size:12px;color:var(--text3);margin-bottom:16px">Pick a claim — the message writes itself as you tick and type. Copying it logs the case.</p>
+          <p style="font-size:12px;color:var(--text3);margin-bottom:16px">Pick a claim — the message writes itself as you tick and type. It is logged when you copy it, and again with the case ID when you save that.</p>
 
           <div class="field" style="margin-bottom:14px">
             <div id="cg-needs" class="cgn"></div>
@@ -351,11 +368,13 @@
               <div class="field"><label>Tracking number</label><input id="cg-tracking" onblur="cgSaveBack('tracking',this)" placeholder="QD363275631GB"></div>
               <div class="field"><label>COG £ (inc VAT)</label><input id="cg-cog" type="number" step="0.01" placeholder="0.00"></div>
             </div>
-            <div class="fg g3" style="margin-top:10px">
-              <div class="field"><label>LPN last 4 <span style="color:var(--amber);font-size:10px">(from your photo — leave blank if no LPN)</span></label><input id="cg-lpn4" onblur="cgSaveBack('lpn',this)" placeholder="e.g. 2825" maxlength="10"></div>
+            <div class="fg g4" style="margin-top:10px">
+              <div class="field"><label>LPN last 4 <span style="color:var(--amber);font-size:10px">(from your photo — leave blank if no LPN)</span></label><input id="cg-lpn4" onblur="cgSaveBack('lpn',this)" placeholder="e.g. 2825" maxlength="10"><div id="cg-lpn-hint"></div></div>
               <div class="field"><label>Quantity ordered</label><input id="cg-qty" type="number" value="1" min="1"></div>
               <div class="field"><label>How many actually arrived? <span style="color:var(--text3);font-size:10px">(writes the sentence for you)</span></label>
                 <input id="cg-arrived" type="number" min="0" placeholder="e.g. 2"></div>
+              <div class="field"><label>How many are you claiming for?</label>
+                <input id="cg-claim" type="number" min="1" step="1" placeholder="e.g. 1" oninput="CG_CLAIM_TYPED=this.value!==''"></div>
             </div>
           </div>
 
@@ -370,6 +389,7 @@
               <label class="cg-chip"><input type="checkbox" id="ci-notrack"><span>📄 No tracking slip</span></label>
               <label class="cg-chip"><input type="checkbox" id="ci-partialarr"><span>📦 Partial arrival</span></label>
             </div>
+            <label class="cg-photoline"><input type="checkbox" id="cg-photos"> I am attaching photos to the case <em>(tick it and the message says so)</em></label>
             <div id="cg-quote-wrap" style="margin-top:12px">
               <label style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:5px">What we found at check-in — Jack's words, quoted in the message exactly as written. Edit if needed.</label>
               <textarea id="cg-quote" placeholder="Jack's Discord wording lands here by itself — codes, LPN/slip notes and chat are lifted out first." style="width:100%;min-height:64px;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:8px 10px;color:var(--text);font-family:var(--font);font-size:12px;resize:vertical;outline:none;line-height:1.55"></textarea>
@@ -391,6 +411,7 @@
                 <a href="https://sellercentral.amazon.co.uk/help/center?redirectSource=HelpHub" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;display:flex;align-items:center;gap:4px">🔗 Amazon Contact</a>
               </div>
             </div>
+            <div id="cg-stop" class="cg-stop" style="display:none"></div>
             <div id="cg-await"></div>
             <textarea class="case-out" id="cg-msg" spellcheck="true"
               oninput="CG_EDITED=true;cgEditedChip()"
@@ -414,6 +435,7 @@
             <div class="h-search">
               <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
               <input type="text" id="search-hist" autocomplete="off" spellcheck="false" placeholder="Search product, ASIN, SKU, Removal ID or Reimb ID…" oninput="renderHist()">
+          <div class="search-note" id="search-note-hist"></div>
             </div>
             <div style="font-size:11.5px;color:var(--text2);font-weight:600;white-space:nowrap" id="hist-summary"></div>
             <button class="btn btn-sm btn-green" id="hist-export-btn" onclick="exportHistCSV()"
@@ -468,6 +490,7 @@
           <div id="caselog-stats" class="cl-stats"></div>
         </div>
         <div id="caselog-kpis" class="cl-kpis"></div>
+        <div id="caselog-habits"></div>
         <div id="caselog-filters" class="cl-filterrow">
           <button class="btn btn-sm" onclick="expandAllCaseLog(true)">Expand all</button>
           <button class="btn btn-sm" onclick="expandAllCaseLog(false)">Collapse</button>
@@ -655,53 +678,10 @@
 </div>
 
 <!-- CHECK-IN DECISION MODAL -->
-<div class="overlay h" id="checkin-overlay" onclick="closeBg(event,'checkin-overlay')">
-<div class="modal" style="max-width:480px">
-  <div class="modal-title" id="checkin-title">Item checked in — what's the verdict?</div>
-  <p style="font-size:11.5px;color:var(--text2);margin:-8px 0 14px">You'll choose how many units this applies to next — the rest stay Active.</p>
+<div class="overlay h" id="checkin-overlay" onclick="if(event.target===this)closeCheckinBox()">
+<div class="modal">
   <input type="hidden" id="checkin-rid">
-  <div style="display:grid;gap:7px;margin-bottom:4px">
-    <button class="ci-opt" style="--c:var(--green);--cb:var(--green-bg);--cd:var(--green-dim)" onclick="chooseCheckinOutcome('new');event.stopPropagation()">
-      <div class="ci-opt-t" style="color:var(--green)">✓ Send back as New</div>
-      <div class="ci-opt-s">Perfect condition — relist as new. Goes to History.</div>
-    </button>
-    <button class="ci-opt" style="--c:var(--blue);--cb:var(--blue-bg);--cd:var(--blue-dim)" onclick="chooseCheckinOutcome('used');event.stopPropagation()">
-      <div class="ci-opt-t" style="color:var(--blue)">↩ Send back as Used</div>
-      <div class="ci-opt-s">Sellable but not as new — relist as used. Goes to History.</div>
-    </button>
-    <button class="ci-opt" style="--c:var(--red);--cb:var(--red-bg);--cd:var(--red-dim)" onclick="chooseCheckinOutcome('claim');event.stopPropagation()">
-      <div class="ci-opt-t" style="color:var(--red)">⚠ Claim reimbursement</div>
-      <div class="ci-opt-s">Damaged, missing or unsellable — send to Reimbursements to open a case.</div>
-    </button>
-    <button class="ci-opt" style="--c:var(--amber);--cb:var(--amber-bg);--cd:var(--amber-dim)" onclick="chooseCheckinOutcome('na');event.stopPropagation()">
-      <div class="ci-opt-t" style="color:var(--amber)">⊘ N/A — can't be claimed</div>
-      <div class="ci-opt-s">Arrived fine but not claimable (gated, policy). Records receipt, goes to History for you to deal with.</div>
-    </button>
-    <button class="ci-opt" id="ci-opt-already" style="--c:var(--purple);--cb:var(--purple-bg);--cd:var(--purple-dim)" onclick="chooseCheckinOutcome('alreadyreimb');event.stopPropagation()">
-      <div class="ci-opt-t" style="color:var(--purple)">↳ Already reimbursed / Send to History</div>
-      <div class="ci-opt-s">Already paid out before removal — just check in the stock and close, no new claim.</div>
-    </button>
-  </div>
-</div>
-</div>
-
-<!-- QUANTITY STEP (used by every check-in outcome) -->
-<div class="overlay h" id="partial-checkin-overlay" onclick="closeBg(event,'partial-checkin-overlay')">
-<div class="modal" style="max-width:420px">
-  <div class="modal-title">How many units does this apply to?</div>
-  <input type="hidden" id="partial-rid">
-  <div id="ci-qty-context" class="ci-qty-context"></div>
-  <div style="margin:14px 0 4px">
-    <div class="fg g2">
-      <button class="btn btn-blue" style="font-weight:600;padding:10px" onclick="checkinQtyAll()">All units</button>
-      <input type="number" id="partial-qty-input" min="1" placeholder="Or enter a number…" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:9px 10px;color:var(--text);font-size:13px;font-family:var(--font)" onkeypress="if(event.key==='Enter') applyCheckinOutcome()">
-    </div>
-    <div style="font-size:11px;color:var(--text3);margin-top:8px">Remaining units stay Active until you deal with them separately.</div>
-    <div class="modal-foot">
-      <button class="btn btn-primary" style="flex:1" onclick="applyCheckinOutcome()">Confirm</button>
-      <button class="btn" onclick="closeModal('partial-checkin-overlay')">Cancel</button>
-    </div>
-  </div>
+  <div id="checkin-box"></div>
 </div>
 </div>
 
@@ -897,24 +877,49 @@
 </div>
 </div>
 
-<script src="js/core.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/active.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/reimbursements.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/history.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/who.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/claim-detail.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/add-removal.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/msc.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/theme.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/overview.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/checkin-evidence.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/cases.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/usage.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/case-writer.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/dialogs.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/shift-log.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/settings.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/outcomes-md.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
-<script src="js/boot.js?v=11.4" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/core.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/safe-save.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/active.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/reimbursements.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/reimb-panel.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/evidence-links.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/priority.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/reimb-alerts.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/reimb-card.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/payment-box.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/history.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/who.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/claim-detail.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/add-removal.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/msc.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/theme.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/money-dates.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/stage-times.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/shift-view.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/where-we-are.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/overview.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/checkin-evidence.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/checkin-box.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/cases.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/usage.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/case-writer.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/pdf.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/drafts.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/dialogs.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/search.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/shift-log.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/settings.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/outcomes-md.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/payments.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/sf-lines.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/sf-new.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/md-message.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/sign-in.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/parcels.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/returns.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/weekly.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/guide.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/today.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
+<script src="js/boot.js?v=12.0" onerror="document.body.insertAdjacentHTML('afterbegin','<div role=alert style=&quot;position:fixed;inset:0 0 auto 0;z-index:99999;background:#2e1213;color:#fff;padding:14px;text-align:center;font:600 15px sans-serif&quot;>Part of the app did not load. Nothing has been lost. Refresh the page.</div>');window.PART_FAILED=1"></script>
 </body>
 </html>

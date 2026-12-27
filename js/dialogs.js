@@ -57,6 +57,7 @@ function caseIdLanded(r, caseId, extra, opts) {
     else r.cases.push({ id: c, date: e.date || new Date().toISOString().split('T')[0],
                         type: e.type || 'case', outcome: e.outcome || 'review', note: e.note || '' });
   }
+  logCaseRaised(r, c);
   const updates = { cases: r.cases };
   // The flip. A claim with a live case is at Case opened, not still queuing to open one.
   const PRE_CASE = ['checkdiscord','mscsubmit','mscreview','mscapproved','mscreduced'];
@@ -148,32 +149,12 @@ function generateRetSku(sku) {
   return kept.join('_') + '_01_Ret';
 }
 
-// SEARCH & FILTER FUNCTIONS
-function filterActiveTable() {
-  const query = document.getElementById('search-active').value.toLowerCase().trim();
-  const rows = document.querySelectorAll('#tbl-body tr');
 
-  rows.forEach(row => {
-    // Match against the row's full data (data-search), falling back to visible text.
-    // The product name is truncated on screen, so DOM text alone misses later words.
-    const hay = row.getAttribute('data-search') || row.textContent.toLowerCase();
-    row.style.display = hay.includes(query) ? '' : 'none';
-  });
-}
 
-function filterReimbCards() {
-  const query = document.getElementById('search-reimb').value.toLowerCase().trim();
-  const cards = document.querySelectorAll('#reimb-cards > div');
-  let shown = 0;
-  cards.forEach(card => {
-    // data-search carries the record's own fields, including the ones rendered
-    // into inputs. textContent stays as a fallback for anything without it.
-    const hay = card.getAttribute('data-search') || card.textContent.toLowerCase();
-    const match = !query || hay.includes(query);
-    card.style.display = match ? '' : 'none';
-    if (match) shown++;
-  });
-  const note = document.getElementById('reimb-search-note');
-  if (note) note.textContent = query ? `${shown} of ${cards.length} shown` : '';
-}
-
+// Escape closes whichever box is on top, one at a time. Dialogs and the check-in
+// screen handle their own.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('.dlg-back')) return;
+  const open = [...document.querySelectorAll('.overlay:not(.h)')].pop();
+  if (open && open.id) { e.preventDefault(); closeModal(open.id); }
+});

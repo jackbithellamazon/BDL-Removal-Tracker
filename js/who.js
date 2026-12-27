@@ -10,8 +10,10 @@
 // cannot check things in than that it silently can. Jack claims his own
 // machines once, from the chip in the sidebar — the click saves locally and
 // sticks. Nothing ever interrupts anyone to ask.
+let AUTH_WHO = '';         // set by a real sign-in, and then nothing else can change it
 let WHO_SESSION = null;   // answers first, so the chip works even where storage writes are blocked
 function whoAmI() {
+  if (AUTH_WHO) return AUTH_WHO;
   if (WHO_SESSION) return WHO_SESSION;
   try { const picked = localStorage.getItem('rmv_who'); if (picked) return picked; } catch(e){}
   return loginWho() || 'sarah';
@@ -35,12 +37,14 @@ function updateWhoChip() {
   const el = document.getElementById('who-chip'); if (!el) return;
   const jack = whoAmI() !== 'sarah';
   el.innerHTML = `<span class="who-dot ${jack?'j':'s'}"></span>
-    <span class="nav-label">${jack?'Jack\u2019s computer':'Sarah\u2019s computer'}</span>`;
+    <span class="nav-label">${AUTH_WHO?(jack?'Jack':'Sarah'):jack?'Jack\u2019s computer':'Sarah\u2019s computer'}</span>`;
+  if (AUTH_WHO) { el.title = `Signed in as ${AUTH_EMAIL}`; return; }
   el.title = jack
     ? 'This computer is treated as Jack\u2019s, so it can check removals in. Click to switch to Sarah.'
     : 'This computer is Sarah\u2019s. Checking removals in is Jack\u2019s job, so it is turned off here. Click to switch.';
 }
 function toggleWho() {
+  if (AUTH_WHO) return signedInMenu();
   const jack = whoAmI() !== 'sarah';
   if (jack) {
     appDialog('Mark this computer as Sarah\u2019s?\n\nChecking removals in will be turned off on it \u2014 that stays Jack\u2019s job. Everything else works exactly the same.', {

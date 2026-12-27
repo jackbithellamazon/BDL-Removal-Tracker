@@ -20,15 +20,13 @@ setTimeout(() => { try {
   wrap('openWhereWeAre',     'wwa_open',        null);
   wrap('openShiftLog',       'shift_open',      null);
   wrap('openCheckinInner',     'checkin_open',    a => { popOpen('ci'); return { id: a[0] }; });
-  wrap('chooseCheckinOutcome', 'checkin_verdict', a => { if (POP.ci) POP.ci.done = Date.now(); return { v: a[0] }; });
-  wrap('applyCheckinOutcome',  'checkin_apply',   () => { popDone('ci', 'checkin_time'); return null; });
+  wrap('checkinPart',          'checkin_verdict', a => { if (POP.ci) popDone('ci', 'checkin_time'); return { v: a[1] }; });
   wrap('openAdd',              'add_open',        () => { popOpen('add'); return null; });
   wrap('saveAdd',              'add_save',        () => { if (POP.add) POP.add.done = Date.now(); return null; });
   const _cm = window.closeModal;
   if (typeof _cm === 'function' && !_cm.__tracked) {
     window.closeModal = function(id){ try {
         if (id === 'checkin-overlay' && POP.ci && !POP.ci.done) popDone('ci', 'checkin_left');
-        if (id === 'partial-checkin-overlay' && POP.ci) popDone('ci', 'checkin_left');
         if (id === 'add-overlay' && POP.add) popDone('add', POP.add.done && Date.now() - POP.add.done < 3000 ? 'add_time' : 'add_left');
       } catch(e){}
       return _cm.apply(this, arguments); };
@@ -49,6 +47,8 @@ setTimeout(() => { try {
   const sbReady = await initSupabase();
   
   if (sbReady && window.sbClient) {
+    await Promise.race([whoIsSignedIn(), new Promise(r => setTimeout(r, 6000))]);
+    updateWhoChip(); paintSignIn();
     try {
       const { data, error } = await window.sbClient
         .from('removals')
@@ -57,14 +57,16 @@ setTimeout(() => { try {
       
       if (error) {
         console.error('Failed to load removals:', error);
+        if (shutOut(error)) lockedOut();
         setSyncState('error', error.message.slice(0, 30));
-        showError('Failed to load data: ' + error.message + ' \u2014 retrying automatically');
+        if (!shutOut(error)) showError('Failed to load data: ' + error.message + ' \u2014 retrying automatically');
         DB = [];
         // Without this a single failed first load leaves the app permanently
         // frozen with an empty board and no retry. supabase-js reports HTTP
         // failures here rather than throwing, so this is the likelier path.
         try { startSyncPolling(); } catch(e) {}
       } else {
+        if (data && !data.length && AUTH_STRANGER) askSignIn(true);
         // First row tells us exactly which columns exist (see isSavableField).
         if (data && data.length) SCHEMA_COLS = new Set(Object.keys(data[0]));
 
@@ -79,6 +81,7 @@ setTimeout(() => { try {
           msc_attempts: _arr(r.msc_attempts),
           status_log: _arr(r.status_log)
         }));
+        DB.forEach(r => { r._base = baseOf(r); });
         console.log(`✓ Loaded ${DB.length} removals from Supabase`);
         fillCogFromSku();   // same reason as in pullFromSupabase — one source of truth
         repairMscFirstClaims();   // claims whose MSC answer was overwritten at check-in
@@ -86,6 +89,7 @@ setTimeout(() => { try {
         pollUnmatched();    // whatever the bot could not place
         setSyncState('ok');
         startSyncPolling();
+        replayWaiting();
       }
     } catch (e) {
       console.error('Supabase load error:', e);
@@ -103,6 +107,8 @@ setTimeout(() => { try {
   }
   
   await loadCaseLog();
+  loadReturns().then(loadPayments).then(loadSfLines);                 // read only, and the app works without either
+  setInterval(() => loadReturns().then(loadPayments).then(loadSfLines), 30 * 60000);
   // Apply saved theme to toggle UI
   const savedTheme = localStorage.getItem('bdl-theme');
   updateThemeToggle(savedTheme === 'light');

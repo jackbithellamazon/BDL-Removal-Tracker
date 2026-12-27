@@ -1,6 +1,5 @@
 // CHECK-IN DECISION — every outcome asks "how many units?" and splits so the
 // remaining units stay Active until they're dealt with separately.
-let CHECKIN_TYPE = null;
 const CHECKIN_MAP = {
   new:          {status:'sentnew',          cond:'New',  label:'Sent back as New',    dest:'History'},
   used:         {status:'sentused',         cond:'Used', label:'Sent back as Used',   dest:'History'},
@@ -9,7 +8,7 @@ const CHECKIN_MAP = {
   alreadyreimb: {status:'alreadyreimbursed',cond:'',     label:'Already reimbursed',  dest:'History'},
 };
 
-function openCheckin(id) {
+function openCheckin(id, parcel) {
   const r = DB.find(x=>x.id===id);
   if(!r) return;
   if (whoAmI() === 'sarah') {
@@ -18,20 +17,12 @@ function openCheckin(id) {
     // name goes on it (which is what feeds his Overview strip).
     appDialog('Only check this in if Jack has told you to check this one in \u2014 he does it stood at the box, and it starts the claim clock.\n\nIf he has not asked, press Back.', {
       tone:'warn', title:'Did Jack ask you to check this in?', ok:'Jack asked me \u2014 carry on', cancel:'Back',
-      onClose: yes => { if (yes) { const rr = DB.find(x=>x.id===id); if (rr) openCheckinInner(id); } }
+      onClose: yes => { const rr = yes && DB.find(x=>x.id===id); if (rr) openCheckinInner(id, parcel); else CIB_SCAN = ''; }
     });
     return;
   }
-  openCheckinInner(id);
+  openCheckinInner(id, parcel);
 }
-function openCheckinInner(id) {
-  const r = DB.find(x=>x.id===id); if (!r) return;
-  document.getElementById('checkin-rid').value = id;
-  document.getElementById('checkin-title').textContent = `${r.name} — what's the verdict?`;
-  CHECKIN_TYPE = null;
-  document.getElementById('checkin-overlay').classList.remove('h');
-}
-
 // ── Evidence codes ───────────────────────────────────────────────────────────
 // Generated the moment "Claim reimbursement" is chosen, because that is the
 // moment Jack is stood at the unit about to photograph it. The code is what
@@ -169,19 +160,21 @@ function normEvidenceCode(raw) {
 // Waiting on Jack to post the photos: it has a code, nothing has ever been
 // attached, and it has had a couple of days to happen.
 const AWAIT_PHOTOS_DAYS = 2;
+const nothingCame = r => /^\s*(?:(?:it|the (?:box|parcel|item)|box|parcel|all|both|\d+)\s+)?(?:has\s+|have\s+)?(?:never|not|didn'?t)\s+(?:arrived?|came|come|turned up|turn up)\s*\.?\s*$/i.test(r.rmv_evidence_note || r.damage || '');
 function awaitingJacksPhotos(r) {
   if (!r || !r.rmv_code) return false;
   if (!REIMB_STATUSES.includes(r.status)) return false;
-  if (liveEvidenceLinks(r).length) return false;
+  if (hasEvidencePhotos(r)) return false;
+  if (nothingCame(r)) return false;      // nothing arrived, so there is nothing to photograph
   const since = r.checking_date || r.status_changed_at || r.darr || r.dsub;
   if (!since) return false;
   return Math.floor((Date.now() - new Date(since)) / 86400000) >= AWAIT_PHOTOS_DAYS;
 }
-function nextEvidenceCode() {
+function nextEvidenceCode(alsoTaken) {
   const blocked = blockedCodeBlocks();
   const usable = i => { for (let k = i; k < CODE_BLOCKS.length; k++) if (!blocked.has(CODE_BLOCKS[k])) return k; return -1; };
   let bi = -1, n = 0, legacyMax = 0;
-  DB.forEach(r => {
+  DB.concat(alsoTaken || []).forEach(r => {
     const c = String(r.rmv_code || '').trim().toUpperCase().replace(/-/g, '');
     const run = /^([A-Z]{2,4})(\d{1,3})$/.exec(c);
     if (run) {
@@ -203,9 +196,12 @@ function nextEvidenceCode() {
 // the historical evidence record, flag it so Sarah knows" — but it must not
 // count as evidence the claim actually has.
 const liveEvidenceLinks = r => evidenceLinks(r).filter(l => l && !l.gone);
+// Words are not photos. The bot counts the pictures in each post: a post with a
+// count of 0 is wording only. No count at all (linked by hand) gets the benefit.
+const hasEvidencePhotos = r => liveEvidenceLinks(r).some(l => l.files !== 0);
 function evidenceState(r) {
   if (!r || !r.rmv_code) return null;
-  return liveEvidenceLinks(r).length ? 'received' : 'awaiting';
+  return hasEvidencePhotos(r) ? 'received' : 'awaiting';
 }
 function evidenceCodeChip(r, opts) {
   if (!r || !r.rmv_code) return '';
@@ -214,7 +210,7 @@ function evidenceCodeChip(r, opts) {
   const n = liveEvidenceLinks(r).length;
   return `<span class="evc ${st}${big?' evc-big':''}" title="Evidence code — put this in the Discord message. Click to copy."
      onclick="event.stopPropagation();copyText('${r.rmv_code}');flashSaved('${r.rmv_code} copied')">
-     <b>${r.rmv_code}</b><span class="evc-st">${st==='received'?`✓ ${n} message${n!==1?'s':''}`:'awaiting evidence'}</span></span>`;
+     <b>${r.rmv_code}</b><span class="evc-st">${st==='received'?`✓ ${n} message${n!==1?'s':''}`:n?'words in, photos needed':'awaiting evidence'}</span></span>`;
 }
 
 // ── Paste from Discord ───────────────────────────────────────────────────────
@@ -674,7 +670,7 @@ function reassignEvidence(id, idx) {
         const now = new Date().toISOString();
         if (!r.status_log) r.status_log = [];
         r.status_log.push(`${now} | edit · evidence moved to ${dest.rmv_code || (dest.name||'').slice(0,28)} — wrong claim | by ${whoLabel()}`);
-        removeEvidenceLink(id, idx);
+        removeEvidenceLink(id, idx, true);
         if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log: r.status_log });
         updateDiscordSidebar(); renderReimb(); updateBadges();
         flashSaved(`Moved to ${dest.rmv_code || 'the other claim'}`);
@@ -742,7 +738,7 @@ async function moveEvidence(id, idx) {
     by: link.by || null, files: link.files || 0,
     gone: !!link.gone, goneAt: link.goneAt || null,   // a deleted message stays flagged as one
   });
-  removeEvidenceLink(id, idx);
+  removeEvidenceLink(id, idx, true);
   logActivity(r, 'evidence unlinked and returned to unmatched');
   if (SUPABASE_READY && window.sbClient) updateInSupabase(id, { status_log: r.status_log });
   updateDiscordSidebar();
@@ -750,64 +746,91 @@ async function moveEvidence(id, idx) {
   flashSaved('Back in the queue — the wording stayed on this claim, edit it if it is wrong');
 }
 
-function chooseCheckinOutcome(type) {
-  const rid = document.getElementById('checkin-rid').value;
-  const r = DB.find(x=>x.id===rid);
+// ── Checking in, saved before it is announced ────────────────────────────────
+// It used to change the screen, show the evidence code, and save afterwards. If
+// the save failed Jack had already posted a code that no claim held. Now the
+// cloud says yes first, and the code appears second.
+let CHECKIN_BUSY = false;
+let PENDING_CHECKIN = null;     // a check-in whose answer never came back
+const checkinUnsure = 'If the box leaves Active by itself in the next minute, it did save: this screen will tell you its code.';
+
+// Runs after every refresh. If a check-in we could not confirm turns out to have
+// landed, finish it and give Jack the code.
+async function finishPendingCheckin(serverIds) {
+  const p = PENDING_CHECKIN; if (!p) return;
+  const rec = DB.find(x => x.id === p.id);
+  if (!rec || !serverIds.has(p.id) || (p.code && rec.rmv_code !== p.code) || rec.status !== p.status) return;
+  PENDING_CHECKIN = null;
+  if (p.split && !(await reduceParent(p.rid, p.total, p.qty)).ok) return;
+  renderActive(); updateBadges();
+  if (typeof CIB !== 'undefined' && CIB) closeCheckinBox();
+  if (rec.rmv_code && p.type === 'claim') showEvidenceCode(rec);
+  else flashSaved('That check-in did save after all');
+}
+// Take the split-off units away from the original line, but only if the line still
+// says what it said when Jack pressed the button.
+async function reduceParent(rid, total, qty) {
+  const local = () => DB.find(x => x.id === rid);
+  try {
+    const { data, error } = await window.sbClient.from('removals')
+      .update({ qord: total - qty }).eq('id', rid).eq('qord', total).select('id,qord');
+    if (!error && data && data.length) {
+      const r = local(); if (r) { r.qord = total - qty; r._savedAt = Date.now(); }
+      return { ok: true };
+    }
+    if (!error) {
+      const row = await rowOnServer(rid, 'id,qord');
+      if (row && +row.qord === total - qty) return { ok: true };          // it had already landed
+      return { ok: false, changed: true, now: row ? row.qord : null };
+    }
+  } catch (e) { /* no connection: queue it below */ }
+  // The new claim is safe. Only the smaller number on the old line is waiting, and
+  // that one is kept and re-sent by itself.
+  const r = local(); if (r) r.qord = total - qty;
+  await updateInSupabase(rid, { qord: total - qty }, { quiet: true });
+  return { ok: true, waiting: true };
+}
+
+// One outcome for some of the units on one line. Everything that checks stock in
+// goes through here. Answers { ok, rec, undo } or { ok:false, title, why, changed }.
+async function checkinPart(rid, type, qty, opts) {
+  opts = opts || {};
+  const r = DB.find(x => x.id === rid);
   const m = CHECKIN_MAP[type];
-  if(!r || !m) return;
-  CHECKIN_TYPE = type;
-  const total = r.qord || 1;
-  document.getElementById('partial-rid').value = rid;
-  const inp = document.getElementById('partial-qty-input');
-  inp.value = total;        // default: apply to all units
-  inp.max = total;
-  // Single-unit removal (the common case) — no need to ask "how many"; apply straight away
-  if(total <= 1){
-    closeModal('checkin-overlay');
-    applyCheckinOutcome();
-    return;
-  }
-  document.getElementById('ci-qty-context').innerHTML =
-    `<div class="ci-qc-line"><span>Outcome</span><b>${m.label}</b></div>
-     <div class="ci-qc-line"><span>Removal holds</span><b>${total} unit${total!==1?'s':''}</b></div>
-     <div class="ci-qc-line"><span>These units go to</span><b>${m.dest}</b></div>`;
-  closeModal('checkin-overlay');
-  document.getElementById('partial-checkin-overlay').classList.remove('h');
-  setTimeout(()=>{ try{ inp.focus(); inp.select(); }catch(e){} }, 60);
-}
-
-function checkinQtyAll() {
-  const rid = document.getElementById('partial-rid').value;
-  const r = DB.find(x=>x.id===rid);
-  if(!r) return;
-  document.getElementById('partial-qty-input').value = r.qord || 1;
-  applyCheckinOutcome();
-}
-
-function applyCheckinOutcome() {
-  const rid = document.getElementById('partial-rid').value;
-  const r = DB.find(x=>x.id===rid);
-  const m = CHECKIN_MAP[CHECKIN_TYPE];
-  if(!r || !m) return;
+  const no = (why, more) => Object.assign({ ok:false, title:'Not saved, do not post yet', why }, more || {});
+  if (!r || !m) return no('That line is no longer on this screen.', { changed:true });
   const total = qtyOf(r);
-  const qty = Math.floor(+document.getElementById('partial-qty-input').value);
-  if(!qty || qty < 1 || qty > total) { alert(`Enter a number of units between 1 and ${total}.`); return; }
+  const orig = Math.max(opts.orig || total, total);   // what the line held before this check-in began
+  if (!Number.isInteger(qty) || qty < 1 || qty > total) return no(`It has to be a whole number between 1 and ${total}.`);
+  const live = SUPABASE_READY && window.sbClient;
+  if (live) {
+    if (r._neverSaved && !(await saveToSupabase(r, { quiet:true }))) {
+      return no('This removal has not reached the cloud yet, so it cannot be checked in.');
+    }
+    // Somebody else may have checked part of it in since this screen last refreshed.
+    const now = await rowOnServer(rid, 'id,qord,status');
+    if (now === null) return no('The cloud could not be reached.');
+    if (now === false || +(now.qord || 1) !== total || (now.status||'') !== (r.status||'')) {
+      if (r._pendingUpdate) return no('An earlier change to this line has not saved yet.');
+      return no('This line has been changed on another screen since you opened it.', { changed:true });
+    }
+  }
 
   const timestamp = new Date().toISOString();
   const today = timestamp.split('T')[0];
-  const note = qty < total ? `${qty} of ${total} units` : '';
+  const note = qty < orig ? `${qty} of ${orig} units` : '';
   // Stamp who checked it in. Read back by jackCheckinAlerts() so a check-in Jack
   // did not do surfaces on his Overview instead of passing unnoticed.
   const who = whoLabel();
-  const logMsg = `${timestamp} | → ${m.status} (${m.label}${note?' — '+note:''}) | checked in by ${who}`;
+  const logMsg = `${timestamp} | → ${m.status} (${m.label}${note?' — '+note:''}${opts.what?': '+opts.what:''}) | checked in by ${who}`;
 
   // Where a claim should land, given what Amazon has ALREADY said about its MSC.
   // Anything else makes Jack redo work the process told him to do up front.
   const statusFromMsc = (rec) => {
-    if (CHECKIN_TYPE !== 'claim') return m.status;          // send-backs are unaffected
+    if (type !== 'claim') return m.status;          // send-backs are unaffected
     // No photos on it yet? Then Check Discord, whatever the MSC says — somebody
     // has to confirm the evidence arrived before the claim moves on.
-    if (!liveEvidenceLinks(rec).length) return m.status;
+    if (!hasEvidencePhotos(rec)) return m.status;
     const att = (rec.msc_attempts || []).filter(a => a && a.outcome);
     const last = att.length ? att[att.length - 1] : null;
     if (!last) return m.status;                              // no MSC yet — Check Discord
@@ -822,79 +845,188 @@ function applyCheckinOutcome() {
 
   const applyTo = (rec) => {
     // Only claims get a code — a send-back has no evidence to gather.
-    if (CHECKIN_TYPE === 'claim' && !rec.rmv_code) rec.rmv_code = nextEvidenceCode();
+    if (type === 'claim' && !rec.rmv_code) rec.rmv_code = nextEvidenceCode();
     rec.status = statusFromMsc(rec);
     rec.status_changed_at = timestamp;
     rec.checking_date = today;
     rec.darr = rec.darr || today;
     if(m.cond) rec.cond = m.cond;
+    if (opts.lpn && !rec.lpn) rec.lpn = opts.lpn;
     if(!rec.status_log) rec.status_log = [];
     rec.status_log.push(rec.status === m.status ? logMsg
       : logMsg.replace(`\u2192 ${m.status}`, `\u2192 ${rec.status}`) + ' \u00b7 MSC already answered, so it skipped ahead');
   };
 
+  let savedRec = r, undo = null;
   if(qty < total) {
     // Split — actioned units become their own record; original keeps the rest (stays Active)
     const child = {
       ...r,
       id: crypto.randomUUID(),
       // The spread copies the PARENT'S evidence code, and applyTo only mints one
-      // when the field is empty — so a parent that already held a code handed it
-      // straight to the child. Two records, one code, and the database has a
-      // uniqueness rule on it: the split unit's insert would have been rejected
-      // and the record lost, with nothing on screen to say so. A new record is a
-      // new claim and gets its own code.
+      // when the field is empty. A new record is a new claim and gets its own code.
       rmv_code: null,
       qord: qty,
       unit_note: note,            // local-only display tag (also recoverable from status_log)
-      orig_qty: total,
-      msc_attempts: [],
+      orig_qty: orig,
+      // A claim keeps the MSC history of the line it came from, or Sarah would be
+      // told to ask Amazon again for a cost they have already agreed.
+      msc_attempts: type === 'claim' ? JSON.parse(JSON.stringify(r.msc_attempts || [])) : [],
       cases: [],
       // The spread copies the PARENT'S settled money. Carried onto the child it
-      // was counted a second time in every total, so a claim paid once looked
-      // paid twice. A split unit starts its own claim from nothing.
-      ramt: 0, reimbid: '', dreim: '',
+      // was counted a second time in every total. A split unit starts from nothing.
+      ramt: 0, reimbid: '', dreim: '', md_message: null,
       status_log: (r.status_log||[]).slice(),
     };
+    LOCAL_ONLY_FIELDS.forEach(k => { delete child[k]; });
     applyTo(child);
-    r.qord = total - qty;
-    DB.push(child);
-    if(SUPABASE_READY && window.sbClient){
-      updateInSupabase(rid, { qord: r.qord });
-      saveToSupabase(child);      // fields that are not real columns are stripped on save
+    if (type === 'claim' && (r.msc_attempts || []).some(a => /^approved/.test(a && a.outcome || '')))
+      child.status_log.push(`${timestamp} | MSC was agreed when this line held ${total} units, this claim is ${qty}: check the amount`);
+    if (live) {
+      // New claim first, smaller number on the old line second. If it stops half
+      // way there is one claim too many on screen for a moment, never one lost.
+      const res = await insertCoded(child);
+      if (!res.ok) {
+        PENDING_CHECKIN = { id: child.id, code: child.rmv_code, status: child.status, type, split: true, rid, total, qty };
+        return no('The cloud did not confirm the save.', { unsure:true });
+      }
+      const cut = await reduceParent(rid, total, qty);
+      if (!cut.ok) {
+        // Changed in the last second. Take back the row we just made (nobody has
+        // seen it) rather than leave the same units counted twice.
+        await deleteFromSupabase(child.id);
+        return no('This line was changed on another screen at the same moment.', { changed:true });
+      }
+      child._savedAt = Date.now();
+      if (!DB.some(x => x.id === child.id)) DB.push(child);
+    } else {
+      r.qord = total - qty;
+      DB.push(child);
     }
+    savedRec = DB.find(x => x.id === child.id) || child;
+    undo = { kind:'split', id: child.id, rid, qty, status: child.status };
   } else {
+    const FIELDS = ['status','status_changed_at','checking_date','darr','rmv_code','cond','lpn'];
+    if (orig > total) { FIELDS.push('orig_qty', 'unit_note'); }
+    const before = {}; FIELDS.forEach(k => { before[k] = r[k]; });
+    const logBefore = (r.status_log || []).slice();
     applyTo(r);
-    if(SUPABASE_READY && window.sbClient){
-      updateInSupabase(rid, {
-        status: r.status, status_changed_at: r.status_changed_at,
-        checking_date: r.checking_date, darr: r.darr,
-        // The evidence code was being generated and then dropped: this save
-        // lists its fields explicitly, and rmv_code was not among them. So a
-        // code appeared on screen, was never written, and was gone on the next
-        // refresh — on every single-unit check-in, which is most of them.
-        rmv_code: r.rmv_code || null,
-        cond: r.cond || null, status_log: r.status_log,
-      });
+    if (orig > total) { r.orig_qty = orig; r.unit_note = note; }
+    undo = { kind:'whole', id: rid, before, status: r.status };
+    if (live) {
+      let ok = false, res = null;
+      for (let go = 0; go < 4 && !ok; go++) {
+        const pack = { status_log: r.status_log };
+        // rmv_code has to be in here: this save lists its fields, and the code was
+        // once missing from the list, so it vanished on the next refresh.
+        FIELDS.forEach(k => { pack[k] = r[k] || null; });
+        r._localWriteAt = Date.now();
+        try { ({ error: res } = await window.sbClient.from('removals').update(cleanForSave(pack)).eq('id', rid)); }
+        catch (e) { res = e; }
+        if (!res) { ok = true; break; }
+        if (before.rmv_code || !codeIsTaken(res)) break;
+        r.rmv_code = await freshCode();
+      }
+      if (!ok) {
+        const row = await rowOnServer(rid, 'id,rmv_code,status');         // did it land anyway?
+        ok = !!(row && row.status === r.status && (row.rmv_code || null) === (r.rmv_code || null));
+      }
+      const cur = DB.find(x => x.id === rid) || r;
+      if (!ok) {
+        PENDING_CHECKIN = { id: rid, code: r.rmv_code, status: r.status, type };
+        [r, cur].forEach(o => { Object.assign(o, before); o.status_log = logBefore.slice(); delete o._localWriteAt; });
+        return no('The cloud did not confirm the save.', { unsure:true });
+      }
+      if (cur !== r) { FIELDS.forEach(k => { cur[k] = r[k]; }); cur.status_log = r.status_log; }
+      delete cur._localWriteAt; cur._savedAt = Date.now();
+      setSyncState(countUnsaved() ? 'error' : 'ok', 'trying again by itself');
+      savedRec = cur;
     }
   }
+  PENDING_CHECKIN = null;
 
-  const doneMsg = `✓ ${r.name ? (r.name.length>28?r.name.slice(0,28)+'…':r.name)+' — ' : ''}${m.label}${note?' ('+note+')':''}`;
-  const CHECKIN_MAP_LAST = CHECKIN_TYPE;   // cleared below, but the confirmation needs it
-  CHECKIN_TYPE = null;
-  closeModal('partial-checkin-overlay');
-  renderActive();
-  renderHist();
-  updateBadges();
-  if(typeof showToast==='function') showToast(doneMsg);
+  return { ok:true, rec: savedRec, undo };
+}
 
-  // The whole point of a code is that Jack has it in his hand at the unit,
-  // about to photograph. Showing it only on the Reimbursements card was
-  // useless — he does check-ins on Active and never sees that screen.
-  const coded = (CHECKIN_MAP_LAST === 'claim')
-    ? (qty < total ? DB[DB.length-1] : r)
-    : null;
-  if (coded && coded.rmv_code) showEvidenceCode(coded);
+// Put one saved part back. The number on the old line goes up first and the split
+// row goes second, so a dropped connection can never lose a unit.
+async function undoCheckinPart(u) {
+  const live = SUPABASE_READY && window.sbClient;
+  const rec = DB.find(x => x.id === u.id);
+  if (!rec) return { ok:false, why:'It has already gone from this screen.' };
+  const stamp = `${new Date().toISOString()} | check-in undone by ${whoLabel()}`;
+  if (live) {
+    const row = await rowOnServer(u.id, 'id,status,cases,rmv_discord_links');
+    if (row === null) return { ok:false, why:'The cloud could not be reached, so nothing has been put back.' };
+    if (!row || row.status !== u.status || safeList(row.cases).length > safeList(u.before && u.before.cases || rec.cases).length)
+      return { ok:false, why:'Somebody has already worked on it, so it has been left alone.' };
+    if (u.kind === 'split' && safeList(row.rmv_discord_links).length)
+      return { ok:false, why:'Photos have already been attached to it, so it has been left alone.' };
+  }
+  if (u.kind === 'whole') {
+    const back = Object.assign({}, u.before, { status_log: [...(rec.status_log || []), stamp] });
+    // The evidence code stays with this line: it may already be typed into Discord,
+    // and it must never be handed to a different box.
+    delete back.rmv_code;
+    if (live) {
+      let res; const pack = {}; Object.keys(back).forEach(k => { pack[k] = back[k] || null; });
+      try { res = await window.sbClient.from('removals').update(cleanForSave(pack)).eq('id', u.id).eq('status', u.status).select('id'); }
+      catch (e) { res = { error:e }; }
+      if (res.error) {
+        const row = await rowOnServer(u.id, 'id,status');
+        if (!row || row.status !== u.before.status) return { ok:false, why:'The cloud did not confirm it. Check the line before you try again.' };
+      } else if (!res.data || !res.data.length) return { ok:false, why:'Somebody has already worked on it, so it has been left alone.' };
+    }
+    const cur = DB.find(x => x.id === u.id) || rec;
+    Object.assign(cur, back); cur._savedAt = Date.now();
+    return { ok:true };
+  }
+  // A split: join it back together.
+  const parent = DB.find(x => x.id === u.rid);
+  if (!parent) return { ok:false, why:'The line it came from is no longer on this screen.' };
+  const was = qtyOf(parent), keepCode = !parent.rmv_code && rec.rmv_code;
+  if (live) {
+    let res;
+    try { res = await window.sbClient.from('removals').update({ qord: was + u.qty }).eq('id', u.rid).eq('qord', was).select('id'); }
+    catch (e) { res = { error:e }; }
+    if (res.error) {
+      const row = await rowOnServer(u.rid, 'id,qord');
+      if (!row || +row.qord !== was + u.qty) return { ok:false, why:'The cloud did not confirm it, so nothing has been put back.' };
+    } else if (!res.data || !res.data.length) return { ok:false, why:'The line it came from has changed, so it has been left alone.' };
+    let gone;
+    try { gone = await window.sbClient.from('removals').delete().eq('id', u.id); } catch (e) { gone = { error:e }; }
+    if (gone.error && (await rowOnServer(u.id)) !== false) {
+      // Could not remove the copy: put the number back so nothing is counted twice.
+      await reduceParent(u.rid, was + u.qty, u.qty);
+      return { ok:false, why:'The cloud did not confirm it, so it has been left checked in.' };
+    }
+  }
+  const p = DB.find(x => x.id === u.rid) || parent;
+  p.qord = was + u.qty; p._savedAt = Date.now();
+  DB = DB.filter(x => x.id !== u.id);
+  p.status_log = [...(p.status_log || []), stamp + ` (${u.qty} put back)`];
+  const upd = { status_log: p.status_log };
+  if (keepCode) { p.rmv_code = keepCode; upd.rmv_code = keepCode; }
+  if (live) await updateInSupabase(p.id, upd, { quiet:true });
+  return { ok:true };
+}
+
+const codeIsTaken = e => /rmv_code/i.test(String((e.message||'') + (e.details||'')))
+  && /duplicate|unique|23505/i.test(String((e.message||'') + (e.code||'')));
+// The code this screen was about to use has been given out on another one.
+async function freshCode() {
+  let rows = [];
+  try { rows = (await window.sbClient.from('removals').select('id,rmv_code')).data || []; } catch (e) {}
+  return nextEvidenceCode(rows);
+}
+async function insertCoded(rec) {
+  let res = { ok:false };
+  for (let go = 0; go < 4; go++) {
+    res = await insertRemoval(rec);
+    if (res.ok || !res.codeTaken) break;
+    rec.rmv_code = await freshCode();
+  }
+  return res;
 }
 
 // Big, copyable, impossible to miss. This is the handover point between the
@@ -912,7 +1044,7 @@ function showEvidenceCode(rec) {
   const code = rec.rmv_code;
   const bare = code.replace('-', '').toLowerCase();   // exactly what a thumb types
   const note = (evidenceNote(rec) || '').split('\n')[0].trim();
-  const example = note ? note.slice(0, 60) : 'Straighteners missing from the box, no LPN inside';
+  const example = note ? note.slice(0, 60) : 'What is wrong with it, in your words';
   appDialog('', {
     tone:'ask', title:'Evidence code for this claim', ok:'Copy ' + code, cancel:'Close',
     onClose: yes => { if (yes) { copyText(code); flashSaved(code + ' copied'); } }

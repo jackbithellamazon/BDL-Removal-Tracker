@@ -92,6 +92,7 @@ function histOutcome(status){
   if(status==='alreadyreimbursed')return {key:'alreadyreimbursed',label:'Already reimbursed', color:'var(--purple)'};
   if(status==='sentnew')          return {key:'sentnew',          label:'Sent back as New',  color:'var(--cyan)'};
   if(status==='sentused')         return {key:'sentused',         label:'Sent back as Used', color:'var(--blue)'};
+  if(status==='cancelled')        return {key:'cancelled',        label:'Cancelled by Amazon',color:'var(--text2)'};
   if(status==='na')               return {key:'na',               label:'N/A — not claimable',color:'var(--amber)'};
   return {key:'other', label: SL[status]||status, color:'var(--text3)'};
 }
@@ -100,6 +101,7 @@ function histSectionMeta(key){
   if(key==='alreadyreimbursed') return {key, title:'Already reimbursed',  color:'var(--purple)'};
   if(key==='sentnew')           return {key, title:'Sent back as New',    color:'var(--cyan)'};
   if(key==='sentused')          return {key, title:'Sent back as Used',   color:'var(--blue)'};
+  if(key==='cancelled')         return {key, title:'Cancelled by Amazon', color:'var(--text2)'};
   if(key==='na')                return {key, title:'N/A — not claimable', color:'var(--amber)'};
   return {key:'other', title:'Other outcomes', color:'var(--text3)'};
 }
@@ -232,6 +234,7 @@ function renderHistInsights(items){
     {k:'sentnew',          l:'Sent New',        c:'var(--cyan)'},
     {k:'sentused',         l:'Sent Used',       c:'var(--blue)'},
     {k:'na',               l:'N/A',             c:'var(--amber)'},
+    {k:'cancelled',        l:'Cancelled',       c:'var(--text2)'},
     {k:'other',            l:'Other',           c:'var(--text3)'},
   ];
   const counts = {};
@@ -293,7 +296,7 @@ function renderHistInsights(items){
 }
 
 function renderHist() {
-  const q = (document.getElementById('search-hist')?.value || '').toLowerCase().trim();
+  const q = (document.getElementById('search-hist')?.value || '').trim();
   const now = new Date();
 
   // Period chips
@@ -359,8 +362,9 @@ function renderHist() {
   let items = inPeriodSet.filter(r=>{
     if(HIST_OUTCOME!=='all' && histOutcome(r.status).key!==HIST_OUTCOME) return false;
     if(!q) return true;
-    return [r.name,r.asin,r.sku,r.fnsku,r.oid,r.reimbid].join(' ').toLowerCase().includes(q);
+    return matchesSearch(r, q);
   });
+  searchNote('hist', q, items.length, inPeriodSet.length);
 
   // Whatever survived period + outcome + search is exactly what the Export
   // button writes out, so the spreadsheet always matches what is on screen.
@@ -411,6 +415,7 @@ function renderHist() {
     {v:'sentnew',l:'Sent New',n:oc('sentnew')},
     {v:'sentused',l:'Sent Used',n:oc('sentused')},
     {v:'na',l:'N/A',n:oc('na')},
+    {v:'cancelled',l:'Cancelled',n:oc('cancelled')},
     {v:'other',l:'Other',n:oc('other')},
   ];
   document.getElementById('hist-outcome-row').innerHTML = outDefs.map(f=>`<button class="chip${HIST_OUTCOME===f.v?' on':''}" onclick="setHistOutcome('${f.v}')">${f.l}<span class="chip-n">${f.n}</span></button>`).join('');
@@ -453,7 +458,7 @@ function renderHist() {
   if(!tableItems.length){ body.innerHTML = `<div class="h-empty">No closed removals match the current filters.</div>`; return; }
 
   if(HIST_GROUP==='outcome'){
-    const order = ['reimbursed','alreadyreimbursed','sentnew','sentused','na','other'];
+    const order = ['reimbursed','alreadyreimbursed','sentnew','sentused','na','cancelled','other'];
     body.innerHTML = order.map(key=>{
       const rows = tableItems.filter(r=>histOutcome(r.status).key===key);
       if(!rows.length) return '';

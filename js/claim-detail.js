@@ -76,7 +76,7 @@ function claimSteps(r) {
       // Once the bot has attached the message there is nothing to go and fetch —
       // the card was still saying "Open Discord for Jack's photos" next to the
       // very evidence it had already pulled in, which reads as a job not done.
-      if (liveEvidenceLinks(r).length) {
+      if (hasEvidencePhotos(r)) {
         S.push({t:'Evidence is in \u2014 the photos and Jack\u2019s wording arrived from Discord automatically. Read them below.', done:true});
       } else {
         S.push({t:"Open Discord #removals for Jack's photos, LPN and damage notes.",
@@ -94,7 +94,7 @@ function claimSteps(r) {
       const _answered = _lastA && ['approved','approved-reduced','denied','error'].includes(_lastA.outcome);
       if (_answered || (_lastA && _lastA.outcome === 'needsdoc')) {
         const _word = !_lastA ? '' : _lastA.outcome === 'approved' ? 'APPROVED' : _lastA.outcome === 'approved-reduced' ? 'APPROVED at a reduced figure' : _lastA.outcome === 'needsdoc' ? 'answered \u2014 they want the supplier invoice' : 'denied';
-        S.push({t:`The MSC is already ${_word} — nothing to log. Once the photos above are in, this claim moves itself to the next step.`, done: !!liveEvidenceLinks(r).length});
+        S.push({t:`The MSC is already ${_word} — nothing to log. Once the photos above are in, this claim moves itself to the next step.`, done: hasEvidencePhotos(r)});
       } else if (_atts.length || (r.msc_attempts||[]).length) {
         S.push({t:`MSC attempt ${(r.msc_attempts||[]).length} is in and waiting on Amazon — open the MSC tool, read the answer, then log it here.`, go:{l:'MSC tool ↗', h:SC_MSC}});
       } else {
@@ -187,6 +187,7 @@ function claimSteps(r) {
 
     case 'escalated':
       S.push({t:'Check Discord for a reaction from Jack on this item — that is how he signals he has emailed the MD.'});
+      S.push({t:'Check the message to the MD. It is written from this claim.', go:{l:'MD message', c:`openMdMessage('${r.id}')`}});
       S.push({t:'Mark it here once he has.', go:{l:'Jack has emailed MD', c:`markMdSent('${r.id}')`}});
       break;
 
@@ -394,7 +395,7 @@ function detailState(r) {
   }
 
   // Overdue reupdate override (always show if overdue, regardless of status)
-  if (r.reupdate && r.reupdate < today && !['reimbursed','sentnew','sentused','sentout','writeoff'].includes(r.status)) {
+  if (r.reupdate && r.reupdate < today && !['reimbursed','sentnew','sentused','sentout','writeoff','cancelled'].includes(r.status)) {
     const daysOverdue = Math.ceil((new Date() - new Date(r.reupdate)) / 86400000);
     color='var(--red)'; icon='⏰';
     message = `MSC reupdate overdue by ${daysOverdue} day${daysOverdue!==1?'s':''} — was due ${fmtDate(r.reupdate)}.`;
@@ -479,7 +480,7 @@ function openDetail(id) {
     </div>
     <div class="fg g3" style="margin-top:10px">
       <div class="field"><label>SKU</label><input value="${r.sku||''}" onchange="upd('${r.id}','sku',this.value)"></div>
-      <div class="field"><label>LPN <span style="color:var(--text3);font-size:10px">(from the Discord photo \u2014 available after check-in)</span></label><input value="${r.lpn||''}" placeholder="e.g. 2825" onchange="upd('${r.id}','lpn',this.value);flashSaved(this)"></div>
+      <div class="field"><label>LPN <span style="color:var(--text3);font-size:10px">(from the Discord photo \u2014 available after check-in)</span></label><input value="${r.lpn||''}" placeholder="e.g. 2825" data-lpn="${r.id}" onchange="upd('${r.id}','lpn',this.value);flashSaved(this)">${lpnHint(r)}</div>
       <div class="field"><label>Quantity</label><input type="number" value="${r.qord||1}" onchange="upd('${r.id}','qord',+this.value)"></div>
     </div>
 
@@ -519,6 +520,7 @@ function openDetail(id) {
           <input value="${r.invoice_link||''}" placeholder="Paste Google Drive link to invoice..." onchange="upd('${r.id}','invoice_link',this.value)" style="flex:1">
           ${r.invoice_link?`<a href="${r.invoice_link}" target="_blank" style="background:var(--blue-bg);border:1px solid color-mix(in srgb, var(--blue) 33%, transparent);color:var(--blue);border-radius:6px;padding:6px 10px;font-size:11px;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0">Open ↗</a>`:''}
         </div>
+        ${invoiceHint(r)}
       </div>
     </div>
     <div class="field">

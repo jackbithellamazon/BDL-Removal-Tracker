@@ -1,0 +1,488 @@
+/* Removals v11.5 - the new look. CSS only, loaded LAST, after evidence.css.
+   Take this one file out to go straight back to the old look. */
+
+/* 1. PLAIN ZEROS. Roboto Mono draws a line through every 0 and the "zero" switch
+   does not remove it. Tahoma (on every Mac and Windows PC; iPhone falls to Verdana)
+   has a plain 0, and unlike DM Sans it keeps I, l, 1, O and 0 looking different.
+   Codes and IDs use it. Times and money go back to the app's own font. */
+:root{--mono:Tahoma,Verdana,var(--font)}
+.rc-copy{font-family:var(--mono);font-weight:400}
+#main-table td:nth-child(7) > div{font-weight:400!important}
+.h-tot b{font-family:var(--font)}
+#topbar-clock [style*="--mono"],.cl-when,.cl-time,.au-time,.dl-num,.dc,.h-sec-val,[id="hist-body"] [style*="--mono"]:not(td):not(.h-mono){font-family:var(--font)!important;font-variant-numeric:tabular-nums}
+.case-out,.cl-msg{font-family:var(--font);font-size:12.5px!important;line-height:1.65}
+.nav-item,select,button,input[type="text"]:not([style*="--mono"]){font-family:var(--font)}
+
+/* 2. ONE BLUE. Purple, cyan and teal become blue; pink becomes amber.
+   Left: blue = the app, green = money in, amber = needs doing, red = late or lost. */
+:root{
+  --c-blue:#5b9bd5;--cyan:#5b9bd5;--c-cyan:#5b9bd5;--c-cyan-alt:#5b9bd5;--cyan-bg:#152230;--cyan-dim:#1b2c3e;
+  --purple:#86b6ea;--c-purple:#86b6ea;--c-purple-alt:#86b6ea;--purple-bg:#152230;--purple-dim:#1b2c3e;
+  --green:#3dd68c;--amber:#f5a623;--c-amber-alt:#f5a623;
+  --c-pink:#f5a623;--pink-bg:#2c2008;
+  --action:#2b6cb0;
+}
+body.light-mode{
+  --c-blue:#1d4ed8;--cyan:#1d4ed8;--c-cyan:#1d4ed8;--c-cyan-alt:#1d4ed8;--cyan-bg:#e8f0fe;--cyan-dim:#d3e2fc;
+  --purple:#1e40af;--c-purple:#1e40af;--c-purple-alt:#1e40af;--purple-bg:#e8f0fe;--purple-dim:#d3e2fc;
+  --pink:#a35c05;--c-pink:#a35c05;--pink-bg:#fef0c7;--action:#1d4ed8;
+}
+.btn-primary,.btn-primary:hover{background:var(--action);color:#fff;box-shadow:none}
+.dp-open,.dp-title{color:var(--blue)!important}
+
+/* 3. READABLE SIZES. Nothing under 11px. Generated from every rule that was smaller. */
+[style*="font-size:8px"],[style*="font-size:8.5px"],[style*="font-size:9px"],[style*="font-size:9.5px"],[style*="font-size:10px"],[style*="font-size:10.5px"]{font-size:11px!important}
+.sidebar-logo-text p,
+.nav-badge,
+.tile-l,
+.tile-sub,
+.panel-sub,
+.panel-btn,
+.chip-n,
+#main-table th,
+.ar-sub,
+#main-table .status-sel,
+#main-table .btn-sm,
+.rtag,
+.ad-mo,
+.dl-unit,
+.dl-pill,
+.modal-sub,
+.pdfb-step-n,
+.cl-day-count,
+.cl-rowsub,
+.cl-issue-tag,
+.cl-issue-more,
+.cl-note-label,
+.cgi-lbl,
+.cgi-chip,
+.cgn-chip span,
+.cl-kpi-l,
+.cl-group-sub,
+.cl-repeat,
+.cl-outcome,
+.cl-when,
+.cl-notepeek,
+.cl-sectlbl,
+.au-ids,
+.au-extra,
+.h-kpi-l,
+.h-kpi-sub,
+#page-overview .tile-l,
+#page-overview .tile-sub,
+.rc-saved,
+.rc-chk,
+.rc-chk-box,
+.rc-chk-hint,
+.rc-risk,
+.rc .rc-step-state,
+.h-sortarrow,
+.am-sect-n,
+.am-sect-note,
+.am-lbl-note,
+.am-hint,
+.up-latest,
+.up-tag,
+.h-ins-t,
+.h-trend-x,
+.h-per,
+.wwa-hl span,
+.wwa-fh-r span,
+.wwa-h,
+.wwa-wk span,
+.wwa-wk em,
+.wwa-dueb>span:first-child,
+.wwa-dueb em,
+.wwa-landed-h,
+.wwa-bar-k,
+.wwa-rsnb>span:first-child,
+.wwa-rsnb em,
+.sh-sess em,
+.uu,
+.stepn,
+.ct,
+.w-own .uu,
+.hp,
+.wwa-tbl th,
+.sl-sub,
+.sl-sub2,
+.sl-meta,
+.sl-chip,
+.sl-edit,
+.wl-risk-t,
+.wl-risk-t em,
+.wl-brk-h,
+.wl-chip span,
+.wwa-btn,
+.sh-tot span,
+.sh-card em,
+.wwa-wkpick button,
+.wwa-total span,
+.wwa-total .tsub,
+.rc-sec-eye,
+.rc-f-l,
+.rc-f-go,
+.rc-stepn,
+.rc-stepgo,
+.msc-elig-lbl,
+.msc-elig-go,
+.msc-chip,
+.rc-note-l,
+.rc-note-l em,
+.rc-doc-txt span,
+.rc-doc-tag,
+.rc-lad-tag,
+.rc-lad-more,
+.rc-lad-no,
+.rc-lad-oc,
+.rc-lad-u,
+.rc-lad-sub,
+.rc-lad-gaptxt,
+.rc-lad-delta,
+.rc-lad-erode,
+.evcode-copyhint,
+.evcode-n,
+.evcode-ok,
+.es-um-n,
+.es-um-go,
+.bot-err,
+.kpi-line .kpi-pl em,
+.kpi-line .kpi-pl i,
+.wl-lbl-s,
+.wl-money-t,
+.evc2-copy,
+.evc2-eg-h,
+.evc2-eg-photos,
+.offq-k,
+.jk-view,
+.jk-kind,
+.jk-meta,
+.jk-late,
+.jk-do,
+.ar-code,
+.dp-hint,
+.um-hidden,
+.cgd-hd,
+.cgd-src,
+.cgd-undo,
+.cka-all,
+.cka-by,
+.cka-meta,
+.cka-ok,
+.cka-more,
+.nci-st,
+.nci-v.none,
+.nci-d input,
+.loss-opt em,
+.loss-paid-row label span,
+.ca-pay2-note,
+.ca-reimbid-row label,
+.mv-chip,
+.jw-st,
+.jw-go,
+.rc-jackask-ed,
+.cg-chip em,
+.cgs-hd,
+.cg-edited span,
+.cg-edited button,
+.um-from,
+.um-reason,
+.um-near-l,
+.um-sug,
+.evc-st,
+.cg-prior-row b,
+.cg-prior-note,
+.cgp-log,
+.cgp-main em,
+.cgp-go,
+.cgp-more,
+.cgp-note,
+.cgs-n,
+.cg-most,
+.cg-fromdiscord,
+.ev-go,
+.ev-v-t em,
+.ev-c-m,
+.ev-c-go,
+.ev-c-dc,
+.ev-c-tag,
+.ev-c-hand,
+.ev-c-b,
+.ev-inv-b,
+.ev-addbtn,
+.ev-warn,
+.asin-hist,
+.rc-prior-tag,
+.rc-lad-head,
+.rc-lad-foot,
+.lnkbtn,
+.seg-lbl,
+.h-sect-count,
+.h-tot,
+.h-table th,
+.h-reason,
+.h-restore,
+.set-help,
+.rc-oid,
+.rc-tag,
+.rc-pseg,
+.rc-pseg-num,
+.rc-pseg-sub,
+.rc-left .rc-section-lbl,
+.rc .rc-step-dot,
+.rc .rc-step-lbl,
+.rc .rc-pseg-sub,
+.rc .rc-tl-lbl,
+.rc .rc-tl-tick,
+.rc-section-lbl,
+.rc-pchip,
+.rc-lastact,
+.rc-right-mini .mlbl,
+.rc-right-label,
+.rc-right-sub,
+.rc-age,
+.rc-pseg-time,
+.rc-tl-lbl,
+.rc-tl-days,
+.rc-tl-tick,
+.rc-pop-chev,
+.rc-pop-title,
+.rc-pop-pill{font-size:11px!important}
+
+.evc2-copy{letter-spacing:.04em}
+.chip-n{opacity:.9}
+.ev-c-b{opacity:1}
+#overview-tiles .tile[style*="opacity"],#overview-tiles .tile-v[style*="opacity"]{opacity:.85!important}
+
+/* 4. ACTIVE: red means one thing. Name and month go back to normal text; the red
+   edge and the deadline chip still say it is late. */
+/* two lines, so Pink Grapefruit and Orange can be told apart before you check one in */
+#main-table .ar-name{color:var(--text)!important;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#main-table tbody tr.ar-old{background:transparent}
+#main-table tbody tr.ar-old:hover{background:var(--bg3)!important}
+#main-table .ad-mo{color:var(--text3)!important;text-transform:none;letter-spacing:0;font-weight:500}
+#main-table .st-dot{display:none}
+#main-table td:nth-child(8) a,.dl-pill{white-space:nowrap}
+/* the button only carries a title on Sarah's computer, where checking in is not her job: keep it quiet there */
+#main-table td:nth-child(13) .btn-green[title]{background:var(--bg3);border-color:var(--border2);color:var(--text2)}
+#main-table td:nth-child(13) .btn-green:not([title]){background:var(--action);border-color:var(--action);color:#fff;font-weight:700}
+
+#main-table tr.ar-expired td{background:none}
+#main-table tr.ar-expired td:last-child{background:var(--bg2)}
+#main-table td:nth-child(3){max-width:none!important}
+#main-table .rtag{max-width:130px}
+@media(min-width:901px) and (max-width:1500px){
+  #main-table th,#main-table td{padding-left:4px;padding-right:4px}
+  #main-table .ar-name{width:132px}
+  #main-table .btn-sm{padding:4px 7px}
+  #main-table th:last-child,#main-table td:last-child{padding-right:9px}
+  #main-table td:nth-child(7) > div{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #main-table .status-sel{max-width:88px;padding-left:7px;padding-right:4px}
+  #main-table .msc-chip{padding:2px 6px;letter-spacing:0}
+}
+
+/* 5. OVERVIEW top card: title on one line, buttons off the badge. */
+.wwa-btn{margin-left:0!important}
+#overview-financials > div > div:first-child > div:first-of-type{flex-wrap:wrap;gap:8px}
+#overview-financials > div > div:first-child > div:first-of-type > div:first-child{flex-wrap:wrap}
+#overview-financials > div{margin-bottom:12px}
+@media(min-width:901px){
+  #overview-financials > div > div:first-child > div:first-of-type{flex-wrap:nowrap}
+  #overview-financials > div > div:first-child > div:first-of-type > div:first-child{flex-wrap:nowrap;gap:7px!important;min-width:0}
+  #overview-financials > div > div:first-child > div:first-of-type span[style*="uppercase"]{letter-spacing:.02em!important;white-space:nowrap}
+  .wwa-btn{padding:4px 8px;letter-spacing:0}
+  .wwa-btn i{display:none}
+  #overview-financials > div > div:first-child > div:first-of-type > div:first-child > span:first-child{display:none!important}
+}
+
+/* 6. CLAIM CARD: the same figure was shown twice in one box. The plain one now
+   appears only while you point at it or type. */
+.rc-f-v > span:first-child + .rc-f-in:not(:hover):not(:focus){color:transparent}
+.rc-f-v > span:first-child + .rc-f-in:not(:hover):not(:focus)::placeholder{color:transparent}
+
+/* 7. SMALL ALIGNMENT FIXES */
+.jk-kind{white-space:nowrap;min-width:max-content}
+.seg-lbl{white-space:nowrap}
+.h-kpi-l{letter-spacing:.02em}
+.rc .rc-step.active .rc-step-lbl{overflow:visible}
+.cg-left .fg{align-items:end}
+.who-pick.on::before{margin-right:6px}
+div:has(> .who-pick){margin-top:14px}
+.evc2-code{flex-direction:column;gap:9px;padding:18px 16px 13px}
+.evc2-copy{position:static;opacity:1}
+
+/* ============ HALF WINDOW (900px and under) ============ */
+@media(max-width:900px) and (min-width:701px){
+  /* 210px menu becomes an 84px rail that keeps its words */
+  .sidebar,.sidebar.collapsed{width:84px;min-width:84px}
+  .sidebar-logo{padding:14px 6px;justify-content:center;min-height:0}
+  .sidebar-logo-text,.sidebar.collapsed .sidebar-logo-text{display:block;text-align:center}
+  .sidebar-logo-text h1{font-size:12.5px}
+  .sidebar-logo-text p{font-size:0!important}
+  .sidebar-logo-text p span{font-size:11px}
+  .sidebar-toggle{display:none}
+  .sidebar-nav{padding:8px 5px;overflow-y:auto}
+  .nav-item,.sidebar.collapsed .nav-item{flex-direction:column;gap:3px;padding:7px 2px;font-size:11px;justify-content:center}
+  .nav-item .nav-label,.sidebar.collapsed .nav-item .nav-label{display:block;flex:none;max-width:100%;text-align:center;line-height:1.2}
+  .nav-badge,.sidebar.collapsed .nav-item .nav-badge{display:block;position:absolute;top:3px;right:5px;padding:0 5px;line-height:16px}
+  .nav-item:has(.nav-badge) .nav-icon{transform:translateX(-13px)}
+  .nav-alert-dot{position:absolute;top:8px;left:8px}
+  #theme-toggle,#discord-bar,#sync-bar,.who-chip{margin:0 6px 6px!important;padding:7px 4px!important;justify-content:center;flex-wrap:wrap;gap:4px!important;font-size:11px;text-align:center}
+  #theme-label,#discord-bar-sub,#sync-time{display:none!important}
+  #discord-bar > div,#sync-text-wrap{flex:none!important;display:block!important}
+  #discord-bar .nav-badge{position:static}
+  #sync-label,#discord-bar > div > div,.who-chip,.who-chip *{white-space:normal!important;overflow:visible!important;line-height:1.2}
+  .who-chip{flex-direction:column}
+}
+@media(max-width:900px){
+  /* short names so the words fit */
+  #nav-reimb .nav-label,#nav-case .nav-label,#nav-pdf .nav-label{font-size:0}
+  #nav-reimb .nav-label::after{content:"Claims";font-size:11px}
+  #nav-case .nav-label::after{content:"Case msg";font-size:11px}
+  #nav-pdf .nav-label::after{content:"PDF";font-size:11px}
+  .topbar{padding:10px 16px;gap:10px}
+  .topbar-left h2{font-size:17px;white-space:nowrap}
+  .topbar-left p,#topbar-clock{display:none!important}
+  .content{padding:14px 16px}
+  /* Overview: workload full width, the two money cards under it, then one column */
+  #overview-financials > div[style*="1.55fr"]{grid-template-columns:1fr 1fr!important}
+  #overview-financials > div[style*="1.55fr"] > div:first-child{grid-column:1/-1}
+  #page-overview > div[style*="1fr 326px"]{grid-template-columns:minmax(0,1fr)!important}
+  .tile-grid{grid-template-columns:repeat(4,1fr)}
+  .qlinks{margin-bottom:4px}
+  .act-note{padding-top:8px;padding-bottom:8px}
+  /* Claim card: title gets the whole row */
+  .rc-header{flex-wrap:wrap;gap:8px}
+  .rc-header-left{flex:1 1 100%}
+  .rc-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rc-topbars{padding-right:0}
+  .dp-hint{display:none}
+  /* History controls: each label sits beside its own buttons */
+  .h-controls-row:has(> .seg-lbl){display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 10px}
+  .h-controls-row > .seg-lbl{margin-left:0!important}
+  .h-controls-row > .seg{justify-self:start}
+  .h-controls-row:has(> .seg-lbl) > .filter-row{grid-column:1/-1;margin:0!important}
+  /* Case Log: Copy was cut off the right-hand edge */
+  .cl-case-hd,.cl-tagwrap{flex-wrap:wrap}
+  /* Audit log: product name on its own line, the change underneath */
+  .au-row{flex-wrap:wrap;gap:4px 12px}
+  .au-main{flex:1 1 calc(100% - 60px)}
+  .au-change{flex:1 1 100%;flex-wrap:wrap;padding-left:58px}
+}
+@media(max-width:900px) and (min-width:701px){
+  /* Active: the columns you need at the bench. The rest are one press away in Details. */
+  #main-table th:nth-child(3),#main-table td:nth-child(3),
+  #main-table th:nth-child(5),#main-table td:nth-child(5),
+  #main-table th:nth-child(7),#main-table td:nth-child(7),
+  #main-table th:nth-child(9),#main-table td:nth-child(9),
+  #main-table th:nth-child(10),#main-table td:nth-child(10),
+  #main-table th:nth-child(12),#main-table td:nth-child(12){display:none}
+  #main-table .ar-name{width:auto;max-width:138px}
+  /* buttons one above the other, so the Deadline is never covered */
+  #main-table td:nth-child(13) > div{flex-direction:column;align-items:stretch;gap:5px!important}
+  #main-table td:nth-child(13) .btn{justify-content:center;text-align:center}
+  #main-table th,#main-table td{padding-left:7px;padding-right:7px}
+}
+
+/* ============ PHONE (700px and under) ============ */
+@media(max-width:700px){
+  .shell{height:100vh;height:100dvh}
+  .main{flex:1;height:auto;min-height:0}
+  .sidebar{flex:none;padding:6px 10px;gap:6px;align-items:stretch}
+  .sidebar > div{margin:0!important;min-height:44px}
+  .sidebar > .sidebar-logo,#discord-bar-sub,#sync-time{display:none!important}
+  #theme-toggle{width:44px;justify-content:center}
+  .who-chip{min-width:44px;justify-content:center}
+  #discord-bar,#sync-bar{flex:1}
+  /* the menu was squeezed to 12px wide; it becomes a bar along the bottom */
+  .sidebar-nav{position:fixed;left:0;right:0;bottom:0;z-index:200;background:var(--bg2);border-top:1px solid var(--border2);
+    padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .nav-item,.sidebar.collapsed .nav-item{flex:0 0 72px;min-height:52px;flex-direction:column;gap:3px;padding:6px 2px;margin:0;font-size:11px}
+  .nav-item .nav-label{display:block!important;flex:none;line-height:1.2}
+  .nav-item.active::before{display:none}
+  .nav-item .nav-icon{width:20px;height:20px}
+  .content{padding:12px 12px 84px}
+  .topbar{padding:8px 12px}
+  .topbar .totop-btn{display:none}
+  #sellerfuse-btn{padding:8px 10px!important}
+  #sellerfuse-btn > span:nth-child(2),#sellerfuse-btn > svg{display:none}
+  /* thumbs: 44px, and 16px text so the iPhone does not zoom in when you tap a box */
+  .btn,.btn-sm,.chip,.qlink,.panel-btn,.rc-stepgo,.seg button,.cl-copy-btn,.h-restore{min-height:44px;font-size:13px!important;display:inline-flex;align-items:center;justify-content:center}
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+  .field input,.field select,#partial-qty-input{min-height:44px}
+  .ci-opt{min-height:60px}
+  .h-table tbody tr .h-restore{opacity:1}
+  .tile-grid{grid-template-columns:1fr 1fr}
+  .wl-head{flex-wrap:wrap}
+  .wl-money{border-left:none;padding-left:0;text-align:left;flex:1 1 100%;display:flex;align-items:baseline;gap:8px}
+  .fg.g3,.fg.g4{grid-template-columns:1fr 1fr}
+  .modal{padding:18px 16px}
+  .overlay{padding:10px}
+  /* filters: one row you swipe, not five */
+  .filter-row,#reimb-sort-row{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .filter-row > *,#reimb-sort-row > *{flex-shrink:0}
+  .h-controls-row > .filter-row{min-width:0}
+  .h-controls-row > .h-search{flex:1 1 100%}
+  .qlinks{display:grid;grid-template-columns:1fr 1fr}
+  /* Active rows become cards */
+  #page-active .tbl-wrap{border:none;background:none}
+  #page-active .tbl-scroll{max-height:none;overflow:visible}
+  #main-table,#main-table tbody{display:block}
+  #main-table thead{display:none}
+  #main-table tr.ar-row{display:grid;grid-template-columns:auto auto 1fr;gap:6px 14px;align-items:center;position:relative;
+    background:var(--bg2)!important;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  #main-table tr.ar-old{border-left:3px solid var(--red)}
+  #main-table tr.ar-row td{display:none;padding:0;border:none;box-shadow:none!important;background:none!important;position:static}
+  #main-table tr.ar-row td:nth-child(2){display:block;grid-column:1/-1;order:1;min-width:0}
+  #main-table tr.ar-row td:nth-child(1){display:block;order:2}
+  #main-table tr.ar-row td:nth-child(4){display:block;order:3;color:var(--text)!important;font-size:13px}
+  #main-table tr.ar-row td:nth-child(4)::before{content:"Qty ";color:var(--text3);font-weight:500}
+  #main-table tr.ar-row td:nth-child(6){display:block;order:4;text-align:right;font-size:13px!important}
+  #main-table tr.ar-row td:nth-child(11){display:block;grid-column:1/3;order:5}
+  #main-table tr.ar-row td:nth-child(8){display:block;order:5;text-align:right;font-size:13px!important}
+  #main-table tr.ar-row td:nth-child(13){display:block;grid-column:1/-1;order:6}
+  #main-table td:nth-child(13) > div{gap:8px!important}
+  #main-table td:nth-child(13) .btn{flex:1}
+  #main-table .ar-name{width:auto;display:block;font-size:14px}
+  #main-table .ad-mo{display:inline;margin-left:4px}
+  #main-table .ad-dm{display:inline}
+  /* Claim card on a phone */
+  .rc-tags{width:100%}
+  .rc .rc-step-lbl{display:none}
+  .rc .rc-step.active .rc-step-lbl,.rc .rc-step.warn .rc-step-lbl,.rc .rc-step.err .rc-step-lbl{display:block;overflow:visible}
+  .rc-stepli{flex-wrap:wrap}
+  .rc-stepli .rc-stept{flex:1 1 calc(100% - 30px)}
+  .rc-stepli .rc-stepgo{margin-left:26px;flex:1 1 auto}
+  .es-strip{flex-wrap:wrap}
+  .es-sp{display:none}
+  .es-bot,.es-um{width:100%}
+  .es-um-go{margin-left:auto}
+  .um-item{flex-wrap:wrap}
+  .um-acts > *{min-height:44px;display:inline-flex;align-items:center}
+  .um-acts{max-width:none;width:100%;justify-content:flex-start}
+  .cl-group-hd{flex-wrap:wrap}
+  .cl-group-main{flex:1 1 100%}
+  .cl-group-name{white-space:normal}
+  .evc2-c{letter-spacing:.03em}
+  .ev-c{flex-wrap:wrap}
+  #reimb-sort-row > *{min-height:44px;font-size:13px!important}
+}
+
+/* ============ v11.5: case generator ============ */
+.cg-stop{margin-bottom:8px;padding:9px 12px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--c-amber);
+  background:color-mix(in srgb,var(--c-amber) 10%,transparent);border:1px solid color-mix(in srgb,var(--c-amber) 32%,transparent)}
+.cg-photoline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;cursor:pointer}
+.cg-photoline input{width:16px;height:16px;flex:none}
+.cg-photoline em{font-style:normal;color:var(--text3);font-size:11.5px}
+.cgp2{border:1px solid var(--border2);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px;background:var(--bg3)}
+.cgp2 .cgs-hd{color:var(--text2);text-transform:none;letter-spacing:0;font-size:12px!important}
+.cgp2-row{display:flex;align-items:center;gap:9px;padding:8px 6px;border-top:1px solid var(--border);color:var(--text);text-decoration:none;font-size:12.5px;min-height:38px}
+.cgp2-row:hover{background:var(--bg4)}
+.cgp2-row .cgs-t{flex:1;min-width:0}.cgp2-row .cgs-t b{font-weight:600}
+.cgp2-row i{display:block;font-style:normal;font-size:11.5px;color:var(--text2)}
+.cgp2-row i.warn,.cgp2-warn{color:var(--c-amber)}
+.cgp2-row .cgs-arrow{color:var(--c-blue);font-weight:600;white-space:nowrap}
+.cgp2-warn{font-size:12.5px;font-weight:600;padding-top:6px}.cgp2-foot{font-size:11.5px;color:var(--text2);padding-top:7px;border-top:1px solid var(--border)}
+.cl-caseid{font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;color:var(--c-green);border:1px solid color-mix(in srgb,var(--c-green) 35%,transparent)}
+.cl-caseid.none{color:var(--text3);border-color:var(--border2)}
+@media(max-width:700px){.cgp2-row{min-height:48px}}
