@@ -1,0 +1,24 @@
+.md-need{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--text2);border:1px solid var(--c-amber);border-radius:8px;padding:9px 11px;margin-bottom:10px;white-space:normal}
+.md-need b{color:var(--c-amber)}
+.md-l{display:block;font-size:12.5px;color:var(--text2);margin-bottom:5px}
+.md-i{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:9px 10px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--text);margin-bottom:9px}
+.md-b{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.md-b span{font-size:12px;color:var(--text3)}
+.az-d{font-size:11px;line-height:1.35;color:var(--text2);margin-top:5px;white-space:normal;max-width:130px}
+.az-d.soon{color:var(--c-amber)}.az-d.gone{color:var(--red)}
+.rc-right .az-d,.rc-md{margin-top:8px;max-width:none}
+#nav-more{display:none}
+@media(max-width:700px){
+  #nav-more{display:flex}
+  .sidebar-nav{overflow-x:visible;flex-wrap:wrap-reverse}
+  .nav-item,.sidebar.collapsed .nav-item{flex:0 0 20%}
+  .sidebar-nav:not(.more) > #nav-hist,.sidebar-nav:not(.more) > #nav-caselog,.sidebar-nav:not(.more) > #nav-pdf,.sidebar-nav:not(.more) > #nav-auditlog,.sidebar-nav:not(.more) > #nav-settings{display:none}
+}
+@media(max-width:700px){.dlg:has(.ch-t) .dlg-ico{display:none}}
+.si{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg)}
+.si-b{width:100%;max-width:360px;box-sizing:border-box;padding:24px;border:1px solid var(--border2);border-radius:12px;background:var(--bg2);display:flex;flex-direction:column}
+.si-b h2{font-size:18px;margin:0 0 6px}.si-b p{font-size:13px;line-height:1.5;color:var(--text2);margin:0 0 16px}
+.si-b label{font-size:12.5px;color:var(--text2);margin-bottom:5px}
+.si-b input{font:inherit;font-size:16px;padding:10px 12px;margin-bottom:13px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--text)}
+.si-x{font-size:12.5px;color:var(--red);min-height:18px;margin-bottom:8px}
+.si-b .btn{justify-content:center;min-height:42px}.si-b .lnkbtn{margin-top:10px;min-height:36px}
+.si-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;padding:10px 14px;margin-bottom:14px;border:1px solid var(--c-blue);border-radius:10px;background:var(--bg2)}
