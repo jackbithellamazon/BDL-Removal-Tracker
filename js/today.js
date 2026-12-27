@@ -9,7 +9,7 @@ function todayJobs(who) {
     add('Escalated to you', open.filter(r => r.status === 'escalated'), 'Needs your email to the MD', r => `openMdMessage('${r.id}')`, 'Write it');
     add('Post the photos', open.filter(awaitingJacksPhotos), 'Checked in, but nothing in #removals yet', card, 'Open');
     add('Check these in', landedParcels().filter(p => claimLeft(p) >= 0).map(p => ({ id: 'pd:' + p.no, name: `${parcelName(p)}. ${claimWords(p)}` })), 'Delivered. The first to run out is at the top', () => 'goParcels()', 'Show');
-    add('Track these parcels', lateParcels().map(p => ({ id: 'pl:' + p.no, name: `${parcelName(p)}, ${p.days} days` })), `Shipped ${LATE_DAYS} days ago or more, not checked in`, () => 'goParcels()', 'Show');
+    add(lookupsGone() ? 'Ask Claude to check these parcels' : 'Track these parcels', lateParcels().map(p => ({ id: 'pl:' + p.no, name: `${parcelName(p)}, ${p.days} days` })), lookupsGone() ? `All ${LOOKUPS_A_MONTH} free lookups are used this month` : `Shipped ${LATE_DAYS} days ago or more, not checked in`, () => 'goParcels()', 'Show');
   }
   if (who !== 'jack') {
     add('Add new removals', newOrders().map(o => ({ id: 'new:' + o.oid, name: `${o.oid}: ${o.lines.length} product${o.lines.length !== 1 ? 's' : ''}, shipped ${fmtDate(lastShip(o.lines[0]))}` })), 'Shipped by Amazon and not in the app', () => 'goNewRemovals()', 'Add');

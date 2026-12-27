@@ -35,8 +35,30 @@ function parcelList() {
   });
   return [...m.values()].map(p => ({ ...p, days: p.on ? daysSince(p.on) : null, who: courierOf(p.no, p.carrier) }));
 }
+// The bot looks delivery dates up by itself, 100 a month at most (its free allowance).
+// Its row says how many it has used. No row = it is not switched on, and nothing here changes.
+const LOOKUPS_A_MONTH = 100, FULL_DAYS = 6, MONTH_STARTS = 27;
+// Ship24's month starts on the 27th, so the count does too.
+const lookupMonth = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() - (MONTH_STARTS - 1) * 864e5)).slice(0, 7);
+let PARCEL_BOT = null;
+function setParcelBot(row) {
+  let m = ''; try { m = JSON.parse((row && row.last_message_id) || '{}').m || ''; } catch (e) { /* shown as nothing used */ }
+  const now = row ? { used: m === lookupMonth() ? +row.processed || 0 : 0, err: String(row.last_error || '') } : null;
+  if (JSON.stringify(now) === JSON.stringify(PARCEL_BOT)) return;
+  PARCEL_BOT = now;
+  if (CURRENT_PAGE === 'active') paintParcels(); else if (CURRENT_PAGE === 'overview') paintToday();
+}
+const lookupsGone = () => !!PARCEL_BOT && PARCEL_BOT.used >= LOOKUPS_A_MONTH;
+const lateFrom = () => lookupsGone() ? FULL_DAYS : LATE_DAYS;      // none left: say so on day 6, not day 10
+const lookupWords = () => !PARCEL_BOT ? '' : lookupsGone() ? `All ${LOOKUPS_A_MONTH} free lookups are used until the ${MONTH_STARTS}th, so Claude needs to check these`
+  : /key/.test(PARCEL_BOT.err) ? 'The bot cannot look dates up: Ship24 refused the key' : `The bot fills in delivery dates. ${PARCEL_BOT.used} of ${LOOKUPS_A_MONTH} free lookups used this month`;
+function copyForClaude() {
+  const l = lateParcels(); if (!l.length) return;
+  copyText(`Removals app: please look up these ${l.length} parcels in my Chrome and add the delivery dates to the app.\n` + l.map(p => `${p.who.name} ${p.no}, shipped ${fmtDate(p.on)}`).join('\n'));
+  flashSaved('List copied. Paste it to Claude.');
+}
 // Late = ten days since it shipped, no delivery date, and still inside Amazon's window for a lost parcel.
-const lateParcels = () => parcelList().filter(p => !p.got && p.days !== null && p.days >= LATE_DAYS && p.days <= NEW_DAYS).sort((a, b) => b.days - a.days);
+const lateParcels = () => parcelList().filter(p => !p.got && p.days !== null && p.days >= lateFrom() && p.days <= NEW_DAYS).sort((a, b) => b.days - a.days);
 // Soonest to run out first. The ones already too late go to the bottom.
 const landedParcels = () => parcelList().filter(p => p.got).sort((a, b) => (claimLeft(a) < 0) - (claimLeft(b) < 0) || a.got.localeCompare(b.got));
 // Damaged or wrong items: Amazon allows 60 days from the day the box was delivered.
@@ -95,8 +117,9 @@ function paintParcels() {
   };
   const shown = PARCEL_ALL ? late : late.slice(0, 8);
   el.innerHTML = `<details class="nw pc" ${PARCEL_OPEN ? 'open' : ''} ontoggle="PARCEL_OPEN=this.open"><summary><b>Parcels</b><span>${[late.length && `${late.length} late`, landed.length && `${landed.length} delivered, not checked in`].filter(Boolean).join(' \u00b7 ')}</span></summary>
+    ${PARCEL_BOT ? `<div class="pc-bot${lookupsGone() || /key/.test(PARCEL_BOT.err) ? ' soon' : ''}">${lookupWords()}</div>` : ''}
     ${landed.length ? `<div class="nw-o"><div class="nw-oh"><div><b>Delivered, not checked in</b><span>Open the top one first. Damaged or wrong items must be claimed within ${CLAIM_DAYS} days of delivery</span></div></div>${landed.map(row).join('')}</div>` : ''}
-    ${late.length ? `<div class="nw-o"><div class="nw-oh"><div><b>Late</b><span>Shipped ${LATE_DAYS} days ago or more. Press Track, then put in the day it was delivered</span></div></div>${shown.map(row).join('')}
+    ${late.length ? `<div class="nw-o"><div class="nw-oh"><div><b>${lookupsGone() ? 'Claude needs to check these' : 'Late'}</b><span>Shipped ${lateFrom()} days ago or more. Give Claude the list, or press Track and put in the day it was delivered</span></div><button class="btn btn-sm btn-blue" onclick="copyForClaude()">Copy list for Claude</button></div>${shown.map(row).join('')}
       ${late.length > shown.length ? `<button class="lnkbtn" onclick="PARCEL_ALL=true;paintParcels()">Show the other ${late.length - shown.length}</button>` : ''}</div>` : ''}</details>`;
 }
 // One line for the Active table and the claim: a link to the courier.
